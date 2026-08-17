@@ -168,7 +168,7 @@ Laplacian (W = AAᵀ; L = D − W) served as the patient-level score. All
 695 CollecTRI edges within the focused 266-gene set were used (the
 primary pipeline applied additional edge filtering; see Data Provenance
 in Online Methods). Analysis script:
-\texttt{scripts/run\_coexpr\_formulation\_validation.py}.
+\texttt{scripts/04\_singlecell/run\_coexpr\_formulation\_validation.py}.
 
 \subsection{SI Results / Notes}\label{si-results-notes}
 
@@ -236,9 +236,9 @@ approximation produces pathological estimates for a few drugs (range
 −37.2 to 0.24 under the normal-approximation formula, reflecting
 suppression effects), we report bootstrap percentile intervals rather
 than normal-approximation inference
-(\texttt{scripts/run\_mediation\_bootstrap.py}); proliferation partially
-attenuates but does not explain the NetITH--drug sensitivity
-relationship --- the association is dominated by a
+(\texttt{scripts/02\_controls/run\_mediation\_bootstrap.py});
+proliferation partially attenuates but does not explain the NetITH--drug
+sensitivity relationship --- the association is dominated by a
 proliferation-independent direct effect (Extended Data Fig. 3).
 
 \textbf{Drug-association robustness (P0-8 analyses).} (i) Lineage
@@ -594,7 +594,7 @@ zero edges showed sign reversal, and only 10 edges showed group-specific
 patterns (7 high-specific, 3 low-specific), so 646/656 (98.5\%) of edges
 are conserved between groups. The mean edge-strength change
 (Δ\textbar ρ\textbar) was 0.0105
-(\texttt{scripts/run\_network\_rewiring.py};
+(\texttt{scripts/04\_singlecell/run\_network\_rewiring.py};
 \texttt{results/depmap/network\_rewiring\_edges.csv},
 \texttt{rewiring\_consensus.csv}). NetITH variation therefore reflects
 quantitative modulation of a conserved GRN architecture, not qualitative
@@ -687,7 +687,7 @@ penalizer=0.1, lifelines {[}38{]}) were built across 7 TCGA cancer types
 (UV) and multivariate (MV) C-indices; MV NetITH hazard ratio with 95\%
 CI (two-sided Wald); number of events; and bootstrap .632-corrected MV
 C-index (B=1,000 out-of-bag resamples; optimism-free estimate,
-\texttt{scripts/run\_nomogram\_bootstrap.py}):
+\texttt{scripts/02\_controls/run\_nomogram\_bootstrap.py}):
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2105}}
@@ -775,7 +775,7 @@ drug-association signal is carried jointly by expression magnitudes and
 network degree structure rather than by the specific edge set --- an
 explicit decomposition of the NetITH--drug association into
 topology-dependent and degree/expression-dependent components
-(scripts/run\_control\_random\_graph\_null.py;
+(scripts/02\_controls/run\_control\_random\_graph\_null.py;
 results/control/random\_graph\_null\_*).
 
 \textbf{(b) Expression-MAD increment (GDSC and TCGA).} NetITH correlates
@@ -786,7 +786,7 @@ correlation adjusting for expression MAD, the NetITH--drug association
 remains directionally positive for 284/286 (99.3\%) GDSC compounds, with
 median ρ decreasing from 0.232 to 0.155; 261 drugs remain
 FDR\textless0.05 under Benjamini--Hochberg
-(scripts/run\_control\_mad\_purity.py;
+(scripts/02\_controls/run\_control\_mad\_purity.py;
 results/control/mad\_purity\_summary.json). NetITH's drug associations
 are therefore not an artefact of overall expression dispersion, although
 MAD adjustment attenuates their strength.
@@ -801,7 +801,8 @@ sequencing-depth proxy (per-sample total RSEM expected counts, Xena, n =
 with n ≥ 100, the median per-cancer ρ is −0.025 (range −0.422 to
 +0.181), with only 1/14 significant at FDR\textless0.05 (EL, ρ = −0.422,
 p = 4.8×10⁻⁶). No meaningful purity or depth confounding is present
-(scripts/run\_control\_depth.py; results/control/depth\_summary.json).
+(scripts/02\_controls/run\_control\_depth.py;
+results/control/depth\_summary.json).
 
 Complementing the topological null, an \textbf{expression-permutation
 control} fixes the curated topology and shuffles the per-sample z-scores
@@ -809,7 +810,7 @@ control} fixes the curated topology and shuffles the per-sample z-scores
 published values exactly (ρ=1.000), whereas both permutation schemes
 eliminate the signal entirely (mean ρ=−0.000 ± 0.028 and 0.000 ± 0.028
 vs published NetITH; empirical p=0.000 in both cases;
-\texttt{scripts/run\_expression\_permutation.py};
+\texttt{scripts/02\_controls/run\_expression\_permutation.py};
 \texttt{results/control/expression\_permutation.json}). NetITH is
 therefore jointly determined by the expression patterns and the curated
 edge set --- neither alone generates the descriptor.
@@ -870,7 +871,7 @@ consistent with the JUN/AP-1 module's dominance of NetITH yet far below
 NetITH's consistency. A per-TF activity aggregate therefore cannot
 reproduce the NetITH--drug association; the graph-level spectral
 quantity carries information that activity vectors do not
-(\texttt{scripts/run\_tf\_activity\_baseline.py},
+(\texttt{scripts/02\_controls/run\_tf\_activity\_baseline.py},
 \texttt{run\_tf\_activity\_baseline\_ext.py};
 \texttt{results/control/tf\_activity\_baseline.json},
 \texttt{tf\_activity\_baseline\_ext.json},
@@ -911,8 +912,8 @@ FDR\textless0.05 (0.6\%), largest effects FERMT2 (d=−0.64) and PTK2
 (d=−0.54) --- superseding an earlier erroneous draft value (14
 FDR\textless0.05, NCKAP1L d=−1.56) that had no corresponding analysis
 artifact. The recomputation is run by the canonical pipeline
-\texttt{scripts/run\_depmap\_crispr.py} (which aligns the NetITH median
-split on the 605 matched lines before testing;
+\texttt{scripts/03\_drugs\_ner/run\_depmap\_crispr.py} (which aligns the
+NetITH median split on the 605 matched lines before testing;
 \texttt{results/depmap/depmap\_differential\_dependency.csv}; Extended
 Data Fig. 2; Fig. 3b).
 
@@ -943,7 +944,8 @@ secondary dataset (log2 AUC; lower = more sensitive; 727 cell lines ×
 (487 matched cell lines). Across all 1,482 compounds with ≥30 matched
 lines, NetITH showed \textbf{no association} with drug sensitivity:
 median Spearman ρ = 0.002, 759/1,482 (51\%) positive, and 0 compounds
-FDR\textless0.05 (\texttt{scripts/run\_prism\_validation.py};
+FDR\textless0.05
+(\texttt{scripts/02\_controls/run\_prism\_validation.py};
 \texttt{results/control/prism\_validation.json}). The strong GDSC
 association (286/286 directional, 276 FDR\textless0.05) therefore does
 not generalize to the PRISM assay --- a difference plausibly reflecting
@@ -1316,6 +1318,6 @@ script→output mapping in the repository README, 82 Python modules in
 to be provided at submission) and in the Code Ocean capsule (link to be
 provided at submission). Reproducibility verification:
 \texttt{REPRODUCIBILITY\_REPORT.md}; automated consistency:
-\texttt{scripts/verify\_consistency.py} (22 checks).
+\texttt{scripts/08\_tests/verify\_consistency.py} (22 checks).
 
 \end{document}

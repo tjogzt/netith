@@ -731,8 +731,8 @@ symmetrized before spectral decomposition (\textbf{A} ← \textbf{A} +
 (λᵢ/Tr L) log₂(λᵢ/Tr L) was computed via \texttt{scipy.linalg.eigvalsh}
 {[}36{]} (valid only for symmetric inputs; verified against
 \texttt{scipy.linalg.eig}, unit test in
-\texttt{scripts/test\_index\_invariance.py}). Spatial analyses used the
-co-expression variant: for each spot, Aᵢⱼ = \textbar ρ(TFᵢ,
+\texttt{scripts/08\_tests/test\_index\_invariance.py}). Spatial analyses
+used the co-expression variant: for each spot, Aᵢⱼ = \textbar ρ(TFᵢ,
 targetⱼ)\textbar{} was computed from Spearman correlations over the k=50
 nearest spatial neighbors, and the projected co-regulation matrix
 \textbf{W} = \textbf{AA}ᵀ replaced \textbf{A} in the Laplacian
@@ -767,8 +767,8 @@ CollecTRI edges; per-sample \textbar z\textbar·\textbar z′\textbar{}
 weighted Laplacian entropy). pCR was modeled by logistic regression (OR
 per SD, z-scored NetITH) with tertile pCR-rate comparisons and source
 (MD Anderson / I-SPY) stratification; DRFS was modeled by Cox regression
-(\texttt{scripts/run\_neoadjuvant\_validation.py}; Extended Data Fig.
-9).
+(\texttt{scripts/06\_clinical/run\_neoadjuvant\_validation.py}; Extended
+Data Fig. 9).
 
 \subsubsection{Multi-Cancer
 Meta-Analysis}\label{multi-cancer-meta-analysis}
