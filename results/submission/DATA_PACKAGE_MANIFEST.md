@@ -84,7 +84,7 @@ These three files + the 24 table files above constitute the minimum reproducible
 
 ## 5. Deposition Plan (C-1 / C-2)
 
-- **GitHub** (code + tables): repository to be created from `/Volumes/thinkplus/network/subject10` (scripts/ 82 Python modules + results/tables-equivalent CSVs). MIT license. README draft with full code map: `results/submission/GITHUB_README.md`. → [GitHub URL placeholder]
+- **GitHub** (code + tables): repository to be created from `/Volumes/thinkplus/network/subject10` (scripts/: 92 main pipeline scripts in 9 staged directories + archive of legacy scripts; results/tables-equivalent CSVs). MIT license. README draft with full code map: `results/submission/GITHUB_README.md`. → [GitHub URL placeholder]
 - **Zenodo** (frozen data release): the 24 supplementary tables + NetITH value matrices + 12 figure PDFs, versioned with DOI. → [Zenodo DOI placeholder]
 - **Large raw inputs** are public from their consortia (GDSC, TCGA via GDC, DepMap 26Q1, DrugComb, IMvigor210, GSE131907, 10x Visium/Xenium datasets); no re-hosting of raw files planned.
 - DOIs to be inserted into the manuscript Methods ("Code and Data Availability") and cover letter upon release.
