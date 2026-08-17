@@ -1,0 +1,15 @@
+{
+  "real_median_rho": 0.23180326771899795,
+  "real_n_pos": 286,
+  "real_n_pos_frac": 1.0,
+  "null_median_rho_mean": 0.13009803794986982,
+  "null_median_rho_sd": 0.0295019267695265,
+  "null_n_pos_mean": 281.7,
+  "null_n_pos_sd": 6.138702914247256,
+  "null_max_n_pos": 286,
+  "empirical_p_npos": 0.06,
+  "null_netith_mean": 6.134076612742543,
+  "real_netith_mean": 5.705332432228598,
+  "real_netith_std": 0.22453940829089442,
+  "n_rewire": 50
+}

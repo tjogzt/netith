@@ -1,0 +1,8 @@
+{
+  "n_edges_all": 613,
+  "n_edges_activation": 514,
+  "rho_vs_full": 0.8410766336015686,
+  "drug_median_rho": 0.16991855577527315,
+  "drug_pos": 283,
+  "drug_fdr05": 263
+}

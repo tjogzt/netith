@@ -1,0 +1,1254 @@
+{
+  "A_purity": {
+    "cox_models": [
+      {
+        "model": "NetITH only",
+        "hr": 0.9189428380535776,
+        "p": 0.04070922318474519,
+        "n": 8327
+      }
+    ],
+    "hot_cold": [
+      {
+        "group": "Immune-Hot",
+        "hr": 1.0006223350521024,
+        "p": 0.9921203207965962,
+        "n": 2933
+      },
+      {
+        "group": "Immune-Cold",
+        "hr": 1.1632560730674022,
+        "p": 0.1772947341555234,
+        "n": 1883
+      }
+    ]
+  },
+  "B_mutation": [
+    {
+      "gene": "ARID1A",
+      "n_drugs": 50,
+      "mean_netith_delta": 0.2137408970377715,
+      "mean_rho_delta": -0.140729270149458,
+      "n_sig_interaction": 17,
+      "mean_netith_mut": 4.820309792652467,
+      "mean_netith_wt": 4.6065688956146955
+    },
+    {
+      "gene": "EGFR",
+      "n_drugs": 50,
+      "mean_netith_delta": -0.0891814976275098,
+      "mean_rho_delta": -0.137946084788977,
+      "n_sig_interaction": 16,
+      "mean_netith_mut": 4.547695168892567,
+      "mean_netith_wt": 4.636876666520077
+    },
+    {
+      "gene": "CDKN2A",
+      "n_drugs": 50,
+      "mean_netith_delta": 0.2157164923696213,
+      "mean_rho_delta": -0.1371616198930455,
+      "n_sig_interaction": 14,
+      "mean_netith_mut": 4.823276042487954,
+      "mean_netith_wt": 4.607559550118333
+    },
+    {
+      "gene": "TP53",
+      "n_drugs": 50,
+      "mean_netith_delta": 0.0028984335131941,
+      "mean_rho_delta": -0.1303400734536844,
+      "n_sig_interaction": 14,
+      "mean_netith_mut": 4.6304800239648385,
+      "mean_netith_wt": 4.627581590451644
+    },
+    {
+      "gene": "RB1",
+      "n_drugs": 50,
+      "mean_netith_delta": 0.0863903706057146,
+      "mean_rho_delta": -0.1018806193468558,
+      "n_sig_interaction": 11,
+      "mean_netith_mut": 4.705209640044947,
+      "mean_netith_wt": 4.618819269439232
+    },
+    {
+      "gene": "PIK3CA",
+      "n_drugs": 50,
+      "mean_netith_delta": -0.2084253372594011,
+      "mean_rho_delta": 0.0920136069218264,
+      "n_sig_interaction": 9,
+      "mean_netith_mut": 4.441111137462186,
+      "mean_netith_wt": 4.649536474721588
+    },
+    {
+      "gene": "ATM",
+      "n_drugs": 50,
+      "mean_netith_delta": 0.0590456589542787,
+      "mean_rho_delta": -0.0411659955137205,
+      "n_sig_interaction": 6,
+      "mean_netith_mut": 4.680779133422113,
+      "mean_netith_wt": 4.621733474467834
+    },
+    {
+      "gene": "CTNNB1",
+      "n_drugs": 50,
+      "mean_netith_delta": 0.1031123531747771,
+      "mean_rho_delta": -0.1107216720444055,
+      "n_sig_interaction": 5,
+      "mean_netith_mut": 4.720686777835629,
+      "mean_netith_wt": 4.617574424660852
+    },
+    {
+      "gene": "BRCA2",
+      "n_drugs": 50,
+      "mean_netith_delta": 0.0955764433841363,
+      "mean_rho_delta": 0.0825025376889498,
+      "n_sig_interaction": 5,
+      "mean_netith_mut": 4.713627027681898,
+      "mean_netith_wt": 4.6180505842977615
+    },
+    {
+      "gene": "NRAS",
+      "n_drugs": 50,
+      "mean_netith_delta": 0.074570455020719,
+      "mean_rho_delta": -0.0353857361772379,
+      "n_sig_interaction": 5,
+      "mean_netith_mut": 4.694773544382985,
+      "mean_netith_wt": 4.620203089362266
+    },
+    {
+      "gene": "KMT2D",
+      "n_drugs": 50,
+      "mean_netith_delta": -0.2465203233520089,
+      "mean_rho_delta": 0.0347817057839864,
+      "n_sig_interaction": 2,
+      "mean_netith_mut": 4.4066890626773105,
+      "mean_netith_wt": 4.65320938602932
+    },
+    {
+      "gene": "FBXW7",
+      "n_drugs": 50,
+      "mean_netith_delta": -0.087919287958491,
+      "mean_rho_delta": -0.007763540807535,
+      "n_sig_interaction": 2,
+      "mean_netith_mut": 4.54880431448939,
+      "mean_netith_wt": 4.636723602447881
+    },
+    {
+      "gene": "NF1",
+      "n_drugs": 50,
+      "mean_netith_delta": 0.1399468191703124,
+      "mean_rho_delta": 0.0552680367212682,
+      "n_sig_interaction": 2,
+      "mean_netith_mut": 4.753909030767484,
+      "mean_netith_wt": 4.613962211597172
+    },
+    {
+      "gene": "KEAP1",
+      "n_drugs": 50,
+      "mean_netith_delta": 0.1864737459986904,
+      "mean_rho_delta": -0.0748713256169159,
+      "n_sig_interaction": 2,
+      "mean_netith_mut": 4.796129751157856,
+      "mean_netith_wt": 4.609656005159167
+    },
+    {
+      "gene": "SMAD4",
+      "n_drugs": 50,
+      "mean_netith_delta": 0.0857755489142387,
+      "mean_rho_delta": -0.0054261162291517,
+      "n_sig_interaction": 2,
+      "mean_netith_mut": 4.704635340263301,
+      "mean_netith_wt": 4.618859791349062
+    },
+    {
+      "gene": "STK11",
+      "n_drugs": 50,
+      "mean_netith_delta": 0.0460814369295921,
+      "mean_rho_delta": -0.0258098530903626,
+      "n_sig_interaction": 1,
+      "mean_netith_mut": 4.669269804516714,
+      "mean_netith_wt": 4.623188367587122
+    },
+    {
+      "gene": "KRAS",
+      "n_drugs": 50,
+      "mean_netith_delta": -0.0167796509314509,
+      "mean_rho_delta": 0.0217285185431255,
+      "n_sig_interaction": 1,
+      "mean_netith_mut": 4.612780212677118,
+      "mean_netith_wt": 4.629559863608568
+    },
+    {
+      "gene": "BRAF",
+      "n_drugs": 50,
+      "mean_netith_delta": -0.0409784797557365,
+      "mean_rho_delta": 0.0075875076549119,
+      "n_sig_interaction": 1,
+      "mean_netith_mut": 4.591262613206136,
+      "mean_netith_wt": 4.6322410929618725
+    }
+  ],
+  "C_mediation": [
+    {
+      "tf": "NFIA",
+      "n_drugs": 50,
+      "mean_acme": 0.0188564431013695,
+      "mean_abs_acme": 0.0188564431013695,
+      "mean_prop_mediated": 0.2830170521612956,
+      "n_sig_acme": 34,
+      "n_sig_ade": 24,
+      "pct_sig": 0.68
+    },
+    {
+      "tf": "TEAD2",
+      "n_drugs": 50,
+      "mean_acme": 0.0180189762022035,
+      "mean_abs_acme": 0.0180189762022035,
+      "mean_prop_mediated": -0.2649434054640395,
+      "n_sig_acme": 28,
+      "n_sig_ade": 31,
+      "pct_sig": 0.56
+    },
+    {
+      "tf": "TRIM21",
+      "n_drugs": 50,
+      "mean_acme": -0.0163436685142652,
+      "mean_abs_acme": 0.0164455963670578,
+      "mean_prop_mediated": 0.2408387393603075,
+      "n_sig_acme": 30,
+      "n_sig_ade": 22,
+      "pct_sig": 0.6
+    },
+    {
+      "tf": "TRIM22",
+      "n_drugs": 50,
+      "mean_acme": -0.0160643152618994,
+      "mean_abs_acme": 0.0163204263500272,
+      "mean_prop_mediated": 0.1420078918315505,
+      "n_sig_acme": 29,
+      "n_sig_ade": 39,
+      "pct_sig": 0.58
+    },
+    {
+      "tf": "SRF",
+      "n_drugs": 50,
+      "mean_acme": -0.0150117431389078,
+      "mean_abs_acme": 0.0150820559749663,
+      "mean_prop_mediated": 0.1298905801517745,
+      "n_sig_acme": 30,
+      "n_sig_ade": 41,
+      "pct_sig": 0.6
+    },
+    {
+      "tf": "SPI1",
+      "n_drugs": 50,
+      "mean_acme": -0.0127677354579243,
+      "mean_abs_acme": 0.012806668790807,
+      "mean_prop_mediated": 0.0897628759436555,
+      "n_sig_acme": 27,
+      "n_sig_ade": 43,
+      "pct_sig": 0.54
+    },
+    {
+      "tf": "PAX5",
+      "n_drugs": 50,
+      "mean_acme": -0.0121831281952518,
+      "mean_abs_acme": 0.0124535254283595,
+      "mean_prop_mediated": 0.0064409909395843,
+      "n_sig_acme": 24,
+      "n_sig_ade": 48,
+      "pct_sig": 0.48
+    },
+    {
+      "tf": "REL",
+      "n_drugs": 50,
+      "mean_acme": -0.0121677495719094,
+      "mean_abs_acme": 0.0124071208070168,
+      "mean_prop_mediated": 0.0952059599232446,
+      "n_sig_acme": 26,
+      "n_sig_ade": 46,
+      "pct_sig": 0.52
+    },
+    {
+      "tf": "NUPR1",
+      "n_drugs": 50,
+      "mean_acme": 0.0122419113057588,
+      "mean_abs_acme": 0.0123256181627249,
+      "mean_prop_mediated": 0.0915171779951269,
+      "n_sig_acme": 28,
+      "n_sig_ade": 35,
+      "pct_sig": 0.56
+    },
+    {
+      "tf": "ESR2",
+      "n_drugs": 50,
+      "mean_acme": -0.0114837532547772,
+      "mean_abs_acme": 0.0115233952047298,
+      "mean_prop_mediated": 0.0438164735246178,
+      "n_sig_acme": 28,
+      "n_sig_ade": 46,
+      "pct_sig": 0.56
+    },
+    {
+      "tf": "HOXC13",
+      "n_drugs": 50,
+      "mean_acme": 0.011314906205107,
+      "mean_abs_acme": 0.011314906205107,
+      "mean_prop_mediated": 0.2800587200379128,
+      "n_sig_acme": 31,
+      "n_sig_ade": 34,
+      "pct_sig": 0.62
+    },
+    {
+      "tf": "SPIC",
+      "n_drugs": 50,
+      "mean_acme": -0.0110669730766102,
+      "mean_abs_acme": 0.0110669730766102,
+      "mean_prop_mediated": 0.6746478141280441,
+      "n_sig_acme": 30,
+      "n_sig_ade": 33,
+      "pct_sig": 0.6
+    },
+    {
+      "tf": "ZNF202",
+      "n_drugs": 50,
+      "mean_acme": -0.0107717422640582,
+      "mean_abs_acme": 0.0107817829605633,
+      "mean_prop_mediated": -0.0307596222850454,
+      "n_sig_acme": 30,
+      "n_sig_ade": 36,
+      "pct_sig": 0.6
+    },
+    {
+      "tf": "TOB1",
+      "n_drugs": 50,
+      "mean_acme": 0.0102684767504509,
+      "mean_abs_acme": 0.0102684767504509,
+      "mean_prop_mediated": 0.0370874115033372,
+      "n_sig_acme": 31,
+      "n_sig_ade": 38,
+      "pct_sig": 0.62
+    },
+    {
+      "tf": "EGR2",
+      "n_drugs": 50,
+      "mean_acme": -0.0101519054482666,
+      "mean_abs_acme": 0.0101519054482666,
+      "mean_prop_mediated": 0.1736012671549263,
+      "n_sig_acme": 31,
+      "n_sig_ade": 20,
+      "pct_sig": 0.62
+    },
+    {
+      "tf": "IRF2",
+      "n_drugs": 50,
+      "mean_acme": -0.010139555821073,
+      "mean_abs_acme": 0.010139555821073,
+      "mean_prop_mediated": 0.085227752474141,
+      "n_sig_acme": 29,
+      "n_sig_ade": 46,
+      "pct_sig": 0.58
+    },
+    {
+      "tf": "TFAP2B",
+      "n_drugs": 50,
+      "mean_acme": 0.0097608222267538,
+      "mean_abs_acme": 0.0097608222267538,
+      "mean_prop_mediated": -0.0333556627185685,
+      "n_sig_acme": 32,
+      "n_sig_ade": 40,
+      "pct_sig": 0.64
+    },
+    {
+      "tf": "CREB3L1",
+      "n_drugs": 50,
+      "mean_acme": 0.0091754478832498,
+      "mean_abs_acme": 0.0091754478832498,
+      "mean_prop_mediated": 0.0744540759045162,
+      "n_sig_acme": 30,
+      "n_sig_ade": 32,
+      "pct_sig": 0.6
+    },
+    {
+      "tf": "JUN",
+      "n_drugs": 50,
+      "mean_acme": 0.0089067478864334,
+      "mean_abs_acme": 0.0089512472988902,
+      "mean_prop_mediated": 0.0583422766439725,
+      "n_sig_acme": 27,
+      "n_sig_ade": 48,
+      "pct_sig": 0.54
+    },
+    {
+      "tf": "PAX3",
+      "n_drugs": 50,
+      "mean_acme": 0.0089494165336376,
+      "mean_abs_acme": 0.0089494165336376,
+      "mean_prop_mediated": -0.0021439718870485,
+      "n_sig_acme": 31,
+      "n_sig_ade": 33,
+      "pct_sig": 0.62
+    },
+    {
+      "tf": "HMGB1",
+      "n_drugs": 50,
+      "mean_acme": -0.0086176929839045,
+      "mean_abs_acme": 0.0086872811859718,
+      "mean_prop_mediated": 0.0613188838704368,
+      "n_sig_acme": 28,
+      "n_sig_ade": 44,
+      "pct_sig": 0.56
+    },
+    {
+      "tf": "HAND2",
+      "n_drugs": 50,
+      "mean_acme": 0.0077661880970165,
+      "mean_abs_acme": 0.0077661880970165,
+      "mean_prop_mediated": -0.1186660245548483,
+      "n_sig_acme": 30,
+      "n_sig_ade": 32,
+      "pct_sig": 0.6
+    },
+    {
+      "tf": "HEY2",
+      "n_drugs": 50,
+      "mean_acme": 0.0074290129492085,
+      "mean_abs_acme": 0.0074290129492085,
+      "mean_prop_mediated": -0.1810931386402177,
+      "n_sig_acme": 7,
+      "n_sig_ade": 22,
+      "pct_sig": 0.14
+    },
+    {
+      "tf": "MID2",
+      "n_drugs": 50,
+      "mean_acme": 0.0073526489819494,
+      "mean_abs_acme": 0.0073579831457744,
+      "mean_prop_mediated": -0.0015805498997582,
+      "n_sig_acme": 31,
+      "n_sig_ade": 43,
+      "pct_sig": 0.62
+    },
+    {
+      "tf": "TRERF1",
+      "n_drugs": 50,
+      "mean_acme": -0.0073067598970428,
+      "mean_abs_acme": 0.0073067598970428,
+      "mean_prop_mediated": 0.033951101973078,
+      "n_sig_acme": 29,
+      "n_sig_ade": 41,
+      "pct_sig": 0.58
+    },
+    {
+      "tf": "RORC",
+      "n_drugs": 50,
+      "mean_acme": 0.0073008050845535,
+      "mean_abs_acme": 0.0073008050845535,
+      "mean_prop_mediated": 0.2706420494120874,
+      "n_sig_acme": 16,
+      "n_sig_ade": 12,
+      "pct_sig": 0.32
+    },
+    {
+      "tf": "CEBPD",
+      "n_drugs": 50,
+      "mean_acme": 0.007224557140012,
+      "mean_abs_acme": 0.0072515539696974,
+      "mean_prop_mediated": 0.0092166979522955,
+      "n_sig_acme": 30,
+      "n_sig_ade": 46,
+      "pct_sig": 0.6
+    },
+    {
+      "tf": "STAT1",
+      "n_drugs": 50,
+      "mean_acme": -0.0069949887711219,
+      "mean_abs_acme": 0.0069949887711219,
+      "mean_prop_mediated": -0.0837626813015012,
+      "n_sig_acme": 31,
+      "n_sig_ade": 32,
+      "pct_sig": 0.62
+    },
+    {
+      "tf": "HES1",
+      "n_drugs": 50,
+      "mean_acme": 0.0066365645913584,
+      "mean_abs_acme": 0.0066365645913584,
+      "mean_prop_mediated": 0.0316457602312592,
+      "n_sig_acme": 17,
+      "n_sig_ade": 46,
+      "pct_sig": 0.34
+    },
+    {
+      "tf": "NR1I3",
+      "n_drugs": 50,
+      "mean_acme": -0.00657547391995,
+      "mean_abs_acme": 0.00657547391995,
+      "mean_prop_mediated": 0.0805629283369465,
+      "n_sig_acme": 22,
+      "n_sig_ade": 36,
+      "pct_sig": 0.44
+    },
+    {
+      "tf": "ZBTB20",
+      "n_drugs": 50,
+      "mean_acme": 0.0057830479304306,
+      "mean_abs_acme": 0.0057830479304306,
+      "mean_prop_mediated": 0.0351894774743871,
+      "n_sig_acme": 2,
+      "n_sig_ade": 39,
+      "pct_sig": 0.04
+    },
+    {
+      "tf": "NPM1",
+      "n_drugs": 50,
+      "mean_acme": -0.0047620767839197,
+      "mean_abs_acme": 0.0047620767839197,
+      "mean_prop_mediated": -0.2817962768478866,
+      "n_sig_acme": 4,
+      "n_sig_ade": 27,
+      "pct_sig": 0.08
+    },
+    {
+      "tf": "KLF5",
+      "n_drugs": 50,
+      "mean_acme": 0.0046287904199857,
+      "mean_abs_acme": 0.0046287904199857,
+      "mean_prop_mediated": -0.0223869600648362,
+      "n_sig_acme": 0,
+      "n_sig_ade": 45,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "SFPQ",
+      "n_drugs": 50,
+      "mean_acme": -0.004503317997624,
+      "mean_abs_acme": 0.004503317997624,
+      "mean_prop_mediated": 0.0297382980865747,
+      "n_sig_acme": 0,
+      "n_sig_ade": 39,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "HEYL",
+      "n_drugs": 50,
+      "mean_acme": 0.0042011166104428,
+      "mean_abs_acme": 0.0042011166104428,
+      "mean_prop_mediated": -0.0809477402352354,
+      "n_sig_acme": 0,
+      "n_sig_ade": 18,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "LITAF",
+      "n_drugs": 50,
+      "mean_acme": 0.0039872601251063,
+      "mean_abs_acme": 0.0039872601251063,
+      "mean_prop_mediated": 0.012821257795301,
+      "n_sig_acme": 0,
+      "n_sig_ade": 43,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "ZBTB16",
+      "n_drugs": 50,
+      "mean_acme": -0.0039337178762367,
+      "mean_abs_acme": 0.0039337178762367,
+      "mean_prop_mediated": 0.0167334966329707,
+      "n_sig_acme": 0,
+      "n_sig_ade": 38,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "GLIS3",
+      "n_drugs": 50,
+      "mean_acme": 0.0038758456876251,
+      "mean_abs_acme": 0.0038758456876251,
+      "mean_prop_mediated": 0.0234217173283469,
+      "n_sig_acme": 0,
+      "n_sig_ade": 45,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "FOXD1",
+      "n_drugs": 50,
+      "mean_acme": 0.0037138319177645,
+      "mean_abs_acme": 0.0037138319177645,
+      "mean_prop_mediated": 0.0132635136563185,
+      "n_sig_acme": 0,
+      "n_sig_ade": 45,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "JUNB",
+      "n_drugs": 50,
+      "mean_acme": -0.0035753101608468,
+      "mean_abs_acme": 0.0035753101608468,
+      "mean_prop_mediated": -0.0579551007833318,
+      "n_sig_acme": 0,
+      "n_sig_ade": 35,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "ZNF165",
+      "n_drugs": 50,
+      "mean_acme": 0.003520300175796,
+      "mean_abs_acme": 0.003520300175796,
+      "mean_prop_mediated": 0.0239736038002633,
+      "n_sig_acme": 0,
+      "n_sig_ade": 40,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "CREB5",
+      "n_drugs": 50,
+      "mean_acme": 0.0034681187137607,
+      "mean_abs_acme": 0.0034681187137607,
+      "mean_prop_mediated": 0.092283166902016,
+      "n_sig_acme": 0,
+      "n_sig_ade": 17,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "FOXP3",
+      "n_drugs": 50,
+      "mean_acme": -0.0034639630074309,
+      "mean_abs_acme": 0.0034639630074309,
+      "mean_prop_mediated": 0.031668845883299,
+      "n_sig_acme": 0,
+      "n_sig_ade": 38,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "RARG",
+      "n_drugs": 50,
+      "mean_acme": -0.0032481189138964,
+      "mean_abs_acme": 0.0032481189138964,
+      "mean_prop_mediated": -0.0602049465284322,
+      "n_sig_acme": 0,
+      "n_sig_ade": 19,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "SMAD7",
+      "n_drugs": 50,
+      "mean_acme": -0.0031991593891887,
+      "mean_abs_acme": 0.0031991593891887,
+      "mean_prop_mediated": -0.0293541721102155,
+      "n_sig_acme": 0,
+      "n_sig_ade": 28,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "MAFK",
+      "n_drugs": 50,
+      "mean_acme": -0.0031172302676243,
+      "mean_abs_acme": 0.0031172302676243,
+      "mean_prop_mediated": -0.030803252132091,
+      "n_sig_acme": 0,
+      "n_sig_ade": 42,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "AEBP1",
+      "n_drugs": 50,
+      "mean_acme": 0.0025967972864219,
+      "mean_abs_acme": 0.0025967972864219,
+      "mean_prop_mediated": -0.0087667694517184,
+      "n_sig_acme": 0,
+      "n_sig_ade": 40,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "NR1H3",
+      "n_drugs": 50,
+      "mean_acme": 0.0023597632550256,
+      "mean_abs_acme": 0.0023597632550256,
+      "mean_prop_mediated": 0.014910027764285,
+      "n_sig_acme": 0,
+      "n_sig_ade": 40,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "NR4A2",
+      "n_drugs": 50,
+      "mean_acme": 0.0023286647913612,
+      "mean_abs_acme": 0.0023286647913612,
+      "mean_prop_mediated": 0.0122576113857636,
+      "n_sig_acme": 0,
+      "n_sig_ade": 42,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "OVOL1",
+      "n_drugs": 50,
+      "mean_acme": -0.0019266087048393,
+      "mean_abs_acme": 0.0019266087048393,
+      "mean_prop_mediated": -0.0146530092005267,
+      "n_sig_acme": 0,
+      "n_sig_ade": 37,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "TRIB3",
+      "n_drugs": 50,
+      "mean_acme": 0.0017916894648151,
+      "mean_abs_acme": 0.0017916894648151,
+      "mean_prop_mediated": 0.2386207761431338,
+      "n_sig_acme": 0,
+      "n_sig_ade": 15,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "KLF6",
+      "n_drugs": 50,
+      "mean_acme": 0.0017511251353643,
+      "mean_abs_acme": 0.0017511251353643,
+      "mean_prop_mediated": 0.0078121564605061,
+      "n_sig_acme": 0,
+      "n_sig_ade": 47,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "FOS",
+      "n_drugs": 50,
+      "mean_acme": -0.0013819369260083,
+      "mean_abs_acme": 0.0013819369260083,
+      "mean_prop_mediated": -0.0061369159793738,
+      "n_sig_acme": 0,
+      "n_sig_ade": 43,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "ATF4",
+      "n_drugs": 50,
+      "mean_acme": -0.0012694049451203,
+      "mean_abs_acme": 0.0012694049451203,
+      "mean_prop_mediated": 0.0077200941562467,
+      "n_sig_acme": 0,
+      "n_sig_ade": 46,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "DNMT3B",
+      "n_drugs": 50,
+      "mean_acme": 0.0011249875901243,
+      "mean_abs_acme": 0.0011249875901243,
+      "mean_prop_mediated": -0.054178413970969,
+      "n_sig_acme": 0,
+      "n_sig_ade": 30,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "ETV2",
+      "n_drugs": 50,
+      "mean_acme": 0.0006289166653762,
+      "mean_abs_acme": 0.0006289166653762,
+      "mean_prop_mediated": 0.0075281808157111,
+      "n_sig_acme": 0,
+      "n_sig_ade": 8,
+      "pct_sig": 0.0
+    },
+    {
+      "tf": "HMGA2",
+      "n_drugs": 50,
+      "mean_acme": -0.0005337212766539,
+      "mean_abs_acme": 0.0005337212766539,
+      "mean_prop_mediated": -0.0032372421198917,
+      "n_sig_acme": 0,
+      "n_sig_ade": 41,
+      "pct_sig": 0.0
+    }
+  ],
+  "D_multiomics": {
+    "survival": [
+      {
+        "cancer": "BRCA",
+        "n": 768,
+        "n_events": 101,
+        "HR_NetITH": 0.9501274808096748,
+        "p_NetITH": 0.7741590901871163,
+        "HR_CNV Entropy": 1.2048967409054092,
+        "p_CNV Entropy": 0.1542964374713673,
+        "HR_Methylation Entropy": 0.9061579206608732,
+        "p_Methylation Entropy": 0.564454053669387,
+        "fdr_NetITH": 0.8940700268049236,
+        "fdr_CNV Entropy": 0.2805389772206678,
+        "fdr_Methylation Entropy": 0.7351585932400138
+      },
+      {
+        "cancer": "HNSC",
+        "n": 508,
+        "n_events": 212,
+        "HR_NetITH": 1.1973862910917796,
+        "p_NetITH": 0.1558633344347909,
+        "HR_CNV Entropy": 1.1905550478206863,
+        "p_CNV Entropy": 0.0599470537022629,
+        "HR_Methylation Entropy": 1.0301630817127685,
+        "p_Methylation Entropy": 0.8279744176750429,
+        "fdr_NetITH": 0.6279913519544938,
+        "fdr_CNV Entropy": 0.1498676342556574,
+        "fdr_Methylation Entropy": 0.8485627416032369
+      },
+      {
+        "cancer": "LGG",
+        "n": 508,
+        "n_events": 125,
+        "HR_NetITH": 0.858725797350834,
+        "p_NetITH": 0.2511965407817975,
+        "HR_CNV Entropy": 1.98473899415868,
+        "p_CNV Entropy": 3.381912207091962e-06,
+        "HR_Methylation Entropy": 2.0499725386729866,
+        "p_Methylation Entropy": 9.052216136954128e-07,
+        "fdr_NetITH": 0.6279913519544938,
+        "fdr_CNV Entropy": 3.381912207091962e-05,
+        "fdr_Methylation Entropy": 1.8104432273908256e-05
+      },
+      {
+        "cancer": "THCA",
+        "n": 495,
+        "n_events": 16,
+        "HR_NetITH": 0.94201588002157,
+        "p_NetITH": 0.8940700268049236,
+        "HR_CNV Entropy": 2.065172073392231,
+        "p_CNV Entropy": 0.0711304653336674,
+        "HR_Methylation Entropy": 1.8561899352395423,
+        "p_Methylation Entropy": 0.1839811861739216,
+        "fdr_NetITH": 0.8940700268049236,
+        "fdr_CNV Entropy": 0.1580677007414832,
+        "fdr_Methylation Entropy": 0.5278391440154911
+      },
+      {
+        "cancer": "PRAD",
+        "n": 488,
+        "n_events": 9,
+        "HR_NetITH": 1.9518120871462583,
+        "p_NetITH": 0.2966999123670267,
+        "HR_CNV Entropy": 1.6021537035727356,
+        "p_CNV Entropy": 0.2288089611615373,
+        "HR_Methylation Entropy": 0.4699541329673448,
+        "p_Methylation Entropy": 0.2111356576061964,
+        "fdr_NetITH": 0.6593331385933927,
+        "fdr_CNV Entropy": 0.3762907449815799,
+        "fdr_Methylation Entropy": 0.5278391440154911
+      },
+      {
+        "cancer": "LUAD",
+        "n": 443,
+        "n_events": 157,
+        "HR_NetITH": 1.040318580788398,
+        "p_NetITH": 0.7181503972963175,
+        "HR_CNV Entropy": 1.1544467830388043,
+        "p_CNV Entropy": 0.2625975905100277,
+        "HR_Methylation Entropy": 1.029345136267348,
+        "p_Methylation Entropy": 0.8485627416032369,
+        "fdr_NetITH": 0.8940700268049236,
+        "fdr_CNV Entropy": 0.3762907449815799,
+        "fdr_Methylation Entropy": 0.8485627416032369
+      },
+      {
+        "cancer": "UCEC",
+        "n": 413,
+        "n_events": 70,
+        "HR_NetITH": 0.9420729389243158,
+        "p_NetITH": 0.7553584937893527,
+        "HR_CNV Entropy": 1.784948847614218,
+        "p_CNV Entropy": 1.2675935536305054e-07,
+        "HR_Methylation Entropy": 1.0750908548657006,
+        "p_Methylation Entropy": 0.7108312186042378,
+        "fdr_NetITH": 0.8940700268049236,
+        "fdr_CNV Entropy": 2.535187107261011e-06,
+        "fdr_Methylation Entropy": 0.8362720218873386
+      },
+      {
+        "cancer": "BLCA",
+        "n": 406,
+        "n_events": 178,
+        "HR_NetITH": 0.9090024181651096,
+        "p_NetITH": 0.3549465791027798,
+        "HR_CNV Entropy": 0.9919884813627446,
+        "p_CNV Entropy": 0.9323814769418728,
+        "HR_Methylation Entropy": 1.3280020190057458,
+        "p_Methylation Entropy": 0.0190378112777069,
+        "fdr_NetITH": 0.7098931582055596,
+        "fdr_CNV Entropy": 0.9323814769418728,
+        "fdr_Methylation Entropy": 0.0761512451108277
+      },
+      {
+        "cancer": "STAD",
+        "n": 364,
+        "n_events": 140,
+        "HR_NetITH": 0.9381177802675612,
+        "p_NetITH": 0.4095777360953367,
+        "HR_CNV Entropy": 1.1510490557104642,
+        "p_CNV Entropy": 0.1138976517520995,
+        "HR_Methylation Entropy": 1.2048225761771962,
+        "p_Methylation Entropy": 0.1912119603455043,
+        "fdr_NetITH": 0.7446867929006122,
+        "fdr_CNV Entropy": 0.227795303504199,
+        "fdr_Methylation Entropy": 0.5278391440154911
+      },
+      {
+        "cancer": "LIHC",
+        "n": 360,
+        "n_events": 127,
+        "HR_NetITH": 0.9403689926247694,
+        "p_NetITH": 0.5816628311710188,
+        "HR_CNV Entropy": 1.350727885249166,
+        "p_CNV Entropy": 0.0235730947039637,
+        "HR_Methylation Entropy": 0.9159925469553056,
+        "p_Methylation Entropy": 0.5395942184756248,
+        "fdr_NetITH": 0.8940700268049236,
+        "fdr_CNV Entropy": 0.0942923788158549,
+        "fdr_Methylation Entropy": 0.7351585932400138
+      },
+      {
+        "cancer": "LUSC",
+        "n": 355,
+        "n_events": 152,
+        "HR_NetITH": 0.9570472659706268,
+        "p_NetITH": 0.7490481470413126,
+        "HR_CNV Entropy": 0.9860889895558862,
+        "p_CNV Entropy": 0.9226407244177788,
+        "HR_Methylation Entropy": 1.0865626684877894,
+        "p_Methylation Entropy": 0.588126874592011,
+        "fdr_NetITH": 0.8940700268049236,
+        "fdr_CNV Entropy": 0.9323814769418728,
+        "fdr_Methylation Entropy": 0.7351585932400138
+      },
+      {
+        "cancer": "SKCM",
+        "n": 352,
+        "n_events": 185,
+        "HR_NetITH": 0.849126047960015,
+        "p_NetITH": 0.1815210539950529,
+        "HR_CNV Entropy": 1.1581079310256182,
+        "p_CNV Entropy": 0.2634035214871059,
+        "HR_Methylation Entropy": 0.7649809109781415,
+        "p_Methylation Entropy": 0.0040361775160821,
+        "fdr_NetITH": 0.6279913519544938,
+        "fdr_CNV Entropy": 0.3762907449815799,
+        "fdr_Methylation Entropy": 0.0201808875804108
+      },
+      {
+        "cancer": "KIRC",
+        "n": 308,
+        "n_events": 101,
+        "HR_NetITH": 0.8006277300335388,
+        "p_NetITH": 0.1403677920885139,
+        "HR_CNV Entropy": 1.436305862018239,
+        "p_CNV Entropy": 0.0070838032916111,
+        "HR_Methylation Entropy": 1.2333528284757844,
+        "p_Methylation Entropy": 0.3081939318598937,
+        "fdr_NetITH": 0.6279913519544938,
+        "fdr_CNV Entropy": 0.0354190164580557,
+        "fdr_Methylation Entropy": 0.6163878637197875
+      },
+      {
+        "cancer": "COAD",
+        "n": 291,
+        "n_events": 68,
+        "HR_NetITH": 0.7537024381958751,
+        "p_NetITH": 0.2481794133892993,
+        "HR_CNV Entropy": 1.3745400861326735,
+        "p_CNV Entropy": 0.0363119011501222,
+        "HR_Methylation Entropy": 0.820573954084385,
+        "p_Methylation Entropy": 0.2885105204994483,
+        "fdr_NetITH": 0.6279913519544938,
+        "fdr_CNV Entropy": 0.1210396705004073,
+        "fdr_Methylation Entropy": 0.6163878637197875
+      },
+      {
+        "cancer": "CESC",
+        "n": 291,
+        "n_events": 67,
+        "HR_NetITH": 0.9306859962881482,
+        "p_NetITH": 0.7180766513504211,
+        "HR_CNV Entropy": 1.1166834100338925,
+        "p_CNV Entropy": 0.5783517956062436,
+        "HR_Methylation Entropy": 0.8530880049835275,
+        "p_Methylation Entropy": 0.4232651357764233,
+        "fdr_NetITH": 0.8940700268049236,
+        "fdr_CNV Entropy": 0.7711357274749915,
+        "fdr_Methylation Entropy": 0.6677181467965612
+      },
+      {
+        "cancer": "KIRP",
+        "n": 267,
+        "n_events": 38,
+        "HR_NetITH": 0.9374918765664928,
+        "p_NetITH": 0.8318662844532553,
+        "HR_CNV Entropy": 2.632154265857193,
+        "p_CNV Entropy": 0.0013754528926975,
+        "HR_Methylation Entropy": 2.616368006554045,
+        "p_Methylation Entropy": 7.153656834490468e-05,
+        "fdr_NetITH": 0.8940700268049236,
+        "fdr_CNV Entropy": 0.0091696859513169,
+        "fdr_Methylation Entropy": 0.000715365683449
+      },
+      {
+        "cancer": "SARC",
+        "n": 251,
+        "n_events": 95,
+        "HR_NetITH": 1.1940090735616022,
+        "p_NetITH": 0.2122666656346273,
+        "HR_CNV Entropy": 1.2808908843706637,
+        "p_CNV Entropy": 0.0437477274552931,
+        "HR_Methylation Entropy": 1.03234048361384,
+        "p_Methylation Entropy": 0.8277728866474625,
+        "fdr_NetITH": 0.6279913519544938,
+        "fdr_CNV Entropy": 0.1249935070151233,
+        "fdr_Methylation Entropy": 0.8485627416032369
+      },
+      {
+        "cancer": "ESCA",
+        "n": 181,
+        "n_events": 76,
+        "HR_NetITH": 1.0166562446797895,
+        "p_NetITH": 0.8841593018052122,
+        "HR_CNV Entropy": 1.0467764292081807,
+        "p_CNV Entropy": 0.8123754918048965,
+        "HR_Methylation Entropy": 1.191967565145489,
+        "p_Methylation Entropy": 0.4340167954177647,
+        "fdr_NetITH": 0.8940700268049236,
+        "fdr_CNV Entropy": 0.9323814769418728,
+        "fdr_Methylation Entropy": 0.6677181467965612
+      },
+      {
+        "cancer": "PAAD",
+        "n": 176,
+        "n_events": 92,
+        "HR_NetITH": 1.1711389664090472,
+        "p_NetITH": 0.128137949241501,
+        "HR_CNV Entropy": 0.96428567820159,
+        "p_CNV Entropy": 0.7565220099170313,
+        "HR_Methylation Entropy": 2.909632646630376,
+        "p_Methylation Entropy": 0.00015323833973,
+        "fdr_NetITH": 0.6279913519544938,
+        "fdr_CNV Entropy": 0.9323814769418728,
+        "fdr_Methylation Entropy": 0.0010215889315338
+      },
+      {
+        "cancer": "PCPG",
+        "n": 161,
+        "n_events": 5,
+        "HR_NetITH": 3.883071578774323,
+        "p_NetITH": 0.2214183498320649,
+        "HR_CNV Entropy": 1.108703522100177,
+        "p_CNV Entropy": 0.8992859194301056,
+        "HR_Methylation Entropy": 0.430864981337198,
+        "p_Methylation Entropy": 0.3607585589685834,
+        "fdr_NetITH": 0.6279913519544938,
+        "fdr_CNV Entropy": 0.9323814769418728,
+        "fdr_Methylation Entropy": 0.6559246526701517
+      }
+    ],
+    "n_cancers": 20
+  },
+  "E_icgc": {
+    "status": "unavailable",
+    "error": "Remote end closed connection without response",
+    "note": "ICGC validation marked as future work."
+  },
+  "F_rewiring": {
+    "n_consensus_edges": 385,
+    "top_edges": [
+      {
+        "edge_id": "TRIM22\u2192JUN",
+        "tf": "TRIM22",
+        "target": "JUN",
+        "mean_delta": -0.4156213585721285,
+        "cohens_d": -3.174869569093156,
+        "pct_drugs_up": 0.0,
+        "p_wilcoxon": 1.1870754623494623e-48,
+        "n_drugs": 286
+      },
+      {
+        "edge_id": "HES1\u2192FLT3",
+        "tf": "HES1",
+        "target": "FLT3",
+        "mean_delta": 0.2063454992514594,
+        "cohens_d": 3.4894519612078616,
+        "pct_drugs_up": 1.0,
+        "p_wilcoxon": 1.1870754623494623e-48,
+        "n_drugs": 286
+      },
+      {
+        "edge_id": "JUN\u2192JUN",
+        "tf": "JUN",
+        "target": "JUN",
+        "mean_delta": -0.5313236270979305,
+        "cohens_d": -2.9134777875947697,
+        "pct_drugs_up": 0.0,
+        "p_wilcoxon": 1.1870754623494623e-48,
+        "n_drugs": 286
+      },
+      {
+        "edge_id": "KLF5\u2192CXCR4",
+        "tf": "KLF5",
+        "target": "CXCR4",
+        "mean_delta": -0.3365150403371061,
+        "cohens_d": -3.314353928403325,
+        "pct_drugs_up": 0.0,
+        "p_wilcoxon": 1.1870754623494623e-48,
+        "n_drugs": 286
+      },
+      {
+        "edge_id": "JUN\u2192CASP3",
+        "tf": "JUN",
+        "target": "CASP3",
+        "mean_delta": -0.3814213442748765,
+        "cohens_d": -3.0459099774654756,
+        "pct_drugs_up": 0.0,
+        "p_wilcoxon": 1.1870754623494623e-48,
+        "n_drugs": 286
+      },
+      {
+        "edge_id": "JUN\u2192FN1",
+        "tf": "JUN",
+        "target": "FN1",
+        "mean_delta": -0.2131119845050351,
+        "cohens_d": -2.727289229316358,
+        "pct_drugs_up": 0.0034965034965034,
+        "p_wilcoxon": 1.1996285008028669e-48,
+        "n_drugs": 286
+      },
+      {
+        "edge_id": "JUN\u2192PTPN6",
+        "tf": "JUN",
+        "target": "PTPN6",
+        "mean_delta": -0.5836775190270455,
+        "cohens_d": -3.1947509986368656,
+        "pct_drugs_up": 0.0034965034965034,
+        "p_wilcoxon": 1.1996285008028669e-48,
+        "n_drugs": 286
+      },
+      {
+        "edge_id": "JUN\u2192DUSP1",
+        "tf": "JUN",
+        "target": "DUSP1",
+        "mean_delta": -0.260608882087981,
+        "cohens_d": -2.788350796592902,
+        "pct_drugs_up": 0.0034965034965034,
+        "p_wilcoxon": 1.2123136688108347e-48,
+        "n_drugs": 286
+      },
+      {
+        "edge_id": "SPI1\u2192CTSG",
+        "tf": "SPI1",
+        "target": "CTSG",
+        "mean_delta": -0.4031584910336435,
+        "cohens_d": -3.3844424767858032,
+        "pct_drugs_up": 0.0034965034965034,
+        "p_wilcoxon": 1.2123136688108347e-48,
+        "n_drugs": 286
+      },
+      {
+        "edge_id": "JUN\u2192PLAGL1",
+        "tf": "JUN",
+        "target": "PLAGL1",
+        "mean_delta": -0.2458242008406766,
+        "cohens_d": -2.7666342415168987,
+        "pct_drugs_up": 0.0034965034965034,
+        "p_wilcoxon": 1.2251323505886955e-48,
+        "n_drugs": 286
+      }
+    ],
+    "n_tfs": 57
+  },
+  "G_drugcombo": [
+    {
+      "data_source": "DrugComb (Zenodo v1.4)",
+      "drugcombdb_available": true,
+      "n_known_pairs": 11407,
+      "n_predicted": 154,
+      "n_tested_in_drugcomb": 14,
+      "n_known_synergy": 8,
+      "validation_rate": 0.5714285714285714,
+      "match_rate": 0.0519480519480519
+    }
+  ],
+  "H_entropy": {
+    "n_pairs": 10,
+    "correlations": [
+      {
+        "variant_1": "renyi_05",
+        "variant_2": "renyi_2",
+        "spearman_rho": 0.0316341292681029
+      },
+      {
+        "variant_1": "renyi_05",
+        "variant_2": "tsallis_2",
+        "spearman_rho": 0.0316341292681029
+      },
+      {
+        "variant_1": "renyi_2",
+        "variant_2": "tsallis_05",
+        "spearman_rho": 0.0316341292681029
+      },
+      {
+        "variant_1": "tsallis_05",
+        "variant_2": "tsallis_2",
+        "spearman_rho": 0.0316341292681029
+      },
+      {
+        "variant_1": "renyi_2",
+        "variant_2": "vn",
+        "spearman_rho": 0.2407986755408393
+      },
+      {
+        "variant_1": "tsallis_2",
+        "variant_2": "vn",
+        "spearman_rho": 0.2407986755408393
+      },
+      {
+        "variant_1": "renyi_05",
+        "variant_2": "vn",
+        "spearman_rho": 0.960527561417349
+      },
+      {
+        "variant_1": "tsallis_05",
+        "variant_2": "vn",
+        "spearman_rho": 0.960527561417349
+      },
+      {
+        "variant_1": "renyi_05",
+        "variant_2": "tsallis_05",
+        "spearman_rho": 1.0
+      },
+      {
+        "variant_1": "renyi_2",
+        "variant_2": "tsallis_2",
+        "spearman_rho": 1.0
+      }
+    ]
+  },
+  "I_singlecell": {
+    "n_cells": 900,
+    "columns": [
+      "cell",
+      "pseudotime",
+      "netith",
+      "sample_origin"
+    ]
+  },
+  "J_spatial": {
+    "n_cancers": 1,
+    "summary": [
+      {
+        "cancer": "OV",
+        "n_spots": 4205,
+        "n_genes_focused": 959,
+        "n_edges": 7081,
+        "n_tf": 732,
+        "n_tgt": 300,
+        "netith_mean": 7.0711917315495745,
+        "netith_std": 0.7129232677289276,
+        "netith_min": 4.092437218207302,
+        "netith_max": 7.701652618793876,
+        "gradient_rho": -0.0165052764563658,
+        "gradient_p": 0.2845943899056447,
+        "gradient_significant": false
+      }
+    ]
+  }
+}

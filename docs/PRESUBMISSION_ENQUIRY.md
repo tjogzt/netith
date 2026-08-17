@@ -1,0 +1,33 @@
+# Presubmission Enquiry — Nature Computational Science
+
+**Subject**: Presubmission enquiry: a spectral-entropy descriptor of transcription-factor networks — is this framing within scope?
+
+**Article type**: Article
+
+**Title**: Spectral entropy of transcription-factor networks is a context-dependent, poorly transferable descriptor of tumour regulatory state
+
+---
+
+Dear Editor,
+
+We are considering submitting an Article and would value your guidance on scope before formal submission.
+
+We introduce NetITH, the von Neumann entropy of a sample-specific transcription-factor–target graph (curated, signed CollecTRI prior; per-sample expression z-scores), and benchmark it systematically across 1,013 cell lines, 11,069 tumour samples, 31,777 single cells, and spatial sections. The central, deliberately negative finding is *limited transferability*: drug-response associations are consistent in cell lines (286/286 directional; 276 FDR<0.05) yet comparable to a simple dispersion baseline; regulatory determinants collapse in tumours (JUN R² 0.28→0.007); survival associations are inconclusive; and predicted drug combinations show no enrichment against degree-matched controls. We complement this with degree-preserving random-network null models, baseline, purity/depth confounding controls, and numerical spectral characterization, and we distill these into a four-test reporting protocol for network-state descriptors.
+
+Does this framing — a rigorous characterization of what a network-state descriptor measures and where it fails, rather than a positive biomarker claim — fit *Nature Computational Science*'s scope? A complete manuscript is ready; we would proceed immediately upon your encouragement.
+
+Sincerely,
+
+[Corresponding Author Name]
+[Affiliation]
+[Email]
+[ORCID]
+
+---
+
+## Editorial-office notes (internal)
+
+- **Attach**: title + abstract only (per journal guidance); full manuscript upon invitation.
+- **Timing**: enquiry window ~5 working days; if no reply within 2 weeks, follow up once.
+- **Contingency**: if the editor declines or is uncertain, we will target Nature Communications / Genome Biology without modification.
+- **Honesty note**: the analytic (closed-form) characterization of the entropy's dependence on edge-weight heterogeneity is planned but not yet completed; the enquiry text above therefore claims only numerical/null-model characterization, which is complete.

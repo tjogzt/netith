@@ -1,0 +1,9 @@
+{
+  "real_rho": 0.9999991457498713,
+  "gene_shuffle_mean": -0.00027700076289154086,
+  "gene_shuffle_sd": 0.027754003673418872,
+  "sample_shuffle_mean": 0.00043262782046552917,
+  "sample_shuffle_sd": 0.02771022425661276,
+  "p_gene": 0.0,
+  "p_sample": 0.0
+}

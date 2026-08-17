@@ -1,0 +1,3 @@
+figures: copied 26 files (13 PDF + 13 PNG, Fig1–4 + FigS3–S11)
+tables: copied 44 files (S1–S26); skipped 0: []
+source_data: copied 31 unique figure-source files

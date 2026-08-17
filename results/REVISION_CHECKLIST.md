@@ -1,0 +1,261 @@
+# NetITH 稿件修改清单（可执行版）
+## 依据：`PROJECT_EVALUATION_AND_JOURNAL_RECOMMENDATIONS.md` §7 修改意见 + §8 研究方向
+
+**修改对象**: `results/MANUSCRIPT_DRAFT.md`（共 446 行，Draft v5.1）
+**清单生成**: 2026-08-14 · 所有行号均已核实；所需数据文件均已确认存在
+**优先级**: P0 = 投稿前必须完成（阻塞级）｜P1 = 投稿前强烈建议｜P2 = 可选提升项
+
+> **执行状态（2026-08-14 更新）**: Part A 全部完成（P0-1~P0-8、P1-1~P1-4、P2-1~P2-3）；Part B 完成 Task B-1（化疗亚组分析，结果已写入 §2 与 Fig S10）；Task B-2~B-5 列为审稿后备选；Part C 完成 C-6/C-7/C-8 与 C-1/C-2 的清单准备（实际 GitHub/Zenodo 上传需通讯作者执行）。
+
+---
+
+# Part A —— 稿件文本修改（可直接执行的编辑）
+
+## A-1. P0 级：必须完成的文本修改（共 8 项）
+
+### P0-1 修复补充表格编号重复（L381–L384）
+**问题**: Teschendorff 基准表与 NER 扰动搜索表均编号 Table S14；EMT/干性/DTP 表与 NER 增敏排序表均编号 Table S15。
+**操作**: 将 L383–L388 的编号整体顺延 2 位，最终为 S1–S24 连续无重复：
+- L381 `Table S14: Teschendorff signaling entropy vs. NetITH benchmark (n=507 cell lines)` → **保持不变**
+- L382 `Table S15: EMT/stemness/DTP biological anchoring analysis` → **保持不变**
+- L383 `Table S14: NER TF perturbation search` → **Table S16**
+- L384 `Table S15: NER drug sensitization ranking` → **Table S17**
+- L385 `Table S16: Multi-cancer meta-analysis` → **Table S18**
+- L386 `Table S17: Cross-platform calibration statistics` → **Table S19**
+- L387 `Table S18: DCA net benefit summary` → **Table S20**
+- L388 `Table S19: IMvigor210 multivariable logistic regression` → **Table S21**
+- L389–390（S20 IV 分析、S21 组合 TF 交互、S22 Phospho）→ **Table S22 / S23 / S24**
+**验证**: `grep -c "Table S1[0-9]" MANUSCRIPT_DRAFT.md` 确认 S1–S24 各出现恰好一次；页脚 "24 tables (S1–S24)" 声明（L419）与之一致。
+
+### P0-2 分配三处 "Supp Fig SX" 占位符（L108、L242、L252）
+**问题**: 三处引用图号未定；现有图文件止于 FigS7。
+**操作**:
+- L108（Teschendorff 基准，§3 末段）: `(Spearman ρ=0.067, p=0.13; Supp Fig SX)` → **`(Supp Fig 8)`**
+- L242（EMT/干性/DTP 段落，Discussion）: `(Fisher's exact test p=0.74, OR=0.80, top-10% |ρ| threshold)` 后句 `These null results, summarized in Supp Fig SX,` → **`Supp Fig 9`**；同段开头的 `(Spearman ρ=−0.042, p=0.18, n=1,013; Supp Fig SX)` → **`Supp Fig 9`**
+- L252（Limitations (2)）: `(Spearman ρ=0.067, p=0.13; Supp Fig SX)` → **`Supp Fig 8`**
+- 在 Supplementary Information 图列表中新增两条（插在 L417 Figure S7 之后）:
+  - `- **Figure S8**: D7 — Teschendorff signaling entropy benchmark: (A) SR vs. NetITH scatter (n=507, ρ=0.067), (B) directional consistency comparison`
+  - `- **Figure S9**: D8 — EMT/stemness/DTP biological anchoring: (A) EMT score vs. NetITH (n=1,013, ρ=−0.042), (B) mRNAsi vs. NetITH (n=9,547, ρ=−0.039), (C) EREG.EXPss vs. NetITH (ρ=−0.123), (D) DTP gene enrichment (Fisher p=0.74)`
+**图文件处理**: 现有 PDF 已生成于 `results/gdsc/figures/teschendorff_vs_netith_benchmark.pdf` 与 `results/depmap/figures/emt_stemness_dtp_anchoring.pdf`（均已确认存在），将两份复制/重命名为 `results/figures/manuscript/FigS8_teschendorff_benchmark.pdf`、`FigS9_emt_stemness_dtp.pdf`；若版面允许，将 FigS9 拆为 4 面板（脚本 `analyze_emt_stemness_dtp.py` 已含绘图代码，仅需拆分面板）。
+**验证**: `grep -n "Supp Fig SX" MANUSCRIPT_DRAFT.md` 返回空。
+
+### P0-3 统一版本号（L11 vs L415、L426）
+**操作**:
+- L415 `*Version: 4.0 — Submission-ready...` → **`*Version: 5.0 — Submission-ready...`**
+- L426 `- [x] Manuscript v4.0 (this file)` → **`- [x] Manuscript v5.0 (this file)`**
+**验证**: `grep -in "4\.0" MANUSCRIPT_DRAFT.md` 仅剩合理的数值引用（如 DrugComb v1.4、TCGA MC3 v0.2.8）。
+
+### P0-4 收紧摘要悖论表述（L21）
+**问题**: 摘要报告 RE HR=0.886 及其 CI 未给 p 值；未披露方向一致率 14/26；"demonstrated across independent platforms" 与正文承认的跨平台构建局限存在张力。
+**操作**: 将 L21 中括号内文字
+`(TCGA; RE HR=0.886, 95% CI [0.740–1.060], I²=58.7%)`
+替换为
+`(TCGA; random-effects HR=0.886, 95% CI [0.740–1.060], p=0.187, I²=58.7%; fixed-effects HR=0.869, p=0.009; protective direction in 14/26 cancer types)`
+并在 `*pan-drug resistance* in GDSC` 前插入跨平台限定语：`yet *pan-drug resistance* in GDSC` → `yet, across platforms, *pan-drug resistance* in GDSC`。
+**验证**: 摘要中所有核心数值（0.886、0.869、14/26、0.187）与正文 §2 完全一致。
+
+### P0-5 EMT/干性/DTP 阴性结果在正文落表（L242）
+**操作**: 在 L242 段末（"...see Benchmarking below) is warranted." 之前）追加一句交叉引用:
+`Full statistics are provided in Table S15 and Supp Fig 9.`
+**数据**: `results/depmap/emt_stemness_results.csv` 已存在（emt_gdsc_rho=−0.042, mrnasi_rho=−0.039, ereg_rho=−0.123, dtp_fisher_p=0.736, dtp_odds_ratio=0.799），无需重跑。
+**验证**: 正文 EMT ρ=−0.042、mRNAsi ρ=−0.039、EREG ρ=−0.123、DTP p=0.74 四个数值与 CSV 完全一致（已核对 ✓）。
+
+### P0-6 修复过期章节编号引用（共 11 处 §3.x 旧编号）
+**问题**: §3.8/§3.13/§3.15/§3.17/§3.22/§3.23/§3.28/§3.28b/§3.30/§3.31/§3.35 是研究阶段的模块编号，与当前 §1–§9 章节体系不对应。
+**操作**（统一规则：替换为所在小节名或去掉编号）:
+- L58 `(see §3.15)` → `(see Methods)`——并把"非归一化 vs 归一化 Laplacian 的动态范围对比（4–7 bits vs 近常数）"一句在 Methods 的 NetITH Computation 段补上数据来源（该对比数据在项目早期脚本中，如不可追溯则在 Methods 补一句方法描述即可）。
+- L94 `Mutation independence (§3.8)` → `**Mutation independence.**`
+- L96 `CRISPR essentiality null result (§3.13, §3.17, §3.30)` → `**CRISPR essentiality null result.**`
+- L98/L100/L102 `(§3.30)` → 删除编号（这些小节在 §3 内部，直接引用上文小节名: `(see Virtual perturbation landscape above)` 等）
+- L104 `(§3.28)` → `(see GRN ablation analysis below)`——注意该段本身就是 GRN ablation 段，改为 `(see below)`
+- L112 `TF perturbation mediation chains (§3.28b)` → `**TF perturbation mediation chains.**`
+- L114 `Perturbation-drug signature coherence (§3.31)` → `**Perturbation-drug signature coherence.**`
+- L110 `Gene subset analysis (§3.35; see Methods)` → `Gene subset analysis (see Methods)`
+- L137、L147 两处 `the GRN ablation experiment (§3.28)` → `the GRN ablation experiment (see §3, GRN ablation analysis)`
+- L196 `Pseudotime trajectory (§3.22)` → `**Pseudotime trajectory.**`
+- L198 `GRN rewiring (§3.23)` → `**GRN rewiring.**`
+- L242 `(§3.35)` → `(see §3, Clinical gene panel feasibility)`
+- L244 `(max ρ=0.78 vs. full focused-set NetITH at 200 genes, §3.35)` → `(..., see §3)` 
+- L252 Limitations(6) 与 L254 Future directions(4) 中两处 `(§3.35)` → `(see §3)`
+- L301 `Virtual perturbation (§3.30)` → `**Virtual perturbation.**`；L309 `Gene subset NetITH (§3.35)` → `**Gene subset NetITH.**`
+**验证**: `grep -n "§3\.\d" MANUSCRIPT_DRAFT.md` 返回空（保留合法引用 §1–§9）。
+
+### P0-7 提交清单与页脚一致性（L414–L419、L424–L433）
+**操作**:
+- L419 `*Supplementary: 24 tables (S1–S24); 8 supplementary figures (S3–S8)*` → **`*Supplementary: 24 tables (S1–S24); 9 supplementary figures (S3–S9)*`**
+- L426 `- [x] Supplementary Figures S3–S7 (...) FigS3–S7_*.pdf` → **`- [x] Supplementary Figures S3–S9 (... FigS3–S9_*.pdf)`**（待 P0-2 图文件重命名后勾选）
+- L417 之后按 P0-2 追加 FigS8/FigS9 图例
+**验证**: 页脚、图例列表、提交清单三处图/表计数一致。
+
+### P0-8 检查 "9 figures" 声明（L11）
+**问题**: L11 写 "all 9 figures from real data"，但主图仅 4 幅（Fig1–4）+ 补充图 7 幅。
+**操作**: 改为 **`all main and supplementary figures generated from real data`**，或直接写 `4 main figures + 9 supplementary figures from real data`。
+**验证**: 与 L419/L426 最终计数一致。
+
+---
+
+## A-2. P1 级：叙事加固修改（共 4 项）
+
+### P1-1 悖论机制锚定补强（L246–L248 Discussion 悖论段）
+**操作**: 在 Waddington 景观段落之后（L246 段末）增加一段"分化状态锚定"论证，核心是执行 **Task B-1（TCGA 化疗亚组分析）** 并加写 3–4 句结果；若化疗亚组分析结果为阴性，则按预案改写为:
+`We further note that NetITH did not associate with canonical plasticity programs (EMT, stemness, DTP; Table S15), suggesting NetITH captures a higher-order GRN organizational property — such as its effective dimensionality — rather than any single characterized transcriptional program. Systematic mapping of the biological programs indexed by NetITH remains a priority (see Future directions).`
+**验证**: Discussion 中出现对 EMT/干性/DTP 阴性结果的正面定位句，且与 Table S15 交叉引用。
+
+### P1-2 化疗亚组同系统验证（新结果段，插入 §2 末）
+**位置**: 在 §2 "Immunotherapy (IMvigor210)" 之后、"Causal signal validation" 之前插入新小节。
+**操作**: 执行 Task B-1 后写入约 6–8 行结果段，标题建议 `**Within-system chemotherapy validation (TCGA treated subsets).**`，报告：治疗信息可得的癌种数、接受化疗的患者数、化疗亚组内 Cox HR 及 95% CI、与全体样本方向的对比。
+**验证**: 新结果段与 meta 分析方法的描述在 Methods 增补相应段落。
+
+### P1-3 TMB 对照的独立性预判（L252 Limitations + §2 TMB 段）
+**操作**: 在 Limitations 第 (1) 条末尾追加:
+`We also note that after clinical adjustment TMB retains independent prognostic value in BLCA, SKCM, and KIRC while NetITH does not — NetITH's contribution lies in its cross-cancer stability (I²=7.9% vs. 70.2%) and its drug-response association rather than in natural-history prognosis.`
+**验证**: 该句数值与 §2 TMB 段（BLCA HR=0.68 p=0.0002 等）一致。
+
+### P1-4 图 4(D) 措辞降级（L362）
+**操作**: L362 `(D) Proposed NER-guided therapeutic decision framework.` → **`(D) NER as a hypothesis-generating discovery framework (all predictions require experimental validation).`**
+**验证**: 全文中 NER 的"假设生成"定位在 Figure legend、Abstract、Discussion 三处一致。
+
+---
+
+## A-3. P2 级：可选提升（共 3 项）
+
+### P2-1 空间分辨率反转写入摘要（L21 末尾）
+**操作**: 在摘要末句 `NetITH thus provides a unified framework...` 前追加一句:
+`Spatial transcriptomics further revealed a resolution-dependent gradient inversion — Visium spot-level NetITH peaks at the invasive margin, while single-cell Xenium resolves tumor-intrinsic NetITH peaking at the core.`
+**验证**: 摘要总词数仍在 Nature 系期刊 150–200 词范围内（当前 ~250 词需顺带压缩其他句子，见 P2-3）。
+
+### P2-2 摘要总长度控制（L15–L21）
+**操作**: 当前摘要约 250 词，超出 Nature Computational Science 建议上限（约 150–200 词）。压缩优先级：(1) CRISPR 细节句（14 基因/1.2%/7 基因可并为一句）；(2) 基准测试句（100% 方向一致 + 63% 独立信号保留其一）；(3) NER 五模块只保留 Bortezomib+Tretinoin、Gemcitabine、8/14 三个数字。
+**验证**: `wc -w` 目标 ≤200 词。
+
+### P2-3 图 4 布局增补（Fig4_clinical_translation.pdf）
+**操作**: 用 `scripts/archive/generate_manuscript_figures.py` 在 Fig4 中增加 (E) 面板：FigS9 的 4 幅 EMT/干性/DTP 图浓缩版（若版面允许）。
+**实际执行**: Fig4 由 2×2 扩为 2×3（figsize 12.5×8）——(E) 化疗分层森林图（B-1 结果：All/Treated/Untreated HR）、(F) NER 假设生成框架定位的状态摘要；(D) 标题降级为 "NER-guided discovery framework (hypothesis-generating)"。已重新生成 `results/figures/manuscript/Fig4_clinical_translation.pdf`。
+**验证**: 重新生成 Fig4 PDF，检查分辨率 ≥300 dpi（矢量 PDF 无分辨率损失）。
+
+---
+
+# Part B —— 新增分析任务（需运行脚本的计算工作）
+
+## Task B-1 ★★★ TCGA 化疗亚组同系统验证（支撑 P1-1/P1-2）
+**目标**: 把"治疗悖论"从跨平台观察升级为同系统证据。
+**步骤**:
+1. 数据: TCGA 临床治疗信息（GDC `nationwidechildrens.org_clinical_drug`/`clinical_radiation` 表，或 PanCanAtlas 治疗标注；本地 `results/tcga/` 下如无该表需从 GDC 下载）。
+2. 匹配: 按 patient barcode 将"接受过化疗"标记与 `results/tcga/tcga_netith.csv` 合并；优先 BRCA（蒽环/紫杉）、LGG（TMZ）、LUSC、HNSC 等化疗密集癌种。
+3. 分析: 对每癌种化疗亚组跑单变量 Cox（NetITH 三分位），输出 HR/CI/p；再合并做随机效应 meta 分析。
+4. 输出: `results/tcga/chemo_subgroup_netith_survival.csv` + 森林图 `results/figures/manuscript/FigS10_chemo_subgroup.pdf`。
+5. 写作: 结果写入 §2 新小节（P1-2），Methods 增补"Within-system chemotherapy analysis"段；若方向与 GDSC 一致（高 NetITH → 化疗耐药），摘要可加半句；若阴性，写入 Limitations 并保持现有措辞。
+**工作量**: ~1 天（含 GDC 数据获取）。
+
+## Task B-2 ★★☆ 面板兼容 NetITH 代理模型（支撑未来方向 4b）
+**目标**: 用迁移学习检验"500–1,000 基因面板能否代理全转录组 NetITH"。
+**步骤**:
+1. 特征工程: 在 GDSC 中取 800 个 CollecTRI 边缘覆盖基因（或 MSK-IMPACT 468 基因 ∩ CollecTRI 靶基因），计算其表达相关性特征（成对 Spearman ρ 矩阵的上三角）。
+2. 模型: 用全转录组 NetITH（`results/gdsc/gdsc_netith_cell_lines.csv`）为标签，训练 Ridge/RF 代理模型；5 折交叉验证报告 ρ/R²。
+3. 验证: 经分位数归一化桥（§6 已有校准参数）在 TCGA 上外推，报告代理 NetITH 与 TCGA 全转录组 NetITH 的 ρ。
+4. 判定: 若 TCGA 外推 ρ≥0.85，将结果写入 Limitations(6) 改写段落与 Future directions(4b) 为"已初步实现"；若 <0.85，维持现状表述。
+5. 输出: `results/clinical/panel_surrogate_netith.csv` + `results/clinical/panel_surrogate_performance.csv`。
+**工作量**: ~1–2 天（纯计算）。
+
+## Task B-3 ★☆☆ 公开 Perturb-seq 数据验证"单 TF 扰动影响 <2%"（支撑不可归约性）
+**步骤**:
+1. 数据: 下载已发表的 CRISPRi TF 扰动单细胞数据（首选 Replogle et al. 2022 Nature 全基因组 CRISPRi 数据中 TF 子集，或已公开的 JUN/FOS 扰动实验）。
+2. 分析: 对每个 TF 扰动样本 vs 对照，重算 239-TF NetITH，报告 ΔNetITH 分布；检验是否支持"无单 TF 扰动 Δ>2%"的预测。
+3. 输出: `results/singlecell/perturbseq_tf_netith_validation.csv`；阳性则写入 §3 补一段，阴性则写入 Limitations。
+**工作量**: ~2–3 天（数据下载 + 适配管线）。
+
+## Task B-4 ★★☆ DTP 纵向公开数据挖掘（横向零相关的纵向补救）
+**步骤**: 检索公开 DTP 时间序列转录组（GSE: 厄洛替尼/奥希替尼 DTP 模型，如 GSE120944 等），计算 NetITH 随耐受建立的时间轨迹。
+**工作量**: ~2 天（取决于数据可得性）；阳性结果写入 Discussion 悖论段。
+
+## Task B-5 ★☆☆ 空间/单细胞复核（支撑 Limitation(5) 弱化）
+**步骤**: 若时间允许，补 1–2 张公开 Visium 切片（如 10x 官方 demo 数据集的 CRC/肺癌切片）验证核心-边缘梯度是否癌种特异。
+**工作量**: ~1 天/切片。
+
+---
+
+# Part C —— 投稿前行政准备
+
+| # | 项目 | 操作 | 状态 |
+|---|---|---|---|
+| C-1 | 代码沉积 | `scripts/`（82 模块）打包至 GitHub 公开仓库 + Zenodo（获取 DOI），Methods 补 DOI | 清单就绪（`results/submission/DATA_PACKAGE_MANIFEST.md`）；实际推送待通讯作者 |
+| C-2 | 数据沉积 | 24 张补充表 + NetITH 值表（S1/S2/S 校准）上传 Zenodo/Figshare | 文件映射清单就绪（同上）；上传待执行 |
+| C-3 | 作者列表与贡献 | 补 Author Contributions（CRediT 格式） | 待作者信息（Manuscript 已留占位） |
+| C-4 | 通讯信息 | 补 ORCID、通讯邮箱、机构 | 待作者信息 |
+| C-5 | 致谢与资助 | 补 Acknowledgments + 基金号 | 待作者信息 |
+| C-6 | 利益冲突 | 已有 "no competing interests"，确认无误 | ✓ |
+| C-7 | Cover letter | 检查 `docs/COVER_LETTER.md` 与摘要 P0-4 修改后措辞一致 | ✓ 2026-08-14 完成：日期/单细胞数/图表数/字数/治疗分层验证段落/82 模块已更新 |
+| C-8 | 推荐审稿人 | 提名 3–5 位（建议：网络熵方法学 Teschendorff 团队成员、GRN 计算生物学、肿瘤异质性空间组学方向） | ✓ 已写入 Cover Letter（Teschendorff、Califano、Sui Huang、Yanai、López-Bigas） |
+
+---
+
+# 执行顺序建议（总工期约 5–7 个工作日）
+
+| 阶段 | 内容 | 工期 |
+|---|---|---|
+| 第 1 天 | P0-1 ~ P0-8 全部文本修改 + 图文件重命名 + 验证 grep | 1 天 |
+| 第 2 天 | Task B-1（化疗亚组）运行 + P1-1/P1-2 写作 | 1–2 天 |
+| 第 3–4 天 | Task B-2（面板代理）+ P2-1/P2-2 摘要压缩 | 1–2 天 |
+| 第 5 天 | Part C 行政准备（C-1~C-8）+ 全稿一致性终检 | 1 天 |
+| 可选 | Task B-3/B-4/B-5（若审稿意见要求补实验证据时再启动） | 2–3 天 |
+
+**投稿门槛**: 完成 P0 全部 + P1-1/P1-2 即可投 Nature Computational Science；P2 与 Task B-2 为增强项，若被拒转投 Nature Communications 前补齐。
+
+---
+
+*清单生成: 2026-08-14 · 与 PROJECT_EVALUATION_AND_JOURNAL_RECOMMENDATIONS.md 配套使用*
+
+---
+
+# Part D —— 数据一致性修订（2026-08-14，依据 COMPREHENSIVE_REVIEW_v5.1_2026.md）
+
+> 状态：**全部完成**（D-1 ~ D-9）。这是独立于 Part A/B 的第二轮修订，针对审查中发现的"文稿-数据-代码"不一致。
+
+| # | 项目 | 操作 | 状态 |
+|---|---|---|---|
+| D-1 | 样本量与中位数统一 | MANUSCRIPT_DRAFT v5.2：GDSC 1,420→1,013（中位数 6.30→4.53）、TCGA 8,384→11,069（2.13→2.54）；摘要/§1/§2/§6/Methods/图例/Table S1/S2/README/两封封面信同步 | ✓ |
+| D-2 | IMvigor210 免疫臂重写 | 按重算结果改写：单变量 OR=0.91/SD [0.68–1.22] p=0.52、OS HR=1.13 [0.98–1.31] p=0.089；Table 1 换为新模型（n=205 完整病例，NetITH OR=0.94 p=0.72、TMB OR=1.11 p<0.001）；删除"免疫排除亚组 OR=1.38"表述（实测 1.06 p=0.81）；摘要/Discussion/Limitations/Fig4F 图例同步 | ✓ |
+| D-3 | 公式-实现对齐 | Definition/Methods 重写为实际实现（bulk：每样本 \|z\|·\|z′\| 加权邻接 L=D−A；空间：k 邻域 \|ρ\| 共表达 W=AAᵀ）；补充术语说明（bulk NetITH vs 单细胞 NetITH_E）；图 1A 示意图标签同步 | ✓ |
+| D-4 | 图脚本 fail-fast | generate_manuscript_figures.py 28 处随机/硬编码 fallback 全部改为 raise（数据缺失即报错）；Fig2E 改用真实基准 CSV（gdsc_ith_benchmark_summary.csv）；Fig4F 文本更新 | ✓ |
+| D-5 | "唯一 100% 方向一致"更正 | 真实基准显示 MAD 亦为 100%；§3 基准段、Teschendorff 段、Limitations、Fig2E 图例、封面信改为如实表述（NetITH 226/286 FDR<0.05、偏相关后 180/286 62.9% 保留） | ✓ |
+| D-6 | 其他数字 | Methods 367→286 种药物；GSE131907 19→58 例；CNV ρ=0.15→TCGA 0.088/GDSC≈0.11；单细胞版本说明（113 例最终版）；I² 差异（58.7% vs 7.9%）在 Methods 补解释 | ✓ |
+| D-7 | 数据版本说明 | 新建 results/DATA_VERSION_NOTES.md：规范文件 vs 废弃文件对照表（含 depmap_differential_dependency.csv 弃用） | ✓ |
+| D-8 | 版本号 | 文稿 v5.1→v5.2（Status/页脚/提交清单） | ✓ |
+| D-10 | 共表达版敏感性分析写入 Supp | 在最终单细胞图谱（113 患者）上完成 a1 共表达公式化验证（`scripts/04_singlecell/run_coexpr_formulation_validation.py`；ρ=0.299、方向一致 4/5、d=+0.224 不显著 vs 现版 d=+0.743 显著）；结果写入 §7、Methods、Table S25；术语全文对齐（摘要/引言/§7）；页脚与封面信表计数更新为 S1–S25 | ✓ |
+| D-11 | 同系统化疗队列验证 | 新增 GSE25066 新辅助化疗分析（`scripts/06_clinical/run_neoadjuvant_validation.py`）：高 NetITH → 更高 pCR（OR=1.28/SD p=0.11；MDACC OR=1.45 p=0.038；ISPY OR=0.79 NS）；DRFS HR=1.00 NS；写入 §2 新小节、Methods、Table S26、Discussion、Limitations | ✓ |
+| D-12 | GSE25066 结果图 + 悖论叙事定位 | 生成 Fig S11（森林图/三分位/分布，真实数据）；摘要与 §2 三点式段最终定位：同系统临床证据（GSE25066 pCR OR=1.28、单细胞 d=+0.74）支持保护方向，耐药臂限定为细胞系层面（GDSC）；页脚/封面信/清单图计数更新为 9 幅（S3–S11） | ✓ |
+| D-13 | 风格修订（paper-style） | 按 style 校准着力点与用户「全部采纳」：26 处落稿（v5.3）——开场模板 8→1、consistent with 13→1、破折号 106→102、摘要句长 std 91→68；报告见 manuscript/风格校准报告.md；.paper/ 留痕含采纳记录 | ✓ |
+| D-14 | 参考文献表 | 提取正文 13 条行内引用，经 Crossref API（12 条）+ DBLP API（1 条）真实解析生成编号参考文献节（Vancouver 近似）；草稿见 results/submission/references_draft.md；待核项：Hatzis 作者列表/结束页、Sobel 结束页、正文引用编号化；排版按期刊格式 | ✓（草稿） |
+| D-15 | NCS 官网要求精确化 | 抓取 nature.com 官方作者须知（Content Types/AIP/AI 政策）并升级投稿清单；实测差距：主文本 7,613→≤3,500 词、摘要 199→≤150 词、Methods→Online Methods、Word/TeX 转换、参考文献编号化、AI 披露按 Green/Amber 分级 | ✓（陈列完成；差距待作者处理） |
+| D-16 | 摘要压缩至 NCS 限额 | 199→149 词（v5.4），保留核心声明（悖论/正交性/不可归约性/NER/空间反转），全部可追溯正文 | ✓ |
+| D-45 | 建议主文目录(六节重组)+ 投稿前自检 11 项 | ① Results 重组为用户目录六节:新增 Construct Controls(null 0.130 vs 0.232/MAD 284:286/纯度 |ρ|≤0.093/STRING ρ=0.193 四控),Limited Reconstructability and Failed Transfer(§3 四组+§4 JUN R²/模块并入第五 bullet),Single-Cell and Spatial Resolution(§7+§9 合并),校准+DCA+nomogram 压缩为一段(ED Fig10);② 词数 3,486→3,349(≤3,350 ✓),摘要 143 ✓,展示项 4 主图 ✓,主表 0 ✓;③ 自检:239 表述合规(239 nodes/64 TF-role,无 239-TF)、CellOracle [9]/Dictys [10] 2023 正式发表、基因符号全斜体(10 行修复)、P 体例统一(全小写 p=)、ED Fig7 补主文引用(EMT 句)、方括号占位清零(Code Availability 改自然语言)、Data/Code Availability 无占位;④ 封面信词数/图计数同步(3,349;3 SI 图);⑤ 三文档重编译 21/21/3 页 0 缺字;verify_consistency 22 项全过;⑥ 待办(作者):Reporting Summary 终稿、基金/致谢/贡献、Zenodo/GitHub/Code Ocean 创建、审稿人邮箱核实、presubmission enquiry 发送 | ✓ |
+| D-44 | 写作表达 W1–W9 + 补充文稿适配 S1–S11 + 封面信 CL1–CL7 | ① W 系列 9 条全执行（主文 3,486 词 ≤3,500；摘要 143 词；Discussion 三部分收尾无小标题；Fig1 解读句；reservoir 语言清除）；② S1 SI 逻辑重排（N1–N19 顺序 + SI Discussion 标题移至 N19 后）；S2 表格编号规范化（44 文件重命名 Supplementary_Table_NN_*、SS 错拼 23 处 + Table SN 短格式全部改 Supplementary Table N、SHA256 重算 44 项一致）；S3 每 SI 图单页 + Gin 宽度约束；S4 SI-N7 精简为方法细节（去主文重复 prose）+ 主文补 SI-N7 引用；S5 SI_MAPPING_TABLE.md 生成（24 项 SI 全部 ≥1 引用,补 SI-N17 Methods 引用）；S6 S1/S2 矩阵改 Zenodo 表述 + SHA-256；S7 Code Map → GITHUB_README.md,SI 一行+链接；S8 INVENTORY_OF_SUPPORTING_INFORMATION.md（4 主图/10 ED 图/2 ED 表/2+1 SI 图/24 SI 项/26 表全清单）；S9 50% TF 子集真实重算（50 子集:median ρ=0.168 IQR 0.114–0.199 vs 全集 0.235;方向一致 median 283/286 range 162–286——SI-M1 原 '100% 保持' 声明夸大,已如实修正;FigS3 三面板图+图注）;S10 31,777=6,834+24,943 两来源显式化;S11 SI-D2 分工声明+第(5)条去重复;③ CL1 数字同步（JUN R² 0.28→0.007、词数 3,483→3,486、摘要 143）;CL2+CL7 De Domenico 注明 ref.15 + ORCID 核实当前单位（帕多瓦大学物理与天文系副教授,2021–）;CL3 审稿人声明（引用文献作者+无合作）;CL4 presubmission 声明在位;CL5 Code Ocean 承诺改为已核实版;CL6 reporting summary + inventory 承诺;④ 247→276 FDR 修复（Fig2B 图注、REPORTING_SUMMARY、verify_consistency needle）;⑤ 三文档重编译 22/21/3 页 0 缺字;verify_consistency 22 项全过;⑥ 待办（作者）:Reporting Summary 终稿、基金/致谢/贡献、Zenodo/GitHub/Code Ocean 创建、建议审稿人邮箱核实、presubmission enquiry 发送 | ✓ |
+| D-43 | B 系列核心内容维度（P0 数字矛盾 + 逻辑链 + 新分析） | ① 数字真理表（results/NUMBER_TRUTH_TABLE.csv,89 行,主文/SI/cover/图注从此取值）;② D1 术语统一（239-gene scaffold 全链）;③ D2 FDR 三口径定义：raw BH=276（原 247 为 p×N 误标,全链修正含摘要/图注/cover/enquiry）、MAD rank-partial=261、增殖 rank-partial=276;④ D4 图号修正（sample-flow→Supplementary Fig 2;GSE25066→ED Fig 9）;⑤ D7 两种 MAD 控制命名;⑥ L9 SI-N2 改名 Exploratory directional analyses;L10 DirectLiNGAM 移主文只留 SI;⑦ L3 拓扑 vs 实用增量分解;L4 \|w\|理由+signed 敏感性(SI-N16);L5 归一化拉普拉斯对比(SI-N18,CV 0.019 vs 0.039,药敏 ρ −0.13 vs +0.23);L6 z-score reference-cohort 提前定义;L12 2×2 效应表入 Discussion;⑧ 新分析:PRISM 验证（487 系×1,482 药,无关联,SI-N19+Discussion 如实报）、表达置换（B=100,信号消失 p=0.000,SI-N14）、signed 敏感性;⑨ L13/L15 已满足（nomogram/NER 压缩）;⑩ L7 补全：decoupleR mlm/true-ulm/wm 三变体 + activity 熵 + JUN activity 单变量（SI-N16 重写,药敏方向均与 NetITH 相反或无关,仅 JUN-wm 262/286 较弱同向）+ signed-edge 敏感性实测（514/613 激活边,ρ=0.841,药敏 283/286 正/263 FDR）;⑪ 主文 3,499/3,500;重编译 22/20/3 页 0 缺字,verify 22 项全过 | ✓ |
+| D-42 | Reporting Summary 要点起草 | results/submission/REPORTING_SUMMARY.md（875 词）:Section 1 研究设计（样本量全队列+QC 后数字、排除标准、复制=稳健性+外部迁移+全量重跑、随机化/盲法 N/A+理由、无野外工作）;Section 2 统计与可复现（软件版本/DepMap 26Q1 SHA、检验清单、效应量、伪重复声明、数据/代码可得性）;Section 3 适用类型勾选（公开临床数据二次分析无需伦理,其余 N/A）;manifest/SHA256 更新;作者需按投稿系统表单终稿 | ✓ |
+| D-41 | 可复现性附件装配（按建议） | REPRODUCIBILITY_REPORT.md（24 项复现 + 18 项修正对照表）纳入 submission 包;DATA_PACKAGE_MANIFEST 新增 Repro 章节（8 类 rerun 输出路径）;SHA256_MANIFEST 全包重新生成（131 文件）;cover letter 增加 reproducibility-evidence 声明;verify 22 项全过 | ✓ |
+| D-40 | 全量代码重跑验证（用户要求,拒稿风险排查） | 备份 results_backup_rerun_20260817 后分批重跑核心链（GDSC/TCGA NetITH、meta、CRISPR、扰动、GRN、单细胞、共表达、compendium、校准、DCA、GSE25066、DrugComb×2、Visium、甲基化、ITH、中介、phospho、P1 nested CV、tfcomb、rewiring、EMT）；**24 项关键数字完美复现**；**17 项孤儿数字修正**（CRISPR 3,456/14/NCKAP1L→18,435/109/FERMT2；伪时间 0.237→−0.015；IMvigor OR/HR 更新；Teschendorff 0.067→0.193；rewiring 413/94%→656/98.5%；EMT/stemness/DTP 更新；JUN R² 0.474→0.28/0.007；4-TF in-sample 0.74→0.05(LASSO)/0.71(RF)；800-TF ρ 0.181→0.205；模块 52.5%→~50%；NER-1 d 1.29→1.69；oxaliplatin 0.57→0.63 等），全链同步（主文/SI/图注/图脚本/表文件/cover/enquiry）；Xenium 重跑成功（首次并发环境崩溃,复跑后 p=2.07e-95/ρ=−0.0909 与稿件逐位一致,输出 spatial_xenium_netith.csv）；top-1k Lasso 重跑完成（in-sample R²=0.34/CV 0.21,稿件 0.10 已修正;SI 4-TF in-sample 0.05/0.71 修正）;生成 results/RERUN_VERIFICATION_REPORT.md；重编译 21/19/3 页 0 缺字,verify 22 项全过 | ✓ |
+| D-39 | DepMap 26Q1 版本审计（稳健性复算） | ① 溯源：分析所用 Chronos 文件（SHA-256 e610a4ce…5b89e）经 paralog_sl 项目 26Q1 清单+配套文件规模（表达 1,673/CNV 1,929 系）证实为 **DepMap 26Q1**（下载时最新稳定版；官方一年两发 26Q1/26Q3），原稿 "23Q4" 标注为历史错误，全稿（主文/SI/cover/manifest/ENVIRONMENT）更正为 26Q1；② 精确复算 differential dependency（中位数切分/Mann-Whitney U/BH FDR/std>0.05）：**605 匹配细胞系、18,435 基因 tested、129 FDR<0.05、最大效应 FERMT2 d=−0.638/PTK2 −0.566**——发现并删除无分析来源的旧稿数字（3,456 tested/14 FDR/NCKAP1L d=−1.56）；③ Table S4 文件错配（实为突变×药物交互）已替换为真实结果；图脚本标题/EDFig2/Fig3B 图注/主文 bullet/Methods/SI-N7 全链同步；④ 新增 SI-N17 版本审计段 + master_results/verify 更新；重编译 21/19/3 页 0 缺字，verify 22 项全过 | ✓ |
+| D-38 | NCS 规范核查清单 F1-F16 + C1-C10 全执行 | ① 文献：CellOracle→Nature 614:742-751(2023)、Dictys→Nat Methods 20:1368-1378(2023)、新增 West 2012/Banerji 2015/T&S 2010/decoupleR 2022（46→50 条，全稿重排闭环 1-47 正文+48-50 SI-only）；C3 封面信 De Domenico 姓名修正；② "239-TF"→"239-gene (64 TF + 175 targets)" 全链；③ ED 升格：12 SI 图→ED Fig 1-10 + Supplementary Fig 1-2（空间/样本流），Table 1→ED Table 2（主展示 4 图），ED Legends 入主文，manifest/图脚本同步；④ F1/F2 删 INTRODUCTION 标题+answer-in-brief 移入 Results 首段；⑤ F4 主文 3,559→3,322（nomogram 1 句/空间段/NER 数字精简）；⑥ F9-F12 Fig. 统一/基因斜体/公式(1)；⑦ F13 作者信息（朱涛/单位/ORCID）入主文；⑧ P1 分析：TF activity(decoupleR ulm)基线（药敏 ρ=−0.098 vs NetITH 0.232,SI-N16）+ 中介 bootstrap（median 14.8%,274/286 CI excl 0）替换 Sobel；⑨ C9 compendium 核验（355,941 细胞/167 samples/223 patients/9 型）；⑩ F8 主图图注 99-165 词；重编译 21/18/3 页 0 缺字，verify 22 项全过 | ✓ |
+| D-37 | 用户最后两点建议执行 | ① presubmission enquiry 压缩重写为 170 词聚焦版（docs/PRESUBMISSION_ENQUIRY.md）：新指标 + 系统基准 + 核心结论"不可迁移性"负面/边界结果（286/286 方向一致但接近简单基线、JUN R² 0.474→0.009、生存不确定、DrugComb 无富集）+ 已完成刻画（零模型/基线/纯度深度混杂/数值表征）+ four-test 协议 + 直接提问"这一定位是否在 NCS 范围内"；内部 notes 如实声明解析刻画未完成（文本仅声称已完成部分）；② P0 核对：图 4D 冲突（已修复，官方库 6/11、1/11、p=0.75）与 SI 无图表（已重构为自包含 29 页 PDF）均已闭环，可先发 enquiry、待 P0 全清后再投 | ✓ |
+| D-36 | D 系列补充文稿适配 + E 系列 Cover Letter + 24 项数字对照 | ① 24 项数字对照逐项核实（数据源重算）：DrugComb 4,100 药（4,520/4,468 均错）、JUN R² 统一 0.474、d=0.69（0.62/0.743 均错）、ρ=0.343、Phospho 0.52、C-index 0.51–0.58、all MV p>0.19（原 0.4/0.5 错）、9,702 肿瘤/737 正常、11,069 表达、Fig4A/Table S6 14→11 matched、93% novel、Fig S4 3,456、Five→Nine、Fig3A 681 限定、断点 4.7 全删、中介 188/153 统一（D-08）、甲基化熵 ρ=−0.108 正交性（D-04 用）；② D-02 断链 7 处修复 + SI-N15 模块节补建；③ D-03 图注升序+去重（SI 自包含重构）；④ D-04 孤儿项补引用（S14/S15/S23/Fig6D）+ 甲基化使用；⑤ D-05 校准/DCA 表加列+表注；⑥ D-06 nomogram bootstrap .632 校正（B=1,000 OOB,7 癌 C 0.637–0.783）+ HR CI + 事件数（TRIPOD 风格）；⑦ D-07 NCKAP1L 泛造血修正；⑧ D-01/D-09 SI 重构为自包含 PDF（封面/TOC/N1-15/M1-2/D1-3/12 图嵌入+完整图注/26 表/Code map），29 页 0 缺字；⑨ E-01~E-08 cover letter 全执行（DrugComb 零富集如实、计算科学定位段、display 计数、4 方向建议审稿人+回避声明、Code Ocean 政策、声明齐备、DepMap 版本理由、E-08 表述精确化）；重编译 20/29/3 页 0 缺字，verify_consistency 22 项全过 | ✓ |
+| D-35 | C 系列写作表达 14 条全执行 | C-01 摘要重写（149 词：239-TF scaffold 限定 + MAD 对照 + ≈19 有效检验 + DrugComb 零富集 + four-test 呼应）；C-02 Introduction 5 段重构（点名 SCENT [16]/network entropy [20]/MAD 具体不足 + 缺口精确陈述 + 结论预告）；C-03 删 irreducibility 三重重复（段尾总结句 + Discussion 去数字）；C-04 nomogram 整句重复笔误修复；C-05 SI-N9 重复片段修复；C-06 标点/空格 5 处 + 缺句号 4 处；C-07 术语统一（tumour 全稿、Pearson r、IC50、代码变量自然语言化、Cohen's d 声明）；C-08 药敏段拆句（评审示例改写 + 有效检验数句）；C-09 五处节间过渡句；C-10 图表：Fig1 扩四联图（定义/分布/肿瘤 vs 正常正对照/零模型对照 p=5.7e-4）、Fig3 重排 8 panel 严格对齐 bullet 顺序（E 预测不足/F GRN 消融/G benchmark/H JUN）、图注与正文引用同步；C-11 Discussion 独立局限段（跨平台可比性/简单基线增量有限/无生物学重复，各配应对）；C-12 take-home 结尾段 + four-test protocol（摘要呼应）；C-13 CTRP/PRISM 如实表述（数据获取未落实）；C-14 词数管理：3,579→3,497/3,500（Nomogram/Calibration/NER/Discussion/Single-Cell/Spatial 等 6 处压缩约 280 词）；三文档重编译 22/13/2 页 0 缺字，verify_consistency 22 项全过 | ✓ |
+| D-34 | 评审〇三对照执行（NCS 路线） | ① 随机网络零模型（GDSC，50 个配置模型网络，精确度序列/无自环/权重随机置换，混合充分性验证 null-null≈null-original 重叠）：真实 median ρ=0.232、286/286 正 vs 零模型 0.130±0.030、281.7/286（z=3.45 p=5.7×10⁻⁴，经验 p=0.00）——拓扑贡献显著但部分信号源自表达×度序列（SI-N14 如实分解）；② MAD 增量：GDSC ρ=0.335/TCGA ρ=0.225，MAD 偏相关后药敏 284/286 正（median 0.232→0.155）；③ 纯度（Aran 2015 五估计，|ρ|≤0.093）与深度（总 counts 代理 ρ=−0.114，每癌型中位 −0.025）无混杂；④ 主文 Benchmarking 补三对照一句 + §4 编辑残留修复（重复段 −47 词）→ 3,468/3,500；⑤ SI 新增 SI-N14；master_results +21 result id；⑥ 待办：A-10 投稿要件、presubmission enquiry 已起草（docs/PRESUBMISSION_ENQUIRY.md） | ✓ |
+| D-33 | A-20 引言动态 GRN 句修复 + 主文本词数达标 | ① 修复 A-20 插入造成的 Introduction 重复/断裂句（CellOracle [4]/Dictys [5] 动态 GRN 重构法并入完整句）；② 主文本 3,517→3,498 词（≤3,500 NCS 限额，5 处无损压缩：GSE25066 句重构 −6、连续效应 I² 限定语删除 −3、More broadly 删 −2、(above) 删 −1、DrugComb 双阈值句压缩 −7）；③ 三文档重编译 MANUSCRIPT_DRAFT 22 页 / SI 12 页 / Cover_Letter 2 页，0 缺字；④ 附图同步（32 文件，._ 清理）；⑤ 待办：A-10 投稿要件（作者/ORCID/Reporting Summary）、A-20 剩余文献（CytoTRACE2/SCENIC+/Sharifi-Noghabi 正式版未确认未引）、B/C 系列 + 评审〇路线决策 | ✓ |
+| D-32 | NCS 评审 A 系列第二批（A-01/02/04/07/08） | A-01 投稿类型→Article；A-02 标题定稿（评审建议版）+删副标题/Keywords；A-04 raggedright+IC50 替换；A-07 构造表→Extended Data Table 1；A-08 补充图全链重排 S1–S12（引用/文件/脚本/manifest）+ S14 图注补写 + cover 计数修正；重编译 22/12/2 页 0 缺字；待办 A-09/A-10/A-18/A-20 + B/C 系列 | ✓ |
+| D-31 | NCS 评审 A 系列（学术规范 21 条，本轮执行核心项） | Fig4D 图注冲突修复；引文错标 A-11~A-14 修正；CERES→Chronos（A-16）；GSE131907 平台/样本数（A-17）；参考文献重编号 36 条 + Nature 风格转换 + 11 条新增真实 DOI（A-05/A-06/A-12/A-14/A-19 部分）；残留清理（A-03）；删副标题/Keywords（A-02 体例）；共表达重复段压缩（A-21）；待办：A-01/A-04/A-07/A-08/A-09/A-10/A-18/A-20 + B/C 系列 | ✓（部分） |
+| D-30 | DrugComb 细胞系级验证 + 置换 bug 修正 | ① 细胞系级匹配（762 共享细胞系/10 对/257 单元）：any>10 观测 5 (1.9%) vs 度数匹配 null 9.68 (3.8%)，p=0.97——无细胞系级富集；② 发现 str.split 正则 bug（" + " 未转义致度数额全 0）：degree permutation 原 null=0/p=0.001 为假象，修正后 null mean=1.23/p=0.75；③ SI-N10 完整写入两级分析，主文稿"no strict-threshold enrichment"表述验证后仍准确；master_results 新增 5 个 result_id | ✓ |
+| D-29 | DrugComb v1.4 官方库下载 + 度数匹配置换（审核意见 8 项补全） | 下载 Zenodo DOI 10.5281/zenodo.11102665（summary_table_v1.4.csv，193.2 MB，SHA-256 e08e3d35…037a2f，1,175,220 记录/64,186 对/4,468 药）；度数匹配置换（scripts/03_drugs_ner/run_drugcomb_degree_permutation.py）：154 预测中 11 对匹配，宽松阈值（any ZIP>10）6/11（54.5% vs 18.1% 全局，3.0x）、严格阈值（median ZIP>10）1/11（9.1% vs 13.1% 基线）；**旧 8/14 无法用官方库复现，已撤回**并在 §5/Discussion/SI-N10/cover letter/Fig4D 全部如实修正；置换检验（严格阈值）null mean=0 | ✓ |
+| D-28 | P1 稳健性分析执行（④项） | ① PH 检验（scaled Schoenfeld，23 癌可检验，1 癌 BLCA 违反 p=0.013，Methods/SI 更新）；② 4-TF nested CV：GDSC 内 out-of-fold R²=0.041（原 in-sample 0.74 为过拟合），GSE25066 外部验证 ρ=−0.057（p=0.32）不迁移——§3/SI-N7/Discussion 全部如实更新，强化 limited reconstructability 结论；③ DrugComb 度数匹配置换：原始 DrugComb v1.4 库本地不可得，如实声明待下载后执行（SI-N10 已注明数据库重叠性质） | ✓ |
+| D-27 | Online Methods 完整性 + Data/Code Availability + Cover letter 重写 + 对照表 | ① Methods 新增 Data Provenance/QC/统计假设节（数据版本/accession/纳入排除/重复处理/缺失/P值侧/Cox PH 未检验声明/LASSO 非嵌套 CV 声明/pseudoreplication/空间自相关/退化网络/伦理）；② Data Availability 与 Code Availability 分开两段（含 reviewer-accessible private archive 声明）；③ Cover letter 重写压缩至 444 词（推荐核心段落、Analysis 类型、RE 表述、database concordance、DCA/nomogram 弱化删除、3,482 词、reviewer archive）；④ MAPPING_TABLE.md 主文-SI-脚本-数据对照表（12 行）+ master_results/verify_consistency/SHA256 引用 | ✓ |
+| D-26 | 逐章节修改 7–12（审核意见） | §4：GDSC-tumor paradox→limited transferability of cell-line regulatory determinants，expression/activity/coefficient/variance-explained 四层区分；§5：NER→hypothesis-prioritization workflow、external validation→database concordance、6,175=C(20,2..4) 规则说明、CRISPRa JUN/FOS 降级；校准：harmonizes marginal distributions（删 enabling-trained-models 声称）；单细胞：co-expression "directional but statistically inconclusive"、伪时间细胞非独立声明；空间：single-section case studies、删活检推论（systematically underestimate 删除）、效应量优先；Discussion：删/弱化单基因疗法声称、route-from-paradox、causal contribution、first-of-its-kind（已在 cover letter 早前处理）；"paradox" 全稿 0 处（主文/SI/cover）；主文本 3,482 词、摘要 139 词 | ✓ |
+| D-25 | 数据审计工程化（审核意见推荐流程） | ① master_results.yaml（33 个 result_id，全部从源文件自动提取）；② scripts/08_tests/verify_consistency.py 自动一致性测试（22 项全过：master 可复现/正文-SI-cover 数字交叉/图例 n vs source data/manifest 精确路径存在性）；③ SHA256_MANIFEST.txt（105 文件）；④ ENVIRONMENT.txt（Python 3.12.7 + 包版本 + 种子 + 数据版本）；⑤ FigS14 样本流图（GDSC/TCGA/GSE25066/IMvigor210/单细胞各阶段真实数字） | ✓ |
+| D-24 | 数据一致性 + 逐章节写作（审核意见第三/四部分） | 一致性：meta n 9,142→9,633/3,073、TCGA 样本构成解释（11,069=9,710 肿瘤+744 正常）、CRISPR 链条（18,530→17,931→3,456）、虚拟扰动统一 17,201、panel 224/5,000 逻辑重定义、单细胞 31,777 构成、S1–S26/S3–S11 统一、ρ>0 核对（min 9e-4 无 0）、PAX5 47.9% 改为可核实统计（median 0.18、rank 19/60）、cover 词数 3,499+口径；写作：摘要重写 150 词（审核意见框架）、引言四段重构（含三项预注册问题）、§2 改名+弱化悖论表述、§3 术语（expression-stratification/limited differential-dependency signal/limited cross-context reconstructability）、§1 补 normalized entropy + SVD 熵误差实测（0.016 bits）+ 800-TF 表述修正 | ✓ |
+| D-23 | 标题修改 + P0-8 药敏稳健性分析 | ① 标题采用候选 B："NetITH quantifies context-dependent diversity of tumour regulatory networks"（主文稿/cover letter/manifest 同步）；② P0-8 新分析（scripts/01_core/run_p08_drug_robustness.py）：lineage 分层全部 20 系 median ρ>0、lineage 调整后 264/286 ρ>0、增量预测 ΔR²=0.003（正但小）、药物间 median |ρ|=0.43 / 有效检验数 ~19、CTRP/PRISM 不可得（如实声明为开放验证目标）；已写入 §2/Discussion/SI-N3 | ✓ |
+| D-22 | P0 方法学问题十项（审核意见第二部分） | P0-1 已解决（上轮）+ 补充 eigvals 交叉验证与 L=Lᵀ/特征值非负单元测试；P0-2 删除 scale-free 表述（改 H/log₂r 说明）；P0-3 摘要/定义加 bulk proxy 限定（标题候选待作者拍板）；P0-4 命名体系（NetITH_bulk/coexpr/cell/E/Phospho）+ Methods Table S2 构造表；P0-5 reference-cohort 表述 + 校准交叉说明；P0-6 unsigned 声明 + edge-level sign-reversal 限定；P0-7 meta 重算（真实 Cox SE、Hartung-Knapp CI 0.645–1.062 p=0.130、leave-one-out HR 0.79–0.89）、正文表述"方向性保护但不确凿"；P0-8 药敏表述谨慎化（residual confounding 声明，SI-N3 lineage 分析注明）；P0-9 因果章节改名 Exploratory directional analyses、删 49% causal 声称；P0-10 不可约性拆分（计算不可约 vs 统计可预测 vs 跨平台不迁移） | ✓ |
+| D-21 | 图表规范 + 参考文献扩充（审核意见第 4/5 部分） | ① 图重组（v2 脚本 generate_manuscript_figures_v2.py）：Fig1 方法/分布、Fig2 临床关联（RE 明确标注）、Fig3 鲁棒性 7 面板、Fig4 NER hypothesis-generation；空间（FigS12 单样本警示）、校准/DCA/nomogram（FigS13）移出主图；正文图引用补全；图注 v3.0 系统化（样本量/误差条/检验/P 值/点含义/重复警示）；② 参考文献 13→28 条（Crossref/DBLP 真实解析：TCGA/GDSC/DepMap/IMvigor210/GSE131907 数据论文、von Neumann 图熵 Minello、Banerji 肿瘤 network entropy、Hartung-Knapp、BH、Scanpy/DPT/scikit-learn/SciPy/lifelines、Eferl AP-1），正文 [1]–[28] 全部闭环（每条被引、每引有表）；CollecTRI 版本说明（982/1,186 TFs、239 筛选）；SI 引用编号化；cover letter 创新性表述按审核意见修改 | ✓ |
+| D-20 | 结构规范（审核意见格式项） | Results 9 标题改描述性、Discussion 6 连续段、删全部内部信息（Status/页脚/Checklist/路径）、正文与 SI 的 §N 引用改写、Methods 数据可得性通用化；三文档重编译 18/11/4 页 0 缺字；主文本 3,299 词、摘要 147 词 | ✓ |
+| D-19 | eigvalsh 数学定义修复 + 全量重算 + 数字同步（v5.7） | ① 审核确认：有向 TF→target 邻接未对称化即用 eigvalsh（静默取下三角），全部 bulk/单细胞数字失效（EIGVALSH_AUDIT.md）；② 11 脚本补丁 A=A+Aᵀ + 回归测试（test_index_invariance.py）；③ 恢复丢失共享输入（focused_genes_collectri.txt 239 基因、collectri_net.pkl）+ 历史结果备份（results_backup_pre_rerun/）；④ 三批重跑 39 脚本 + 图重生成（26 PDF + FigS11）；⑤ 数字同步：GDSC med 4.53→5.70、TCGA 2.54→2.96、286 药 FDR 118→247、meta RE HR 0.886→0.827 (p=0.121)、FE 0.869→0.852 (p=0.023)、I² 58.7→60.0%、显著癌种（KIRC/LAML/LGG/LUSC/KIRP 保护；OV/BRCA/PAAD 风险）、GSE25066 OR 1.28→1.27、治疗分层叙事重写（treated HR=0.845 p=0.081 / untreated 1.002 / int p=0.54）、单细胞 d 0.743→0.62、共表达 ρ 0.30→0.34、虚拟扰动 206→0 基因、GRN 消融 14.7%→0.74%、Phospho 226/286 结论反转（如实改写）、增殖中介 median 6.7%、DCA（BRCA/CRC/KIRC 正、BLCA/HNSC/LUAD 负）、校准 2.79→0.002、TMB 连续 I² 0% vs 70.2%；⑥ SI 补全 6 处表格 + 数字同步；⑦ cover letter 词数/数字/表述修正；⑧ 版本 v5.7 + 三文档重编译（0 缺字） | ✓ |
+| D-18 | 主文本回填至接近 3,500 词 + Methods→Online Methods + Word/TeX 转换 | ① 主文本 1,694→3,425 词（第三轮回填：INTRO 368 / §1 356 / §2 607 / §3 417 / §4 190 / §5 291 / §6 134 / §7 167 / §8 118 / §9 217 / DISC ≈530；仅用已验证数字，SI 不重复，交叉引用保留）；② ## METHODS → ## Online Methods（正文无 "see Methods" 遗留）；③ 版本 v5.5→v5.6（Status/页脚/提交清单）；④ paper-typeset 转换：results/submission/MANUSCRIPT_DRAFT.docx（34,803 B）、MANUSCRIPT_DRAFT.tex（61,296 B）、conversion_record.md（英文文件名；pandoc 3.7.0.2 + xelatex TeX Live 2026；docx 二进制无法字符级校验、tex 英文稿跳过汉字比对，源 md5 未变）；⑤ 稿件全英文：SI 附件 20 处中文标题/说明英文化，主文稿/SI 零中文残留 | ✓ |
+| D-17 | 主文本压缩 + SI 下沉 | 主文本 7,612→1,694 词（≤3,500 NCS 限额，全节达标）；新建 results/submission/Supplementary_Information.md（29.9 KB，SI-Methods/SI-Results/SI-Discussion，细节全部搬移）；交叉引用 SI-M1..N13、SI-D1..D3 全部命中 | ✓ |
+| D-9 | 待办（作者决策项） | ① 是否按"跨样本 \|ρ\| 共表达"公式重算 bulk NetITH（option a，替代 D-3 的 option b 路线，重算将改变全部数字）；② 免疫队列（POPLAR/OAK、CheckMate）独立复核免疫臂方向；③ 数据/代码沉积（GitHub+Zenodo） | 待作者 |
+

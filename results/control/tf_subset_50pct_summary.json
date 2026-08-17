@@ -1,0 +1,26 @@
+{
+  "n_subsets": 50,
+  "full_median_rho": 0.23523635688389108,
+  "full_n_pos": 286,
+  "n_drugs": 286,
+  "subset_median_rho_median": 0.1677804164670875,
+  "subset_median_rho_range": [
+    0.0082885732293896,
+    0.27882295932641293
+  ],
+  "subset_n_pos_min": 162,
+  "subset_n_pos_max": 286,
+  "subset_rho_with_full_median": 0.6881047320869089,
+  "subset_rho_with_full_range": [
+    0.37047734171195945,
+    0.8277016530179623
+  ],
+  "subset_netith_min": [
+    3.7614937572246046,
+    4.779640037665669
+  ],
+  "subset_netith_max": [
+    5.953062524221496,
+    15.11045648952109
+  ]
+}

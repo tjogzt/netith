@@ -1,0 +1,81 @@
+# NetITH — Spectral entropy of transcription-factor networks
+
+**Manuscript**: *Spectral entropy of transcription-factor networks is a context-dependent, poorly transferable descriptor of tumour regulatory state* (Tao Zhu; target: *Nature Computational Science*).
+
+NetITH is the von Neumann entropy of a sample-specific Laplacian built on a curated, signed CollecTRI TF→target graph with cohort-level expression weights. This repository contains the complete analysis pipeline: from public transcriptomic data to the manuscript's figures, tables, and every reported statistic.
+
+## What the paper shows
+
+- NetITH is mathematically well defined, computable per sample, and orthogonal to genomic ITH (mutation burden, CNV entropy, methylation entropy).
+- Its drug-sensitivity association (286/286 GDSC compounds directionally positive; 276 FDR<0.05) is robust to a degree-preserving network null model, an expression-dispersion (MAD) baseline, and purity/depth confounders — but the increment over simple baselines is modest (ΔR²=0.003).
+- The association is **context-dependent**: protective trends in TCGA survival and a neoadjuvant cohort, resistance-consistent in cell lines, null in PRISM and DrugComb validation (reported as negative results).
+- Regulatory determinants learned in cell lines **do not transfer** to tumours (*JUN*-only R² 0.28→0.007 across 32 TCGA cancer types).
+- The paper distills a four-test reporting protocol (null model, scalar baseline, confounding check, fixed-network cross-platform recomputation) for network-state descriptors.
+
+## Repository layout
+
+```
+scripts/
+├── 00_data/          Data preparation (expression preprocessing; download script)
+├── 01_core/          NetITH computation and primary analyses (GDSC, TCGA, meta-analysis, calibration)
+├── 02_controls/      Construct controls and audits (null model, MAD, purity/depth, permutation,
+│                     TF-activity baselines, 50% TF subsets, PRISM, DepMap version audit, benchmarks)
+├── 03_drugs_ner/     Drug sensitivity, CRISPR dependency, NER hypothesis generation, DrugComb validation
+├── 04_singlecell/    Single-cell validation (GSE131907, co-expression formulation, EMT/stemness/DTP)
+├── 05_spatial/       Spatial transcriptomics (Visium, Xenium, multi-cancer; incl. visualisation)
+├── 06_clinical/      Clinical analyses (GSE25066 neoadjuvant, IMvigor210, DCA, nomogram, panel feasibility)
+├── 07_figures/       Manuscript figure generation (Fig 1–4, Extended Data, Supplementary Figures)
+├── 08_tests/         Automated consistency checks and regression tests
+└── archive/          Exploratory/legacy scripts retained locally; not part of the published pipeline
+```
+
+`scripts/07_figures/generate_manuscript_figures_v2.py` regenerates all main figures;
+`scripts/08_tests/verify_consistency.py` runs 22 automated data-integrity checks.
+
+## Environment
+
+```bash
+conda env create -f environment.yml
+conda activate netentropy
+```
+
+Tested with Python 3.12 (see `results/submission/ENVIRONMENT.txt` for the exact package versions used in the final analysis run).
+
+## Data
+
+All primary data are public from their source consortia (accessions listed in the manuscript's Online Methods, Data Provenance):
+
+| Dataset | Source | Used for |
+|---|---|---|
+| GDSC2 | GDSC portal (expression, IC50) | Bulk NetITH, drug sensitivity (286 drugs) |
+| TCGA pan-cancer | Xena (EB++AdjustPANCAN RNA-seq), GDC (MC3 v0.2.8) | Survival, calibration, mutation orthogonality |
+| DepMap 26Q1 | DepMap portal (Chronos gene effect) | CRISPR differential dependency |
+| DrugComb v1.4 | Zenodo 10.5281/zenodo.11102665 | NER-5 external concordance |
+| GSE25066 / GSE131907 | GEO | Neoadjuvant pCR validation; single-cell |
+| IMvigor210 | NCT02108652 companion data | Immunotherapy validation |
+| CollecTRI | data/collectri_network.csv (snapshot in this repo) | Curated TF→target prior |
+| 10x Visium / Xenium | Public 10x datasets | Spatial transcriptomics |
+
+Large raw matrices are **not** redistributed in this repository; `data/README.md` documents how to obtain them. The CollecTRI snapshot (`data/collectri_network.csv`) and the processed NetITH matrices (Zenodo deposit, DOI at submission) are versioned with checksums.
+
+## Pipeline order
+
+1. `scripts/00_data/01_preprocess_data.py` — expression preprocessing (per-platform)
+2. `scripts/01_core/run_gdsc_drug_sensitivity.py`, `run_tcga_validation.py` — bulk NetITH + primary associations
+3. `scripts/02_controls/` — all construct controls (run in any order; each writes to `results/control/`)
+4. `scripts/03_drugs_ner/` — drug/CRISPR/NER analyses
+5. `scripts/04_singlecell/`, `scripts/05_spatial/`, `scripts/06_clinical/` — platform extensions
+6. `scripts/07_figures/generate_manuscript_figures_v2.py` — all manuscript figures
+7. `python3 scripts/08_tests/verify_consistency.py` — 22 automated checks (must pass)
+
+## Reproducibility
+
+A full-rerun verification (`results/submission/REPRODUCIBILITY_REPORT.md`) recomputed every manuscript number from these scripts: 24 key results reproduced exactly, 18 legacy draft values corrected and traced to their analysis outputs. All analyses use fixed random seeds where applicable (seed=42).
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+## Citation
+
+Tao Zhu. Spectral entropy of transcription-factor networks is a context-dependent, poorly transferable descriptor of tumour regulatory state. *Nature Computational Science* (under review). DOI to be added upon acceptance.

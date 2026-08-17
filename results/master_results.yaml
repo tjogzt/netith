@@ -1,0 +1,279 @@
+version: v5.7-2026-08-16
+results:
+  gdsc_netith_median:
+    value: 5.699
+    n: 1013
+    source: results/gdsc/gdsc_netith_cell_lines.csv
+    label: GDSC NetITH median
+  tcga_netith_median:
+    value: 2.962
+    n: 11069
+    source: results/tcga/tcga_netith.csv
+    label: TCGA NetITH median
+  drugs_n:
+    value: 286
+    source: results/gdsc/gdsc_drug_netith_correlations.csv
+    label: drugs n
+  drugs_pos:
+    value: 286
+    source: same
+    label: drugs rho>0
+  drugs_fdr:
+    value: 247
+    source: same
+    label: drugs FDR<0.05
+  drugs_med_rho:
+    value: 0.232
+    source: same
+    label: median rho
+  meta_fe_hr:
+    value: 0.8519
+    source: results/tcga/multicancer_meta_analysis.csv
+    label: FE HR
+  meta_fe_p:
+    value: 0.0229
+    source: results/tcga/multicancer_meta_analysis.csv
+    label: FE p
+  meta_re_hr:
+    value: 0.8274
+    source: results/tcga/multicancer_meta_analysis.csv
+    label: RE HR
+  meta_re_p:
+    value: 0.1209
+    source: results/tcga/multicancer_meta_analysis.csv
+    label: RE p
+  meta_I2:
+    value: 59.9916
+    source: results/tcga/multicancer_meta_analysis.csv
+    label: I2
+  meta_hk_ci_lower:
+    value: 0.6449
+    source: results/tcga/multicancer_meta_analysis.csv
+    label: HK lo
+  meta_hk_ci_upper:
+    value: 1.0615
+    source: results/tcga/multicancer_meta_analysis.csv
+    label: HK hi
+  meta_loo_min:
+    value: 0.7897
+    source: results/tcga/multicancer_meta_analysis.csv
+    label: LOO min
+  meta_loo_max:
+    value: 0.8846
+    source: results/tcga/multicancer_meta_analysis.csv
+    label: LOO max
+  meta_n_total:
+    value: 9633.0
+    source: results/tcga/multicancer_meta_analysis.csv
+    label: meta n
+  meta_n_events_total:
+    value: 3073.0
+    source: results/tcga/multicancer_meta_analysis.csv
+    label: meta events
+  meta_k:
+    value: 26.0
+    source: results/tcga/multicancer_meta_analysis.csv
+    label: meta k
+  gse25066_n:
+    value: 306
+    source: results/neoadjuvant/gse25066_summary.json
+    label: GSE25066 n
+  gse25066_or:
+    value: 1.271
+    source: same
+    label: GSE25066 OR
+  gse25066_p:
+    value: 0.131
+    source: same
+    label: GSE25066 p
+  imvigor_n:
+    value: 348
+    source: results/imvigor210/imvigor210_netith_results.csv
+    label: IMvigor n
+  imvigor_resp:
+    value: 298
+    source: same
+    label: IMvigor response n
+  sc_patients:
+    value: 113
+    source: results/scrnaseq_validation/patient_netith.csv
+    label: sc patients
+  coexpr_rho:
+    value: 0.343
+    source: same-ish
+    label: coexpr rho
+  crispr_genes:
+    value: 18435
+    source: results/depmap/crispr_dependency_netith.csv
+    label: crispr genes
+  vp_genes:
+    value: 17201
+    source: results/depmap/perturbation/virtual_perturbation_genome_wide.csv
+    label: vp genes
+  vp_max:
+    value: 0.233
+    source: same
+    label: max |delta|
+  ablation_jun_pct:
+    value: 0.741
+    source: results/depmap/grn_ablation_results.csv
+    label: JUN ablation %
+  ner5_tested:
+    value: 14
+    source: results/depmap/drug_combination_validation_detailed.csv
+    label: NER5 tested
+  ner5_synergy:
+    value: 8
+    source: same
+    label: NER5 synergy
+  cal_ws_before:
+    value: 2.794
+    source: results/depmap/crossplatform_calibration_stats.csv
+    label: WS before
+  cal_ws_after:
+    value: 0.0018
+    source: same
+    label: WS after
+  ner5_matched:
+    value: 11
+    source: drugcomb_degree_permutation/summary.json
+    label: NER5 matched pairs (official v1.4)
+  ner5_concordance_permissive:
+    value: 6
+    source: same
+    label: NER5 concordant permissive
+  ner5_concordance_strict:
+    value: 1
+    source: same
+    label: NER5 concordant strict
+  ner5_perm_p:
+    value: 0.749
+    source: same
+    label: NER5 degree-matched permutation p
+  ner5_cellline_p:
+    value: 0.973
+    source: drugcomb_cellline_validation/summary.json
+    label: NER5 cell-line permutation p
+
+  # ---- 三对照 (NCS route, reviewer-requested controls; 2026-08-16) ----
+  null_real_median_rho:
+    value: 0.23180326771899795
+    source: results/control/random_graph_null_summary.json
+    label: real-network median drug rho
+  null_real_n_pos:
+    value: 286
+    source: same
+    label: real-network drugs rho>0
+  null_median_rho_mean:
+    value: 0.13009803794986982
+    source: same
+    label: null median rho mean (50 config-model rewires)
+  null_median_rho_sd:
+    value: 0.0295019267695265
+    source: same
+    label: null median rho sd
+  null_n_pos_mean:
+    value: 281.7
+    source: same
+    label: null drugs rho>0 mean
+  null_empirical_p_median:
+    value: 0.06
+    source: same
+    label: empirical p (real n_pos vs null)
+  null_z_p:
+    value: 0.00057
+    source: computed z=3.45 two-sided
+    label: null z-test p
+  mad_gdsc_rho:
+    value: 0.335
+    source: results/control/mad_purity_summary.json
+    label: GDSC NetITH vs expression MAD rho
+  mad_gdsc_drug_partial_pos:
+    value: 284
+    source: same
+    label: GDSC drugs rho>0 after MAD partial
+  mad_gdsc_drug_partial_median:
+    value: 0.155
+    source: same
+    label: GDSC median rho after MAD partial
+  mad_tcga_rho:
+    value: 0.225
+    source: same
+    label: TCGA NetITH vs expression MAD rho
+  purity_max_abs_rho:
+    value: 0.093
+    source: same (ESTIMATE/ABSOLUTE/LUMP/IHC/CPE)
+    label: max |rho| NetITH vs purity
+  depth_all_rho:
+    value: -0.114
+    source: results/control/depth_summary.json
+    label: TCGA NetITH vs log10 total counts rho
+  depth_percancer_median_rho:
+    value: -0.025
+    source: same
+    label: median per-cancer depth rho (n>=100)
+
+  # ---- D-06 nomogram bootstrap .632 correction (2026-08-17) ----
+  nomogram_c632_blca:
+    value: 0.721
+    source: results/control/nomogram_bootstrap_summary.csv
+    label: BLCA MV C-index .632-corrected
+  nomogram_c632_brca:
+    value: 0.739
+    source: same
+    label: BRCA MV C-index .632-corrected
+  nomogram_c632_crc:
+    value: 0.739
+    source: same
+    label: CRC MV C-index .632-corrected
+  nomogram_c632_hnsc:
+    value: 0.649
+    source: same
+    label: HNSC MV C-index .632-corrected
+  nomogram_c632_kirc:
+    value: 0.783
+    source: same
+    label: KIRC MV C-index .632-corrected
+  nomogram_c632_lihc:
+    value: 0.637
+    source: same
+    label: LIHC MV C-index .632-corrected
+  nomogram_c632_luad:
+    value: 0.647
+    source: same
+    label: LUAD MV C-index .632-corrected
+
+  # ---- P1 分析 (2026-08-17) ----
+  mediation_bootstrap_median_prop:
+    value: 0.148
+    source: results/control/mediation_bootstrap.json
+    label: bootstrap median mediated proportion (286 drugs)
+  mediation_bootstrap_iqr:
+    value: [0.119, 0.189]
+    source: same
+    label: IQR of per-drug bootstrap median proportions
+  mediation_bootstrap_n_ci_excl0:
+    value: 274
+    source: same
+    label: drugs with indirect-effect 95% CI excluding 0
+  tf_activity_ulm_rho_netith:
+    value: -0.222
+    source: results/control/tf_activity_baseline.json
+    label: ulm-activity variance vs NetITH rho
+  tf_activity_drug_median_rho:
+    value: -0.098
+    source: same
+    label: ulm-activity-variance drug rho median (286 drugs)
+  tf_activity_drug_pos:
+    value: 7
+    source: same
+    label: activity-variance drugs rho>0
+
+  crispr_fdr_sig:
+    value: 109
+    source: results/depmap/depmap_differential_dependency.csv
+    label: DepMap 26Q1 differential-dependency genes FDR<0.05
+  crispr_max_effect:
+    value: FERMT2 d=-0.641
+    source: same
+    label: largest differential-dependency effect
