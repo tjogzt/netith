@@ -269,5 +269,5 @@ Large matrices (Supplementary Tables 1–2 and other multi-thousand-row tables) 
 
 ## Code Map
 
-All analysis code is available in the public GitHub repository (full script→output mapping in the repository README, 82 Python modules in `scripts/`, pinned environment in `ENVIRONMENT.txt`; URL to be provided at submission) and in the Code Ocean capsule (link to be provided at submission). Reproducibility verification: `REPRODUCIBILITY_REPORT.md`; automated consistency: `scripts/08_tests/verify_consistency.py` (22 checks).
+All analysis code is available in the public GitHub repository (full script→output mapping in the repository README, 82 Python modules in `scripts/`, pinned environment in `ENVIRONMENT.txt`; github.com/tjogzt/netith) and in the Code Ocean capsule (link to be provided at submission). Reproducibility verification: `REPRODUCIBILITY_REPORT.md`; automated consistency: `scripts/08_tests/verify_consistency.py` (22 checks).
 

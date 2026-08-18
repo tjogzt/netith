@@ -27,11 +27,12 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "results/figures/manuscript"
 OUT.mkdir(parents=True, exist_ok=True)
 
-C = {"netith": "#3C5488", "gdsc": "#E64B35", "tcga": "#4DBBD5", "sig": "#DC0000",
+C = {"netith": "#4DBBD5", "gdsc": "#E64B35", "tcga": "#3C5488", "sig": "#DC0000",
      "ns": "#AAAAAA", "ap1": "#00A087", "kirc": "#4DAF4A"}
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 8,
+    "xtick.labelsize": 7, "ytick.labelsize": 7,
     "axes.spines.top": False, "axes.spines.right": False,
     "axes.linewidth": 0.8, "pdf.fonttype": 42, "ps.fonttype": 42,
 })
@@ -64,7 +65,7 @@ tr = c.groupby(tert, observed=True)['pcr_bin'].agg(['mean', 'count'])
 u, mw_p = mannwhitneyu(c.loc[c['pcr_bin'] == 1, 'NetITH'], c.loc[c['pcr_bin'] == 0, 'NetITH'])
 
 # -- plotting ---------------------------------------------------------------
-fig, axes = plt.subplots(1, 3, figsize=(7.6, 3.1), constrained_layout=True)
+fig, axes = plt.subplots(1, 3, figsize=(7.0866, 2.8906), constrained_layout=True)
 
 # (A) forest plot
 ax = axes[0]
@@ -76,7 +77,7 @@ for i, r in forest.iterrows():
                 markersize=5.5, capsize=3, elinewidth=1.2, zorder=3)
     sig = '***' if r['p'] < 0.001 else '**' if r['p'] < 0.01 else '*' if r['p'] < 0.05 else 'ns'
     ax.text(r['hi'] + 0.03, y, f"{r['or']:.2f} [{r['lo']:.2f}-{r['hi']:.2f}] {sig}",
-            va='center', fontsize=6.5)
+            va='center', fontsize=7)
 ax.set_yticks(range(len(forest)))
 ax.set_yticklabels(forest['label'][::-1], fontsize=7)
 ax.set_xscale('log')
@@ -92,7 +93,7 @@ bars = ax.bar(range(3), tr['mean'] * 100, width=0.55, color=[C['tcga'], C['ns'],
               edgecolor='black', lw=0.5)
 for i, (rate, n) in enumerate(zip(tr['mean'] * 100, tr['count'])):
     ax.text(i, rate + 0.8, f"{rate:.1f}%", ha='center', fontsize=7.5, fontweight='bold')
-    ax.text(i, -3.2, f"n={int(n)}", ha='center', fontsize=6.5, color='dimgray')
+    ax.text(i, -3.2, f"n={int(n)}", ha='center', fontsize=7, color='dimgray')
 ax.set_xticks(range(3))
 ax.set_xticklabels(['Low', 'Mid', 'High'], fontsize=8)
 ax.set_ylim(0, 32)
@@ -118,6 +119,9 @@ ax.text(0.5, max(c['NetITH']) + 0.12, f"Mann-Whitney {sig_txt} (p={mw_p:.3f})",
         ha='center', fontsize=7)
 ax.set_title("(C)  NetITH by response", loc="left", fontweight="bold", fontsize=9)
 
+for _a in axes:
+    _a.xaxis.set_minor_formatter(plt.NullFormatter())
+    _a.yaxis.set_minor_formatter(plt.NullFormatter())
 fig.savefig(OUT / "FigS11_neoadjuvant_pcr.pdf", facecolor='white')
 fig.savefig(OUT / "FigS11_neoadjuvant_pcr.png", dpi=300, facecolor='white')
 print("Fig S11 saved:", OUT / "FigS11_neoadjuvant_pcr.pdf")

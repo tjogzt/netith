@@ -45,6 +45,13 @@ DEP = ROOT / "results/depmap"
 NEO = ROOT / "results/neoadjuvant"
 IMV = ROOT / "results/imvigor210"
 
+plt.rcParams.update({
+    "font.size": 7, "font.family": "sans-serif",
+    "axes.linewidth": 0.5, "axes.labelsize": 7,
+    "xtick.labelsize": 7, "ytick.labelsize": 7,
+    "legend.fontsize": 7, "figure.dpi": 100,
+})
+
 C = {
     "netith": "#4DBBD5", "gdsc": "#E64B35", "tcga": "#00A087", "ner": "#F39B7F",
     "sig": "#3C5488", "ns": "#B0B0B0", "pos": "#E64B35", "neg": "#4DBBD5",
@@ -61,7 +68,7 @@ def safe_div(a, b):
 
 def fig1():
     """Figure 1: method definition and NetITH distributions."""
-    fig = plt.figure(figsize=(11.0, 6.8), constrained_layout=True)
+    fig = plt.figure(figsize=(7.0866, 4.3808), constrained_layout=True)
     gs = fig.add_gridspec(2, 2, hspace=0.42, wspace=0.30)
 
     # ── Panel A: Schematic ──────────────────────────────────────────────
@@ -80,7 +87,7 @@ def fig1():
         rect = mpatches.FancyBboxPatch((x, y), 2.0, 1.15, boxstyle="round,pad=0.08",
                                         facecolor=color, alpha=0.12, edgecolor=color, lw=1.2)
         axA.add_patch(rect)
-        axA.text(x + 1.0, y + 0.57, label, ha="center", va="center", fontsize=6.5, color=color, fontweight="bold")
+        axA.text(x + 1.0, y + 0.57, label, ha="center", va="center", fontsize=7, color=color, fontweight="bold")
     for (x1, x2, y) in [(2.5, 3.0, 4.8), (7.5, 0.5, 3.4)]:
         axA.annotate("", xy=(x2, y + 0.9), xytext=(x1, y + 0.9),
                       arrowprops=dict(arrowstyle="->", color="gray", lw=1.2))
@@ -100,7 +107,7 @@ def fig1():
     axB.hist(tcga_vals, bins=60, density=True, alpha=0.45, color=C["tcga"],
              label=f"TCGA (n={len(tcga_vals):,} tumors)\nmedian={tcga_med:.2f}")
     axB.set_xlabel("NetITH"); axB.set_ylabel("Density")
-    axB.legend(fontsize=6.5, frameon=False, loc="upper right")
+    axB.legend(fontsize=7, frameon=False, loc="upper right")
 
     # ── Panel C: TCGA tumour vs normal ────────────────────────────────────
     axC = fig.add_subplot(gs[1, 0])
@@ -117,7 +124,7 @@ def fig1():
     axC.hist(nv, bins=60, density=True, alpha=0.5, color=C["gdsc"],
              label=f"normal (n={len(nv):,})\nmedian={np.median(nv):.2f}")
     axC.set_xlabel("NetITH"); axC.set_ylabel("Density")
-    axC.legend(fontsize=6.5, frameon=False, loc="upper right")
+    axC.legend(fontsize=7, frameon=False, loc="upper right")
     axC.text(0.98, 0.05, f"Mann-Whitney p={mw_p:.1e}", ha="right", va="bottom",
              transform=axC.transAxes, fontsize=7, color="dimgray")
 
@@ -137,7 +144,15 @@ def fig1():
     except Exception:
         axD.text(0.5, 0.5, "null-model data not found", ha="center", transform=axD.transAxes)
 
+    fig.canvas.draw()  # force tick/axis generation before font enforcement
+    for _ax in fig.axes: _ax.tick_params(labelsize=7)
+    for _t in fig.findobj(plt.Text):
+        if _t.get_fontsize() < 7: _t.set_fontsize(7)
     fig.savefig(OUT_DIR / "Fig1_netith_definition_distribution.pdf", facecolor="white")
+    fig.canvas.draw()  # force tick/axis generation before font enforcement
+    for _ax in fig.axes: _ax.tick_params(labelsize=7)
+    for _t in fig.findobj(plt.Text):
+        if _t.get_fontsize() < 7: _t.set_fontsize(7)
     fig.savefig(OUT_DIR / "Fig1_netith_definition_distribution.png", facecolor="white", dpi=300)
     plt.close(fig)
     print("  ✓ Figure 1 (v2)")
@@ -145,7 +160,7 @@ def fig1():
 
 def fig2():
     """Figure 2: drug response and clinical associations (RE explicitly labeled)."""
-    fig = plt.figure(figsize=(8.5, 7.0), constrained_layout=True)
+    fig = plt.figure(figsize=(7.0866, 5.8360), constrained_layout=True)
     gs = fig.add_gridspec(2, 2, hspace=0.42, wspace=0.30)
 
     # ── Panel A: 26-cancer meta-analysis (RE + FE labeled) ──────────────
@@ -168,19 +183,21 @@ def fig2():
                      xerr=[[hrs[i] - ci_low[i]], [ci_high[i] - hrs[i]]],
                      fmt="o", capsize=2, color=color, markersize=3.5, elinewidth=0.8)
     axA.axvline(1.0, color="gray", linestyle="--", lw=0.7)
-    axA.set_yticks(list(ypos)); axA.set_yticklabels(cancers, fontsize=5.5)
+    axA.set_yticks(list(ypos)); axA.set_yticklabels(cancers, fontsize=7)
     axA.set_xlabel("Hazard Ratio, high vs. low NetITH (tertile Cox, per cancer)")
     axA.set_xscale("log")
+    from matplotlib.ticker import ScalarFormatter
+    axA.xaxis.set_major_formatter(ScalarFormatter())  # plain numbers, no 10^n superscripts (small font)
     meta = load(TCGA / "multicancer_meta_analysis.csv")
     re_hr, re_lo, re_hi, i2 = (meta["re_hr"].values[0], meta["re_ci_lower"].values[0],
                                meta["re_ci_upper"].values[0], meta["I2"].values[0])
     fe_hr, fe_p = meta["fe_hr"].values[0], meta["fe_p"].values[0]
     axA.errorbar(re_hr, -1.5, xerr=[[re_hr - re_lo], [re_hi - re_hr]],
                  fmt="D", color=C["ner"], markersize=6, capsize=3, elinewidth=1.5, zorder=10)
-    axA.text(re_hr, -0.8, f"RE HR={re_hr:.3f}\nI²={i2:.1f}%", ha="center", fontsize=6.5,
+    axA.text(re_hr, -0.8, f"RE HR={re_hr:.3f}\nI²={i2:.1f}%", ha="center", fontsize=7,
              fontweight="bold", color=C["ner"])
     axA.text(0.02, 0.02, f"FE HR={fe_hr:.3f}, p={fe_p:.3f}\n(RE p=0.12, n=26 cancers)",
-             transform=axA.transAxes, fontsize=6, ha="left", va="bottom", color="gray")
+             transform=axA.transAxes, fontsize=7, ha="left", va="bottom", color="gray")
 
     # ── Panel B: GDSC pan-drug resistance ───────────────────────────────
     axB = fig.add_subplot(gs[0, 1])
@@ -201,7 +218,7 @@ def fig2():
         labels.append(cat)
         y += len(vals) + 2
     axB.axvline(0, color="gray", lw=0.7, linestyle="--")
-    axB.set_yticks(positions); axB.set_yticklabels(labels, fontsize=6)
+    axB.set_yticks(positions); axB.set_yticklabels(labels, fontsize=7)
     axB.set_xlabel("Spearman ρ (NetITH vs. ln IC₅₀); 276/286 FDR<0.05 (BH)")
     pos_pct = np.mean(rhos > 0) * 100
     axB.text(0.98, 0.02, f"{pos_pct:.0f}% positive\ndirection", transform=axB.transAxes,
@@ -219,12 +236,12 @@ def fig2():
     colors = [C["tcga"], C["ns"], C["gdsc"]]
     for i, (lab, r) in enumerate(rates.items()):
         axC.bar(i, r * 100, color=colors[i], alpha=0.75, width=0.6)
-        axC.text(i, r * 100 + 0.8, f"{r*100:.1f}%\n(n={int(ns[lab])})", ha="center", fontsize=6.5)
+        axC.text(i, r * 100 + 0.8, f"{r*100:.1f}%\n(n={int(ns[lab])})", ha="center", fontsize=7)
     axC.set_xticks(range(3)); axC.set_xticklabels(["Low", "Mid", "High"], fontsize=7)
     axC.set_ylabel("pCR rate (%)")
     nj = json_load(NEO / "gse25066_summary.json")
     axC.text(0.98, 0.96, f"OR={nj['or_per_sd']:.2f} per SD\np={nj['p']:.2f} (logistic)",
-             transform=axC.transAxes, ha="right", va="top", fontsize=6.5, color=C["sig"])
+             transform=axC.transAxes, ha="right", va="top", fontsize=7, color=C["sig"])
 
     # ── Panel D: IMvigor210 immunotherapy (new) ─────────────────────────
     axD = fig.add_subplot(gs[1, 1])
@@ -238,7 +255,7 @@ def fig2():
     ns2 = imv.groupby(q2, observed=True)["binaryResponse"].size().reindex(["Low", "Mid", "High"])
     for i, (lab, r) in enumerate(resp_rate.items()):
         axD.bar(i, r * 100, color=colors[i], alpha=0.75, width=0.6)
-        axD.text(i, r * 100 + 0.8, f"{r*100:.1f}%\n(n={int(ns2[lab])})", ha="center", fontsize=6.5)
+        axD.text(i, r * 100 + 0.8, f"{r*100:.1f}%\n(n={int(ns2[lab])})", ha="center", fontsize=7)
     axD.set_xticks(range(3)); axD.set_xticklabels(["Low", "Mid", "High"], fontsize=7)
     axD.set_ylabel("Response rate (%)")
     from scipy.stats import spearmanr
@@ -248,11 +265,19 @@ def fig2():
         import statsmodels.api as sm
         mod = sm.Logit(imv["binaryResponse"].astype(float), sm.add_constant(imv["z"])).fit(disp=0)
         axD.text(0.98, 0.96, f"OR={np.exp(mod.params[1]):.2f} per SD\np={mod.pvalues[1]:.2f}",
-                 transform=axD.transAxes, ha="right", va="top", fontsize=6.5, color="gray")
+                 transform=axD.transAxes, ha="right", va="top", fontsize=7, color="gray")
     except Exception:
         pass
 
+    fig.canvas.draw()  # force tick/axis generation before font enforcement
+    for _ax in fig.axes: _ax.tick_params(labelsize=7)
+    for _t in fig.findobj(plt.Text):
+        if _t.get_fontsize() < 7: _t.set_fontsize(7)
     fig.savefig(OUT_DIR / "Fig2_drug_response_clinical.pdf", facecolor="white")
+    fig.canvas.draw()  # force tick/axis generation before font enforcement
+    for _ax in fig.axes: _ax.tick_params(labelsize=7)
+    for _t in fig.findobj(plt.Text):
+        if _t.get_fontsize() < 7: _t.set_fontsize(7)
     fig.savefig(OUT_DIR / "Fig2_drug_response_clinical.png", facecolor="white", dpi=300)
     plt.close(fig)
     print("  ✓ Figure 2 (v2)")
@@ -265,7 +290,7 @@ def json_load(path):
 
 def fig3():
     """Figure 3: robustness, construct validity, cross-platform drivers (7 panels)."""
-    fig = plt.figure(figsize=(10.5, 10.5), constrained_layout=True)
+    fig = plt.figure(figsize=(7.0866, 7.0866), constrained_layout=True)
     gs = fig.add_gridspec(4, 2, hspace=0.42, wspace=0.32)
 
     # ── Panel A: Genomic ITH correlations with NetITH ──────────────────
@@ -277,7 +302,7 @@ def fig3():
     vals = sub["spearman_r"].values
     axA.bar(range(len(vals)), vals, color=C["tcga"], alpha=0.7)
     axA.set_xticks(range(len(vals)))
-    axA.set_xticklabels(labels, rotation=45, fontsize=6)
+    axA.set_xticklabels(labels, rotation=45, fontsize=7)
     axA.axhline(0, color="gray", lw=0.6)
     axA.set_ylabel("Spearman ρ (vs. NetITH, n=681)")
 
@@ -328,9 +353,9 @@ def fig3():
     r2_vals = [0.74, 0.04, 0.10]
     colors_e = [C["gdsc"], C["tcga"], C["ns"]]
     axE.bar(range(3), r2_vals, color=colors_e, alpha=0.75, width=0.55)
-    axE.set_xticks(range(3)); axE.set_xticklabels(model_labels, fontsize=6.5, rotation=15)
+    axE.set_xticks(range(3)); axE.set_xticklabels(model_labels, fontsize=7, rotation=15)
     axE.set_ylabel("R² (predicting NetITH)")
-    axE.text(1, 0.05, "in-sample optimistic", ha="center", fontsize=6, color="dimgray")
+    axE.text(1, 0.05, "in-sample optimistic", ha="center", fontsize=7, color="dimgray")
     axE.set_ylim(0, 0.85)
 
     # ── Panel F: GRN ablation ────────────────────────────────────────────
@@ -340,7 +365,7 @@ def fig3():
     abl = abl.sort_values("pct_change", ascending=False).head(10)
     cols_f = [C["ner"] if tf == "JUN" else C["ns"] for tf in abl["tf"]]
     axF.bar(range(len(abl)), abl["pct_change"].values, color=cols_f, alpha=0.75)
-    axF.set_xticks(range(len(abl))); axF.set_xticklabels(abl["tf"].values, rotation=90, fontsize=6)
+    axF.set_xticks(range(len(abl))); axF.set_xticklabels(abl["tf"].values, rotation=90, fontsize=7)
     axF.set_ylabel("ΔNetITH (%)")
     axF.axhline(0, color="gray", lw=0.6)
 
@@ -351,7 +376,7 @@ def fig3():
     labels = bm["label"].values
     fdr = bm["n_fdr05"].values
     axG.barh(range(len(bm)), fdr, color=[C["netith"] if "NetITH" in l else C["ns"] for l in labels], alpha=0.7)
-    axG.set_yticks(range(len(bm))); axG.set_yticklabels([l[:28] for l in labels], fontsize=6)
+    axG.set_yticks(range(len(bm))); axG.set_yticklabels([l[:28] for l in labels], fontsize=7)
     axG.set_xlabel("# drugs FDR<0.05 (of 286)")
 
     # ── Panel H: JUN regulon GDSC vs TCGA ───────────────────────────────
@@ -359,10 +384,18 @@ def fig3():
     axH.set_title("H  JUN regulon explanatory power (GDSC vs. TCGA)", loc="left", fontweight="bold")
     mc = load(TCGA / "module_conservation_summary.csv")
     axH.bar([0, 1], [0.28, mc["r2_jun"].median()], color=[C["gdsc"], C["tcga"]], alpha=0.75, width=0.5)
-    axH.set_xticks([0, 1]); axH.set_xticklabels(["GDSC (R²=0.28)", "TCGA (median R²≈0.01)"], fontsize=6.5)
+    axH.set_xticks([0, 1]); axH.set_xticklabels(["GDSC (R²=0.28)", "TCGA (median R²≈0.01)"], fontsize=7)
     axH.set_ylabel("JUN-only R² (NetITH)")
 
+    fig.canvas.draw()  # force tick/axis generation before font enforcement
+    for _ax in fig.axes: _ax.tick_params(labelsize=7)
+    for _t in fig.findobj(plt.Text):
+        if _t.get_fontsize() < 7: _t.set_fontsize(7)
     fig.savefig(OUT_DIR / "Fig3_robustness_construct_validity.pdf", facecolor="white")
+    fig.canvas.draw()  # force tick/axis generation before font enforcement
+    for _ax in fig.axes: _ax.tick_params(labelsize=7)
+    for _t in fig.findobj(plt.Text):
+        if _t.get_fontsize() < 7: _t.set_fontsize(7)
     fig.savefig(OUT_DIR / "Fig3_robustness_construct_validity.png", facecolor="white", dpi=300)
     plt.close(fig)
     print("  ✓ Figure 3 (v2)")
@@ -370,7 +403,7 @@ def fig3():
 
 def fig4():
     """Figure 4: NER as hypothesis generation (4 panels)."""
-    fig = plt.figure(figsize=(8.5, 7.5), constrained_layout=True)
+    fig = plt.figure(figsize=(7.0866, 6.2529), constrained_layout=True)
     gs = fig.add_gridspec(2, 2, hspace=0.40, wspace=0.30)
 
     # ── Panel A: NER five-module workflow ───────────────────────────────
@@ -417,15 +450,23 @@ def fig4():
     # official v1.4 results: 11 matched; permissive 6/11; strict 1/11
     axD.bar([0, 1], [6, 11 - 6], color=[C["sig"], C["ns"]], alpha=0.7, width=0.5)
     axD.bar([2], [1], color=[C["gdsc"], C["ns"]][0], alpha=0.85, width=0.5)
-    axD.text(0, 6.3, "6 (54.5%)", ha="center", fontsize=6.5)
-    axD.text(2, 1.3, "1 (9.1%)", ha="center", fontsize=6.5)
+    axD.text(0, 6.3, "6 (54.5%)", ha="center", fontsize=7)
+    axD.text(2, 1.3, "1 (9.1%)", ha="center", fontsize=7)
     axD.set_xticks([0, 1, 2])
-    axD.set_xticklabels(["permissive\n(any ZIP>10)", "not concordant", "strict\n(median ZIP>10)"], fontsize=6)
+    axD.set_xticklabels(["permissive\n(any ZIP>10)", "not concordant", "strict\n(median ZIP>10)"], fontsize=7)
     axD.set_ylabel("concordant pairs (of 11 matched in DrugComb v1.4)")
     axD.text(0.5, 0.02, "global rates: 18.1% permissive / 13.1% strict",
-             transform=axD.transAxes, ha="center", fontsize=5.5, color="gray", style="italic")
+             transform=axD.transAxes, ha="center", fontsize=7, color="gray", style="italic")
 
+    fig.canvas.draw()  # force tick/axis generation before font enforcement
+    for _ax in fig.axes: _ax.tick_params(labelsize=7)
+    for _t in fig.findobj(plt.Text):
+        if _t.get_fontsize() < 7: _t.set_fontsize(7)
     fig.savefig(OUT_DIR / "Fig4_ner_hypothesis_generation.pdf", facecolor="white")
+    fig.canvas.draw()  # force tick/axis generation before font enforcement
+    for _ax in fig.axes: _ax.tick_params(labelsize=7)
+    for _t in fig.findobj(plt.Text):
+        if _t.get_fontsize() < 7: _t.set_fontsize(7)
     fig.savefig(OUT_DIR / "Fig4_ner_hypothesis_generation.png", facecolor="white", dpi=300)
     plt.close(fig)
     print("  ✓ Figure 4 (v2)")
@@ -433,7 +474,7 @@ def fig4():
 
 def fig_s12():
     """Figure S12: spatial transcriptomics (single sections; Extended-Data style, hypothesis-generating)."""
-    fig = plt.figure(figsize=(10.5, 3.6), constrained_layout=True)
+    fig = plt.figure(figsize=(7.0866, 2.4297), constrained_layout=True)
     gs = fig.add_gridspec(1, 3, hspace=0.4, wspace=0.30)
 
     # ── Panel A: BRCA Visium radial gradient ────────────────────────────
@@ -444,7 +485,7 @@ def fig_s12():
     axA.set_xlabel("distance from centroid (normalized)")
     axA.set_ylabel("mean NetITH (spot-level)")
     axA.text(0.98, 0.05, "ρ=+0.152\np=8.6×10⁻¹⁹", transform=axA.transAxes, ha="right",
-             fontsize=6.5, color=C["sig"])
+             fontsize=7, color=C["sig"])
 
     # ── Panel B: Xenium tumor vs non-tumor + core-margin (new) ──────────
     axB = fig.add_subplot(gs[0, 1])
@@ -457,10 +498,10 @@ def fig_s12():
     axB.errorbar([0, 1], [tu.median(), nt.median()],
                  yerr=[[tu.std()/np.sqrt(len(tu))*3], [nt.std()/np.sqrt(len(nt))*3]],
                  fmt="none", ecolor="black", capsize=3, elinewidth=0.8)
-    axB.set_xticks([0, 1]); axB.set_xticklabels([f"tumor\n(n={len(tu):,})", f"non-tumor\n(n={len(nt):,})"], fontsize=6.5)
+    axB.set_xticks([0, 1]); axB.set_xticklabels([f"tumor\n(n={len(tu):,})", f"non-tumor\n(n={len(nt):,})"], fontsize=7)
     axB.set_ylabel("NetITH (per-cell)")
     axB.text(0.5, 0.95, "tumor > non-tumor\np=2×10⁻⁹⁵ (Mann-Whitney)", transform=axB.transAxes,
-             ha="center", fontsize=6.5, color=C["sig"])
+             ha="center", fontsize=7, color=C["sig"])
 
     # ── Panel C: Ovarian Visium negative control (new) ──────────────────
     axC = fig.add_subplot(gs[0, 2])
@@ -474,9 +515,17 @@ def fig_s12():
     axC.set_xlabel("distance from centroid (normalized)")
     axC.set_ylabel("NetITH (spot-level)")
     axC.text(0.98, 0.05, f"ρ={rho:.3f}\np={p:.2f} (no gradient)", transform=axC.transAxes,
-             ha="right", fontsize=6.5, color="gray")
+             ha="right", fontsize=7, color="gray")
 
+    fig.canvas.draw()  # force tick/axis generation before font enforcement
+    for _ax in fig.axes: _ax.tick_params(labelsize=7)
+    for _t in fig.findobj(plt.Text):
+        if _t.get_fontsize() < 7: _t.set_fontsize(7)
     fig.savefig(OUT_DIR / "FigS1_spatial_transcriptomics.pdf", facecolor="white")
+    fig.canvas.draw()  # force tick/axis generation before font enforcement
+    for _ax in fig.axes: _ax.tick_params(labelsize=7)
+    for _t in fig.findobj(plt.Text):
+        if _t.get_fontsize() < 7: _t.set_fontsize(7)
     fig.savefig(OUT_DIR / "FigS1_spatial_transcriptomics.png", facecolor="white", dpi=300)
     plt.close(fig)
     print("  ✓ Figure S12 (v2)")
@@ -484,7 +533,7 @@ def fig_s12():
 
 def fig_s13():
     """Figure S13: calibration, DCA, nomogram (moved out of main figures)."""
-    fig = plt.figure(figsize=(10.5, 3.6), constrained_layout=True)
+    fig = plt.figure(figsize=(7.0866, 2.4297), constrained_layout=True)
     gs = fig.add_gridspec(1, 3, hspace=0.4, wspace=0.30)
 
     # ── Panel A: Cross-platform calibration ─────────────────────────────
@@ -505,7 +554,7 @@ def fig_s13():
     cols = [C["pos"] if v > 0 else C["ns"] for v in dca["delta_vs_treatall_tau20"]]
     axB.barh(range(len(dca)), dca["delta_vs_treatall_tau20"], color=cols, alpha=0.75)
     axB.set_yticks(range(len(dca)))
-    axB.set_yticklabels([f"{c} (n={int(n)})" for c, n in zip(dca["cancer"], dca["n"])], fontsize=6)
+    axB.set_yticklabels([f"{c} (n={int(n)})" for c, n in zip(dca["cancer"], dca["n"])], fontsize=7)
     axB.axvline(0, color="gray", lw=0.7)
     axB.set_xlabel("Δ net benefit (NetITH model vs. treat-all)")
 
@@ -515,11 +564,19 @@ def fig_s13():
     nm = load(TCGA / "nomogram_cox_results.csv")
     axC.plot(nm["uv_concordance"], range(len(nm)), "o", color=C["ns"], ms=5, label="univariate")
     axC.plot(nm["mv_concordance"], range(len(nm)), "s", color=C["sig"], ms=5, label="multivariable")
-    axC.set_yticks(range(len(nm))); axC.set_yticklabels(nm["cancer"].values, fontsize=6)
+    axC.set_yticks(range(len(nm))); axC.set_yticklabels(nm["cancer"].values, fontsize=7)
     axC.set_xlabel("C-index")
-    axC.legend(fontsize=6, frameon=False, loc="lower right")
+    axC.legend(fontsize=7, frameon=False, loc="lower right")
 
+    fig.canvas.draw()  # force tick/axis generation before font enforcement
+    for _ax in fig.axes: _ax.tick_params(labelsize=7)
+    for _t in fig.findobj(plt.Text):
+        if _t.get_fontsize() < 7: _t.set_fontsize(7)
     fig.savefig(OUT_DIR / "EDFig10_calibration_dca_nomogram.pdf", facecolor="white")
+    fig.canvas.draw()  # force tick/axis generation before font enforcement
+    for _ax in fig.axes: _ax.tick_params(labelsize=7)
+    for _t in fig.findobj(plt.Text):
+        if _t.get_fontsize() < 7: _t.set_fontsize(7)
     fig.savefig(OUT_DIR / "EDFig10_calibration_dca_nomogram.png", facecolor="white", dpi=300)
     plt.close(fig)
     print("  ✓ Figure S13 (v2)")

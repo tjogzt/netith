@@ -40,7 +40,7 @@ df = pd.read_csv(f'{ROOT}/results/control/tf_subset_50pct_per_subset.csv')
 summ = json.load(open(f'{ROOT}/results/control/tf_subset_50pct_summary.json'))
 
 plt.rcParams.update({'font.size': 9, 'axes.spines.top': False, 'axes.spines.right': False})
-fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.0))
+fig, axes = plt.subplots(1, 3, figsize=(7.0866, 2.0247))
 
 # A: median rho
 ax = axes[0]

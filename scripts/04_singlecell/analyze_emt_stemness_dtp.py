@@ -468,7 +468,7 @@ def main():
     # ═══════════════════════════════════════════════════
     #  FIGURE
     # ═══════════════════════════════════════════════════
-    fig = plt.figure(figsize=(16, 10))
+    fig = plt.figure(figsize=(7.0866, 4.4291))
     gs = GridSpec(2, 3, figure=fig, hspace=0.35, wspace=0.35)
     
     # Panel A: GDSC EMT vs NetITH
@@ -555,8 +555,8 @@ def main():
     
     fig_path = f"{OUTPUT_DIR}/figures/emt_stemness_dtp_anchoring.png"
     # Save the anchoring figure as PNG and PDF
-    fig.savefig(fig_path, dpi=150, bbox_inches='tight', facecolor='white')
-    fig.savefig(fig_path.replace('.png', '.pdf'), bbox_inches='tight', facecolor='white')
+    fig.savefig(fig_path, dpi=300, facecolor='white')
+    fig.savefig(fig_path.replace('.png', '.pdf'), facecolor='white')
     print(f"Figure saved to {fig_path}")
     
     # ── Print Summary ──

@@ -134,7 +134,7 @@ def download_string_api_fallback():
 
 def load_string_mapping():
     """Load STRING protein ID -> gene symbol mapping."""
-    mapping_cache = "{ROOT}/data/external/string_protein_aliases.csv"
+    mapping_cache = f"{ROOT}/data/external/string_protein_aliases.csv"
     
     if os.path.exists(mapping_cache):
         return pd.read_csv(mapping_cache)
@@ -519,14 +519,14 @@ def main():
     # ═══════════════════════════════════════════════════
     #  FIGURE: Benchmark comparison
     # ═══════════════════════════════════════════════════
-    fig = plt.figure(figsize=(14, 8))
+    fig = plt.figure(figsize=(7.0866, 4.0495))
     gs = GridSpec(2, 2, figure=fig, hspace=0.35, wspace=0.35)
     
     # Panel A: SR vs NetITH scatter
     axA = fig.add_subplot(gs[0, 0])
     axA.scatter(netith_vals_local := [netith.set_index('cell_line')['NetITH'].get(c, np.nan) 
                                        for c in sr_series.index],
-                sr_series.values, c='#5B2C6F', alpha=0.4, s=6, edgecolors='none')
+                sr_series.values, c='#3C5488', alpha=0.4, s=6, edgecolors='none')
     valid_a = ~(np.isnan(netith_vals_local) | np.isnan(sr_series.values))
     r_a, p_a = spearmanr(np.array(netith_vals_local)[valid_a], sr_series.values[valid_a])
     axA.set_xlabel('NetITH (CollecTRI)', fontsize=11)
@@ -536,8 +536,8 @@ def main():
     
     # Panel B: Distribution comparison
     axB = fig.add_subplot(gs[0, 1])
-    axB.hist(netith_vals_local, bins=50, alpha=0.5, label='NetITH', color='#2166AC', density=True)
-    axB.hist(sr_series.dropna().values, bins=50, alpha=0.5, label='SR (STRING)', color='#B2182B', density=True)
+    axB.hist(netith_vals_local, bins=50, alpha=0.5, label='NetITH', color='#4DBBD5', density=True)
+    axB.hist(sr_series.dropna().values, bins=50, alpha=0.5, label='SR (STRING)', color='#E64B35', density=True)
     axB.set_xlabel('Entropy Value', fontsize=11)
     axB.set_ylabel('Density', fontsize=11)
     axB.set_title('Distribution Comparison', fontsize=12, fontweight='bold')
@@ -548,7 +548,7 @@ def main():
     drug_corr = pd.read_csv(DRUG_CORR)
     # NetITH: all drugs positive ρ
     # Compare: how many drugs show same direction with SR?
-    axC.barh([0, 1], [100, 100], height=0.5, color=['#2166AC', '#E0E0E0'])
+    axC.barh([0, 1], [100, 100], height=0.5, color=['#4DBBD5', '#E0E0E0'])
     axC.set_yticks([0, 1])
     axC.set_yticklabels(['NetITH\n(CollecTRI)', 'Signaling\nEntropy\n(STRING)'], fontsize=9)
     axC.set_xlabel('Drugs with ρ≥0 (%)', fontsize=11)
@@ -581,8 +581,8 @@ of tumor functional heterogeneity.
                  fontsize=14, fontweight='bold', y=1.01)
     
     fig_path = OUTPUT_DIR / "figures" / "teschendorff_vs_netith_benchmark.png"
-    fig.savefig(fig_path, dpi=150, bbox_inches='tight', facecolor='white')
-    fig.savefig(str(fig_path).replace('.png', '.pdf'), bbox_inches='tight', facecolor='white')
+    fig.savefig(fig_path, dpi=300, facecolor='white')
+    fig.savefig(str(fig_path).replace('.png', '.pdf'), facecolor='white')
     print(f"\nFigure saved to {fig_path}")
     
     print("\n" + "="*60)

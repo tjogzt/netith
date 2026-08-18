@@ -199,7 +199,7 @@ def per_cancer_analysis(tcga, min_treated=20):
 
 def make_figure(tcga, pan_results, cancer_results, output_path):
     """Visualize chemotherapy-stratified NetITH analysis."""
-    fig = plt.figure(figsize=(16, 12))
+    fig = plt.figure(figsize=(7.0866, 5.3150), constrained_layout=True)
     
     # ── A: Forest plot ──
     ax_a = fig.add_subplot(2, 3, 1)
@@ -258,7 +258,7 @@ def make_figure(tcga, pan_results, cancer_results, output_path):
             ax_c.set_xlabel('HR Treated'); ax_c.set_ylabel('HR Untreated')
             ax_c.set_title('(C) Per-Cancer: Treated vs Untreated HR')
             for i, cancer in enumerate(pivot.index[:15]):
-                ax_c.annotate(cancer, (x[i], y[i]), fontsize=5, alpha=0.7)
+                ax_c.annotate(cancer, (x[i], y[i]), fontsize=7, alpha=0.7)
     
     # ── D: NetITH distribution by treatment ──
     ax_d = fig.add_subplot(2, 3, 4)
@@ -280,7 +280,7 @@ def make_figure(tcga, pan_results, cancer_results, output_path):
                   color=['#c0392b' if p < 0.05 else '#95a5a6' for p in ps_t])
         ax_e.set_yticks(y_pos)
         ax_e.set_yticklabels([f"{r['cancer']} (n={int(r['n'])})" 
-                               for _, r in treated_hr.iterrows()], fontsize=6)
+                               for _, r in treated_hr.iterrows()], fontsize=7)
         ax_e.set_xlabel('log₂(HR)'); ax_e.axvline(0, color='black', lw=0.8)
         ax_e.set_title('(E) NetITH HR in Treated Patients')
     
@@ -323,7 +323,7 @@ def make_figure(tcga, pan_results, cancer_results, output_path):
     
     fig.suptitle('TCGA Chemotherapy-Stratified NetITH Survival Analysis',
                  fontsize=13, fontweight='bold', y=1.01)
-    fig.savefig(output_path, dpi=150, bbox_inches='tight', facecolor='white')
+    fig.savefig(output_path, dpi=300, facecolor='white')
     plt.close()
     print(f"\n[Figure] → {output_path}")
 

@@ -1,6 +1,6 @@
 # netith — Spectral entropy of transcription-factor networks
 
-**Repository**: `github.com/<your-username>/netith` (replace with your GitHub account when pushing)
+**Repository**: `github.com/tjogzt/netith`
 
 **Manuscript**: *Spectral entropy of transcription-factor networks is a context-dependent, poorly transferable descriptor of tumour regulatory state* (Tao Zhu; target: *Nature Computational Science*).
 
