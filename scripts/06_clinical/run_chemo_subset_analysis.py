@@ -16,6 +16,12 @@ Approach:
 Outputs:
   results/chemo_subset/chemo_netith_results.csv
   results/chemo_subset/figures/chemo_netith_analysis.pdf
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+Outputs:
+    - tcga_treatment_classified.csv
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/06_clinical/run_chemo_subset_analysis.py
 """
 
 import os, sys, warnings, json

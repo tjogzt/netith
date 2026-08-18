@@ -1,41 +1,35 @@
-import os
-"""
-Track 5: Single-Cell Perturb-seq Causal Perturbation Analysis
-============================================================
+"""Perturb-seq-equivalent causal perturbation landscape — supports Extended Data Fig. 4
 
-Perturb-seq combines CRISPR perturbations with scRNA-seq readout, enabling
-systematic mapping of gene perturbation → transcriptome → phenotype.
+Pipeline: scripts/03_drugs_ner/ (see repository README for pipeline order)
 
-Since we lack direct Perturb-seq data, we perform an equivalent computational
-analysis using DepMap CRISPR + GDSC expression data:
+Summary:
+    Emulates a Perturb-seq screen computationally with DepMap CRISPR gene-effect
+    scores + GDSC expression/NetITH: (A) ranks every gene by its perturbation
+    effect on NetITH (essential vs non-essential quartile split, Cohen's d,
+    Mann–Whitney U test, BH-FDR); (B) traces a TF perturbation → expression →
+    NetITH mediation chain with bootstrap CIs; (C) screens TF pairs for
+    synergistic interaction effects via a permutation test; (D) builds a
+    weighted Perturb-NetITH drug signature and correlates it with IC50; (E)
+    cross-references top TFs with published Perturb-seq TF lists.
 
-A. Perturbation Effect Ranking:
-   - For each gene, split cells by CRISPR dependency (essential vs non-essential)
-   - Compute ΔNetITH (NetITH difference between dependent and non-dependent cells)
-   - Rank all 18,531 genes by perturbation effect on NetITH
-
-B. TF Perturbation → NetITH Causal Chain:
-   - For top perturbing TFs, trace: TF perturbation → expression change → NetITH change
-   - Test whether TF expression mediates the CRISPR→NetITH effect
-
-C. Combinatorial Perturbation Search:
-   - Screen TF pairs for synergistic perturbation effects on NetITH
-   - Identify "NetITH driver" TF combinations
-
-D. Perturb-seq Informed Drug Sensitivity:
-   - Build Perturb-seq signature: genes whose perturbation changes NetITH
-   - Test whether this signature predicts drug response
-
-E. Cross-reference with Known Perturb-seq Studies:
-   - Compare our top perturbing TFs with published Perturb-seq datasets
-   - (Replogle et al. 2022, Dixit et al. 2016, Adamson et al. 2016)
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - data/gdsc/rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv: GDSC expression, CEL→cell-line map, ENSG→symbol map
+    - results/gdsc/gdsc_netith_cell_lines.csv: per-cell-line NetITH
+    - $DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug IC50 table
+    - $DATA_ROOT/CRISPRGeneEffect.csv: DepMap CRISPR gene-effect scores
+    - data/external/depmap_metadata.csv: DepMap ACH ID → cell-line-name mapping
+    - results/focused_genes_collectri.txt: CollecTRI TF list (is_tf flag)
 
 Outputs:
-  results/depmap/ext_d5_perturb_effect_ranking.csv
-  results/depmap/ext_d5_tf_perturb_mediation.csv
-  results/depmap/ext_d5_combinatorial_screen.csv
-  results/depmap/ext_d5_perturb_drug_signature.csv
+    - results/depmap/ext_d5_perturb_effect_ranking.csv: genome-wide ΔNetITH, Cohen's d, MWU p, FDR per gene
+    - results/depmap/ext_d5_tf_perturb_mediation.csv: TF perturbation mediation chain (paths a/b/c, indirect effect, % mediated, bootstrap CI)
+    - results/depmap/ext_d5_combinatorial_screen.csv: TF-pair interaction betas and permutation p-values
+    - results/depmap/ext_d5_perturb_drug_signature.csv: drug correlations with the Perturb-NetITH signature
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/ext_d5_perturb_seq.py
 """
+import os
 
 import numpy as np
 import pandas as pd
@@ -66,6 +60,7 @@ print("=" * 70)
 # ═══════════════════════════════════════════════════════════
 print("\n[1] Loading data...", flush=True)
 
+# GDSC expression: rename CEL columns to cell line names and map the ENSG index to symbols
 # GDSC expression
 expr_raw = pd.read_csv(f"{DATA_DIR}/rna_expr.csv", index_col=0)
 annot = pd.read_csv(f"{DATA_DIR}/cell_annot.csv", index_col=0)
@@ -104,6 +99,7 @@ ic50_mat = ic50_raw.pivot_table(
 
 # DepMap CRISPR
 print("  Loading CRISPR data...", flush=True)
+# Load DepMap CRISPR gene-effect scores; negative score = stronger dependency (essential)
 crispr_raw = pd.read_csv(DEPMAP_CRISPR, index_col=0)
 crispr_raw.columns = [c.split(' (')[0] for c in crispr_raw.columns]
 crispr_raw.index = crispr_raw.index.str.strip()
@@ -154,6 +150,7 @@ except:
 print(f"\n[2] Genome-wide perturbation effect ranking...", flush=True)
 print(f"    Testing {len(crispr.columns)} genes on {len(common_all)} cell lines...", flush=True)
 
+# Align the CRISPR matrix to the common cell-line order for fast per-gene analysis
 # Efficient batch computation
 crispr_aligned = pd.DataFrame(index=common_all)
 for gene in crispr.columns:
@@ -173,6 +170,7 @@ for gene in crispr_aligned.columns:
     gv = gene_vals[valid]
     nv = netith_vals[valid]
     
+    # Perturbation proxy: split cells into bottom/top 25% CRISPR dependency (essential vs non-essential)
     # Split: bottom 25% (most dependent/essential) vs top 25% (least dependent)
     n_total = len(gv)
     n_low = max(20, n_total // 4)
@@ -186,6 +184,7 @@ for gene in crispr_aligned.columns:
     delta = np.mean(netith_low) - np.mean(netith_high)
     cohens_d = delta / (np.sqrt((np.var(netith_low) + np.var(netith_high)) / 2) + 1e-10)
     
+    # Mann–Whitney U test (null: NetITH distributions equal in dependent vs non-dependent groups)
     try:
         u_stat, p_val = mannwhitneyu(netith_low, netith_high, alternative='two-sided')
     except:
@@ -206,6 +205,7 @@ for gene in crispr_aligned.columns:
 
 perturb_df = pd.DataFrame(perturb_results)
 perturb_df = perturb_df.sort_values('cohens_d', key=abs, ascending=False)
+# Benjamini–Hochberg FDR control across all tested genes
 perturb_df['q_fdr'] = stats.false_discovery_control(perturb_df['p_mwu'].values)
 
 print(f"  Genes tested: {len(perturb_df)}", flush=True)
@@ -219,6 +219,7 @@ for _, row in perturb_df.head(20).iterrows():
     print(f"    {row['gene']:<25} ΔNetITH={row['delta_netith']:+.4f}  "
           f"d={row['cohens_d']:+.3f}  p={row['p_mwu']:.2e}  FDR={row['q_fdr']:.4f}{tf_tag}")
 
+# Write the genome-wide perturbation-effect ranking (ΔNetITH, Cohen's d, MWU p, FDR)
 perturb_df.to_csv(RESULTS_DIR / "ext_d5_perturb_effect_ranking.csv", index=False)
 
 # ═══════════════════════════════════════════════════════════
@@ -254,6 +255,7 @@ for _, row in tf_perturb.iterrows():
     ms = (m - np.mean(m)) / np.std(m)
     ys = (y - np.mean(y)) / np.std(y)
     
+    # Product-of-coefficients mediation chain: a = CRISPR→TF expr, c = total CRISPR→NetITH
     # Path coefficients
     a, _, _, _, _ = stats.linregress(zs, ms)  # CRISPR → TF expr
     c, _, _, _, _ = stats.linregress(zs, ys)  # CRISPR → NetITH (total)
@@ -265,6 +267,7 @@ for _, row in tf_perturb.iterrows():
     c_prime, b_path = beta[1], beta[2]
     indirect = a * b_path
     
+    # Bootstrap (2,000 resamples) percentile CI for the indirect effect a*b'
     # Bootstrap CI for indirect effect
     n_boot = 2000
     boot_indirect = []
@@ -291,6 +294,7 @@ for _, row in tf_perturb.iterrows():
         'ci95_high': ci_95[1]
     })
 
+# Save TF perturbation→NetITH mediation chains, ranked by |indirect effect|
 tf_med_df = pd.DataFrame(tf_mediation_results).sort_values('indirect_ab', key=abs, ascending=False)
 tf_med_df.to_csv(RESULTS_DIR / "ext_d5_tf_perturb_mediation.csv", index=False)
 
@@ -324,6 +328,7 @@ for tf_a, tf_b in combinations(available_tfs[:20], 2):  # limit to 20 TFs = 190 
     b_vals = crispr_b[valid]
     n_vals = netith_vals[valid]
     
+    # Synergy test: NetITH ~ A + B + A×B interaction; permutation null shuffles B
     # Quantify synergistic effect: NetITH ~ CRISPR_A + CRISPR_B + CRISPR_A*CRISPR_B
     a_s = (a_vals - np.mean(a_vals)) / np.std(a_vals)
     b_s = (b_vals - np.mean(b_vals)) / np.std(b_vals)
@@ -352,6 +357,7 @@ for tf_a, tf_b in combinations(available_tfs[:20], 2):  # limit to 20 TFs = 190 
         'p_interaction': p_interaction
     })
 
+# Save the TF-pair combinatorial screen, ranked by interaction p-value
 combo_df = pd.DataFrame(combo_results).sort_values('p_interaction')
 combo_df.to_csv(RESULTS_DIR / "ext_d5_combinatorial_screen.csv", index=False)
 
@@ -374,6 +380,7 @@ perturb_genes_in_crispr = [g for g in top_perturb_genes if g in crispr_aligned.c
 
 # For each cell line, compute a Perturb-NetITH score:
 # Weighted sum of CRISPR dependencies for top perturbing genes
+# Perturb-seq signature: weight each cell line's CRISPR scores by the gene's NetITH perturbation effect (Cohen's d)
 perturb_weights = {}
 for _, row in perturb_df.head(100).iterrows():
     if row['gene'] in crispr_aligned.columns:
@@ -388,6 +395,7 @@ for gene, w in perturb_weights.items():
 perturb_netith_score = (perturb_netith_score - np.mean(perturb_netith_score)) / np.std(perturb_netith_score)
 
 # Correlate Perturb-NetITH score with actual NetITH
+# Spearman test (null: no association) of the Perturb-NetITH signature against actual NetITH
 rho_perturb, p_perturb = spearmanr(perturb_netith_score, netith_vals)
 print(f"  Perturb-NetITH vs actual NetITH: ρ={rho_perturb:.4f} (p={p_perturb:.2e})")
 
@@ -408,6 +416,7 @@ for drug in sorted(ic50_mat.columns):
     })
 
 drug_perturb_df = pd.DataFrame(drug_perturb_corrs).sort_values('rho_perturb_ic50', key=abs, ascending=False)
+# Write drug-level Spearman correlations of the Perturb-NetITH signature vs IC50
 drug_perturb_df.to_csv(RESULTS_DIR / "ext_d5_perturb_drug_signature.csv", index=False)
 
 print(f"  Drugs tested: {len(drug_perturb_df)}")
@@ -453,6 +462,7 @@ print(f"    Perturb-NetITH better in {(drug_comp_df['delta'] > 0).sum()}/{len(dr
 print(f"\n[6] Cross-reference with published Perturb-seq studies...", flush=True)
 
 # Known Perturb-seq essential TFs from literature
+# Published Perturb-seq TF lists (Replogle 2022, Dixit 2016, Adamson 2016, Norman 2019) for benchmarking
 KNOWN_PERTURB_TFS = {
     'Replogle_2022_K562': ['GATA1', 'KLF1', 'SPI1', 'CEBPB', 'RUNX1', 'MYC', 'TP53'],
     'Dixit_2016_K562': ['GATA1', 'CEBPA', 'SPI1', 'RUNX1', 'GFI1B', 'NFE2'],

@@ -17,6 +17,8 @@ Outputs:
   - results/tcga/tmb_vs_netith/multivariate_results.csv
   - results/tcga/tmb_vs_netith/meta_analysis.csv
   - results/tcga/tmb_vs_netith/figures/
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_tcga_survival_netith_vs_tmb.py.py
 """
 
 import numpy as np

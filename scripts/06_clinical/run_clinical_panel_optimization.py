@@ -14,6 +14,12 @@ Approach:
 Outputs:
   results/clinical_panel/panel_optimization.csv
   results/clinical_panel/figures/clinical_panel_analysis.pdf
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+Outputs:
+    - tf_contributions_ranked.csv
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/06_clinical/run_clinical_panel_optimization.py
 """
 
 import os, sys, warnings, json

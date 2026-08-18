@@ -7,6 +7,13 @@ uniform neoadjuvant chemotherapy + pCR outcome.
 Prediction (resistance arm): high NetITH -> lower pCR rate (OR<1 per SD).
 Counter (protective arm): high NetITH -> higher pCR rate (OR>1 per SD).
 Output: results/neoadjuvant/
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - data
+Outputs:
+    - gse25066_netith_pcr.csv
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/06_clinical/run_neoadjuvant_validation.py
 """
 import gzip, io, re, json, time
 import numpy as np

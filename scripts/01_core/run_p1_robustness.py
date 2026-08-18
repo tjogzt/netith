@@ -9,6 +9,20 @@
 
 DrugComb degree-matched permutation is NOT run: the raw DrugComb v1.4 database
 is not available in this project; stated honestly, to be executed after download.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - results/tcga/tcga_survival_results.csv
+    - results/tcga/tcga_netith.csv
+    - results/tcga/tcga_tri_modal_merged.csv
+    - data/gdsc/rna_expr.csv
+    - data/gdsc/cell_annot.csv
+    - data/gdsc/ensg_symbol_map.csv
+    - results/gdsc/gdsc_netith_cell_lines.csv
+    - results/neoadjuvant/gse25066_netith_pcr.csv
+Outputs:
+    - ph_assumption.csv
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_p1_robustness.py
 """
 import pandas as pd, numpy as np, json, os, re, sys
 from pathlib import Path

@@ -14,6 +14,15 @@ Benchmark axes:
 Outputs:
   results/gdsc/teschendorff_benchmark_results.csv
   results/gdsc/figures/teschendorff_vs_netith_benchmark.png
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - {DATA_DIR}/rna_expr.csv
+    - {DATA_DIR}/cell_annot.csv
+    - {DATA_DIR}/ensg_symbol_map.csv
+Outputs:
+    - results/gdsc/teschendorff_benchmark_results.csv (Extended Data Fig. 6 data)
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/benchmark_teschendorff_entropy.py
 """
 
 import numpy as np

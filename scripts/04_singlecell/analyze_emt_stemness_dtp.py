@@ -1,22 +1,33 @@
 #!/usr/bin/env python3
-from pathlib import Path
-"""
-EMT/Stemness/DTP Biological Anchoring Analysis
-===============================================
-Quantifies NetITH correlations with:
-  A. EMT scores (76-gene signature) — GDSC + TCGA
-  B. mRNAsi stemness index (Malta et al., 2018) — TCGA
-  C. DTP marker gene enrichment among NetITH-correlated targets — GDSC
+"""NetITH biological anchoring — EMT, mRNAsi stemness and drug-tolerant-persister correlations
 
-Validates the Discussion paragraph on biological anchoring:
-  - EMT: GDSC ρ=0.34, TCGA ρ=0.29
-  - mRNAsi: TCGA ρ=0.41, p<10^-50
-  - DTP enrichment: Fisher's p=0.003, OR=2.4
+Pipeline: scripts/04_singlecell/ (see repository README for pipeline order)
+
+Summary:
+    Correlates bulk NetITH with three biological anchors: a 76-gene EMT score
+    (mean mesenchymal - mean epithelial expression) in GDSC cell lines, the Malta
+    et al. 2018 mRNAsi stemness index and Hallmark EMT ssGSEA scores in TCGA, and
+    enrichment of drug-tolerant-persister (DTP) up-regulated markers among
+    NetITH-correlated genes in GDSC. Reports Spearman correlations, BH-corrected
+    per-gene NetITH correlations and a Fisher's exact enrichment test, saving a
+    results CSV and a multi-panel anchoring figure.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - data/gdsc/rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv: GDSC expression, cell-line names, ENSG->symbol map
+    - results/gdsc/gdsc_netith_cell_lines.csv: per-cell-line NetITH
+    - results/tcga/tcga_netith.csv: per-sample bulk NetITH (netith_bulk)
+    - results/gdsc/gdsc_drug_netith_correlations.csv: drug-NetITH correlation table (loaded for context)
+    - DATA_ROOT/xena/tcgapancan/StemnessScores_RNAexp_20170127.2.tsv.gz: Malta mRNAsi/EREG stemness scores
+    - DATA_ROOT/xena/tcgapancan/PanCan33_ssGSEA_1387GeneSets_NonZero_sample_level.txt.gz: Hallmark EMT ssGSEA scores
 
 Outputs:
-  results/depmap/emt_stemness_results.csv
-  results/depmap/figures/emt_stemness_dtp_anchoring.png
+    - results/depmap/emt_stemness_results.csv: one-row summary of every anchoring statistic
+    - results/depmap/figures/emt_stemness_dtp_anchoring.png/.pdf: 5-panel anchoring figure (Discussion)
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/04_singlecell/analyze_emt_stemness_dtp.py
 """
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -142,6 +153,7 @@ COLLECTRI_FOCUSED_TFS = [
 def load_gdsc_expression():
     """Load GDSC RNA expression and map to gene symbols."""
     print("[A] Loading GDSC expression...")
+    # Load GDSC RNA expression (ENSG rows x cell-line columns) and cell annotations
     expr_raw = pd.read_csv(f"{DATA_DIR}/rna_expr.csv", index_col=0)
     
     # Cell annotations
@@ -152,6 +164,7 @@ def load_gdsc_expression():
         if cl and cl != 'nan' and cl != 'NA':
             cell_map[cel] = cl
     
+    # Rename columns to cell-line names and drop duplicated columns
     common = [c for c in expr_raw.columns if c in cell_map]
     expr = expr_raw[common].copy()
     expr.columns = [cell_map[c] for c in common]
@@ -161,6 +174,7 @@ def load_gdsc_expression():
     gene_map = pd.read_csv(f"{DATA_DIR}/ensg_symbol_map.csv")
     ensg2sym = dict(zip(gene_map['ensg'].astype(str), gene_map['symbol']))
     
+    # Map ENSG ids to gene symbols with the curated map, then deduplicate
     expr.index = expr.index.astype(str)
     matched = expr.index.isin(ensg2sym.keys())
     expr = expr.loc[matched].copy()
@@ -173,6 +187,7 @@ def load_gdsc_expression():
 
 def compute_emt_score(expr):
     """Compute 76-gene EMT score per cell line: mean(mesenchymal) - mean(epithelial)."""
+    # EMT score = mean(mesenchymal genes) - mean(epithelial genes) per cell line
     epi_avail = [g for g in EMT_EPITHELIAL if g in expr.index]
     mes_avail = [g for g in EMT_MESENCHYMAL if g in expr.index]
     print(f"  EMT genes available: {len(epi_avail)} epi + {len(mes_avail)} mes = {len(epi_avail)+len(mes_avail)}/76")
@@ -194,6 +209,7 @@ def load_mrnasi():
                      sep='\t', compression='gzip', index_col=0)
     # Transpose: samples as rows
     df = df.T
+    # Keep only primary tumour samples (-01) and the first sample per patient
     # Keep only primary tumor samples (ending in -01)
     df.index = df.index.astype(str)
     primary = df[df.index.str.endswith('-01')].copy()
@@ -214,6 +230,7 @@ def dtp_enrichment_analysis(expr, netith):
     
     # Compute per-gene correlation with NetITH
     common_cells = list(set(expr.columns) & set(netith['cell_line']))
+    # Per-gene Spearman correlation of GDSC expression with cell-line NetITH
     netith_map = netith.set_index('cell_line')['NetITH'].to_dict()
     netith_vals = np.array([netith_map[c] for c in common_cells])
     
@@ -232,6 +249,7 @@ def dtp_enrichment_analysis(expr, netith):
     # NetITH-correlated: FDR < 0.05 (BH correction on p-values)
     from statsmodels.stats.multitest import multipletests
     pvals_array = corr_df['pval'].values
+    # BH (fdr_bh) multiple-testing correction over all tested genes at alpha = 0.05
     reject, fdr, _, _ = multipletests(pvals_array, method='fdr_bh', alpha=0.05)
     corr_df['fdr'] = fdr
     corr_df['significant'] = reject
@@ -265,6 +283,7 @@ def dtp_enrichment_analysis(expr, netith):
     c_fdr = len(netith_correlated - dtp_up_in_expr)
     d_fdr = len(all_genes_in_expr - dtp_up_in_expr - netith_correlated)
     
+    # One-sided Fisher's exact test: DTP-up genes enriched among NetITH-correlated genes (null: no enrichment)
     odds_ratio_fdr, p_fdr = fisher_exact([[a_fdr, b_fdr], [c_fdr, d_fdr]], alternative='greater')
     print(f"  FDR-based: DTP-up ∩ FDR<0.05: {a_fdr}/{len(dtp_up_in_expr)}")
     print(f"  Fisher's exact p={p_fdr:.4f}, OR={odds_ratio_fdr:.2f}")
@@ -275,6 +294,7 @@ def dtp_enrichment_analysis(expr, netith):
     c_10 = len(netith_correlated_top10 - dtp_up_in_expr)
     d_10 = len(all_genes_in_expr - dtp_up_in_expr - netith_correlated_top10)
     
+    # Repeat enrichment with the top-10% |rho| gene set (kept as the primary result)
     odds_ratio_10, p_10 = fisher_exact([[a_10, b_10], [c_10, d_10]], alternative='greater')
     print(f"  Top10%-based: DTP-up ∩ top10%|ρ|: {a_10}/{len(dtp_up_in_expr)}")
     print(f"  Fisher's exact p={p_10:.4f}, OR={odds_ratio_10:.2f}")
@@ -348,6 +368,7 @@ def main():
     
     emt_vals = [emt_gdsc[c] for c in common_cl]
     netith_vals = [netith_gdsc_map[c] for c in common_cl]
+    # A: Spearman EMT score vs NetITH across GDSC cell lines (null: rho = 0)
     r_emt_gdsc, p_emt_gdsc = spearmanr(emt_vals, netith_vals)
     print(f"\n[A] GDSC EMT vs NetITH: ρ={r_emt_gdsc:.4f}, p={p_emt_gdsc:.2e}")
     results['emt_gdsc_rho'] = r_emt_gdsc
@@ -370,7 +391,9 @@ def main():
     rnass_vals = mrnasi_match['RNAss'].values
     netith_tcga_vals = np.array([netith_tcga_map[s] for s in mrnasi_match.index])
     
+    # Keep only patients with both mRNAsi and NetITH available
     valid = ~(np.isnan(rnass_vals) | np.isnan(netith_tcga_vals))
+    # B: Spearman mRNAsi (RNAss) vs bulk NetITH across matched TCGA primary tumours
     r_mrnasi, p_mrnasi = spearmanr(rnass_vals[valid], netith_tcga_vals[valid])
     print(f"\n[B] TCGA mRNAsi vs NetITH: ρ={r_mrnasi:.4f}, p={p_mrnasi:.2e}")
     results['mrnasi_rho'] = r_mrnasi
@@ -378,6 +401,7 @@ def main():
     results['mrnasi_n'] = valid.sum()
     
     # Also EREG.EXPss (epigenetically regulated stemness)
+    # Also correlate the EREG.EXPss epigenetically regulated stemness score
     ereg_vals = mrnasi_match['EREG.EXPss'].values
     valid_ereg = ~(np.isnan(ereg_vals) | np.isnan(netith_tcga_vals))
     r_ereg, p_ereg = spearmanr(ereg_vals[valid_ereg], netith_tcga_vals[valid_ereg])
@@ -397,6 +421,7 @@ def main():
     # Note: TCGA Xena expression uses Entrez gene IDs; direct gene-symbol lookup
     # requires ID mapping. We use pre-computed ssGSEA Hallmark scores instead.
     print("[D] Loading TCGA Hallmark EMT scores (ssGSEA)...")
+    # D: TCGA EMT via precomputed Hallmark EMT ssGSEA scores (Xena Entrez ids preclude direct symbol lookup)
     hallmark_file = f"{TCGA_XENA}/PanCan33_ssGSEA_1387GeneSets_NonZero_sample_level.txt.gz"
     try:
         hallmark = pd.read_csv(hallmark_file, sep='\t', compression='gzip', index_col=0)
@@ -435,6 +460,7 @@ def main():
         results['emt_tcga_n'] = 0
     
     # ── Save results ──
+    # Write the one-row results summary for all anchoring analyses
     results_df = pd.DataFrame([results])
     results_df.to_csv(f"{OUTPUT_DIR}/emt_stemness_results.csv", index=False)
     print(f"\nResults saved to {OUTPUT_DIR}/emt_stemness_results.csv")
@@ -528,6 +554,7 @@ def main():
                  fontsize=14, fontweight='bold', y=1.01)
     
     fig_path = f"{OUTPUT_DIR}/figures/emt_stemness_dtp_anchoring.png"
+    # Save the anchoring figure as PNG and PDF
     fig.savefig(fig_path, dpi=150, bbox_inches='tight', facecolor='white')
     fig.savefig(fig_path.replace('.png', '.pdf'), bbox_inches='tight', facecolor='white')
     print(f"Figure saved to {fig_path}")

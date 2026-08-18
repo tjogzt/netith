@@ -1,25 +1,32 @@
 #!/usr/bin/env python3
-from pathlib import Path
-"""
-AA: Full TF Causal Mediation Analysis — Beyond JUN
-====================================================
-JUN mediation (earlier script) showed JUN partially mediates NetITH→drug response.
-AA extends to ALL 57 LASSO TFs with bootstrap confidence intervals.
+"""Full TF causal mediation analysis — TF → NetITH → drug response beyond JUN (SI-N9)
 
-Mediation model: TF → NetITH → IC50
-  ACME (Average Causal Mediation Effect): indirect effect via NetITH
-  ADE (Average Direct Effect): direct TF→IC50 effect
-  Total Effect = ACME + ADE
+Pipeline: scripts/03_drugs_ner/ (see repository README for pipeline order)
 
-AA1: For each of 57 TFs × top 50 drugs, compute mediation
-AA2: Aggregate TF mediation scores across drugs
-AA3: Identify "master mediator" TFs and drug classes they mediate
+Summary:
+    Extends the JUN-only mediation result to all LASSO TFs: for each of the 57
+    TFs × top-50 drugs (by data availability), fits the product-of-coefficients
+    mediation model TF → NetITH → IC50 on standardized GDSC data, computing ACME
+    (indirect effect through NetITH), ADE (direct effect), total effect and
+    proportion mediated, with 2,000-resample bootstrap percentile CIs and
+    two-sided bootstrap p-values; aggregates per-TF mediation scores and
+    compares them with LASSO coefficients.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - data/gdsc/ensg_symbol_map.csv, rna_expr.csv, cell_annot.csv: ENSG→symbol map, expression, CEL→cell-line map
+    - results/gdsc/gdsc_netith_cell_lines.csv: per-cell-line NetITH (mediator)
+    - $DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug IC50 table (outcome)
+    - results/depmap/tf_lasso_coefficients.csv: LASSO TF list and coefficients
 
 Outputs:
-  results/depmap/tf_mediation_full.csv
-  results/depmap/tf_mediation_summary.csv
-  results/depmap/figures/tf_mediation_heatmap.png
+    - results/depmap/tf_mediation_full.csv: per TF × drug ACME/ADE/total/proportion-mediated with bootstrap CIs and p-values
+    - results/depmap/tf_mediation_summary.csv: per-TF aggregated mediation scores
+    - results/depmap/figures/tf_mediation_heatmap.png: TF × drug ACME heatmap
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/run_tf_mediation.py
 """
+from pathlib import Path
 
 import pandas as pd
 import numpy as np
@@ -56,6 +63,7 @@ def bootstrap_mediation(x, m, y, n_bootstrap=200):
     m_s = (m - m.mean()) / (m.std() + 1e-10)
     y_s = (y - y.mean()) / (y.std() + 1e-10)
     
+    # Product-of-coefficients mediation: a (X→M), then X+M→Y gives direct b and mediator path c; ACME = a·c
     # Point estimates
     # Step 1: X→M
     a = np.cov(x_s, m_s)[0, 1] / (np.var(x_s) + 1e-10)
@@ -70,6 +78,7 @@ def bootstrap_mediation(x, m, y, n_bootstrap=200):
     ade = total - acme
     prop_mediated = acme / (total + 1e-10)
     
+    # 2,000 bootstrap resamples for percentile CIs and p-values of ACME/ADE
     # Bootstrap
     np.random.seed(42)
     acme_boot = np.zeros(n_bootstrap)
@@ -98,6 +107,7 @@ def bootstrap_mediation(x, m, y, n_bootstrap=200):
                 'p_acme': np.nan, 'p_ade': np.nan,
                 'prop_mediated': prop_mediated}
     
+    # Two-sided bootstrap p: twice the smaller tail proportion of bootstrapped effects crossing zero
     # P-values from bootstrap
     p_acme = 2 * min((acme_boot <= 0).mean(), (acme_boot >= 0).mean())
     p_ade = 2 * min((ade_boot <= 0).mean(), (ade_boot >= 0).mean())
@@ -175,6 +185,7 @@ def run_mediation_analysis(expr, cel_names, cel_to_cell_line,
     df = df[df['cell_line'].isin(ic50_cells) | 
             df['cell_line'].str.strip().isin(ic50_cells)]
     
+    # Z-score each TF's expression across cell lines for the mediation analysis
     # Get expression for TFs
     tf_expr_data = {}
     for tf in tf_list:
@@ -187,6 +198,7 @@ def run_mediation_analysis(expr, cel_names, cel_to_cell_line,
     print(f"  TFs with expression: {len(tf_expr_data)}/{len(tf_list)}")
     print(f"  Cells: {len(df)}")
     
+    # Keep only drugs measured in >=30 mapped cell lines; test the top 50
     # Narrow to top 50 drugs by data availability
     drug_availability = {}
     for drug in ic50_mat.columns:
@@ -213,6 +225,7 @@ def run_mediation_analysis(expr, cel_names, cel_to_cell_line,
         
         netith_vals = mapped['netith'].values
         
+        # Mediation model per TF × drug: TF expression (X) → NetITH (M) → IC50 (Y)
         for tf in tf_expr_data:
             if tf not in tf_expr_data:
                 continue
@@ -243,6 +256,7 @@ def run_mediation_analysis(expr, cel_names, cel_to_cell_line,
     elapsed = time.time() - t0
     print(f"  Total: {len(results)} mediations in {elapsed:.0f}s")
     
+    # Write the full TF × drug mediation table (ACME/ADE/total, bootstrap CIs, p-values)
     res_df = pd.DataFrame(results)
     res_df.to_csv(f'{DEPMAP_OUTPUT}/tf_mediation_full.csv', index=False)
     
@@ -253,6 +267,7 @@ def summarize_mediation(res_df):
     """AA3: Aggregate TF mediation scores."""
     print("\n[AA3] TF mediation summary...")
     
+    # Aggregate mediation scores per TF: mean |ACME|, proportion mediated, number of significant drugs
     # Per-TF summary
     tf_summary = res_df.groupby('tf').agg(
         n_drugs=('drug', 'nunique'),
@@ -264,6 +279,7 @@ def summarize_mediation(res_df):
         pct_sig=('p_acme', lambda x: (x < 0.05).mean()),
     ).sort_values('mean_abs_acme', ascending=False)
     
+    # Write per-TF mediation summary
     tf_summary.to_csv(f'{DEPMAP_OUTPUT}/tf_mediation_summary.csv')
     
     print(f"\n  Top 15 mediator TFs (by |ACME|):")
@@ -277,6 +293,7 @@ def summarize_mediation(res_df):
     lasso = pd.read_csv(f'{DEPMAP_OUTPUT}/tf_lasso_coefficients.csv')
     lasso = lasso.set_index('TF')
     merged_rank = tf_summary.join(lasso[['abs_coef']], how='inner')
+    # Spearman test (null: no association) between mediation |ACME| and LASSO |coefficient|
     if len(merged_rank) > 5:
         from scipy.stats import spearmanr
         rho, p = spearmanr(merged_rank['mean_abs_acme'], merged_rank['abs_coef'])

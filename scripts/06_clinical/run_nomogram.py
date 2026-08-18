@@ -1,21 +1,37 @@
 #!/usr/bin/env python3
-from pathlib import Path
-"""
-M: NetITH Clinical Prognostic Nomogram
-======================================
-Build multivariate Cox proportional hazards nomograms incorporating
-NetITH alongside clinical variables (age, stage, grade, gender)
-across 8 TCGA cancer types.
+"""NetITH Clinical Prognostic Nomogram — multivariate Cox nomograms across 7 TCGA cancer types
+
+Pipeline: scripts/06_clinical/ (see repository README for pipeline order)
+
+Summary:
+    Loads the tri-modal NetITH table and per-cancer TCGA clinical survival data,
+    derives numeric clinical covariates (AJCC stage, T/N stage, grade, age in
+    years, male indicator), and builds univariate (NetITH alone) and multivariate
+    (NetITH + available clinical covariates) Cox proportional-hazards models for
+    BLCA, BRCA, CRC (COAD + READ combined), HNSC, KIRC, LIHC and LUAD. Records
+    hazard ratios, p-values, 95% CIs, C-indices and model fit statistics (partial
+    log-likelihood, AIC), predicts per-patient nomogram risk scores, and draws
+    per-cancer nomogram/calibration plots plus pan-cancer forest and C-index
+    figures. Writes the Cox summary, the C-index comparison (Supplementary
+    Table 9; SI-N13) and the patient risk-score table used by run_dca_analysis.py.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - results/tcga/tcga_tri_modal_merged.csv: tri-modal NetITH (netith_bulk) per TCGA sample
+    - {DATA_ROOT}/GraphHMM/clinical_real_tcga/{cancer}_tcga_clinical_survival.csv: per-cancer clinical survival (age_at_diagnosis, AJCC stage/T/N, tumor_grade, gender, OS, OS.time)
 
 Outputs:
-  results/tcga/nomogram_cox_results.csv        — Per-cancer Cox summary
-  results/tcga/nomogram_cindex.csv             — C-index comparison
-  results/tcga/nomogram_patient_scores.csv     — Nomogram risk scores
-  results/tcga/figures/nomogram_*.png          — Per-cancer nomograms
-  results/tcga/figures/nomogram_forest.png     — Pan-cancer forest plot
-  results/tcga/figures/nomogram_calibration.png — Calibration curves
-  results/tcga/figures/nomogram_cindex_bar.png  — C-index comparison
+    - results/tcga/nomogram_cox_results.csv: per-cancer univariate/multivariate Cox results (HR, p, 95% CI, C-index)
+    - results/tcga/nomogram_cindex.csv: UV vs MV C-index and NetITH HR summary (Supplementary Table 9; SI-N13)
+    - results/tcga/nomogram_patient_scores.csv: per-patient partial-hazard risk scores (input to run_dca_analysis.py)
+    - results/tcga/figures/nomogram_{cancer}.png: per-cancer nomogram (HR forest panel, risk-score distribution, points table)
+    - results/tcga/figures/nomogram_calibration_{cancer}.png: KM curves by risk tertile and observed-vs-predicted calibration
+    - results/tcga/figures/nomogram_forest.png, nomogram_cindex_bar.png: pan-cancer forest plot and C-index improvement
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/06_clinical/run_nomogram.py
 """
+
+from pathlib import Path
 
 import pandas as pd
 import numpy as np
@@ -37,6 +53,7 @@ def load_tri_modal(path: str) -> pd.DataFrame:
     """Load tri-modal NetITH data and derive patient ID."""
     df = pd.read_csv(path)
     # sample: TCGA.OR.A5J1.01 -> patient: TCGA-OR-A5J1
+    # Derive patient IDs from sample barcodes so tri-modal rows merge with per-cancer clinical files.
     def sample_to_patient(s):
         parts = s.split('.')
         if len(parts) >= 3:
@@ -88,6 +105,7 @@ def parse_ajcc_t(t_str):
         return np.nan
     # Extract number after T
     import re
+    # Leading digit of the T stage (T1a -> 1); TX / 'T?' already mapped to NaN above.
     m = re.match(r'[Tt](\d)', s)
     if m:
         return float(m.group(1))
@@ -102,6 +120,7 @@ def parse_ajcc_n(n_str):
     if s.upper() in ['NX', 'N?', '']:
         return np.nan
     import re
+    # Leading digit of the N stage (N0 -> 0, N1 -> 1, ...).
     m = re.match(r'[Nn](\d)', s)
     if m:
         return float(m.group(1))
@@ -113,6 +132,7 @@ def parse_grade(grade_str):
     if pd.isna(grade_str) or not isinstance(grade_str, str):
         return np.nan
     s = grade_str.strip().lower()
+    # Map grade labels (G1-G4 or low/intermediate/high) to numeric 1-4; unparseable -> NaN.
     if 'grade 1' in s or 'g1' in s or s == 'low':
         return 1.0
     elif 'grade 2' in s or 'g2' in s or s == 'intermediate':
@@ -137,6 +157,7 @@ def build_nomogram_for_cancer(cancer: str, merged: pd.DataFrame,
 
     # Identify available clinical variables
     clinical_vars = []
+    # Keep only covariates with >= 20 non-missing observations in this cancer type.
     for col, label in [('age', 'Age'),
                         ('stage_numeric', 'Stage'),
                         ('t_numeric', 'T-stage'),
@@ -160,6 +181,7 @@ def build_nomogram_for_cancer(cancer: str, merged: pd.DataFrame,
         return results
 
     try:
+        # Univariate Cox: NetITH alone; ridge penalty (penalizer=0.1) stabilizes fits on small cohorts.
         cph = CoxPHFitter(penalizer=0.1)
         cph.fit(uv[['OS.time', 'OS', 'netith_bulk']],
                 duration_col='OS.time', event_col='OS')
@@ -192,6 +214,7 @@ def build_nomogram_for_cancer(cancer: str, merged: pd.DataFrame,
         return results
 
     try:
+        # Multivariate Cox: NetITH adjusted for the available clinical covariates (stage, T/N, grade, age, gender).
         cph_mv = CoxPHFitter(penalizer=0.1)
         cph_mv.fit(mv[['OS.time', 'OS', 'netith_bulk'] + [c for c, _ in clinical_vars]],
                    duration_col='OS.time', event_col='OS')
@@ -207,6 +230,7 @@ def build_nomogram_for_cancer(cancer: str, merged: pd.DataFrame,
         results['mv_concordance'] = cph_mv.concordance_index_
 
         # Model-level stats
+        # Partial log-likelihood and AIC summarize overall multivariate model fit.
         results['mv_log_likelihood'] = cph_mv.log_likelihood_
         results['mv_aic'] = cph_mv.AIC_partial_
 
@@ -221,6 +245,7 @@ def build_nomogram_for_cancer(cancer: str, merged: pd.DataFrame,
                     mv_summary.loc[col, 'coef upper 95%'])
 
         # ---- Predict risk scores ----
+        # Per-patient nomogram risk scores (partial hazards); exported for run_dca_analysis.py.
         mv['risk_score'] = cph_mv.predict_partial_hazard(mv)
         mv['patient'] = merged.loc[mv.index, 'patient'] if 'patient' in merged.columns else None
         results['mv_patients'] = mv[['patient', 'risk_score', 'OS.time', 'OS']]
@@ -322,6 +347,7 @@ def plot_nomogram(cancer: str, cph, data: pd.DataFrame,
     ax_risk = fig.add_subplot(gs[1])
     risk = data['risk_score'].values
     median_risk = np.median(risk)
+    # Median split into low- vs high-risk groups for visualization.
     high_mask = risk > median_risk
 
     ax_risk.hist(risk[~high_mask], bins=30, alpha=0.6, color='#1f77b4',
@@ -340,6 +366,7 @@ def plot_nomogram(cancer: str, cph, data: pd.DataFrame,
     ax_table.axis('off')
 
     # Points calculation (simplified scaling)
+    # Nomogram points: each covariate contributes |log HR| scaled so the largest effect equals 100 points per unit.
     coefs = {}
     for name, hr, lo, hi, p in vars_to_plot:
         if name == 'NetITH':
@@ -382,6 +409,7 @@ def plot_calibration(cancer: str, data: pd.DataFrame, output_dir: str):
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))
 
     # Split into tertiles
+    # Risk tertiles define low/medium/high groups whose observed Kaplan-Meier survival is compared.
     data = data.copy()
     data['tertile'] = pd.qcut(data['risk_score'], q=3, labels=['Low', 'Medium', 'High'])
     colors = {'Low': '#1f77b4', 'Medium': '#ff7f0e', 'High': '#d62728'}
@@ -403,6 +431,7 @@ def plot_calibration(cancer: str, data: pd.DataFrame, output_dir: str):
     # ---- Panel B: Calibration plot (observed vs expected) ----
     ax = axes[1]
     # Bin by predicted risk
+    # Quintiles: mean predicted risk vs observed event rate; points near the diagonal = well calibrated.
     data['risk_bin'] = pd.qcut(data['risk_score'], q=5, labels=False)
     expected = data.groupby('risk_bin')['risk_score'].mean()
     observed = data.groupby('risk_bin')['OS'].mean()
@@ -439,6 +468,7 @@ def plot_summary_figures(all_results: list, output_dir: str):
     # Panel A: Univariate NetITH HR
     ax = axes[0]
     cancers = [r['cancer'] for r in success]
+    # Forest-style bars: univariate NetITH HR per cancer with 95% CI error bars; dashed line at HR = 1.
     uv_hrs = [r['uv_netith_hr'] for r in success]
     uv_lo = [r['uv_netith_ci_lower'] for r in success]
     uv_hi = [r['uv_netith_ci_upper'] for r in success]
@@ -481,6 +511,7 @@ def plot_summary_figures(all_results: list, output_dir: str):
 
     # ---- C-index improvement bar chart ----
     fig, ax = plt.subplots(figsize=(10, max(4, len(success) * 0.4)))
+    # Delta C-index (multivariate - univariate) shows how much clinical covariates add over NetITH alone.
     improvements = [r['mv_concordance'] - r['uv_concordance'] for r in success]
     colors = ['#2ca02c' if imp > 0 else '#d62728' for imp in improvements]
     ax.barh(range(len(cancers)), improvements, color=colors, edgecolor='black')
@@ -540,6 +571,7 @@ def main():
             continue
 
         # Derive clinical variables
+        # Encode raw clinical fields (stage, T/N, grade, age, gender) as numeric Cox covariates.
         clin['stage_numeric'] = clin['ajcc_pathologic_stage'].apply(parse_ajcc_stage)
         clin['t_numeric'] = clin['ajcc_pathologic_t'].apply(parse_ajcc_t)
         clin['n_numeric'] = clin['ajcc_pathologic_n'].apply(parse_ajcc_n)
@@ -548,6 +580,7 @@ def main():
         clin['gender_male'] = (clin['gender'].str.lower() == 'male').astype(float)
 
         # Merge with tri-modal (handle cancer name mapping)
+        # CRC clinical data is analyzed jointly over COAD + READ tri-modal samples.
         if cancer in cancer_map:
             tri_labels = cancer_map[cancer]
             tri_cancer = tri[tri['cancer'].isin(tri_labels)].copy()
@@ -574,6 +607,7 @@ def main():
     print("\n[3] Saving results...")
 
     # Cox summary
+    # Flatten per-cancer results into rows (drop embedded DataFrames) for the Cox summary CSV.
     result_rows = []
     for r in all_results:
         row = {k: v for k, v in r.items()
@@ -584,6 +618,7 @@ def main():
     print(f"  -> Saved nomogram_cox_results.csv ({len(results_df)} cancers)")
 
     # C-index comparison
+    # UV vs MV C-indices and NetITH HRs per cancer feed Supplementary Table 9 (SI-N13).
     if 'status' in results_df.columns:
         success_df = results_df[results_df['status'] == 'success']
     else:
@@ -597,6 +632,7 @@ def main():
     print(f"  -> Saved nomogram_cindex.csv")
 
     # Patient scores
+    # Concatenate per-cancer risk scores; this table is the input to run_dca_analysis.py.
     if all_patients:
         pts_all = pd.concat(all_patients, ignore_index=True)
         pts_all.to_csv(f'{output_dir}/nomogram_patient_scores.csv', index=False)

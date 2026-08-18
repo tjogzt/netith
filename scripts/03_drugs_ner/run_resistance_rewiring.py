@@ -1,25 +1,34 @@
 #!/usr/bin/env python3
-from pathlib import Path
-import os
-"""
-V: Resistance GRN Rewiring — Edge-Level Resistance Mechanism
-=============================================================
-S showed 226/286 drugs with NetITH↑ in resistant state.
-V drills down: WHICH specific TF→target edges are rewired?
+"""Resistance GRN rewiring — edge-level CollecTRI rewiring between resistant and sensitive states (SI-N11)
 
-Approach:
-  V1: Per-drug edge Δ (resistant − sensitive), 385 CollecTRI edges
-  V2: Consensus rewiring: edges consistently gained/lost across many drugs
-  V3: Edge module analysis: which TF regulons are most rewired?
-  V4: Drug clustering by rewiring pattern → resistance subtypes
+Pipeline: scripts/03_drugs_ner/ (see repository README for pipeline order)
+
+Summary:
+    Drills into which specific TF→target edges are rewired in drug resistance:
+    for each drug, cell lines are split into sensitive (bottom IC50 tertile) and
+    resistant (top tertile) groups, and the mean CollecTRI edge weight
+    (w·|z_TF|·|z_target|) difference is computed per edge; consensus rewiring
+    across drugs is tested with a Wilcoxon signed-rank test per edge; TF regulon
+    summaries and drug clustering by rewiring pattern (ward linkage on the top
+    50 most-variable edges, PCA visualization) identify resistance subtypes.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - data/gdsc/ensg_symbol_map.csv, rna_expr.csv, cell_annot.csv: ENSG→symbol map, expression, CEL→cell-line map
+    - results/focused_genes_collectri.txt: focused CollecTRI gene set
+    - /tmp/collectri_net.pkl: CollecTRI network pickle (source/target/weight)
+    - $DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug IC50 table
 
 Outputs:
-  results/depmap/rewiring_edge_delta.csv
-  results/depmap/rewiring_consensus.csv
-  results/depmap/rewiring_tf_summary.csv
-  results/depmap/figures/rewiring_consensus_heatmap.png
-  results/depmap/figures/rewiring_drug_clusters.png
+    - results/depmap/rewiring_edge_delta.csv: drug × edge mean weight delta (resistant − sensitive)
+    - results/depmap/rewiring_consensus.csv: per-edge consensus rewiring (mean Δ, Cohen's d, % drugs up, Wilcoxon p)
+    - results/depmap/rewiring_tf_summary.csv: per-TF regulon rewiring summary
+    - results/depmap/figures/rewiring_consensus_heatmap.png, rewiring_drug_clusters.png, rewiring_tf_bubble.png
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/run_resistance_rewiring.py
 """
+from pathlib import Path
+import os
 
 import pandas as pd
 import numpy as np
@@ -86,6 +95,7 @@ def load_data():
     cell_line_names = [cel_to_cell_line.get(c, c) for c in cel_names]
     cel_to_cl = dict(zip(cel_names, cell_line_names))
     
+    # CollecTRI edges restricted to the focused gene set, with edge IDs (TF→target)
     # CollecTRI edges
     with open('/tmp/collectri_net.pkl', 'rb') as f:
         net = pickle.load(f)
@@ -137,6 +147,7 @@ def compute_edge_weights(expr_z, cel_indices, edges, n_genes):
     n_edges = len(edges)
     edge_weights = np.zeros((n_cells, n_edges))
     
+    # Edge weight per cell = CollecTRI weight × |z_TF| × |z_target| (expression-weighted)
     for j, ci in enumerate(cel_indices):
         for k, e in enumerate(edges):
             tf_a = abs(expr_z[ci, e['tf_idx']])
@@ -190,6 +201,7 @@ def run_edge_rewiring(expr_z, n_genes, edges, ic50_mat, cel_idx_to_ic50):
         if len(cell_indices) < N_TERTILE_MIN * 3:
             continue
         
+        # Split cells into IC50 tertiles: bottom = sensitive, top = resistant
         ic50_arr = np.array(ic50_vals)
         lo_thresh = np.quantile(ic50_arr, 1/3)
         hi_thresh = np.quantile(ic50_arr, 2/3)
@@ -204,6 +216,7 @@ def run_edge_rewiring(expr_z, n_genes, edges, ic50_mat, cel_idx_to_ic50):
         s_indices = [idx_map[cell_indices[i]] for i in range(len(cell_indices)) if sensitive_mask[i]]
         r_indices = [idx_map[cell_indices[i]] for i in range(len(cell_indices)) if resistant_mask[i]]
         
+        # Per-edge rewiring = mean edge weight in the resistant group minus the sensitive group
         # Mean edge weights per group
         s_means = edge_weights_all[s_indices].mean(axis=0)
         r_means = edge_weights_all[r_indices].mean(axis=0)
@@ -215,6 +228,7 @@ def run_edge_rewiring(expr_z, n_genes, edges, ic50_mat, cel_idx_to_ic50):
         if (di + 1) % 50 == 0:
             print(f"  {di+1}/{len(drugs)} drugs processed...")
     
+    # Write the drug × edge rewiring matrix (Δ edge weight per drug)
     delta_df = pd.DataFrame(edge_delta_all, index=drug_names_used, columns=edge_ids)
     delta_df.to_csv(f'{DEPMAP_OUTPUT}/rewiring_edge_delta.csv')
     print(f"  -> Saved rewiring_edge_delta.csv ({len(drug_names_used)} drugs × {n_edges} edges)")
@@ -229,6 +243,7 @@ def run_edge_rewiring(expr_z, n_genes, edges, ic50_mat, cel_idx_to_ic50):
         if len(vals) < 10:
             continue
         
+        # Consensus across drugs: mean Δ, fraction of drugs gaining the edge, Wilcoxon test (null: median Δ = 0)
         mean_delta = np.mean(vals)
         pct_up = (vals > 0).mean()
         
@@ -251,6 +266,7 @@ def run_edge_rewiring(expr_z, n_genes, edges, ic50_mat, cel_idx_to_ic50):
             'n_drugs': len(vals),
         })
     
+    # Write consensus rewiring results, ranked by Wilcoxon p-value
     consensus_df = pd.DataFrame(consensus).sort_values('p_wilcoxon')
     consensus_df.to_csv(f'{DEPMAP_OUTPUT}/rewiring_consensus.csv', index=False)
     
@@ -277,6 +293,7 @@ def run_tf_rewiring_summary(consensus_df):
     """V3: Which TF regulons are most rewired?"""
     print("\n[V3] TF Regulon Rewiring Summary...")
     
+    # Aggregate consensus rewiring per TF (regulon): edges gained/lost, mean |Δ|, % significant
     tf_summary = consensus_df.groupby('tf').agg(
         n_edges=('edge_id', 'nunique'),
         mean_delta=('mean_delta', 'mean'),
@@ -286,6 +303,7 @@ def run_tf_rewiring_summary(consensus_df):
         pct_sig=('p_wilcoxon', lambda x: (x < 0.05).mean()),
     ).sort_values('mean_abs_delta', ascending=False)
     
+    # Write per-TF regulon rewiring summary
     tf_summary.to_csv(f'{DEPMAP_OUTPUT}/rewiring_tf_summary.csv')
     
     print(f"\n  Top 15 most rewired TFs:")
@@ -310,6 +328,7 @@ def cluster_drugs_by_rewiring(delta_df, output_dir):
         print("  Not enough drugs for clustering")
         return
     
+    # Ward hierarchical clustering of drugs by rewiring pattern → resistance subtypes
     # Hierarchical clustering
     dist = pdist(mat.values, metric='euclidean')
     Z = linkage(dist, method='ward')
@@ -329,6 +348,7 @@ def cluster_drugs_by_rewiring(delta_df, output_dir):
         drugs_in_c = mat_clust[mat_clust['cluster'] == c].index.tolist()
         print(f"    Cluster {c}: {n} drugs, e.g. {', '.join(drugs_in_c[:5])}...")
     
+    # PCA projection of the rewiring matrix for cluster visualization
     # PCA for visualization
     pca = PCA(n_components=2)
     coords = pca.fit_transform(mat.values)

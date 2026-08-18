@@ -1,9 +1,27 @@
+"""D-06 — bootstrap optimism-corrected C-index for TCGA nomograms (B=1000)
+
+Pipeline: scripts/02_controls/ (see repository README for pipeline order)
+
+Summary:
+    Reuses run_nomogram.py's data-loading helpers to build, per TCGA cancer
+    type, a Cox model of OS on NetITH plus clinical variables (age, stage,
+    T/N, grade, sex). The apparent C-index is computed on the full data and
+    bootstrap-corrected with the .632 formula (0.368*C_app + 0.632*C_oob),
+    where C_oob scores each bootstrap-refitted model on out-of-bag rows.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - results/tcga/tcga_tri_modal_merged.csv: tri-modal TCGA table with netith_bulk
+    - $DATA_ROOT/GraphHMM/clinical_real_tcga/: TCGA clinical files (AJCC stage, T, N, grade)
+    - scripts/06_clinical/run_nomogram.py: load_tri_modal / load_clinical_data / parse_* helpers
+
+Outputs:
+    - results/control/nomogram_bootstrap_summary.csv + .json: per-cancer C_apparent, C_oob, C_632 (D-06)
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_nomogram_bootstrap.py
+"""
 from pathlib import Path
 import os
-"""D-06: bootstrap optimism-corrected C-index for nomogram models (B=1000).
-Reuses run_nomogram.py data-loading logic. Outputs:
-results/control/nomogram_bootstrap_summary.csv + .json
-"""
 import numpy as np, pandas as pd, sys, os, json, time
 sys.path.insert(0, 'scripts')
 from run_nomogram import load_tri_modal, load_clinical_data, parse_ajcc_stage, parse_ajcc_t, parse_ajcc_n, parse_grade
@@ -18,10 +36,12 @@ CANCERS = ['BLCA','BRCA','CRC','HNSC','KIRC','LIHC','LUAD']
 B = 1000
 RNG = np.random.default_rng(42)
 
+# Load the merged tri-modal TCGA table (contains netith_bulk)
 tri = load_tri_modal(TRI_MODAL)
 out = []
 t0 = time.time()
 CANCER_MAP = {'CRC': ['COAD', 'READ']}
+# Per cancer type: parse AJCC stage/T/N and grade to numeric, add age and sex
 for cancer in CANCERS:
     clin = load_clinical_data(cancer, CLINICAL_DIR)
     if clin is None:
@@ -44,6 +64,7 @@ for cancer in CANCERS:
         if col in merged.columns and merged[col].notna().sum() >= 20:
             clinical_vars.append(col)
 
+    # Build the survival modelling matrix; require >=30 rows and >=5 events
     mv_cols = ['OS.time','OS','netith_bulk'] + clinical_vars
     mv = merged[mv_cols].dropna()
     mv = mv[mv['OS.time'] > 0].copy()
@@ -51,6 +72,7 @@ for cancer in CANCERS:
         out.append({'cancer': cancer, 'status': 'insufficient'})
         continue
 
+    # Apparent C-index: Cox PH (ridge penalizer 0.1) fitted on the full data
     # apparent C-index (full data)
     cph = CoxPHFitter(penalizer=0.1)
     cph.fit(mv, duration_col='OS.time', event_col='OS')
@@ -59,6 +81,8 @@ for cancer in CANCERS:
 
     # bootstrap .632 correction (out-of-bag testing avoids tied-time artefact
     # from duplicated rows in the bootstrap sample)
+    # Bootstrap (B=1000): refit Cox on the resample, score concordance on
+    # out-of-bag rows only (avoids tied-time artefact from duplicated rows)
     oob_cs = []
     for b in range(B):
         idx = RNG.integers(0, len(mv), len(mv))
@@ -76,6 +100,7 @@ for cancer in CANCERS:
     if len(oob_cs) < 50:
         out.append({'cancer': cancer, 'status': 'bootstrap_failed', 'n_boot': len(oob_cs)})
         continue
+    # .632 optimism correction: C_632 = 0.368*C_apparent + 0.632*C_oob
     c_oob = np.mean(oob_cs)
     c_632 = 0.368 * c_app + 0.632 * c_oob
     out.append({'cancer': cancer, 'n': len(mv), 'n_events': n_events,
@@ -83,6 +108,7 @@ for cancer in CANCERS:
                 'c_632_corrected': c_632, 'n_boot': len(oob_cs)})
     print(f"[{cancer}] n={len(mv)} events={n_events} C_app={c_app:.3f} C_oob={c_oob:.3f} C_632={c_632:.3f} ({time.time()-t0:.0f}s)")
 
+# Save per-cancer apparent/OOB/.632-corrected C-index (CSV + JSON)
 df = pd.DataFrame(out)
 os.makedirs(f'{ROOT}/results/control', exist_ok=True)
 df.to_csv(f'{ROOT}/results/control/nomogram_bootstrap_summary.csv', index=False)

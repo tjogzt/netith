@@ -1,26 +1,32 @@
-import os
-"""
-Track 6: Phospho-NetITH — Kinase-Informed Network Entropy
-=========================================================
+"""Phospho-NetITH — kinase-informed von Neumann entropy of the CollecTRI GRN — supports Extended Data Fig. 5
 
-Extends the original NetITH by incorporating kinase-phosphorylation
-signaling information into the gene regulatory network.
+Pipeline: scripts/03_drugs_ner/ (see repository README for pipeline order)
 
-Approach: For each cell line, CollecTRI edges are weighted not only by
-TF/target co-expression but also by the expression of kinases known to
-phosphorylate the TF. This captures signaling-level modulation of
-regulatory network structure.
+Summary:
+    Extends NetITH with kinase–phosphorylation information: CollecTRI edges are
+    weighted by TF/target expression and additionally boosted by the expression
+    of kinases known to phosphorylate the TF (literature-curated core set), and
+    the von Neumann entropy of the resulting per-cell-line Laplacian is
+    computed. Reports Phospho-NetITH per cell line, a pathway-level
+    decomposition (RTK/MAPK/PI3K/...), a kinase-only variant, and compares all
+    variants against the original NetITH for drug-sensitivity correlation.
 
-Three complementary metrics:
-A. Phospho-NetITH: von Neumann entropy of kinase-weighted GRN per cell line
-B. Kinase Dependency Stratification: CRISPR-dependency-informed kinase scoring
-C. Pathway-level Decomposition: NetITH partitioned by signaling pathway
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - data/gdsc/rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv: GDSC expression, CEL→cell-line map, ENSG→symbol map
+    - results/gdsc/gdsc_netith_cell_lines.csv: original per-cell-line NetITH
+    - $DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug IC50 table
+    - /tmp/collectri_net.pkl: CollecTRI network pickle (source/target/weight edges)
+    - results/focused_genes_collectri.txt: focused gene universe (239 genes)
 
 Outputs:
-  results/depmap/ext_d6_phospho_netith.csv
-  results/depmap/ext_d6_kinase_pathway_netith.csv
-  results/depmap/ext_d6_drug_comparison.csv
+    - results/depmap/ext_d6_phospho_netith.csv: per-cell-line Phospho-NetITH vs original NetITH
+    - results/depmap/ext_d6_kinase_pathway_netith.csv: per-pathway entropy and correlation with the original
+    - results/depmap/ext_d6_drug_comparison.csv: drug-wise Spearman correlations (original/phospho/kinase-only/combined) vs IC50
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/ext_d6_phospho_netith.py
 """
+import os
 
 import numpy as np
 import pandas as pd
@@ -51,6 +57,7 @@ print("=" * 70)
 # 0. CORE KINASE-SUBSTRATE NETWORK (Literature-curated)
 # ═══════════════════════════════════════════════════════
 
+# Literature-curated kinase→substrate core network (kinase, substrate, pathway label)
 KINASE_SUBSTRATE_CORE = [
     # RTK signaling
     ("EGFR", "GRB2", "RTK"), ("EGFR", "SHC1", "RTK"), ("EGFR", "STAT3", "RTK"),
@@ -119,6 +126,7 @@ print(f"  Unique kinases: {ks_df['kinase'].nunique()}, substrates: {ks_df['subst
 # ═══════════════════════════════════════════════════════
 print(f"\n[1] Loading data...", flush=True)
 
+# Expression: rename CEL columns to cell line names and map the ENSG index to symbols
 # Expression
 expr_raw = pd.read_csv(f"{DATA_DIR}/rna_expr.csv", index_col=0)
 annot = pd.read_csv(f"{DATA_DIR}/cell_annot.csv", index_col=0)
@@ -157,6 +165,7 @@ ic50_mat = ic50_raw.pivot_table(
     values='LN_IC50', aggfunc='mean'
 )
 
+# CollecTRI TF→target network (source/target/weight edges), precomputed pickle
 # CollecTRI
 with open('/tmp/collectri_net.pkl', 'rb') as f:
     net = pickle.load(f)
@@ -167,6 +176,7 @@ print(f"  CollecTRI edges: {len(net)}")
 # ═══════════════════════════════════════════════════════
 print(f"\n[2] Preparing gene universe (focused 239-gene set)...", flush=True)
 
+# Gene universe: focused CollecTRI genes plus all kinase/substrate genes present in expression
 # Use focused genes for computational efficiency
 focused_file = f"{ROOT}/results/focused_genes_collectri.txt"
 with open(focused_file) as f:
@@ -184,6 +194,7 @@ print(f"  Final gene set: {len(genes_in_expr)}")
 gene_to_idx = {g: i for i, g in enumerate(genes_in_expr)}
 n_genes = len(genes_in_expr)
 
+# Keep only CollecTRI edges whose TF and target both lie in the gene universe
 # Filter edges
 edges = []
 for _, row in net.iterrows():
@@ -202,6 +213,7 @@ expr_sub = expr_sym[common_cells]
 n_cells = len(common_cells)
 print(f"  Cell lines: {n_cells}")
 
+# Per-cell-line z-scored expression (rows = cells, cols = genes), clipped to [-3, 3]
 # Expression matrix
 expr_vals = expr_sub.loc[genes_in_expr].values.T  # (n_cells, n_genes)
 expr_mean = expr_vals.mean(axis=0)
@@ -226,6 +238,7 @@ print(f"\n[3] Computing Phospho-NetITH (kinase-weighted GRN entropy)...", flush=
 alpha = 0.5  # kinase weight contribution
 phospho_netith_vals = np.full(n_cells, np.nan)
 
+# Kinase score per gene and cell line = mean |z| of the kinases phosphorylating that gene
 # Compute per-gene kinase score for each cell line
 # kinase_score[c, g] = mean |z| of kinases that phosphorylate gene g
 kinase_scores = np.zeros((n_cells, n_genes))
@@ -238,6 +251,7 @@ ks_mean = kinase_scores.mean(axis=0)
 ks_std = kinase_scores.std(axis=0) + 1e-10
 kinase_scores = np.clip((kinase_scores - ks_mean) / ks_std, -3, 3)
 
+# Phospho-NetITH per cell line: weighted adjacency, graph Laplacian, von Neumann entropy of its eigenvalue distribution
 for i in range(n_cells):
     if (i + 1) % 200 == 0:
         print(f"    Cell line {i+1}/{n_cells}")
@@ -272,11 +286,13 @@ valid = ~np.isnan(phospho_netith_vals)
 print(f"  Valid: {valid.sum()}/{n_cells}")
 print(f"  Phospho-NetITH range: [{phospho_netith_vals[valid].min():.3f}, {phospho_netith_vals[valid].max():.3f}]")
 
+# Spearman test (null: no association) between Phospho-NetITH and the original NetITH
 # Compare with original
 original_vals = netith.loc[common_cells, 'NetITH'].values
 rho_po, p_po = spearmanr(phospho_netith_vals[valid], original_vals[valid])
 print(f"  ρ(Phospho-NetITH, Original NetITH) = {rho_po:.4f} (p={p_po:.2e})")
 
+# Save per-cell-line Phospho-NetITH together with the original NetITH
 # Save
 phospho_df = pd.DataFrame({
     'cell_line': common_cells,
@@ -290,6 +306,7 @@ phospho_df.to_csv(RESULTS_DIR / "ext_d6_phospho_netith.csv")
 # ═══════════════════════════════════════════════════════
 print(f"\n[4] Pathway-level NetITH decomposition...", flush=True)
 
+# Pathway decomposition: reweight the GRN using only the kinases of one signaling pathway at a time
 # For each pathway, compute NetITH using only kinases in that pathway
 pathway_kinases = {}
 for _, row in ks_df.iterrows():
@@ -336,6 +353,7 @@ for pw, kinases in sorted(pathway_kinases.items()):
             pw_entropies[i] = np.nan
     
     pw_valid = ~np.isnan(pw_entropies)
+    # Spearman test (null: no association) of pathway-specific entropy vs original NetITH
     if pw_valid.sum() > 50:
         rho_pw, p_pw = spearmanr(pw_entropies[pw_valid], original_vals[pw_valid])
         pathway_netith[pw] = {
@@ -345,6 +363,7 @@ for pw, kinases in sorted(pathway_kinases.items()):
             'p_value': p_pw
         }
 
+# Save pathway-level Phospho-NetITH decomposition
 if pathway_netith:
     pw_df = pd.DataFrame(pathway_netith).T.sort_values('rho_with_original', key=abs, ascending=False)
     pw_df.to_csv(RESULTS_DIR / "ext_d6_kinase_pathway_netith.csv")
@@ -360,6 +379,7 @@ else:
 # ═══════════════════════════════════════════════════════
 print(f"\n[5] Drug Sensitivity: Phospho-NetITH vs Original NetITH...", flush=True)
 
+# Kinase-only NetITH: restrict the GRN to edges whose TF is a known kinase
 # Also compute a "kinase-only" NetITH: use only edges where TF is a known kinase
 kinase_tfs = set(ks_df['kinase'])
 kinase_tf_edges = [e for e in edges if genes_in_expr[e['tf_idx']] in kinase_tfs]
@@ -421,6 +441,7 @@ for drug in sorted(ic50_mat.columns):
     if vmask.sum() < 50:
         continue
     
+    # Spearman test per drug (null: no association) of each NetITH variant vs IC50
     r_orig, p_orig = spearmanr(orig_sub[vmask], ic50_sub[vmask])
     r_phos, p_phos = spearmanr(phos_sub[vmask], ic50_sub[vmask])
     r_ko, p_ko = spearmanr(ko_sub[vmask], ic50_sub[vmask])
@@ -439,6 +460,7 @@ for drug in sorted(ic50_mat.columns):
         'delta_combined': r_comb - r_orig if not np.isnan(r_orig) and not np.isnan(r_comb) else np.nan,
     })
 
+# Save drug-wise comparison of NetITH variants for drug-sensitivity prediction
 drug_comp_df = pd.DataFrame(drug_comparison).sort_values('delta_phospho', key=abs, ascending=False)
 drug_comp_df.to_csv(RESULTS_DIR / "ext_d6_drug_comparison.csv", index=False)
 

@@ -10,6 +10,17 @@ their edges), using the exact main-pipeline formula (symmetrized Laplacian,
 eigvalsh(L), rho=eigs/trace, signed weights). Spearman rho vs ln(IC50) is
 recomputed for all 286 drugs; real-network values are compared with the null
 distribution.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - /tmp/nullmodel_focused_edges_signed.npy
+    - /tmp/nullmodel_exprz.npy
+    - /tmp/nullmodel_cells.npy
+    - /tmp/nullmodel_ic50.csv
+    - results/control/random_graph_null_summary.json
+Outputs:
+    - results/control/random_graph_null_per_rewire.csv
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_control_random_graph_null.py
 """
 import numpy as np, pandas as pd, json, os
 from scipy.linalg import eigvalsh

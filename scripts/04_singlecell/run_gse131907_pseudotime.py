@@ -1,10 +1,29 @@
+"""GSE131907 diffusion pseudotime — NetITH along the lung differentiation trajectory
+
+Pipeline: scripts/04_singlecell/ (see repository README for pipeline order)
+
+Summary:
+    Streams focused CollecTRI gene expression for GSE131907 lung adenocarcinoma
+    epithelial cells, runs Scanpy preprocessing (normalise, log1p, 100 HVGs,
+    PCA, neighbours, diffusion map) and diffusion pseudotime (DPT) rooted at the
+    normal lung cell with the lowest NetITH. Tests whether per-cell NetITH
+    correlates with pseudotime (Spearman, overall and per tissue origin) and
+    visualises the NetITH trajectory profile.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - DATA_ROOT/geo/GSE131907/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz: normalized log2-TPM matrix (cells x genes)
+    - results/focused_genes_collectri.txt: focused CollecTRI gene list
+    - results/gse131907/cell_entropy_results.csv: per-cell vn_entropy, Cell_type, Sample, Sample_Origin
+
+Outputs:
+    - results/depmap/figures/gse131907_pseudotime_netith.png: 6-panel pseudotime x NetITH figure
+    - results/depmap/gse131907_pseudotime_origin.csv: per-origin Spearman rho/p/n
+    - results/depmap/gse131907_pseudotime_cells.csv: per-cell pseudotime, NetITH, origin
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/04_singlecell/run_gse131907_pseudotime.py
+"""
 import os
-"""
-J: GSE131907 Single-Cell Pseudotime — NetITH Trajectory
-— Diffusion pseudotime on epithelial cells using focused genes
-— Track NetITH along differentiation trajectory
-— Test: are high-NetITH cells at differentiation "branch points"?
-"""
 
 import numpy as np
 import pandas as pd
@@ -48,11 +67,13 @@ with open(FOCUSED_FILE) as f:
 cell_entropy = pd.read_csv(GSE_DIR / "cell_entropy_results.csv")
 cell_entropy['full_barcode'] = cell_entropy['Barcode'] + '_' + cell_entropy['Sample']
 
+# Restrict to epithelial cells for the differentiation-trajectory analysis
 # Filter to epithelial cells only
 epi_cells = cell_entropy[cell_entropy['Cell_type'] == 'Epithelial cells'].copy()
 epi_barcodes = set(epi_cells['full_barcode'].values)
 print(f"  Epithelial cells: {len(epi_barcodes)}")
 
+# Stream the gzipped matrix row by row; keep only focused-gene rows for the matched epithelial cells
 # Stream expression for epithelial cells
 proc = subprocess.Popen(
     ['gunzip', '-c', EXPR_PATH],
@@ -82,6 +103,7 @@ proc.wait()
 gene_list = sorted(gene_rows.keys())
 print(f"  Genes: {len(gene_list)}")
 
+# Assemble the cells x genes expression matrix aligned to the entropy table
 expr_arr = np.column_stack([gene_rows[g] for g in gene_list])
 expr_df = pd.DataFrame(expr_arr, index=keep_cells, columns=gene_list)
 
@@ -123,6 +145,7 @@ print("\n[3/5] Computing diffusion pseudotime...")
 # Root: normal lung epithelial cell with lowest NetITH (most "normal-like")
 normal_mask = adata.obs['sample_origin'] == 'nLung'
 if normal_mask.sum() > 0:
+    # DPT root = normal lung (nLung) epithelial cell with the lowest NetITH
     root_idx = adata.obs.loc[normal_mask, 'netith'].idxmin()
 else:
     root_idx = adata.obs['netith'].idxmin()
@@ -132,6 +155,7 @@ print(f"  Root cell: {root_idx} (nLung, NetITH={adata.obs.loc[root_idx, 'netith'
 
 # scanpy 1.11.x API: set iroot in uns, then call dpt
 adata.uns['iroot'] = root_cell
+# Diffusion map + DPT with a single branch (n_branchings = 0)
 sc.tl.diffmap(adata, n_comps=10)
 sc.tl.dpt(adata, n_branchings=0)
 
@@ -145,11 +169,13 @@ print("\n[4/5] NetITH × Pseudotime analysis...")
 pt = adata.obs['dpt_pseudotime'].values
 vn = adata.obs['netith'].values
 
+# Spearman test NetITH vs pseudotime across all epithelial cells (null: rho = 0)
 rho_all, p_all = spearmanr(pt, vn)
 print(f"  Overall NetITH×Pseudotime: ρ={rho_all:.3f}, p={p_all:.2e}")
 
 # By tissue origin
 origins = adata.obs['sample_origin'].unique()
+# Repeat the Spearman test within each tissue origin (n >= 10 cells)
 origin_results = []
 for origin in origins:
     mask = adata.obs['sample_origin'] == origin
@@ -166,6 +192,7 @@ for _, row in origin_df.iterrows():
 
 # Sliding window: NetITH mean ± SD along pseudotime
 n_bins = 20
+# Binned NetITH mean +/- SD along pseudotime (sliding-window profile)
 bins = np.linspace(pt.min(), pt.max(), n_bins + 1)
 bin_means, bin_stds, bin_centers = [], [], []
 for i in range(n_bins):
@@ -180,6 +207,7 @@ for i in range(n_bins):
 # ═══════════════════════════════════════════════════════════
 print("\n[5/5] Creating visualizations...")
 
+# 6-panel figure: pseudotime/NetITH on PCA, scatter, binned profile, by origin
 fig, axes = plt.subplots(2, 3, figsize=(22, 14))
 fig.suptitle('GSE131907 Epithelial Cell Pseudotime: NetITH Along Differentiation Trajectory',
              fontsize=14, fontweight='bold', y=0.99)
@@ -284,6 +312,7 @@ fig.savefig(fig_path, dpi=150, bbox_inches='tight')
 print(f"Figure saved: {fig_path}")
 
 # SAVE
+# Save per-origin stats and per-cell pseudotime/NetITH tables
 origin_df.to_csv(OUTPUT_DIR / "gse131907_pseudotime_origin.csv", index=False)
 pseudotime_out = pd.DataFrame({
     'cell': keep_cells,

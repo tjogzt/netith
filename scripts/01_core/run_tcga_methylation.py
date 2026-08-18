@@ -1,14 +1,33 @@
+"""TCGA 450K Methylation Integration — orthogonality checks of NetITH against methylation and CNV entropy in a tri-modal model
+
+Pipeline: scripts/01_core/ (see repository README for pipeline order)
+
+Summary:
+    Streams the ~14 GB TCGA 450K beta-value matrix to compute per-sample
+    methylation Shannon entropy, loads NetITH and CNV entropy, and merges all
+    three modalities with TCGA survival. Runs pairwise Spearman correlations,
+    pan-cancer univariate/trivariate Cox proportional-hazards models (with
+    per-cancer Benjamini-Hochberg FDR correction), and a logistic drop-one-AUC
+    modality-contribution analysis. Writes entropy / merged / survival tables
+    and a six-panel figure under results/tcga/.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - <DATA_ROOT>/xena/tcgapancan/jhu-usc.edu_PANCAN_HumanMethylation450.betaValue_whitelisted...xena.gz: 450K beta values (streamed)
+    - <DATA_ROOT>/xena/tcgapancan/Survival_SupplementalTable_S1_20171025_xena_sp: TCGA survival table (R-export format)
+    - results/tcga/tcga_netith.csv: per-tumor NetITH
+    - results/tcga/tcga_cnv_entropy.csv: precomputed CNV entropy (else computed from Xena GISTIC2 file)
+
+Outputs:
+    - results/tcga/tcga_methylation_entropy.csv: per-sample methylation beta-value entropy
+    - results/tcga/tcga_tri_modal_merged.csv: NetITH x CNV entropy x methylation entropy x survival merged table
+    - results/tcga/tcga_tri_modal_survival.csv: per-cancer trivariate Cox HR / p / FDR
+    - results/tcga/tcga_cnv_entropy.csv: CNV entropy (only if computed from GISTIC2)
+    - results/tcga/figures/tcga_tri_modal.png: six-panel tri-modal heterogeneity figure
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_tcga_methylation.py
+"""
 import os
-"""
-TCGA 450K Methylation Integration: CNV + Methylation + NetITH Tri-Modal Model
-
-Computes per-sample beta-value Shannon entropy as a measure of 
-epigenetic heterogeneity, then integrates with CNV entropy and NetITH
-for a three-dimensional tumor heterogeneity model.
-
-Strategy: Stream 14GB gzipped 450K file to compute per-sample entropy
-without loading full matrix into memory.
-"""
 
 import numpy as np
 import pandas as pd
@@ -80,6 +99,7 @@ def compute_methylation_entropy():
             except (ValueError, IndexError):
                 continue
             
+            # Per-probe Shannon entropy of the two-state methylation readout: -[b log2 b + (1-b) log2(1-b)]
             # Compute beta entropy: -[β·log₂(β+ε) + (1-β)·log₂(1-β+ε)]
             beta = np.clip(values, eps, 1 - eps)
             H_probe = -(beta * np.log2(beta) + (1 - beta) * np.log2(1 - beta))
@@ -93,6 +113,7 @@ def compute_methylation_entropy():
             if n_processed % 50000 == 0:
                 print(f"    Processed {n_processed} probes...")
     
+    # Average per-probe entropy across valid probes per sample (NaN when no probes measured)
     # Normalize
     valid_samples = n_valid > 0
     H_avg = np.full(n_samples, np.nan)
@@ -122,6 +143,7 @@ def load_tcga_tri_modal():
     """Load TCGA NetITH, CNV entropy, and survival data."""
     print("[2/5] Loading NetITH, CNV entropy, and survival...")
     
+    # Load per-tumor NetITH and normalize sample IDs to dotted format for cross-table joining
     # NetITH
     netith = pd.read_csv(f"{TCGA_DIR}/tcga_netith.csv")
     sample_col = 'sample' if 'sample' in netith.columns else netith.columns[1]
@@ -180,6 +202,7 @@ def compute_tcga_cnv_entropy():
         samples = header[3:]  # first 3 cols: Gene Symbol, Locus ID, Cytoband
         n_samples = len(samples)
         
+        # Tally GISTIC2 copy-number calls (-2..+2) per sample across genes
         # Count -2,-1,0,1,2 per sample
         counts = np.zeros((n_samples, 5), dtype=np.int32)  # -2,-1,0,1,2
         
@@ -200,6 +223,7 @@ def compute_tcga_cnv_entropy():
             if n_genes % 5000 == 0:
                 print(f"    CNV: {n_genes} genes...")
         
+        # Per-sample Shannon entropy over the five copy-number state frequencies
         # Shannon entropy from CNV counts
         cnv_entropy = np.zeros(n_samples)
         for j in range(n_samples):
@@ -227,6 +251,7 @@ def tri_modal_analysis(meth, netith, cnv, surv, cancer_col):
     """Merge all three modalities and compute correlations."""
     print("[3/5] Tri-modal merge and correlation analysis...")
     
+    # Inner-join NetITH, CNV entropy, methylation entropy, and survival on shared samples
     # Merge all
     merged = (netith
               .join(cnv, how='inner')
@@ -250,6 +275,7 @@ def tri_modal_analysis(meth, netith, cnv, surv, cancer_col):
     for col in ['netith_bulk', 'cnv_entropy', 'meth_entropy']:
         merged[f'{col}_z'] = (merged[col] - merged[col].mean()) / merged[col].std()
     
+    # Pairwise Spearman correlations between the three heterogeneity measures (null: no monotonic association)
     # Pairwise correlations
     cols = ['netith_bulk', 'cnv_entropy', 'meth_entropy']
     print("\n  Pairwise Spearman correlations:")
@@ -272,6 +298,7 @@ def tri_modal_survival(merged):
     modalities = ['netith_bulk_z', 'cnv_entropy_z', 'meth_entropy_z']
     labels = ['NetITH', 'CNV Entropy', 'Methylation Entropy']
     
+    # Univariate Cox PH model per modality (null: HR = 1, i.e., no survival association)
     # Pan-cancer: each alone
     print("\n  Pan-cancer Cox (univariate):")
     uv_results = {}
@@ -288,6 +315,7 @@ def tri_modal_survival(merged):
         except Exception as e:
             print(f"    {label:20s}: FAILED ({e})")
     
+    # Trivariate Cox model: each modality's HR adjusted for the other two modalities
     # Trivariate model
     print("\n  Pan-cancer Cox (trivariate):")
     try:
@@ -305,6 +333,7 @@ def tri_modal_survival(merged):
         print(f"    FAILED: {e}")
         tri_hr, tri_p = {}, {}
     
+    # Per-cancer trivariate Cox models (top 20 cancers, >= 30 samples, >= 3 events)
     # Per-cancer
     print("\n  Per-cancer Cox (trivariate, top cancers):")
     per_cancer = []
@@ -329,6 +358,7 @@ def tri_modal_survival(merged):
     
     per_cancer_df = pd.DataFrame(per_cancer)
     
+    # Benjamini-Hochberg FDR correction of per-cancer p-values per modality (scipy false_discovery_control)
     # FDR correction
     for label in labels:
         pcol = f'p_{label}'
@@ -362,6 +392,7 @@ def plot_tri_modal(merged, uv_results, tri_hr, tri_p, per_cancer_df):
     short_labels = ['NetITH', 'CNV', 'Methylation']
     colors = ['#e74c3c', '#3498db', '#2ecc71']
     
+    # A-C: pairwise scatter + fit line with Spearman rho
     # A-C: Pairwise scatter plots
     pairs = [(0, 1, axes[0, 0]), (0, 2, axes[0, 1]), (1, 2, axes[0, 2])]
     
@@ -427,6 +458,7 @@ def plot_tri_modal(merged, uv_results, tri_hr, tri_p, per_cancer_df):
             ax.text(k + w/2, np.log2(tri_hrs_vals[k]) + 0.05, stars(p_tri),
                    ha='center', fontsize=7)
     
+    # F: logistic drop-one-AUC contributions of each modality to survival prediction
     # F: Variance decomposition (R² from linear model)
     ax = axes[1, 2]
     # Regress survival ~ NetITH + CNV + Methylation (surrogate by OS event)
@@ -478,6 +510,7 @@ def plot_tri_modal(merged, uv_results, tri_hr, tri_p, per_cancer_df):
 
 
 def main():
+    # Stream-compute per-sample methylation entropy and write it out
     # Compute methylation entropy
     meth = compute_methylation_entropy()
     meth.to_csv(f"{OUTPUT_DIR}/tcga_methylation_entropy.csv")
@@ -485,10 +518,12 @@ def main():
     # Load other data
     netith, cnv, surv, cancer_col = load_tcga_tri_modal()
     
+    # Merge the three modalities with survival and write the merged table
     # Tri-modal merge
     merged = tri_modal_analysis(meth, netith, cnv, surv, cancer_col)
     merged.to_csv(f"{OUTPUT_DIR}/tcga_tri_modal_merged.csv")
     
+    # Cox survival analyses (univariate, trivariate, per-cancer with FDR) and write results
     # Survival
     uv_results, tri_hr, tri_p, per_cancer = tri_modal_survival(merged)
     per_cancer.to_csv(f"{OUTPUT_DIR}/tcga_tri_modal_survival.csv", index=False)

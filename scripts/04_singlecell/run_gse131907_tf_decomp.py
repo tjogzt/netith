@@ -1,9 +1,32 @@
+"""GSE131907 single-cell TF contribution decomposition
+
+Pipeline: scripts/04_singlecell/ (see repository README for pipeline order)
+
+Summary:
+    Streams focused CollecTRI gene expression for GSE131907 cells, builds the
+    CollecTRI GRN from a pickled network, and computes a per-cell per-TF GRN
+    contribution (sum over the TF's edges of weight x |z_TF| x |z_target|).
+    Correlates each TF's activity with single-cell NetITH (Spearman, per cell
+    type), ranks TFs by squared rho, and checks whether GDSC bulk LASSO TF
+    coefficients keep their sign at single-cell resolution.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - DATA_ROOT/geo/GSE131907/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz: normalized log2-TPM matrix
+    - results/focused_genes_collectri.txt: focused CollecTRI gene list
+    - results/gse131907/cell_entropy_results.csv: per-cell vn_entropy, Cell_type, Sample_Origin
+    - /tmp/collectri_net.pkl: pickled CollecTRI network (source/target/weight)
+    - results/depmap/tf_lasso_coefficients.csv: GDSC bulk LASSO TF coefficients
+
+Outputs:
+    - results/depmap/figures/gse131907_tf_decomposition.png: 6-panel TF decomposition figure
+    - results/depmap/gse131907_tf_celltype_correlation.csv: per cell-type x TF Spearman rho/p
+    - results/depmap/gse131907_gdsc_sc_concordance.csv: GDSC->SC per-TF concordance rows
+    - results/depmap/gse131907_per_cell_tf_activity.csv: per-cell TF activity matrix
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/04_singlecell/run_gse131907_tf_decomp.py
+"""
 import os
-"""
-F: GSE131907 Single-Cell TF Contribution Decomposition
-— Stream focused gene expression, compute per-cell per-TF GRN contribution
-— Bridge GDSC bulk "JUN-ATF4-FOS-STAT1" module to single-cell biology
-"""
 
 import numpy as np
 import pandas as pd
@@ -41,12 +64,14 @@ with open(FOCUSED_FILE) as f:
 print(f"  Target genes: {len(target_genes)}")
 
 # Load cell entropy to get barcodes — need to match {Barcode}_{Sample} format
+# Per-cell NetITH (vn_entropy) with cell-type and sample-origin annotations
 cell_entropy = pd.read_csv(GSE_DIR / "cell_entropy_results.csv")
 cell_entropy['full_barcode'] = cell_entropy['Barcode'] + '_' + cell_entropy['Sample']
 sampled_cells = set(cell_entropy['full_barcode'].values)
 print(f"  Sampled cells: {len(sampled_cells)}")
 
 # Open pipe and read header
+# Stream the gzipped matrix, keeping focused-gene rows for the matched cells
 proc = subprocess.Popen(
     ['gunzip', '-c', EXPR_PATH],
     stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
@@ -95,6 +120,7 @@ expr_arr = np.column_stack([gene_rows[g] for g in gene_list])
 expr_df = pd.DataFrame(expr_arr, index=keep_cells, columns=gene_list)
 
 # Align with cell_entropy
+# Align the entropy rows to the same cell order as the expression matrix
 sub_entropy = cell_entropy[cell_entropy['full_barcode'].isin(keep_cells)].set_index('full_barcode')
 sub_entropy = sub_entropy.loc[keep_cells]  # reorder
 
@@ -133,14 +159,17 @@ print(f"  GRN: {n_edges} edges, {n_tfs} TFs")
 expr_vals = expr_df.values
 expr_mean = expr_vals.mean(axis=0)
 expr_std = expr_vals.std(axis=0) + 1e-10
+# Z-score expression per gene across cells, clipped to [-3, 3]
 expr_z = np.clip((expr_vals - expr_mean) / expr_std, -3, 3)
 
 # TF → edge index map
+# Index edges by source TF for the per-TF activity loop
 tf_to_edge_idx = defaultdict(list)
 for e_idx, e in enumerate(edges):
     tf_to_edge_idx[e['tf']].append(e_idx)
 
 # Per-cell per-TF GRN contribution
+# Per-cell per-TF GRN contribution: sum over the TF's edges of w * |z_TF| * |z_target|
 tf_activity = np.zeros((n_cells, n_tfs))
 for tf_i, tf_name in enumerate(tf_list):
     e_indices = tf_to_edge_idx[tf_name]
@@ -162,6 +191,7 @@ print(f"  TF activity matrix: {tf_act_df.shape}")
 print("\n[3/4] TF-NetITH correlation by cell type...")
 
 cell_types = sorted(sub_entropy['Cell_type'].unique())
+# Per cell type, Spearman TF activity vs NetITH (null: rho = 0; n >= 20 cells)
 ct_results = []
 
 for ct in cell_types:
@@ -199,6 +229,7 @@ for ct in cell_types:
 print("\n[4/4] GDSC bulk → Single-cell concordance...")
 
 # Load GDSC LASSO coefficients
+# Load GDSC bulk LASSO TF coefficients as the bulk reference module
 gdsc_lasso = pd.read_csv(OUTPUT_DIR / "tf_lasso_coefficients.csv")
 gdsc_top = gdsc_lasso.head(12)
 
@@ -231,6 +262,7 @@ if len(sc_summary_df) > 0:
         n_ct=('cell_type', 'count'),
     ).reset_index()
     
+    # Direction concordance: sign(GDSC lasso beta) == sign(mean single-cell rho)
     tf_concord['same_sign'] = (np.sign(tf_concord['gdsc_beta']) == np.sign(tf_concord['mean_sc_rho']))
     n_concordant = tf_concord['same_sign'].sum()
     print(f"  GDSC→SC direction concordance: {n_concordant}/{len(tf_concord)}")
@@ -249,6 +281,7 @@ print("\nCreating visualizations...")
 cell_types_plot = [ct for ct in cell_types if ct in ct_tf_df['cell_type'].values]
 n_ct = len(cell_types_plot)
 
+# 6-panel figure: TF x cell-type heatmap, JUN by origin, GDSC vs SC, R^2 bars
 fig, axes = plt.subplots(2, 3, figsize=(20, 13))
 fig.suptitle('GSE131907 Single-Cell TF Contribution: GDSC Bulk → Single-Cell Bridge',
              fontsize=14, fontweight='bold', y=0.99)
@@ -334,6 +367,7 @@ if ct_vn_data:
 
 # Panel E: TF R² with entropy
 ax = axes[1, 1]
+# Per-TF squared Spearman rho with NetITH as the entropy-variance explained
 tf_var_explained = []
 for tf in tf_list:
     rho, _ = spearmanr(tf_act_df[tf], cell_vn)
@@ -398,6 +432,7 @@ fig.savefig(fig_path, dpi=150, bbox_inches='tight')
 print(f"Figure saved: {fig_path}")
 
 # SAVE
+# Save per-cell-type TF correlations, GDSC-SC concordance and per-cell TF activity
 ct_tf_df.to_csv(OUTPUT_DIR / "gse131907_tf_celltype_correlation.csv", index=False)
 sc_summary_df.to_csv(OUTPUT_DIR / "gse131907_gdsc_sc_concordance.csv", index=False)
 tf_act_df.to_csv(OUTPUT_DIR / "gse131907_per_cell_tf_activity.csv")

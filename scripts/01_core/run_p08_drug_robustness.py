@@ -1,17 +1,33 @@
-import os
-"""P0-8 robustness analyses for the pan-drug association (review-driven, 2026-08-16).
+"""P0-8 Pan-Drug Association Robustness — robustness analyses for the pan-drug NetITH-IC50 association on GDSC2
 
-Runs on the GDSC2 panel with real data:
-  1. Lineage-stratified NetITH-IC50 correlations (CANCER_TYPE strata)
-  2. Lineage-adjusted partial correlations (rank-based)
-  3. Incremental prediction: IC50 ~ lineage + MAD + PC1 + proliferation  vs.  + NetITH
-  4. IC50 missingness vs. NetITH
-  5. Drug inter-correlation / effective number of tests
+Pipeline: scripts/01_core/ (see repository README for pipeline order)
 
-Outputs: results/depmap/p08_drug_robustness/*.csv + printed summary
-Independent-data validation (CTRP/PRISM) is NOT possible: those datasets are not available
-in this project (stated honestly); reported as future work.
+Summary:
+    Runs five sensitivity analyses on the pan-drug NetITH-IC50 association:
+    (1) lineage-stratified Spearman correlations, (2) lineage-adjusted partial
+    correlations via rank + OLS residualization, (3) incremental R2 of NetITH
+    over lineage + MAD + PC1 + proliferation covariates (30-drug sample),
+    (4) IC50 missingness vs NetITH (Mann-Whitney U test), and (5) drug
+    inter-correlation and the Cheverud-Nyholt effective number of tests.
+    Writes one CSV per analysis plus a consolidated summary table.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - results/gdsc/gdsc_netith_cell_lines.csv: per-cell-line NetITH
+    - <DATA_ROOT>/gdsc_download/GDSC2_IC50_all.csv: GDSC2 LN_IC50 with CANCER_TYPE metadata
+    - data/gdsc/rna_expr.csv: GDSC expression (for MAD, PC1, and proliferation covariates)
+    - data/gdsc/cell_annot.csv: cell-line annotation (array-ID to cell-line-name mapping)
+    - data/gdsc/ensg_symbol_map.csv: ENSG -> symbol mapping
+
+Outputs:
+    - results/depmap/p08_drug_robustness/lineage_stratified.csv: per-lineage median rho / % positive correlations
+    - results/depmap/p08_drug_robustness/lineage_adjusted_partial.csv: raw vs lineage-adjusted rho per drug
+    - results/depmap/p08_drug_robustness/incremental_prediction.csv: base vs +NetITH OLS R2 per drug
+    - results/depmap/p08_drug_robustness/summary.csv: one summary row per robustness analysis
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_p08_drug_robustness.py
 """
+import os
 import pandas as pd, numpy as np, os, sys
 from scipy.stats import spearmanr, mannwhitneyu
 from pathlib import Path
@@ -43,6 +59,7 @@ print(f"common cell lines: {len(common)}; drugs: {ic50_c.shape[1]}; lineages: {m
 summary = []
 
 # ── 1) Lineage-stratified correlations ───────────────────────────────
+# 1) Per-lineage Spearman rho of NetITH vs LN_IC50 across drugs (lineages with >= 15 cell lines)
 lineage_rows = []
 for lin in meta_c["CANCER_TYPE"].unique():
     mask = meta_c["CANCER_TYPE"] == lin
@@ -63,6 +80,7 @@ for lin in meta_c["CANCER_TYPE"].unique():
                                  median_rho=float(np.median(rhos)),
                                  pct_positive=float(np.mean(np.array(rhos) > 0) * 100)))
 lin_df = pd.DataFrame(lineage_rows).sort_values("median_rho", ascending=False)
+# Write output: lineage-stratified correlation table
 lin_df.to_csv(OUT / "lineage_stratified.csv", index=False)
 print("\n[1] Lineage-stratified median rho (n_cell_lines >= 15):")
 print(lin_df.head(10).to_string(index=False))
@@ -87,6 +105,7 @@ def partial_corr(x, y, Zmat):
         return np.nan, np.nan
     r, p = spearmanr(rx_r, ry_r)
     return r, p
+# 2) Rank-based partial correlation: residualize NetITH and IC50 on lineage dummies (OLS), then Spearman
 lineage_dummies = pd.get_dummies(meta_c["CANCER_TYPE"], drop_first=True)
 part_rows = []
 for drug in ic50_c.columns:
@@ -99,6 +118,7 @@ for drug in ic50_c.columns:
     r_adj, p_adj = partial_corr(netith_c.loc[idx].values, d.loc[idx].values, Z_idx)
     part_rows.append(dict(drug=drug, n=len(idx), rho_raw=r_raw, rho_lineage_adj=r_adj))
 part_df = pd.DataFrame(part_rows)
+# Write output: raw vs lineage-adjusted partial correlation table
 part_df.to_csv(OUT / "lineage_adjusted_partial.csv", index=False)
 n_pos_raw = int((part_df["rho_raw"] > 0).sum())
 n_pos_adj = int((part_df["rho_lineage_adj"] > 0).sum())
@@ -110,6 +130,7 @@ summary.append(dict(analysis="lineage_adjusted_partial", n_drugs=len(part_df),
                     median_rho_adj=float(part_df["rho_lineage_adj"].median())))
 
 # ── 3) Incremental prediction (30-drug sample) ────────────────────────
+# 3) Build covariates (expression MAD, PC1, proliferation score) to test the incremental R2 of NetITH
 expr_raw = pd.read_csv(ROOT / "data/gdsc/rna_expr.csv", index_col=0)
 annot = pd.read_csv(ROOT / "data/gdsc/cell_annot.csv", index_col=0)
 cell_line_map = {}
@@ -157,9 +178,11 @@ for drug in drugs_sample:
         beta, *_ = lstsq(Xm, yv, rcond=None)
         resid = yv - Xm @ beta
         return 1 - resid.var() / yv.var()
+    # Compare OLS R2 of base covariates (lineage + MAD + PC1 + proliferation) vs base + NetITH (in-sample)
     r2b, r2f = r2(X_base.values, y.values), r2(X_full.values, y.values)
     inc_rows.append(dict(drug=drug, n=len(idx), r2_base=r2b, r2_full=r2f, delta_r2=r2f - r2b))
 inc_df = pd.DataFrame(inc_rows)
+# Write output: incremental prediction table
 inc_df.to_csv(OUT / "incremental_prediction.csv", index=False)
 print(f"\n[3] Incremental prediction (30-drug sample; base = lineage + MAD + PC1 + proliferation):")
 print(f"    mean delta-R2 adding NetITH: {inc_df['delta_r2'].mean():.4f}; "
@@ -170,6 +193,7 @@ summary.append(dict(analysis="incremental_prediction", n_drugs=len(inc_df),
                     pct_positive=float((inc_df["delta_r2"]>0).mean()*100)))
 
 # ── 4) IC50 missingness vs NetITH ─────────────────────────────────────
+# 4) Mann-Whitney U test: NetITH in cell lines with high vs low drug coverage (null: equal medians)
 n_obs = ic50_c.notna().sum(axis=1)
 obs_mask = n_obs >= ic50_c.shape[1] * 0.5
 hi, lo = netith_c[obs_mask], netith_c[~obs_mask]
@@ -183,6 +207,7 @@ else:
     print("\n[4] IC50 missingness: insufficient strata")
 
 # ── 5) Drug inter-correlation / effective number of tests ─────────────
+# 5) Median |Spearman rho| between drugs, and Cheverud-Nyholt effective number of tests (eigenvalue-based)
 dmat = ic50_c.T.dropna(axis=0, thresh=50)
 if dmat.shape[0] > 5:
     rho_mat = dmat.T.corr(method="spearman")
@@ -198,5 +223,6 @@ if dmat.shape[0] > 5:
     summary.append(dict(analysis="drug_intercorrelation", n_drugs=dmat.shape[0],
                         median_abs_inter_rho=med_inter, n_effective_tests=n_eff))
 
+# Write the consolidated per-analysis summary table
 pd.DataFrame(summary).to_csv(OUT / "summary.csv", index=False)
 print("\nDone. Outputs in results/depmap/p08_drug_robustness/")

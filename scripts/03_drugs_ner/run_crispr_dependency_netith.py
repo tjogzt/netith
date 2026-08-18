@@ -1,22 +1,35 @@
 #!/usr/bin/env python3
-from pathlib import Path
-"""
-Z-2: Genomic Dependency × NetITH Interaction (CRISPR Proxy)
-=============================================================
-Uses GDSC mutation matrix + CNV data as proxies for gene dependency,
-testing whether genomic alterations modulate NetITH→drug response.
+"""Genomic dependency × NetITH interaction — mutation and CNV proxies for CRISPR dependency
 
-Z-2a: Mutation × NetITH interaction (expanded from ZB with real binary calls)
-Z-2b: CNV × NetITH interaction — does copy-number amplification/deletion
-      alter the NetITH-drug response relationship?
-Z-2c: Gene essentiality proxy: low-expression of essential genes × NetITH
-Z-2d: Combined genomic vulnerability score
+Pipeline: scripts/03_drugs_ner/ (see repository README for pipeline order)
+
+Summary:
+    Uses GDSC mutation calls and CNV values as proxies for gene dependency and
+    tests whether genomic alterations modulate the NetITH–drug-response
+    relationship: Z-2b splits cell lines by driver-gene mutation status and
+    compares the NetITH–IC50 Spearman correlation between groups (Fisher
+    z-transformation interaction test); Z-2c splits by CNV amplification
+    (>1.5) / deletion (<0.5); Z-2d uses low expression (<30th percentile) of
+    essential genes as a dependency proxy; a two-panel figure summarizes the
+    interaction effects.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - data/gdsc/mutation_matrix.csv: binary driver-gene mutation matrix
+    - data/gdsc/cnv_expr.csv: per-gene CNV values
+    - data/gdsc/rna_expr.csv, ensg_symbol_map.csv, cell_annot.csv: expression, ENSG→symbol map, CEL→cell-line map
+    - results/gdsc/gdsc_netith_cell_lines.csv: per-cell-line NetITH
+    - $DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug IC50 table
 
 Outputs:
-  results/depmap/crispr_dependency_netith.csv
-  results/depmap/cnv_netith_interaction.csv
-  results/depmap/figures/genomic_netith_interaction.png
+    - results/depmap/crispr_dependency_netith.csv: mutation × NetITH–IC50 interaction tests per driver gene × drug
+    - results/depmap/cnv_netith_interaction.csv: CNV amplification × NetITH–IC50 interaction
+    - results/depmap/essentiality_netith_interaction.csv: essential-gene low-expression × NetITH–IC50 interaction
+    - results/depmap/figures/genomic_netith_interaction.png: interaction summary figure
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/run_crispr_dependency_netith.py
 """
+from pathlib import Path
 
 import pandas as pd
 import numpy as np
@@ -49,6 +62,7 @@ def load_data():
     """Load GDSC mutations, CNV, expression + NetITH."""
     print("[Z-2a] Loading genomic data...")
 
+    # Mutations (binary matrix) — proxy for gene dependency
     # Mutations (binary matrix)
     mut_raw = pd.read_csv(f'{GDSC_DATA}/mutation_matrix.csv', index_col=0)
     print(f"  Mutation matrix: {mut_raw.shape}")
@@ -110,6 +124,7 @@ def analyze_mutation_interaction(mut_raw, expr_raw, cell_line_map, cel_names,
     results = []
     ic50_cells = set(ic50_mat.index)
 
+    # For each driver gene × drug: compare the NetITH–IC50 correlation in mutated vs WT cell lines
     for gene in driver_genes:
         if gene not in mut_raw.index:
             continue
@@ -142,9 +157,11 @@ def analyze_mutation_interaction(mut_raw, expr_raw, cell_line_map, cel_names,
             if len(mut) < 5 or len(wt) < 5:
                 continue
 
+            # Spearman NetITH–IC50 correlation within each mutation group
             rho_mut, p_mut = spearmanr(mut['netith'], mut['ic50'])
             rho_wt, p_wt = spearmanr(wt['netith'], wt['ic50'])
 
+            # Fisher z-transformation interaction test (null: equal correlations in mutated vs WT)
             # Interaction z-test
             z_mut = np.arctanh(np.clip(rho_mut, -0.99, 0.99))
             z_wt = np.arctanh(np.clip(rho_wt, -0.99, 0.99))
@@ -162,6 +179,7 @@ def analyze_mutation_interaction(mut_raw, expr_raw, cell_line_map, cel_names,
                 'p_interaction': p_interaction,
             })
 
+    # Write mutation × NetITH–IC50 interaction results
     res_df = pd.DataFrame(results)
     res_df.to_csv(f'{DEPMAP_OUTPUT}/crispr_dependency_netith.csv', index=False)
     print(f"  Mutation × Drug interactions: {len(res_df)}")
@@ -199,6 +217,7 @@ def analyze_cnv_interaction(cnv_raw, netith, ic50_mat, expr_raw,
         gene_cnv = cnv_raw.loc[ensg]
         cnv_cells = set(gene_cnv.index)
 
+        # For each focus gene × drug: split by CNV amplification (CNV>1.5), deletion (<0.5) or normal
         for drug in ic50_mat.columns[:60]:
             drug_vals = ic50_mat[drug].dropna()
             drug_cells = set(drug_vals.index)
@@ -236,6 +255,7 @@ def analyze_cnv_interaction(cnv_raw, netith, ic50_mat, expr_raw,
                     'rho_delta': rho_a - rho_n,
                 })
 
+    # Write CNV × NetITH–IC50 interaction results
     cnv_df = pd.DataFrame(results)
     if len(cnv_df) > 0:
         cnv_df.to_csv(f'{DEPMAP_OUTPUT}/cnv_netith_interaction.csv', index=False)
@@ -259,6 +279,7 @@ def analyze_essentiality_proxy(expr_raw, netith, ic50_mat, symbol_to_ensg,
         if not ensg or ensg not in expr_raw.index:
             continue
 
+        # Dependency proxy: low expression (<30th percentile) of a known essential gene
         gene_expr = expr_raw.loc[ensg]
         gene_low = gene_expr.quantile(0.3)
 
@@ -296,6 +317,7 @@ def analyze_essentiality_proxy(expr_raw, netith, ic50_mat, symbol_to_ensg,
                 'rho_delta': rho_l - rho_n,
             })
 
+    # Write essentiality-proxy × NetITH–IC50 interaction results
     ess_df = pd.DataFrame(results)
     if len(ess_df) > 0:
         ess_df.to_csv(f'{DEPMAP_OUTPUT}/essentiality_netith_interaction.csv', index=False)

@@ -5,6 +5,15 @@ DepMap CRISPR Validation: JUN Gene Dependency vs NetITH
 Direction 10 / §3.13: Does JUN dependency correlate with NetITH?
 If JUN/AP-1 is a causal driver of low NetITH (as GDSC AP-1 hypothesis suggests),
 then JUN knockout should preferentially kill low-NetITH cell lines.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+Outputs:
+    - depmap_ap1_netith.csv
+    - depmap_genome_wide_netith.csv
+    - depmap_differential_dependency.csv
+    - depmap_cell_level.csv
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/run_depmap_crispr.py
 """
 
 import numpy as np

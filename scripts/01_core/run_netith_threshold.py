@@ -2,6 +2,13 @@
 G: NetITH Nonlinear Drug Sensitivity — Threshold Effects
 — Piecewise regression + GAM to find NetITH "resistance thresholds"
 — Beyond linear correlation: at what NetITH does drug resistance sharply increase?
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - {GDSC_DIR_IC50}/GDSC2_IC50_all.csv
+Outputs:
+    - results/depmap/netith_drug_thresholds.csv (piecewise breakpoints)
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_netith_threshold.py
 """
 
 import numpy as np

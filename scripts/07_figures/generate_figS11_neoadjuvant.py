@@ -6,6 +6,14 @@ Fig S11: Within-system neoadjuvant chemotherapy validation (GSE25066)
 (B) pCR rate by NetITH tertile (12.7 / 18.6 / 24.5 %)
 (C) NetITH distribution by pCR status (pCR vs RD; Mann-Whitney p)
 Data: results/neoadjuvant/gse25066_netith_pcr.csv (2026-08-15, real data)
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - results/neoadjuvant/gse25066_netith_pcr.csv
+Outputs:
+    - FigS11_neoadjuvant_pcr.pdf
+    - FigS11_neoadjuvant_pcr.png
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/07_figures/generate_figS11_neoadjuvant.py
 """
 import numpy as np
 import pandas as pd

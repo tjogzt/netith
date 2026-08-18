@@ -8,7 +8,22 @@ Review-driven layout:
   Fig S12 spatial transcriptomics (Extended-Data style; single sections, hypothesis-generating)
   Fig S13 calibration / DCA / nomogram (moved from main per review: NetITH not independently prognostic)
 
-All panels fail-fast on missing data (no fallbacks). Run: python3 scripts/generate_manuscript_figures_v2.py
+All panels fail-fast on missing data (no fallbacks). Run: python3 scripts/generate_manuscript_figures_v2
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+Outputs:
+    - Fig1_netith_definition_distribution.pdf
+    - Fig1_netith_definition_distribution.png
+    - Fig2_drug_response_clinical.pdf
+    - Fig2_drug_response_clinical.png
+    - Fig3_robustness_construct_validity.pdf
+    - Fig3_robustness_construct_validity.png
+    - Fig4_ner_hypothesis_generation.pdf
+    - Fig4_ner_hypothesis_generation.png
+    - FigS1_spatial_transcriptomics.pdf
+    - FigS1_spatial_transcriptomics.png
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/07_figures/generate_manuscript_figures_v2.py
 """
 import matplotlib
 matplotlib.use("Agg")

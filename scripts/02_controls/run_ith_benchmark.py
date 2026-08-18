@@ -9,6 +9,15 @@ Metrics compared:
   2. Expression Shannon Entropy — gene-wise expression binning + Shannon H
   3. Expression Variance — mean variance of top 5000 variable genes
   4. Expression MAD — median absolute deviation (robust variance)
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - {ROOT}/results/gdsc/gdsc_netith_cell_lines.csv
+    - {ROOT}/results/tcga/tcga_netith.csv
+    - {ROOT}/results/tcga/tcga_tri_modal_merged.csv
+Outputs:
+    - results/gdsc/gdsc_ith_benchmark_summary.csv (5 ITH metrics x 286 drugs)
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_ith_benchmark.py
 """
 
 import numpy as np

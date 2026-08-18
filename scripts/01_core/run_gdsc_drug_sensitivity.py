@@ -3,6 +3,18 @@ GDSC Drug Sensitivity: NetITH predicts drug response in cancer cell lines.
 
 Tests: NetITH × IC50 correlation across ~300 drugs, ~1000 cell lines.
 Identifies drugs that selectively target high-entropy vs low-entropy cells.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - {DATA_DIR}/rna_expr.csv
+    - {DATA_DIR}/cell_annot.csv
+    - {DATA_DIR}/ensg_symbol_map.csv
+    - {GDSC_DIR}/GDSC2_IC50_all.csv
+Outputs:
+    - results/gdsc/gdsc_netith_cell_lines.csv
+    - results/gdsc/gdsc_drug_netith_correlations.csv
+    - results/figures/* (GDSC drug-sensitivity panels)
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_gdsc_drug_sensitivity.py
 """
 
 import numpy as np

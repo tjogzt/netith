@@ -1,21 +1,35 @@
 #!/usr/bin/env python3
-from pathlib import Path
-"""
-Q: CRISPR Perturbation Causality — In Silico GRN Ablation + Expression Perturbation
-=====================================================================================
-Q1: GRN ablation — Remove each TF's edges from CollecTRI, recompute NetITH
-Q2: Expression perturbation — Regress out TF expression, recompute NetITH
-Q3: Drug sensitivity mediation — Does ΔNetITH predict Δdrug sensitivity?
+"""In-silico CRISPR causality — GRN ablation + expression perturbation of NetITH
 
-Key question: Is NetITH CAUSALLY dependent on specific TFs, or is it an
-emergent property that survives TF removal?
+Pipeline: scripts/03_drugs_ner/ (see repository README for pipeline order)
+
+Summary:
+    Tests whether NetITH is causally dependent on specific transcription
+    factors: (Q1) GRN ablation removes each LASSO TF's CollecTRI edges and
+    recomputes NetITH (Wilcoxon signed-rank test on per-cell ΔNetITH); (Q2)
+    expression perturbation simulates a CRISPRi knockdown (50% expression
+    reduction) and recomputes NetITH; (Q3) correlates ΔNetITH from top-TF
+    ablation with drug IC50 across cell lines; plus waterfall/scatter/cascade
+    figures comparing predictive (LASSO) and causal (ablation) importance.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - data/gdsc/ensg_symbol_map.csv, rna_expr.csv, cell_annot.csv: ENSG→symbol map, expression, CEL→cell-line map
+    - results/focused_genes_collectri.txt: focused CollecTRI gene set
+    - /tmp/collectri_net.pkl: CollecTRI network pickle (source/target/weight)
+    - results/gdsc/gdsc_netith_cell_lines.csv: baseline per-cell-line NetITH
+    - results/depmap/tf_lasso_coefficients.csv: LASSO TF list and coefficients
+    - $DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug IC50 table (Q3)
 
 Outputs:
-  results/depmap/grn_ablation_results.csv     — ΔNetITH per TF ablation
-  results/depmap/expr_perturbation_results.csv — ΔNetITH per TF knockdown
-  results/depmap/figures/grn_ablation_waterfall.png
-  results/depmap/figures/grn_ablation_cascade.png
+    - results/depmap/grn_ablation_results.csv: ΔNetITH per TF ablation with Wilcoxon p
+    - results/depmap/expr_perturbation_results.csv: ΔNetITH per simulated TF knockdown
+    - results/depmap/grn_ablation_drug_mediation.csv: Spearman ΔNetITH vs IC50 per TF × drug
+    - results/depmap/figures/grn_ablation_waterfall.png, grn_ablation_vs_lasso.png, grn_ablation_cascade.png
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/run_crispr_causality.py
 """
+from pathlib import Path
 
 import pandas as pd
 import numpy as np
@@ -54,6 +68,7 @@ def load_data():
     """Load expression, NetITH, CollecTRI edges, and focused gene set."""
     print("[1] Loading data...")
 
+    # Strip surrounding quotes from both columns
     # Load ENSG → Symbol mapping
     ensg_map = pd.read_csv(f'{GDSC_DATA}/ensg_symbol_map.csv')
     ensg_map['ensg'] = ensg_map['ensg'].str.strip('"')
@@ -97,6 +112,7 @@ def load_data():
     cell_names = expr.columns.tolist()
     n_cells = len(cell_names)
 
+    # Z-score expression per gene across cell lines, clipped to [-3, 3]
     # Z-score
     vals = expr.values.T
     mean = vals.mean(axis=0)
@@ -107,6 +123,7 @@ def load_data():
     with open('/tmp/collectri_net.pkl', 'rb') as f:
         net = pickle.load(f)
 
+    # Keep edges within the focused gene set; index them per TF for fast ablation
     edges = []
     tf_to_edges = {}
     for _, row in net.iterrows():
@@ -152,6 +169,7 @@ def compute_netith_vectorized(expr_z, edges, n_genes, n_cells, cell_indices=None
     n_sel = len(cell_indices)
     entropies = np.full(n_sel, np.nan)
 
+    # NetITH: edge weight = w·|z_TF|·|z_target|; von Neumann entropy of the Laplacian eigenvalue distribution
     # Pre-group edges by (tf_idx, target_idx) for efficient matrix assembly
     for i, ci in enumerate(cell_indices):
         A = np.zeros((n_genes, n_genes))
@@ -187,6 +205,7 @@ def compute_netith_without_tf(expr_z, all_edges, tf_to_edges, tf_name,
     if not removed_edges:
         return None
 
+    # Ablate: rebuild the edge list without this TF's outgoing edges, then recompute NetITH
     # Build edge list excluding this TF
     ablated_edges = [e for e in all_edges if e['tf_name'] != tf_name]
     return compute_netith_vectorized(expr_z, ablated_edges, n_genes, n_cells,
@@ -204,6 +223,7 @@ def run_grn_ablation(expr_z, edges, tf_to_edges, n_genes, cell_names, n_cells,
     print("[Q1] GRN Ablation: Removing TF edges, measuring ΔNetITH")
     print("=" * 60)
 
+    # Sub-sample cells for tractability; baseline NetITH is computed on the same sample
     # Sample cells for tractability (full run on all cells for top TFs)
     np.random.seed(42)
     if n_sample_cells and n_sample_cells < n_cells:
@@ -247,6 +267,7 @@ def run_grn_ablation(expr_z, edges, tf_to_edges, n_genes, cell_names, n_cells,
             median_delta = np.median(delta)
             pct_change = 100 * np.mean(delta / (baseline_entropy[valid_mask] + 1e-10))
 
+            # Wilcoxon signed-rank test (null: median ΔNetITH = 0) on per-cell ablation deltas
             # Statistical test: is delta significantly different from 0?
             from scipy.stats import wilcoxon
             if len(delta) > 20 and np.abs(delta).sum() > 0:
@@ -257,6 +278,7 @@ def run_grn_ablation(expr_z, edges, tf_to_edges, n_genes, cell_names, n_cells,
             else:
                 p = np.nan
 
+            # Spearman test (null: no association) of ΔNetITH with baseline NetITH
             # Correlation of ΔNetITH with baseline NetITH
             rho, p_rho = spearmanr(baseline_entropy[valid_mask], delta)
 
@@ -279,6 +301,7 @@ def run_grn_ablation(expr_z, edges, tf_to_edges, n_genes, cell_names, n_cells,
                 'tf': tf, 'n_edges_removed': n_edges_removed,
                 'mean_delta': np.nan, 'wilcoxon_p': np.nan, 'n_valid': 0})
 
+    # Write per-TF GRN-ablation results (ΔNetITH, % change, Wilcoxon p)
     results_df = pd.DataFrame(results)
     results_df.to_csv(f'{DEPMAP_OUTPUT}/grn_ablation_results.csv', index=False)
     print(f"\n  -> Saved grn_ablation_results.csv ({len(results_df)} TFs)")
@@ -334,6 +357,7 @@ def run_expression_perturbation(expr_z, gene_to_idx, n_genes, cell_names, n_cell
             x = expr_z[ci, :].copy()
             tf_expr = x[tf_idx]
 
+            # Simulated CRISPRi: knock the TF's own expression down by 50% and recompute NetITH
             # Regress out TF from all genes (simple: subtract projection)
             # For genes that are targets of this TF, reduce their expression
             # proportional to the TF's expression level
@@ -374,6 +398,7 @@ def run_expression_perturbation(expr_z, gene_to_idx, n_genes, cell_names, n_cell
             delta = perturbed_entropy[valid_mask] - baseline[valid_mask]
             mean_delta = np.mean(delta)
             pct_change = 100 * np.mean(delta / (baseline[valid_mask] + 1e-10))
+            # Wilcoxon signed-rank test (null: median ΔNetITH = 0) after expression knockdown
             from scipy.stats import wilcoxon
             stat, p = wilcoxon(delta) if len(delta) > 20 else (np.nan, np.nan)
             results.append({
@@ -390,6 +415,7 @@ def run_expression_perturbation(expr_z, gene_to_idx, n_genes, cell_names, n_cell
             elapsed = time.time() - t0
             print(f"    ... {rank+1}/{len(tf_list)} done ({elapsed:.0f}s)")
 
+    # Write simulated-knockdown results (ΔNetITH per TF, Wilcoxon p)
     results_df = pd.DataFrame(results)
     results_df.to_csv(f'{DEPMAP_OUTPUT}/expr_perturbation_results.csv', index=False)
     print(f"\n  -> Saved expr_perturbation_results.csv ({len(results_df)} TFs)")
@@ -413,6 +439,7 @@ def run_drug_causal_chain(expr_z, edges, tf_to_edges, gene_to_idx, n_genes,
     print("[Q3] Drug Sensitivity Causal Chain")
     print("=" * 60)
 
+    # Note: the path below is a literal (non-interpolated) string
     # Load drug sensitivity data
     ic50_raw_path = '{DATA_ROOT}/gdsc_download/GDSC2_IC50_all.csv'
     if not os.path.exists(ic50_raw_path):
@@ -469,6 +496,7 @@ def run_drug_causal_chain(expr_z, edges, tf_to_edges, gene_to_idx, n_genes,
         delta_netith = ablated[valid] - baseline_full[valid]
         valid_cells = [common_cells[i] for i in range(len(common_cells)) if valid[i]]
 
+        # Spearman test (null: no association) of ablation ΔNetITH with each drug's IC50
         # Correlate ΔNetITH with drug IC50
         ic50_valid = ic50.loc[valid_cells]
         for drug in ic50_valid.columns:
@@ -484,6 +512,7 @@ def run_drug_causal_chain(expr_z, edges, tf_to_edges, gene_to_idx, n_genes,
                 'rho_delta_vs_ic50': rho, 'p': p,
                 'n': len(common_idx)})
 
+    # Write TF-ablation → drug-sensitivity mediation results
     if drug_results:
         dr_df = pd.DataFrame(drug_results)
         dr_df.to_csv(f'{DEPMAP_OUTPUT}/grn_ablation_drug_mediation.csv', index=False)

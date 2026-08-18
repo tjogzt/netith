@@ -1,19 +1,32 @@
+"""BRCA Visium spatial NetITH — per-spot k-NN co-expression variant (Direction 10 / section 3.16)
+
+Pipeline: scripts/05_spatial/ (see repository README for pipeline order)
+
+Summary:
+    Loads the 10x Visium breast-cancer section (3,377 spots x 19,227 genes) and
+    human CollecTRI (non-default sign decisions), and for each spot pools k=50
+    nearest spatial neighbours to estimate a local Spearman TF-target correlation
+    matrix. Builds adjacency A = |rho| (TFs x top-300 targets), W = A A^T,
+    Laplacian L = D - W and the von Neumann entropy of L/tr(L) as per-spot
+    NetITH. Tests the tumour core->margin gradient (Spearman vs distance,
+    Mann-Whitney core vs margin) and immune-score associations.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - DATA_ROOT/GraphHMM/processed/multi_cancer/BRCA_standardized.h5ad: BRCA Visium object with obsm['spatial'], leiden_clusters, predicted_immune_state, immune scores
+    - CollecTRI (downloaded via decoupler dc.op.collectri): human TF-target edges
+
+Outputs:
+    - results/depmap/spatial_visium_netith.csv: per-spot NetITH + coordinates + cluster/immune state
+    - results/depmap/spatial_visium_leiden_stats.csv: per-leiden-cluster NetITH stats
+    - results/depmap/spatial_visium_immune_stats.csv: per-immune-state NetITH stats
+    - results/depmap/spatial_visium_radial_profile.csv: radial NetITH profile vs centroid distance
+    - results/depmap/spatial_visium_immune_corrs.csv: immune score vs NetITH Spearman correlations
+    - results/depmap/figures/spatial_visium_netith_main.png and spatial_visium_krt_overlay.png: spatial NetITH figures
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/05_spatial/run_spatial_visium_netith.py
+"""
 import os
-"""
-BRCA Visium Spatial NetITH Validation (Direction 10 / §3.16 — Real Data)
-========================================================================
-10x Visium breast cancer (BRCA) — 3,377 spots × 19,227 genes.
-
-Approach:
-  For each spot, pool k=50 nearest spatial neighbors → compute local
-  Spearman correlation between CollecTRI TFs and targets → build adjacency
-  A (|ρ|) → W = A@A^T → Laplacian L = D−W → density matrix
-  ρ = L/tr(L) → von Neumann entropy S = −Σ λ_i log₂ λ_i.
-
-Output:
-  - results/depmap/spatial_visium_netith.csv   (per-spot NetITH)
-  - results/depmap/figures/spatial_visium_*.png (4-panel figure)
-"""
 
 import numpy as np
 import pandas as pd
@@ -55,6 +68,7 @@ print("=" * 70)
 print("[1/5] Loading BRCA Visium data...")
 t0 = time.time()
 
+# Load BRCA Visium h5ad: spots x genes, spatial coordinates and obs annotations
 adata = sc.read_h5ad(BRCA_PATH)
 print(f"  {adata.n_obs} spots × {adata.n_vars} genes")
 
@@ -74,6 +88,7 @@ print(f"  Expression: min={X_full.min():.4f}, max={X_full.max():.4f}, "
 # ─── Load & Filter CollecTRI ──────────────────────────────────
 print("\n[2/5] Loading CollecTRI & filtering to BRCA gene overlap...")
 
+# Load human CollecTRI, drop default-sign edges, filter to genes on the array
 collectri = dc.op.collectri(organism='human')
 collectri = collectri[~collectri['sign_decision'].str.startswith('default')]
 
@@ -93,6 +108,7 @@ print(f"  Unique genes: {len(all_genes_brca)}")
 
 # Focus on top 300 targets (by TF in-degree) to keep computation tractable
 # while retaining the strongest regulatory signals
+# Focused set: all TFs + top 300 targets by in-degree + epithelial marker genes
 tf_target_counts = collectri_brca['target'].value_counts()
 top_targets = tf_target_counts.head(300).index.tolist()
 # Ensure all TFs are included (some may be targets too)
@@ -144,12 +160,14 @@ for g, brca_idx in gene_to_brca_idx.items():
 # Z-score normalize per gene (robust to outliers via clipping)
 X_mean = np.mean(X_focused, axis=0)
 X_std = np.std(X_focused, axis=0) + 1e-8
+# Z-score each gene across spots, clipped to [-3, 3]
 X_z = np.clip((X_focused - X_mean) / X_std, -3, 3)
 del X_focused, X_full
 print(f"  Z-scored expression: ready ({X_z.shape})")
 
 # ─── Spatial KDTree ───────────────────────────────────────────
 print("\n[3/5] Building spatial KDTree & computing per-spot NetITH...")
+# KDTree over spot coordinates for spatial neighbour queries
 tree = KDTree(coords)
 
 # ─── Compute Per-Spot von Neumann Entropy ─────────────────────
@@ -206,6 +224,7 @@ def compute_vn_entropy(A: np.ndarray) -> float:
 
     W = A @ A^T, L = diag(sum(W,1)) - W, S = -sum(λ log2 λ) on ρ=L/tr(L).
     """
+    # W = A A^T; L = D - W; entropy of the normalised Laplacian rho = L/tr(L)
     W = A @ A.T
     D_diag = W.sum(axis=1)
     trace_L = D_diag.sum()
@@ -230,6 +249,7 @@ spot_netith = np.zeros(n_spots, dtype=np.float64)
 spot_n_edges_used = np.zeros(n_spots, dtype=np.int32)
 
 t_start = time.time()
+# Main per-spot loop: k-NN pooling -> |Spearman rho| adjacency -> von Neumann entropy
 for spot_i in range(n_spots):
     # Find k nearest spatial neighbors (including self)
     dists, neighbor_idx = tree.query(coords[spot_i], k=K_NEIGHBORS+1)
@@ -262,6 +282,7 @@ elapsed = time.time() - t_start
 print(f"  Completed in {elapsed:.0f}s ({elapsed/n_spots:.2f}s/spot)")
 
 # ─── Assemble Results ─────────────────────────────────────────
+# Assemble results and compute distance from the tissue centroid (core->margin axis)
 obs['NetITH'] = spot_netith
 obs['NetITH_n_edges'] = spot_n_edges_used
 
@@ -286,6 +307,7 @@ print("\n[4/5] Spatial gradient & association analyses...")
 
 # 4a: NetITH by leiden cluster
 print("\n  4a: NetITH by leiden cluster")
+# 4a: summarise NetITH per leiden cluster
 leiden_stats = []
 for cl in sorted(obs['leiden_clusters'].unique()):
     sub = obs[obs['leiden_clusters'] == cl]
@@ -308,6 +330,7 @@ if 'KRT8' in gene_to_idx and 'KRT19' in gene_to_idx:
     leiden_df['epithelial_score'] = (leiden_df['KRT8_mean'] + leiden_df['KRT19_mean']) / 2
 else:
     leiden_df['epithelial_score'] = leiden_df['netith_mean']  # fallback
+# Define tumour core / margin clusters by the KRT8+KRT19 epithelial score
 core_clusters = leiden_df.nlargest(3, 'epithelial_score')['cluster'].tolist()
 margin_clusters = leiden_df.nsmallest(3, 'epithelial_score')['cluster'].tolist()
 print(f"  Tumor core clusters (high epithelial): {core_clusters}")
@@ -315,6 +338,7 @@ print(f"  Margin-like clusters (low epithelial): {margin_clusters}")
 
 # 4b: NetITH by immune state
 print("\n  4b: NetITH by predicted immune state")
+# 4b: NetITH by predicted immune state
 immune_stats = []
 for state in sorted(obs['predicted_immune_state'].unique()):
     sub = obs[obs['predicted_immune_state'] == state]
@@ -341,6 +365,7 @@ dist_profile = obs.groupby('dist_bin', observed=False).agg(
 print(dist_profile.to_string(index=False))
 
 # Spearman correlation: NetITH vs distance
+# 4c: Spearman NetITH vs normalised distance from centroid (null: no radial gradient)
 r_dist, p_dist = sp_corr_func(obs['dist_norm'].values, obs['NetITH'].values)
 print(f"\n  NetITH vs Distance: ρ={r_dist:.4f}, p={p_dist:.2e}")
 
@@ -350,6 +375,7 @@ margin_mask = obs['leiden_clusters'].isin(margin_clusters)
 core_netith = obs.loc[core_mask, 'NetITH'].values
 margin_netith = obs.loc[margin_mask, 'NetITH'].values
 if len(core_netith) > 0 and len(margin_netith) > 0:
+    # 4d: Mann-Whitney U core vs margin NetITH (null: identical distributions)
     stat_mw, p_mw = mannwhitneyu(core_netith, margin_netith, alternative='two-sided')
     delta_cm = core_netith.mean() - margin_netith.mean()
     print(f"  Core vs Margin: Δ={delta_cm:+.3f}, MW p={p_mw:.2e}")
@@ -363,6 +389,7 @@ print("\n  4e: NetITH vs immune scores")
 immune_scores = ['T_active_score', 'T_exhausted_score', 'M1_macro_score',
                  'M2_macro_score', 'CAF_rich_score', 'B_cells_score',
                  'NK_cells_score', 'Treg_score']
+# 4e: Spearman NetITH vs each immune infiltration score; p < 0.05 flagged
 immune_corrs = []
 for score in immune_scores:
     if score in obs.columns:
@@ -384,6 +411,7 @@ print(immune_corr_df.to_string(index=False))
 # ═══════════════════════════════════════════════════════════════
 print("\n[5/5] Creating visualization...")
 
+# 6-panel figure: spatial map, cluster/immune boxplots, radial profile, immune correlations
 fig, axes = plt.subplots(2, 3, figsize=(20, 14))
 fig.suptitle('BRCA Visium Spatial NetITH: Tumor Core→Margin Gradient Validation',
              fontsize=14, fontweight='bold', y=0.98)
@@ -603,6 +631,7 @@ results_df = pd.DataFrame({
     'NetITH': spot_netith,
     'n_active_edges': spot_n_edges_used,
 })
+# Write per-spot NetITH and all summary tables
 results_df.to_csv(OUTPUT_DIR / "spatial_visium_netith.csv", index=False)
 
 # Leiden cluster stats

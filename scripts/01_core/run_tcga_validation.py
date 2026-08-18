@@ -9,6 +9,13 @@ Adaptation from scRNA-seq to bulk RNA-seq:
   - One GRN per patient, weighted by patient's gene expression
   - Edge weight = |CollecTRI weight| × zscore(TF) × zscore(target)
   - von Neumann entropy of patient-level GRN = NetITH proxy
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+Outputs:
+    - tcga_forest_plot.png
+    - tcga_pancan_km.png
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_tcga_validation.py
 """
 
 import numpy as np

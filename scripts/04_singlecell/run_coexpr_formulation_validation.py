@@ -1,17 +1,32 @@
 #!/usr/bin/env python3
+"""Co-expression NetITH formulation — validation on the final 113-patient atlas
+
+Pipeline: scripts/04_singlecell/ (see repository README for pipeline order)
+
+Summary:
+    Recomputes patient-level NetITH on the final single-cell atlas with the
+    co-expression formulation: within-patient cross-cell |Spearman rho| between
+    CollecTRI TF-target pairs, adjacency A, W = A A^T, Laplacian L = D - W and
+    its von Neumann entropy. Merges with the implemented per-cell formulation
+    (patient_netith.csv), correlates the two (Spearman), and compares their
+    Favourable vs Unfavourable outcome discrimination (Mann-Whitney U) and
+    cross-cancer direction consistency.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - DATA_ROOT/scrnaseq_reference/134d34af-cbcd-4837-9310-3d1f83ec6f18.h5ad: final atlas (Combined_outcome, Cancer_type_update, donor_id)
+    - results/scrnaseq_validation/patient_netith.csv: implemented per-cell formulation (netith_e, mean_vn, median_vn, n_cells)
+    - results/scrnaseq_validation/focused_genes.txt: focused CollecTRI gene list
+    - data/collectri_network.csv: CollecTRI TF-target edges with weights
+
+Outputs:
+    - results/scrnaseq_validation/coexpr_formulation_patients.csv: per-patient co-expression NetITH merged with implemented values
+    - results/scrnaseq_validation/coexpr_formulation_per_cancer.csv: per-cancer-type effect direction and MW p-values
+    - results/scrnaseq_validation/coexpr_formulation_summary.json: headline correlations and counts (docs/OPTION_A_DECISION_MEMO.md)
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/04_singlecell/run_coexpr_formulation_validation.py
+"""
 import os
-"""
-a1 supplementary analysis: co-expression formulation (option a) validated on the final single-cell atlas
-==========================================================================================================
-For the same set of cells from 113 patients, compute two patient-level NetITH formulations:
-  1. the implemented version (per-cell |z|.|z'| graph entropy -> within-patient distribution
-     entropy netith_e, from run_scrnaseq_netith_validation.py output patient_netith.csv)
-  2. option (a) co-expression version netith_coexpr: within-patient cross-cell |Spearman rho|(TF, target)
-     -> W = A A^T -> L = D - W -> von Neumann entropy
-Compare their correlation, outcome discrimination (Favourable vs Unfavourable) and
-cross-cancer direction consistency. Rationale: docs/OPTION_A_DECISION_MEMO.md route B;
-output: results/scrnaseq_validation/
-"""
 import scanpy as sc
 import numpy as np
 import pandas as pd
@@ -44,6 +59,7 @@ def vn_entropy(L):
 def main():
     t0 = time.time()
     print("[1/5] Loading + preprocessing (replicating run_scrnaseq_netith_validation.py)", flush=True)
+    # Load the final single-cell atlas and replicate the reference pipeline's QC/sampling
     adata = sc.read_h5ad(DATA_PATH)
     if 'feature_name' in adata.var.columns:
         adata.var['gene_symbol'] = adata.var['feature_name'].astype(str)
@@ -82,11 +98,13 @@ def main():
     sc.pp.calculate_qc_metrics(adata, qc_vars=['mt'], inplace=True)
     sc.pp.filter_cells(adata, min_genes=MIN_GENES_PER_CELL)
     adata = adata[adata.obs.pct_counts_mt < MAX_MITO_FRAC * 100, :].copy()
+    # Library-size normalisation + log1p, matching run_scrnaseq_netith_validation.py
     sc.pp.normalize_total(adata, target_sum=1e4)
     sc.pp.log1p(adata)
     print(f"  Cells: {adata.n_obs}, Genes: {adata.n_vars}, Donors: {adata.obs['donor_id'].nunique()} ({time.time()-t0:.0f}s)", flush=True)
 
     # verify cell set against known output
+    # Verify the reconstructed cell set matches the known per-patient n_cells
     known = pd.read_csv(OUT / "patient_netith.csv")
     known_n = known.set_index('patient')['n_cells']
     obs_n = adata.obs['donor_id'].value_counts()
@@ -99,6 +117,7 @@ def main():
     print("[2/5] focused gene set and CollecTRI edges", flush=True)
     focused = [g for g in open(OUT / "focused_genes.txt").read().split() if g in adata.var_names]
     print(f"  focused genes in data: {len(focused)}")
+    # Restrict CollecTRI to the focused gene set; edge weight = |strength|
     net = pd.read_csv(ROOT / "data" / "collectri_network.csv")
     net_f = net[net['source'].isin(focused) & net['target'].isin(focused)].copy()
     tfs = sorted(net_f['source'].unique())
@@ -109,6 +128,7 @@ def main():
     tf_idx = [gi[t] for t in tfs]
     tgt_idx = [gi[t] for t in tgts]
 
+    # Extract the focused-gene expression matrix (dense) and patient metadata
     X = adata[:, focused].X
     if hasattr(X, 'toarray'):
         X = X.toarray()
@@ -121,13 +141,16 @@ def main():
         if m.sum() < MIN_CELLS_PER_PATIENT:
             continue
         Xp = X[m]
+        # Within-patient cross-cell Spearman: rank-transform, centre and unit-normalise columns
         Rr = np.apply_along_axis(rankdata, 0, Xp).astype(float)
         Rc = Rr - Rr.mean(0)
         nrm = np.sqrt((Rc ** 2).sum(0))
         nrm[nrm == 0] = 1.0
         Rn = Rc / nrm
+        # Cross-cell correlation matrix C = R_n^T R_n; adjacency A = |rho| on TF-target pairs
         C = Rn.T @ Rn
         A2 = np.abs(C[np.ix_(tf_idx, tgt_idx)])
+        # W = A A^T (TF co-regulation), then L = D - W and its von Neumann entropy
         W = A2 @ A2.T
         tr = W.sum()
         netith_cx = vn_entropy(np.diag(W.sum(1)) - W) if tr > 1e-10 else 0.0
@@ -140,12 +163,14 @@ def main():
     print(f"  patients: {len(df)} ({time.time()-t0:.0f}s)")
 
     print("[4/5] merge with implemented version and compare", flush=True)
+    # Merge with the implemented per-cell formulation and correlate (Spearman, null: rho = 0)
     merged = df.merge(known[['patient', 'netith_e', 'mean_vn', 'median_vn']], on='patient', how='inner')
     r, p = spearmanr(merged['netith_coexpr'], merged['netith_e'])
     r2, p2 = spearmanr(merged['netith_coexpr'], merged['mean_vn'])
     print(f"  netith_coexpr vs netith_e : Spearman ρ={r:.3f} (p={p:.2e})")
     print(f"  netith_coexpr vs mean_vn  : Spearman ρ={r2:.3f} (p={p2:.2e})")
 
+    # Mann-Whitney U: Favourable vs Unfavourable NetITH distributions (null: identical); d = pooled-SD effect size
     def outcome_stats(col):
         fav = merged[merged['outcome'] == 'Favourable'][col]
         unf = merged[merged['outcome'] == 'Unfavourable'][col]
@@ -159,6 +184,7 @@ def main():
         print(f"  {col:15s}: Fav {fm:.3f}±{fs:.3f} (n={fn}) vs Unfav {um:.3f}±{us:.3f} (n={un}) | MW p={pv:.4f} | d={d:+.3f}")
 
     # cross-cancer direction consistency
+    # Per-cancer-type Mann-Whitney to test direction consistency between the two formulations
     dir_rows = []
     for ct in sorted(merged['cancer_type'].unique()):
         sub = merged[merged['cancer_type'] == ct]
@@ -179,6 +205,7 @@ def main():
     print(f"  cross-cancer direction consistent: {same_dir}/{n_ct}")
 
     print("[5/5] saving output", flush=True)
+    # Write per-patient, per-cancer and summary outputs
     merged.to_csv(OUT / "coexpr_formulation_patients.csv", index=False)
     dirdf.to_csv(OUT / "coexpr_formulation_per_cancer.csv", index=False)
     summary = {

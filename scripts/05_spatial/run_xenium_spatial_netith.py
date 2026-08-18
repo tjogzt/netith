@@ -1,24 +1,31 @@
+"""Xenium single-cell spatial NetITH — breast IDC per-cell k-NN variant (C1)
+
+Pipeline: scripts/05_spatial/ (see repository README for pipeline order)
+
+Summary:
+    Loads the Xenium V1 FFPE human breast IDC section (574,852 cells x 280 genes)
+    and cell centroids, annotates tumour/immune/stromal cells from panel markers,
+    and computes per-cell NetITH on a stratified 30K-cell sample: for each cell,
+    pool k=100 spatial neighbours, estimate Spearman TF-target correlations, build
+    adjacency A over CollecTRI edges, W = A A^T, L = D - W and take the von
+    Neumann entropy of L/tr(L). Compares tumour vs non-tumour NetITH (Mann-Whitney
+    U), tests the tumour core->margin gradient (Spearman) and builds an 80x80
+    grid heatmap for full-tissue visualisation.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - DATA_ROOT/Xenium_V1_FFPE_Human_Breast_IDC_outs/cell_feature_matrix.h5: per-cell gene counts
+    - DATA_ROOT/Xenium_V1_FFPE_Human_Breast_IDC_outs/cells.csv.gz: per-cell x/y centroids
+    - CollecTRI (downloaded via decoupler dc.op.collectri): human TF-target edges
+
+Outputs:
+    - results/depmap/spatial_xenium_netith.csv: per-sampled-cell NetITH, coords, cell type
+    - results/depmap/spatial_xenium_grid_netith.csv: 80x80 grid NetITH heatmap table
+    - results/depmap/figures/spatial_xenium_netith_main.png and spatial_xenium_tf_overlay.png: spatial NetITH figures
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/05_spatial/run_xenium_spatial_netith.py
+"""
 import os
-"""
-Xenium Single-Cell Resolution Spatial NetITH (C1)
-==================================================
-Xenium V1 FFPE Human Breast IDC — 574,852 cells × 280 genes.
-Single-cell resolution: no neighborhood pooling needed for GRN estimation,
-but per-cell data is too sparse (mean 118 transcripts). Instead, use
-spatial k-NN pooling (k=100 neighbors) then compute local NetITH.
-
-Strategy:
-  1. Identify tumor (KRT8+/EPCAM+) vs non-tumor cells
-  2. Random sample 30K cells for per-cell NetITH computation
-  3. For each sampled cell, pool k=100 spatial neighbors → local Spearman
-     correlation → adjacency A (TFs×targets) → von Neumann entropy
-  4. Grid-based spatial heatmap (100×100 bins) for full-tissue visualization
-  5. Tumor core→margin gradient analysis
-
-Output:
-  - results/depmap/spatial_xenium_netith.csv
-  - results/depmap/figures/spatial_xenium_*.png
-"""
 
 import numpy as np
 import pandas as pd
@@ -63,6 +70,7 @@ print("[C1/1] Loading Xenium single-cell spatial data...")
 t0 = time.time()
 
 # Load expression
+# Load Xenium cell-feature matrix (574,852 cells x 280 genes) and centroid coordinates
 adata = sc.read_10x_h5(XENIUM_H5)
 print(f"  {adata.n_obs} cells × {adata.n_vars} genes")
 
@@ -98,6 +106,7 @@ stromal_markers = ['ACTA2', 'MYH11', 'PDGFRA', 'PDGFRB', 'COL1A1',
 stromal_idx = [gene_names.index(g) for g in stromal_markers if g in gene_names]
 
 # Score cells
+# Score cells by mean marker expression; assign tumor/immune/stromal by thresholds
 tumor_score = X[:, tumor_idx].mean(axis=1)
 immune_score = X[:, immune_idx].mean(axis=1)
 stromal_score = X[:, stromal_idx].mean(axis=1)
@@ -121,6 +130,7 @@ print(f"  Tumor cells: {is_tumor.sum()}")
 # ─── CollecTRI Overlap ─────────────────────────────────────────
 print("\n[C1/3] CollecTRI overlap with Xenium panel...")
 
+# Load human CollecTRI and restrict edges to the Xenium panel genes
 collectri = dc.op.collectri(organism='human')
 collectri = collectri[~collectri['sign_decision'].str.startswith('default')]
 
@@ -161,6 +171,7 @@ n_tf_a = len(tf_list)
 n_tgt_a = len(tgt_list)
 
 # Edge weights: which (tf, target) pairs have CollecTRI evidence
+# Boolean map of CollecTRI evidence edges over the TF x target A matrix
 edge_mask = np.zeros((n_tf_a, n_tgt_a), dtype=bool)
 for _, row in edges_in_xenium.iterrows():
     s, t = row['source'], row['target']
@@ -187,6 +198,7 @@ n_tumor_sample = min(N_SAMPLE // 2, len(tumor_idx_all))
 n_nontumor_sample = min(N_SAMPLE // 2, len(nontumor_idx_all))
 
 rng = np.random.RandomState(SEED)
+# Stratified 30K sample: half tumour, half non-tumour, seeded shuffle
 sample_tumor = rng.choice(tumor_idx_all, size=n_tumor_sample, replace=False)
 sample_nontumor = rng.choice(nontumor_idx_all, size=n_nontumor_sample, replace=False)
 sample_indices = np.concatenate([sample_tumor, sample_nontumor])
@@ -235,6 +247,7 @@ try:
     _xen_cells = list(sample_indices)
 except Exception:
     _xen_cells = sample_indices
+# Main per-cell loop: k-NN pooling -> Spearman -> A -> von Neumann entropy
 for cnt, cell_i in enumerate(_xen_cells):
     # Find k nearest spatial neighbors
     dists, neighbor_idx = tree.query(coords[cell_i], k=K_NEIGHBORS+1)
@@ -264,6 +277,7 @@ for cnt, cell_i in enumerate(_xen_cells):
             A[tf_to_amat_idx[g_tf], tgt_to_amat_idx[g_tgt]] = abs(rho_val)
 
     try:
+        # Per-cell spatial NetITH from the k=100-neighbour local GRN
         S = compute_vn_entropy(A)
     except Exception as _e:
         print(f"  [cell {cnt} {cell_i}] entropy error: {_e}", flush=True)
@@ -308,11 +322,13 @@ nontumor_netith = sample_df.loc[~tumor_mask, 'NetITH'].values
 print(f"\n  Tumor NetITH: {tumor_netith.mean():.3f} ± {tumor_netith.std():.3f} (n={len(tumor_netith)})")
 print(f"  Non-tumor NetITH: {nontumor_netith.mean():.3f} ± {nontumor_netith.std():.3f} (n={len(nontumor_netith)})")
 if len(tumor_netith) > 0 and len(nontumor_netith) > 0:
+    # Mann-Whitney U: tumour vs non-tumour NetITH (null: identical distributions)
     stat_tn, p_tn = mannwhitneyu(tumor_netith, nontumor_netith, alternative='two-sided')
     print(f"  Tumor vs Non-tumor: MW p={p_tn:.2e}")
 
 # ─── Spatial Gradient (tumor cells only) ───────────────────────
 tumor_sample = sample_df[tumor_mask]
+# Spearman: tumour NetITH vs distance from centroid (core->margin gradient test)
 r_dist, p_dist = sp_corr_func(tumor_sample['dist_norm'], tumor_sample['NetITH'])
 print(f"\n  Tumor NetITH vs Distance: ρ={r_dist:.4f}, p={p_dist:.2e}")
 
@@ -333,6 +349,7 @@ print(f"\n[C1/6] Grid-based spatial NetITH heatmap ({GRID_SIZE}×{GRID_SIZE})...
 x_bins = np.linspace(coords[:,0].min(), coords[:,0].max(), GRID_SIZE+1)
 y_bins = np.linspace(coords[:,1].min(), coords[:,1].max(), GRID_SIZE+1)
 
+# 80x80 grid: per-bin local NetITH from the cells inside each bin (>= 20 cells)
 grid_netith = np.full((GRID_SIZE, GRID_SIZE), np.nan)
 grid_ncells = np.zeros((GRID_SIZE, GRID_SIZE), dtype=int)
 
@@ -387,6 +404,7 @@ print(f"  Grid NetITH: mean={np.nanmean(grid_netith):.3f}, "
 # ═══════════════════════════════════════════════════════════════
 print("\n[C1/7] Creating visualization...")
 
+# 6-panel figure: cell types, per-cell NetITH, by-type boxplots, radial profile, grid heatmap
 fig, axes = plt.subplots(2, 3, figsize=(22, 14))
 fig.suptitle('Xenium Single-Cell Spatial NetITH: Breast Cancer IDC',
              fontsize=14, fontweight='bold', y=0.98)
@@ -561,6 +579,7 @@ print(f"  TF overlay saved: {fig_path2}")
 # ═══════════════════════════════════════════════════════════════
 print("\nSaving results...")
 
+# Write per-cell and grid NetITH tables
 sample_df.to_csv(OUTPUT_DIR / "spatial_xenium_netith.csv", index=False)
 
 grid_df = pd.DataFrame({

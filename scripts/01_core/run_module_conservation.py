@@ -1,20 +1,33 @@
 #!/usr/bin/env python3
-from pathlib import Path
-"""
-N: Cross-Cancer GRN Module Conservation
-========================================
-Validate the 3 TF modules (AP-1/Stress, Epigenetic/Development,
-Differentiation) discovered from GDSC across TCGA cancer types.
+"""Cross-Cancer GRN Module Conservation — validates the GDSC TF modules (AP-1/Stress, Epigenetic/Developmental, Differentiation) across TCGA cancer types
 
-Key question: Do the same TFs explain NetITH variance consistently
-across cancers?
+Pipeline: scripts/01_core/ (see repository README for pipeline order)
+
+Summary:
+    Streams the TCGA pancan TPM matrix to extract expression of the 41 module
+    TFs, then per cancer type regresses tri-modal NetITH on TF expression with
+    ordinary least squares (full model, per-module model, JUN-only model, and
+    5-fold cross-validated R2). TCGA coefficients are compared with GDSC LASSO
+    coefficients to quantify module conservation. Writes per-cancer R2 and
+    TF x cancer coefficient tables plus three figures under results/tcga/.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - data/gdsc/ensg_symbol_map.csv: ENSG -> symbol mapping (reverse-mapped for the 41 module TFs)
+    - <DATA_ROOT>/GraphHMM/tcga_pancan/tcga_pancan_toil_rsem_tpm.gz: TCGA pancan expression (streamed)
+    - results/tcga/tcga_tri_modal_merged.csv: tri-modal NetITH per TCGA sample (cancer, netith_bulk)
+    - results/depmap/tf_lasso_coefficients.csv: GDSC LASSO TF coefficients (reference for conservation)
 
 Outputs:
-  results/tcga/module_conservation_summary.csv   — Per-cancer R² & coefs
-  results/tcga/module_conservation_tf_coefs.csv  — TF×Cancer coefficient matrix
-  results/tcga/figures/module_conservation_heatmap.png
-  results/tcga/figures/module_conservation_r2.png
+    - results/tcga/module_conservation_summary.csv: per-cancer R2 (full / CV / JUN / per-module) and sample counts
+    - results/tcga/module_conservation_tf_coefs.csv: TF x cancer regression coefficients with module labels
+    - results/tcga/figures/module_conservation_heatmap.png: Z-scored TF x cancer coefficient heatmap
+    - results/tcga/figures/module_conservation_r2.png: per-cancer R2 (full / JUN / CV) + module decomposition
+    - results/tcga/figures/module_conservation_gdsc_vs_tcga.png: GDSC vs per-cancer TCGA coefficient scatter
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_module_conservation.py
 """
+from pathlib import Path
 
 import pandas as pd
 import numpy as np
@@ -68,6 +81,7 @@ for tf in MODULE_3_DIFF:
 
 def load_tf_ensg_map(ensg_map_path: str) -> dict:
     """Load ENSG → symbol mapping, return symbol → ENSG (base, no version)."""
+    # Read ENSG->symbol map and keep only the module TFs (as symbol -> ENSG base)
     df = pd.read_csv(ensg_map_path)
     # Strip quotes
     df['ensg'] = df['ensg'].str.strip('"')
@@ -93,6 +107,7 @@ def extract_tf_expression(pancan_path: str, symbol_to_ensg: dict,
     rows = []
     sample_ids = None
 
+    # Stream the gzipped pancan matrix line by line (never loads the full matrix into memory)
     with gzip.open(pancan_path, 'rt') as f:
         # Read header
         header_line = f.readline().strip()
@@ -120,6 +135,7 @@ def extract_tf_expression(pancan_path: str, symbol_to_ensg: dict,
 
     print(f"  Extracted {len(rows)} TF rows from {len(sample_ids)} samples")
 
+    # Reassemble the extracted rows into a samples x TFs DataFrame (symbols)
     # Build DataFrame: samples × TFs
     # Map ENSG base → symbol
     ensg_to_symbol = {v: k for k, v in symbol_to_ensg.items()}
@@ -146,6 +162,7 @@ def run_per_cancer_regression(tri_df: pd.DataFrame, expr_df: pd.DataFrame,
     results = []
     tf_coef_matrix = {}  # cancer → {tf: coef}
 
+    # For each cancer type, regress NetITH on module-TF expression (OLS) and record R2
     cancers = sorted(tri_df['cancer'].unique())
     print(f"\n  Processing {len(cancers)} cancers...")
 
@@ -192,6 +209,7 @@ def run_per_cancer_regression(tri_df: pd.DataFrame, expr_df: pd.DataFrame,
 
         n = len(y)
 
+        # Full-model R2 plus 5-fold cross-validated R2 (honest estimate of predictive power)
         # ---- Full model (all TFs) ----
         lr = LinearRegression()
         lr.fit(X, y)
@@ -205,6 +223,7 @@ def run_per_cancer_regression(tri_df: pd.DataFrame, expr_df: pd.DataFrame,
             r2_cv = np.nan
             r2_cv_std = np.nan
 
+        # Per-module R2: how much NetITH variance each module alone explains
         # ---- Per-module R² ----
         module_r2 = {}
         module_coefs = {}
@@ -224,6 +243,7 @@ def run_per_cancer_regression(tri_df: pd.DataFrame, expr_df: pd.DataFrame,
             else:
                 module_r2[mod_name] = np.nan
 
+        # JUN-only model: baseline contribution of the AP-1 hub TF alone
         # ---- JUN-only R² ----
         jun_r2 = np.nan
         if 'JUN' in X.columns:
@@ -275,6 +295,7 @@ def plot_heatmap(tf_coef_matrix: dict, output_dir: str):
         print("  Not enough data for heatmap")
         return
 
+    # TF x cancer coefficient matrix; per-cancer Z-scoring makes rows comparable for display
     # Build matrix
     n_tfs = len(all_tfs)
     n_cancers = len(cancers)
@@ -390,6 +411,7 @@ def plot_gdsc_vs_tcga_correlation(tf_coef_matrix: dict, output_dir: str):
     """Compare GDSC coefficients with per-cancer TCGA coefficients."""
     # GDSC full linear coefficients from tf_combinatorial
     # Using LASSO coefs as the reference
+    # Reference: GDSC LASSO coefficients; compared with per-cancer TCGA coefficients below
     gdsc_lasso = pd.read_csv('results/depmap/tf_lasso_coefficients.csv')
     gdsc_coefs = dict(zip(gdsc_lasso['TF'], gdsc_lasso['lasso_coef']))
 
@@ -412,6 +434,7 @@ def plot_gdsc_vs_tcga_correlation(tf_coef_matrix: dict, output_dir: str):
         xs = [gdsc_coefs[t] for t in common_tfs]
         ys = [tcga_coefs[t] for t in common_tfs]
 
+        # Pearson correlation of GDSC vs TCGA coefficients (null: no linear conservation)
         r, p = stats.pearsonr(xs, ys)
         ax.scatter(xs, ys, c='#4472C4', alpha=0.6, edgecolors='black',
                    linewidth=0.5)
@@ -491,6 +514,7 @@ def main():
     print(f"  Tri-modal: {len(tri_df)} samples, "
           f"{tri_df['cancer'].nunique()} cancers")
 
+    # Run the per-cancer TF -> NetITH regressions and collect coefficients
     # 4. Per-cancer regression
     print("\n[4] Running per-cancer TF → NetITH regression...")
     results, tf_coef_matrix = run_per_cancer_regression(tri_df, expr_df)
@@ -502,6 +526,7 @@ def main():
                       index=False)
     print(f"  -> Saved module_conservation_summary.csv ({len(results_df)} cancers)")
 
+    # Melt coefficients into a long TF x cancer table with module labels
     # TF × Cancer coefficient matrix
     coef_rows = []
     for cancer, coefs in tf_coef_matrix.items():
@@ -524,6 +549,7 @@ def main():
     print("SUMMARY: Module Conservation")
     print("=" * 60)
 
+    # Per-cancer summary: GDSC vs TCGA coefficient Pearson r and AP-1 share of R2
     if len(results_df) > 0:
         # Overall conservation: correlation of GDSC vs TCGA coefs
         gdsc_lasso = pd.read_csv('results/depmap/tf_lasso_coefficients.csv')

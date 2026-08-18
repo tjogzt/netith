@@ -1,4 +1,26 @@
-"""run_drugcomb_cellline_validation.py — cell-line-matched validation (optimized, 2026-08-16)."""
+"""DrugComb cell-line-level validation — NER-5 database concordance.
+
+Pipeline: scripts/03_drugs_ner/ (see repository README for pipeline order)
+
+Summary:
+    Validates the 154 GDSC-predicted drug combinations against DrugComb v1.4 at
+    the cell-line level: matched pairs are restricted to the 48 cell lines shared
+    with the GDSC panel, and ZIP synergy >10 units (permissive) and median ZIP >10
+    (strict) are tested against a degree-matched permutation null (1,000 draws,
+    drug-degree tolerance +/-5 partners) and a global shared-cell baseline.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - data/external/drugcomb/summary_table_v1.4.csv: DrugComb v1.4 raw records
+    - results/gdsc/gdsc_netith_cell_lines.csv: NetITH per cell line
+    - results/depmap/drug_combination_predictions.csv: the 154 predicted pairs
+
+Outputs:
+    - results/depmap/drugcomb_cellline_validation/summary.json
+    - results/depmap/drugcomb_cellline_validation/detailed.csv
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/run_drugcomb_cellline_validation.py
+"""
 import pandas as pd, numpy as np, json
 from pathlib import Path
 
@@ -10,6 +32,7 @@ N_PERM = 1000
 RNG = np.random.default_rng(7)
 TOL = 5
 
+# --- load DrugComb v1.4 raw records; keep only the fields needed for pair-cell synergy ---
 dc = pd.read_csv(DC, usecols=["drug_row", "drug_col", "cell_line_name", "synergy_zip"],
                  dtype={"drug_row": str, "drug_col": str, "cell_line_name": str,
                         "synergy_zip": "float32"}).dropna(subset=["synergy_zip"])
@@ -17,22 +40,27 @@ dc = dc.dropna(subset=["drug_row", "drug_col"])
 dc["a"] = dc["drug_row"].str.strip().str.lower()
 dc["b"] = dc["drug_col"].str.strip().str.lower()
 dc["cell"] = dc["cell_line_name"].str.strip().str.upper()
+# canonical pair key (lowercase, sorted by column order) for joining with predictions
 dc["pair"] = dc["a"] + " + " + dc["b"]
 
 netith = pd.read_csv(ROOT / "results/gdsc/gdsc_netith_cell_lines.csv", index_col=0)
+# restrict to cell lines present in both DrugComb and the GDSC NetITH panel
 shared = set(netith.index.str.strip().str.upper()) & set(dc["cell"].unique())
 dc_s = dc[dc["cell"].isin(shared)].copy()
+# per-drug degree (number of distinct partners) for the degree-matched permutation null
 deg = pd.concat([dc_s.groupby("a")["b"].nunique(), dc_s.groupby("b")["a"].nunique()]).groupby(level=0).max()
 
 pred = pd.read_csv(ROOT / "results/depmap/drug_combination_predictions.csv")
 all_pairs = set(dc_s["pair"].unique())
 pred["p"] = pred["drug1"].astype(str).str.strip().str.lower() + " + " + pred["drug2"].astype(str).str.strip().str.lower()
 pred["pr"] = pred["drug2"].astype(str).str.strip().str.lower() + " + " + pred["drug1"].astype(str).str.strip().str.lower()
+# match the 154 GDSC predictions to DrugComb pairs (either drug order) and canonicalize
 matched = pred[(pred["p"].isin(all_pairs)) | (pred["pr"].isin(all_pairs))].copy()
 matched["canon"] = np.where(matched["p"].isin(all_pairs), matched["p"], matched["pr"])
 targets = matched["canon"].tolist()
 
 obs = dc_s[dc_s["pair"].isin(targets)].copy()
+# permissive hit: any tested cell line with ZIP synergy >10; strict hit: pair-median ZIP >10
 obs_units = obs[["pair", "cell", "synergy_zip"]].drop_duplicates()
 obs_any_hit = int((obs_units["synergy_zip"] > 10).sum())
 obs_med_hits = int((obs_units.groupby("pair")["synergy_zip"].median() > 10).sum())

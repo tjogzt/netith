@@ -8,6 +8,15 @@ Methods:
 3. Random Forest: non-linear interactions, feature importance
 4. TF-TF interaction network
 5. Baseline: JUN-only model comparison
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - {DATA_DIR}/rna_expr.csv
+    - {DATA_DIR}/cell_annot.csv
+    - {DATA_DIR}/ensg_symbol_map.csv
+Outputs:
+    - results/depmap/ner/*.csv (NER-2 TF combination rankings)
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/run_tf_combinatorial.py
 """
 
 import numpy as np

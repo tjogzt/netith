@@ -6,6 +6,16 @@ Three-tier analysis:
 1. Mutation burden (total mutated genes) vs NetITH
 2. Per-gene: NetITH(mut) vs NetITH(wt) for 278 COSMIC drivers
 3. Mediation: NetITH × IC50, controlling for mutation status
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - {OUTPUT_DIR}/gdsc_netith_cell_lines.csv
+    - {GDSC_DIR}/GDSC2_IC50_all.csv
+    - {OUTPUT_DIR}/gdsc_drug_netith_correlations.csv
+Outputs:
+    - {OUTPUT_DIR}/gdsc_mutation_netith.csv
+    - {OUTPUT_DIR}/gdsc_mutation_mediation.csv
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_gdsc_mutations.py
 """
 
 import numpy as np

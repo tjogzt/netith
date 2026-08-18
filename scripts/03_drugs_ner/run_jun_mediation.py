@@ -8,6 +8,17 @@ Three analyses:
 
 Key: If NetITH ≈ JUN expression, the AP-1 hypothesis subsumes NetITH.
 If NetITH retains independent signal after controlling for JUN, NetITH adds value.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - {DATA_DIR}/rna_expr.csv
+    - {DATA_DIR}/cell_annot.csv
+    - {DATA_DIR}/ensg_symbol_map.csv
+    - {OUTPUT_DIR}/gdsc_netith_cell_lines.csv
+    - {GDSC_DIR}/GDSC2_IC50_all.csv
+Outputs:
+    - {OUTPUT_DIR}/gdsc_jun_mediation.csv
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/run_jun_mediation.py
 """
 
 import numpy as np

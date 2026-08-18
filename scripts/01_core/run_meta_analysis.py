@@ -7,6 +7,12 @@ into a unified forest plot with random-effects meta-analytic summary.
 
 Outputs:
   results/meta_analysis/
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+Outputs:
+    - cross_cohort_results.csv
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_meta_analysis.py
 """
 
 import os, sys, warnings

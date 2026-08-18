@@ -1,10 +1,30 @@
+"""Single-cell GRN network rewiring — edge strength in high vs low NetITH cells
+
+Pipeline: scripts/04_singlecell/ (see repository README for pipeline order)
+
+Summary:
+    Streams focused CollecTRI gene expression for GSE131907 cells, splits cells
+    into high (top tertile) vs low (bottom tertile) NetITH groups, and recomputes
+    the Spearman correlation of each CollecTRI TF-target edge within each group.
+    Quantifies edge rewiring as delta|rho| and sign flips, classifies edges
+    (high-only / low-only / both / rewired), and summarises per-TF network change
+    (supports SI-N11: ~98.5% of 656 edge strengths conserved).
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - DATA_ROOT/geo/GSE131907/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz: normalized log2-TPM matrix
+    - results/focused_genes_collectri.txt: focused CollecTRI gene list
+    - results/gse131907/cell_entropy_results.csv: per-cell vn_entropy
+    - /tmp/collectri_net.pkl: pickled CollecTRI network (source/target/weight)
+
+Outputs:
+    - results/depmap/network_rewiring_edges.csv: per-edge rho_high, rho_low, delta_abs_rho, category
+    - results/depmap/network_rewiring_tf_summary.csv: per-TF edge/rewiring summary
+    - results/depmap/figures/network_rewiring_high_vs_low.png: 6-panel rewiring figure
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/04_singlecell/run_network_rewiring.py
+"""
 import os
-"""
-K: Network Rewiring — GRN Edge Differences: High vs Low NetITH
-— Compare TF→target correlation structure between NetITH groups
-— Use GSE131907 single-cell data (cells as observations, not bulk cell lines)
-— Single-cell rewiring: more granular, biologically more meaningful
-"""
 
 import numpy as np
 import pandas as pd
@@ -41,11 +61,13 @@ with open(FOCUSED_FILE) as f:
     target_genes = set(line.strip() for line in f if line.strip())
 
 # Load cell entropy
+# Per-cell NetITH (vn_entropy); barcodes keyed as {Barcode}_{Sample}
 cell_entropy = pd.read_csv(GSE_DIR / "cell_entropy_results.csv")
 cell_entropy['full_barcode'] = cell_entropy['Barcode'] + '_' + cell_entropy['Sample']
 all_barcodes = set(cell_entropy['full_barcode'].values)
 
 # Stream
+# Stream the gzipped expression matrix, keeping focused-gene rows for the matched cells
 proc = subprocess.Popen(
     ['gunzip', '-c', EXPR_PATH],
     stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
@@ -90,6 +112,7 @@ print(f"  Matrix: {n_cells} cells × {len(gene_list)} genes")
 print("\n[2/4] Splitting cells by NetITH + building GRN...")
 
 # Split: top 1/3 vs bottom 1/3
+# Split cells into tertiles: top third (high) vs bottom third (low) NetITH
 high_thresh = np.quantile(vn, 2/3)
 low_thresh = np.quantile(vn, 1/3)
 high_mask = vn >= high_thresh
@@ -99,6 +122,7 @@ print(f"  Low group (≤{low_thresh:.2f}): {low_mask.sum()} cells")
 
 gene_to_idx = {g: i for i, g in enumerate(gene_list)}
 
+# Load the CollecTRI GRN restricted to focused genes present in the matrix
 with open('/tmp/collectri_net.pkl', 'rb') as f:
     net = pickle.load(f)
 
@@ -129,9 +153,11 @@ edge_results = []
 for e in edges:
     ti = e['tf_idx']; gi = e['target_idx']
     
+    # Per edge: Spearman correlation of TF and target within the high and low NetITH groups
     rho_high, p_high = spearmanr(high_expr[:, ti], high_expr[:, gi])
     rho_low, p_low = spearmanr(low_expr[:, ti], low_expr[:, gi])
     
+    # Edge strength change delta|rho|; sign flips beyond +/-0.15 count as rewired
     delta_rho = abs(rho_high) - abs(rho_low)
     
     # Sign flip detection
@@ -150,6 +176,7 @@ for e in edges:
 edge_df = pd.DataFrame(edge_results)
 
 # Classify
+# Classify edges: high-only / low-only / both / rewired by |rho| thresholds
 edge_df['category'] = 'neutral'
 edge_df.loc[(abs(edge_df['rho_high']) > 0.25) & (abs(edge_df['rho_low']) < 0.12), 'category'] = 'high_only'
 edge_df.loc[(abs(edge_df['rho_low']) > 0.25) & (abs(edge_df['rho_high']) < 0.12), 'category'] = 'low_only'
@@ -162,6 +189,7 @@ for cat, count in cat_counts.items():
     print(f"    {cat}: {count}")
 
 # Per-TF summary
+# Aggregate per-TF mean delta|rho| and category counts to rank rewired TFs
 tf_summary = []
 for tf_name in tf_set:
     tf_edges = edge_df[edge_df['tf'] == tf_name]
@@ -189,6 +217,7 @@ for _, row in tf_summ_df.head(10).iterrows():
 # ═══════════════════════════════════════════════════════════
 print("\n[4/4] Creating visualizations...")
 
+# 6-panel figure: rho scatter, delta histogram, per-TF heatmap, JUN edges, top rewired network
 fig, axes = plt.subplots(2, 3, figsize=(22, 14))
 fig.suptitle('Single-Cell GRN Network Rewiring: High vs Low NetITH Edge Structure\n(GSE131907 Lung Cancer)',
              fontsize=14, fontweight='bold', y=0.99)
@@ -324,6 +353,7 @@ fig_path = OUTPUT_DIR / "figures" / "network_rewiring_high_vs_low.png"
 fig.savefig(fig_path, dpi=150, bbox_inches='tight')
 print(f"Figure saved: {fig_path}")
 
+# Write per-edge and per-TF rewiring tables
 edge_df.to_csv(OUTPUT_DIR / "network_rewiring_edges.csv", index=False)
 tf_summ_df.to_csv(OUTPUT_DIR / "network_rewiring_tf_summary.csv", index=False)
 

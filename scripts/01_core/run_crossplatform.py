@@ -1,26 +1,37 @@
 #!/usr/bin/env python3
-from pathlib import Path
-"""
-W: Cross-Platform NetITH Determinants
-=====================================
-Compare NetITH architecture across:
-  GDSC (cell lines, drug sensitivity data)
-  DepMap/CCLE (cell lines, CRISPR lethality data)
-  TCGA (tumor samples, survival data)
+"""Cross-Platform NetITH Determinants — compares NetITH architecture and its determinants across GDSC, DepMap/CCLE, and TCGA
 
-W1: Distribution comparison — platform-specific scaling
-W2: TF importance concordance — are the same TFs important across platforms?
-W3: Cancer-type NetITH profiles — conserved tissue patterns?
-W4: Integrated cross-platform ranking — which features are universally predictive?
+Pipeline: scripts/01_core/ (see repository README for pipeline order)
+
+Summary:
+    Loads precomputed NetITH values for GDSC cell lines, DepMap/CCLE cell
+    lines, and TCGA tumors; compares NetITH distributions across platforms
+    (Mann-Whitney U test), tests TF-importance concordance between GDSC LASSO
+    coefficients and TCGA module-conservation coefficients (Spearman/Pearson),
+    and correlates cancer-type NetITH means between GDSC and TCGA. Writes three
+    summary tables and three figures under results/depmap/.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - results/gdsc/gdsc_netith_cell_lines.csv: precomputed GDSC NetITH per cell line
+    - data/gdsc/cell_annot.csv: cell-line tissue annotation (cancer-type mapping)
+    - results/depmap/depmap_cell_level.csv: precomputed DepMap/CCLE NetITH per cell line
+    - <DATA_ROOT>/depmap/Model.csv: DepMap model info (OncotreeLineage), optional
+    - results/tcga/tcga_netith.csv: precomputed TCGA NetITH per tumor sample
+    - results/depmap/tf_lasso_coefficients.csv: GDSC LASSO TF-importance coefficients
+    - results/tcga/module_conservation_tf_coefs.csv: TCGA module-conservation TF coefficients
 
 Outputs:
-  results/depmap/crossplatform_distribution.csv
-  results/depmap/crossplatform_tf_concordance.csv
-  results/depmap/crossplatform_cancer_profile.csv
-  results/depmap/figures/crossplatform_density.png
-  results/depmap/figures/crossplatform_tf_scatter.png
-  results/depmap/figures/crossplatform_cancer_heatmap.png
+    - results/depmap/crossplatform_distribution.csv: per-platform NetITH distribution stats (W1)
+    - results/depmap/crossplatform_tf_concordance.csv: shared-TF importance table, GDSC vs TCGA (W2)
+    - results/depmap/crossplatform_cancer_profile.csv: cancer-type NetITH means per platform (W3)
+    - results/depmap/figures/crossplatform_density.png: NetITH density + boxplot by platform
+    - results/depmap/figures/crossplatform_tf_scatter.png: GDSC vs TCGA TF-importance scatter
+    - results/depmap/figures/crossplatform_cancer_heatmap.png: Z-scored cancer-type NetITH heatmap
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_crossplatform.py
 """
+from pathlib import Path
 
 import pandas as pd
 import numpy as np
@@ -38,15 +49,18 @@ GDSC_DATA = 'data/gdsc'
 DEPMAP_OUTPUT = 'results/depmap'
 TCGA_OUTPUT = 'results/tcga'
 
+# Create output directories (results/depmap and its figures subfolder) up front
 os.makedirs(f'{DEPMAP_OUTPUT}/figures', exist_ok=True)
 
 
 def load_gdsc_data():
     """Load GDSC NetITH + cancer type info."""
     print("[W1a] Loading GDSC...")
+    # Load precomputed GDSC NetITH (per cell line) from the GDSC entropy pipeline
     netith = pd.read_csv(f'results/gdsc/gdsc_netith_cell_lines.csv', index_col=0)
     
     # Get cancer type from cell annotation
+    # Read the cell-line annotation to map each line to a tissue/cancer type
     cell_annot = pd.read_csv(f'{GDSC_DATA}/cell_annot.csv', index_col=0)
     
     # Find tissue column
@@ -55,6 +69,7 @@ def load_gdsc_data():
         for idx, row in cell_annot.iterrows():
             tissue_map[row.name] = str(row['Characteristics.cell.line.'])
     
+    # Attach cancer type + platform label so all three platforms share one schema
     netith['cancer_type'] = netith.index.map(lambda x: tissue_map.get(x, 'Unknown'))
     netith['platform'] = 'GDSC'
     print(f"  {len(netith)} cell lines, NetITH range [{netith['NetITH'].min():.2f}, {netith['NetITH'].max():.2f}]")
@@ -64,6 +79,7 @@ def load_gdsc_data():
 def load_depmap_data():
     """Load DepMap NetITH."""
     print("[W1b] Loading DepMap/CCLE...")
+    # Load precomputed DepMap/CCLE NetITH (per cell line)
     netith = pd.read_csv(f'{DEPMAP_OUTPUT}/depmap_cell_level.csv')
     
     # DepMap has cell_line_name, map to cancer type using CCLE annotation if available
@@ -71,6 +87,7 @@ def load_depmap_data():
     netith['cancer_type'] = 'Unknown'
     
     # Try to get lineage from DepMap sample info
+    # Best-effort lineage mapping: join DepMap Model.csv (OncotreeLineage) by ModelID
     sample_info_path = f'{DATA_ROOT}/depmap/Model.csv'
     try:
         model_info = pd.read_csv(sample_info_path)
@@ -87,10 +104,12 @@ def load_depmap_data():
 def load_tcga_data():
     """Load TCGA NetITH."""
     print("[W1c] Loading TCGA...")
+    # Load precomputed TCGA NetITH (per tumor) and unify the NetITH column name
     netith = pd.read_csv(f'{TCGA_OUTPUT}/tcga_netith.csv', index_col=0)
     netith = netith.rename(columns={'netith_bulk': 'NetITH'})
     
     # Get cancer type from TCGA barcode (e.g., TCGA-BRCA-...)
+    # Derive cancer type from the TCGA barcode project code (e.g., TCGA-BRCA-* -> BRCA)
     netith['cancer_type'] = netith['sample'].apply(
         lambda x: x.split('-')[1] if isinstance(x, str) and len(x.split('-')) > 1 else 'Unknown')
     netith['platform'] = 'TCGA'
@@ -104,6 +123,7 @@ def compare_distributions(df_gdsc, df_depmap, df_tcga):
     print("\n[W1] Distribution comparison...")
     
     # Combine
+    # Stack the three platforms into one long table for distribution statistics
     cols = ['NetITH', 'platform', 'cancer_type']
     combined = pd.concat([
         df_gdsc[cols],
@@ -112,6 +132,7 @@ def compare_distributions(df_gdsc, df_depmap, df_tcga):
     ], ignore_index=True)
     
     # Stats per platform
+    # Per-platform summary statistics (n, mean, median, std, min, max, IQR)
     stats = combined.groupby('platform').agg(
         n=('NetITH', 'count'),
         mean=('NetITH', 'mean'),
@@ -122,6 +143,7 @@ def compare_distributions(df_gdsc, df_depmap, df_tcga):
         iqr=('NetITH', lambda x: np.quantile(x, 0.75) - np.quantile(x, 0.25)),
     ).reset_index()
     
+    # Write W1 output: per-platform NetITH distribution summary
     stats.to_csv(f'{DEPMAP_OUTPUT}/crossplatform_distribution.csv', index=False)
     
     # Between-platform differences
@@ -135,6 +157,7 @@ def compare_distributions(df_gdsc, df_depmap, df_tcga):
     np.random.seed(42)
     gdsc_vals = df_gdsc['NetITH'].dropna().values
     tcga_vals = df_tcga['NetITH'].dropna().values
+    # Two-sided Mann-Whitney U test of GDSC vs TCGA NetITH (null: distributions are equal)
     stat, p = mannwhitneyu(gdsc_vals, tcga_vals)
     
     print(f"\n  GDSC vs TCGA NetITH: p={p:.2e} (Mann-Whitney, sampled)")
@@ -147,11 +170,13 @@ def compare_tf_importance():
     print("\n[W2] TF importance concordance...")
     
     # GDSC LASSO
+    # GDSC TF importance: rank TFs by absolute LASSO coefficient
     gdsc_lasso = pd.read_csv(f'{DEPMAP_OUTPUT}/tf_lasso_coefficients.csv')
     gdsc_lasso = gdsc_lasso.set_index('TF')
     gdsc_lasso['rank_gdsc'] = gdsc_lasso['abs_coef'].rank(ascending=False)
     
     # TCGA module conservation
+    # TCGA TF importance: aggregate per-TF mean |coefficient| across cancers
     tcga_mod = pd.read_csv(f'{TCGA_OUTPUT}/module_conservation_tf_coefs.csv')
     # Aggregate TCGA coefficients across cancers (mean absolute coef)
     tcga_tf = tcga_mod.groupby('tf').agg(
@@ -163,11 +188,13 @@ def compare_tf_importance():
     tcga_tf = tcga_tf.rename(columns={'tf': 'TF'}).set_index('TF')
     
     # Merge
+    # Inner-join the two TF rankings on shared TFs
     merged = gdsc_lasso[['lasso_coef', 'abs_coef', 'rank_gdsc']].join(
         tcga_tf[['mean_abs_coef', 'n_sig', 'n_cancers', 'rank_tcga']],
         how='inner')
     
     if len(merged) >= 5:
+        # Rank concordance tests between platforms (null: no monotonic / linear association)
         rho, p = spearmanr(merged['abs_coef'], merged['mean_abs_coef'])
         r_pearson, p_pearson = pearsonr(merged['abs_coef'], merged['mean_abs_coef'])
         print(f"  TF importance concordance (GDSC vs TCGA):")
@@ -175,6 +202,7 @@ def compare_tf_importance():
         print(f"    Pearson r = {r_pearson:+.3f} (p={p_pearson:.4f})")
         print(f"    N = {len(merged)} shared TFs")
     
+    # Write W2 output: per-TF cross-platform concordance table
     merged.to_csv(f'{DEPMAP_OUTPUT}/crossplatform_tf_concordance.csv')
     
     # Top TFs by platform
@@ -200,6 +228,7 @@ def compare_cancer_profiles(df_gdsc, df_tcga):
     # Map GDSC cancer types to TCGA codes
     # GDSC uses cell line tissue names, TCGA uses project codes
     # Build a rough mapping
+    # Map free-text GDSC tissue labels to TCGA project codes (keyword match)
     tissue_to_tcga = {
         'lung': 'LUAD', 'breast': 'BRCA', 'colon': 'COAD',
         'ovary': 'OV', 'skin': 'SKCM', 'pancreas': 'PAAD',
@@ -221,6 +250,7 @@ def compare_cancer_profiles(df_gdsc, df_tcga):
     df_gdsc_mapped = df_gdsc.copy()
     df_gdsc_mapped['tcga_type'] = df_gdsc_mapped['cancer_type'].apply(map_gdsc_tissue)
     
+    # Per-cancer-type NetITH means within GDSC (after tissue->TCGA mapping)
     gdsc_ct = df_gdsc_mapped.dropna(subset=['tcga_type']).groupby('tcga_type').agg(
         gdsc_mean=('NetITH', 'mean'),
         gdsc_std=('NetITH', 'std'),
@@ -228,6 +258,7 @@ def compare_cancer_profiles(df_gdsc, df_tcga):
     )
     
     # TCGA cancer-type NetITH
+    # Per-cancer-type NetITH means within TCGA
     tcga_ct = df_tcga.groupby('cancer_type').agg(
         tcga_mean=('NetITH', 'mean'),
         tcga_std=('NetITH', 'std'),
@@ -235,15 +266,18 @@ def compare_cancer_profiles(df_gdsc, df_tcga):
     )
     
     # Merge on common cancer types
+    # Keep only cancer types measured in both platforms
     common = gdsc_ct.join(tcga_ct, how='inner')
     
     if len(common) >= 5:
         # Correlation of cancer-type means
+        # Spearman correlation of cancer-type NetITH means (null: no monotonic concordance)
         rho, p = spearmanr(common['gdsc_mean'], common['tcga_mean'])
         print(f"  Cancer-type NetITH concordance (GDSC vs TCGA):")
         print(f"    Spearman ρ = {rho:+.3f} (p={p:.4f})")
         print(f"    N = {len(common)} shared cancer types")
     
+    # Write W3 output: per-cancer-type cross-platform table
     common.to_csv(f'{DEPMAP_OUTPUT}/crossplatform_cancer_profile.csv')
     
     print(f"\n  Cancer-type NetITH (shared types):")
@@ -259,6 +293,7 @@ def plot_density_comparison(combined, output_dir):
     fig, axes = plt.subplots(1, 2, figsize=(14, 5))
     
     # Left: density
+    # W1 figure, left panel: overlaid density histograms of NetITH per platform
     ax = axes[0]
     colors = {'GDSC': '#d62728', 'DepMap': '#1f77b4', 'TCGA': '#2ca02c'}
     for platform in ['GDSC', 'DepMap', 'TCGA']:
@@ -273,6 +308,7 @@ def plot_density_comparison(combined, output_dir):
     ax.grid(alpha=0.2)
     
     # Right: boxplot
+    # W1 figure, right panel: per-platform boxplots of NetITH
     ax = axes[1]
     platforms = ['GDSC', 'DepMap', 'TCGA']
     data = [combined[combined['platform'] == p]['NetITH'].dropna().values for p in platforms]
@@ -286,6 +322,7 @@ def plot_density_comparison(combined, output_dir):
     ax.grid(axis='y', alpha=0.2)
     
     plt.tight_layout()
+    # Save W1 figure (density + boxplot)
     fig.savefig(f'{output_dir}/figures/crossplatform_density.png',
                 dpi=150, bbox_inches='tight', facecolor='white')
     plt.close(fig)
@@ -300,6 +337,7 @@ def plot_tf_scatter(merged, output_dir):
     
     fig, ax = plt.subplots(figsize=(9, 8))
     
+    # W2 figure: scatter of GDSC vs TCGA TF importance with top-TF labels
     ax.scatter(merged['abs_coef'], merged['mean_abs_coef'],
                s=60, c='#1f77b4', alpha=0.6, edgecolors='white', linewidth=0.5)
     
@@ -325,6 +363,7 @@ def plot_tf_scatter(merged, output_dir):
     ax.grid(alpha=0.2)
     
     plt.tight_layout()
+    # Save W2 figure
     fig.savefig(f'{output_dir}/figures/crossplatform_tf_scatter.png',
                 dpi=150, bbox_inches='tight', facecolor='white')
     plt.close(fig)
@@ -338,6 +377,7 @@ def plot_cancer_heatmap(common, output_dir):
         return
     
     # Normalize per platform
+    # W3 figure: cancer-type NetITH heatmap; Z-score each column so scales are comparable
     mat = common[['gdsc_mean', 'tcga_mean']].copy()
     mat = mat.sort_values('gdsc_mean')
     
@@ -364,6 +404,7 @@ def plot_cancer_heatmap(common, output_dir):
     
     plt.colorbar(im, ax=ax, shrink=0.8, label='Z-score')
     plt.tight_layout()
+    # Save W3 figure
     fig.savefig(f'{output_dir}/figures/crossplatform_cancer_heatmap.png',
                 dpi=150, bbox_inches='tight', facecolor='white')
     plt.close(fig)
@@ -396,6 +437,7 @@ def main():
     print(f"  TCGA NetITH scale: {df_tcga['NetITH'].mean():.2f} ± {df_tcga['NetITH'].std():.2f}")
     
     # Visualization
+    # Render all three cross-platform figures
     print("\n[Viz] Generating figures...")
     plot_density_comparison(combined, DEPMAP_OUTPUT)
     plot_tf_scatter(merged, DEPMAP_OUTPUT)

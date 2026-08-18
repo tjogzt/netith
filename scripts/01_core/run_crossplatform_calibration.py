@@ -1,29 +1,35 @@
 #!/usr/bin/env python3
-from pathlib import Path
-"""
-P2: Cross-Platform NetITH Calibration
-=====================================
-Develops and validates algorithms for calibrating NetITH values
-across three platforms: GDSC (cell lines), DepMap (cell lines), TCGA (tumors).
+"""Cross-Platform NetITH Calibration — develops and validates algorithms that map NetITH between GDSC/DepMap and TCGA scales
 
-Methods:
-  1. Quantile Normalization — maps each platform's empirical CDF
-     to a common reference (TCGA, as it has the largest N)
-  2. Location-Scale Adjustment — shifts mean/variance to match reference
-  3. Platform-Aware Z-Scoring — per-cancer-type z-scores for
-     within-platform comparison
+Pipeline: scripts/01_core/ (see repository README for pipeline order)
 
-Validation:
-  - Before/after distribution overlap (K-S statistic, Wasserstein distance)
-  - Cross-platform cancer-type ranking concordance
-  - Transfer learning test: GDSC-trained drug model → TCGA prediction
+Summary:
+    Loads NetITH for GDSC, DepMap, and TCGA; maps the cell-line distributions
+    onto the TCGA reference scale via quantile normalization (empirical-CDF
+    quantile-quantile interpolation) and location-scale adjustment
+    (mean/variance shift), and computes within-cancer-type z-scores. Each
+    method is evaluated with Wasserstein distance and the two-sample
+    Kolmogorov-Smirnov test before vs after calibration, plus cancer-type
+    ranking concordance (Spearman/Pearson). Saves calibrated values and a
+    method-comparison table under results/depmap/.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - results/gdsc/gdsc_netith_cell_lines.csv: precomputed GDSC NetITH per cell line
+    - results/depmap/depmap_cell_level.csv: precomputed DepMap/CCLE NetITH per cell line
+    - results/tcga/tcga_netith.csv: precomputed TCGA NetITH (calibration reference)
+    - data/gdsc/cell_annot.csv: cell-line tissue annotation (cancer-type mapping)
+    - <DATA_ROOT>/depmap/Model.csv: DepMap OncotreeLineage mapping, optional
 
 Outputs:
-  results/depmap/crossplatform_calibrated_netith.csv  — calibrated values
-  results/depmap/crossplatform_calibration_stats.csv  — method comparison
-  results/depmap/figures/calibration_before_after.png  — distribution shift
-  results/depmap/figures/calibration_concordance.png   — ranking improvement
+    - results/depmap/crossplatform_calibrated_netith.csv: per-sample raw + quantile-norm + location-scale NetITH
+    - results/depmap/crossplatform_calibration_stats.csv: per-method evaluation (Wasserstein, KS, ranking concordance)
+    - results/depmap/figures/calibration_before_after.png: 6-panel densities / Q-Q plots / Wasserstein bar chart
+    - results/depmap/figures/calibration_concordance.png: cancer-type ranking before vs after quantile normalization
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_crossplatform_calibration.py
 """
+from pathlib import Path
 
 import pandas as pd
 import numpy as np
@@ -42,6 +48,7 @@ GDSC_OUTPUT = 'results/gdsc'
 TCGA_OUTPUT = 'results/tcga'
 DEPMAP_OUTPUT = 'results/depmap'
 OUTPUT_DIR = DEPMAP_OUTPUT
+# Outputs land in results/depmap; create the figures subfolder up front
 os.makedirs(f'{OUTPUT_DIR}/figures', exist_ok=True)
 
 SEED = 42
@@ -56,6 +63,7 @@ def load_all_platforms():
     """Load NetITH from all three platforms."""
     print("[Load] Loading NetITH from all platforms...")
     
+    # Load each platform's NetITH and tag it with a platform label for downstream pooling
     # GDSC
     gdsc = pd.read_csv(f'{GDSC_OUTPUT}/gdsc_netith_cell_lines.csv', index_col=0)
     gdsc = gdsc.rename(columns={'NetITH': 'netith'})
@@ -120,6 +128,7 @@ def quantile_normalize(source_values: np.ndarray,
     Uses linear interpolation for values between reference quantiles.
     """
     # Sort both
+    # Quantile-quantile map: each source value -> its empirical rank -> reference quantile (linear interpolation)
     source_sorted = np.sort(source_values)
     ref_sorted = np.sort(reference_values)
     
@@ -146,8 +155,9 @@ def apply_quantile_calibration(gdsc, depmap, tcga):
     """Apply quantile normalization with TCGA as reference."""
     print("\n[Q1] Quantile normalization (reference: TCGA)...")
     
+    # TCGA (largest N) serves as the reference distribution for quantile calibration
     ref_vals = tcga['netith'].dropna().values
-    
+
     gdsc_cal = gdsc.copy()
     depmap_cal = depmap.copy()
     tcga_cal = tcga.copy()
@@ -187,6 +197,7 @@ def apply_location_scale_calibration(gdsc, depmap, tcga):
     """Apply location-scale calibration with TCGA as reference."""
     print("\n[LS] Location-scale calibration (reference: TCGA)...")
     
+    # Reference = TCGA mean/std; GDSC and DepMap are affinely shifted onto that scale
     ref_vals = tcga['netith'].dropna().values
     ref_mean = np.mean(ref_vals)
     ref_std = np.std(ref_vals)
@@ -235,6 +246,7 @@ def apply_cancer_zscore(gdsc, tcga):
                 return tcga_code
         return None
     
+    # Within-cancer-type z-scores make platform-independent ranking possible (GDSC scored with TCGA stats)
     gdsc_cal = gdsc.copy()
     gdsc_cal['tcga_type'] = gdsc_cal['cancer_type'].apply(map_tissue)
     
@@ -281,6 +293,7 @@ def evaluate_calibration(gdsc_raw, tcga_raw,
     results = {'method': method_label}
     
     # 1. Distribution similarity (Wasserstein, KS)
+    # Distribution similarity: Wasserstein distance + two-sample Kolmogorov-Smirnov test (null: identical distributions)
     # Before
     ws_before = wasserstein_distance(gdsc_vals, tcga_vals)
     ks_before = ks_2samp(gdsc_vals, tcga_vals)
@@ -358,6 +371,7 @@ def evaluate_cancer_ranking(gdsc_cal, tcga_cal, cal_col: str = 'netith_qn') -> d
     if len(common) < 5:
         return {'n_shared_types': len(common)}
     
+    # Cancer-type ranking concordance tests (null: no monotonic / linear association across platforms)
     rho, p = spearmanr(common['gdsc_mean'], common['tcga_mean'])
     r, rp = pearsonr(common['gdsc_mean'], common['tcga_mean'])
     
@@ -382,6 +396,7 @@ def plot_calibration_before_after(gdsc_raw, tcga_raw,
                                     gdsc_cal_ls, tcga_cal_ls,
                                     output_dir: str):
     """Comprehensive before/after calibration comparison."""
+    # Six panels: raw / quantile-norm / location-scale densities, Q-Q plots before and after, Wasserstein bar chart
     fig, axes = plt.subplots(2, 3, figsize=(18, 11))
     
     # Row 1: Before calibration
@@ -509,6 +524,7 @@ def plot_concordance_improvement(gdsc_raw, tcga_raw,
                 return tcga_code
         return None
     
+    # Side-by-side cancer-type ranking concordance before and after quantile normalization
     fig, axes = plt.subplots(1, 2, figsize=(14, 6))
     
     for method_idx, (gdsc_df, tcga_df, col, title) in enumerate([
@@ -612,8 +628,10 @@ def save_calibrated_data(gdsc_cal_qn, depmap_cal_qn, tcga_cal_qn,
                          'netith_raw', 'netith_quantile_norm']]
     ls_keep = ls_data[['sample_id', 'netith_location_scale']]
     
+    # Merge quantile-norm and location-scale outputs per sample into one calibrated table
     combined = qn_keep.merge(ls_keep, on='sample_id', how='outer')
     
+    # Write calibrated NetITH table (raw + both calibration methods per sample)
     combined.to_csv(f'{OUTPUT_DIR}/crossplatform_calibrated_netith.csv', 
                     index=False)
     print(f"  -> Saved crossplatform_calibrated_netith.csv "
@@ -668,6 +686,7 @@ def main():
         stat_row['method'] = method
         all_stats.append(stat_row)
     
+    # Assemble per-method evaluation rows (raw / quantile_norm / location_scale) and write the comparison table
     stats_df = pd.DataFrame(all_stats)
     stats_df.to_csv(f'{OUTPUT_DIR}/crossplatform_calibration_stats.csv',
                     index=False)
@@ -699,6 +718,7 @@ def main():
               f"{s['wasserstein_reduction']:>+9.1%}")
     
     # Recommend best method
+    # Pick the recommended method as the one with the smallest post-calibration Wasserstein distance
     best = min(all_stats, key=lambda x: x['wasserstein_after'])
     print(f"\n  ★ Recommended: {best['method']} "
           f"(Wasserstein={best['wasserstein_after']:.3f}, "

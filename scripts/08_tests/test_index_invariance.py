@@ -8,7 +8,14 @@ Verifies that NetITH-style von Neumann entropy computed with
   2. computed from a symmetric Laplacian with zero row sums and
      non-negative eigenvalues.
 
-Run:  python3 scripts/test_index_invariance.py
+Run:  python3 scripts/test_index_invariance
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - (see code)
+Outputs:
+    - (see code)
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/08_tests/test_index_invariance.py
 """
 import numpy as np
 from scipy.linalg import eigvalsh

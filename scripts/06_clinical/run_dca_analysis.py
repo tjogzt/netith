@@ -1,28 +1,36 @@
 #!/usr/bin/env python3
-from pathlib import Path
-"""
-DCA: Decision Curve Analysis for NetITH Clinical Nomogram
-==========================================================
-Evaluates clinical net benefit of incorporating NetITH into
-prognostic Cox models across 7 TCGA cancer types.
+"""Decision Curve Analysis for NetITH Clinical Nomogram — net benefit of NetITH-containing Cox models
 
-Method:
-  Net benefit = (TP_rate - w * FP_rate) / N
-  where w = threshold / (1 - threshold)
+Pipeline: scripts/06_clinical/ (see repository README for pipeline order)
 
-Models compared:
-  1. Treat All (reference)
-  2. Treat None (reference)
-  3. NetITH-only (univariate)
-  4. Clinical-only (age, stage, grade, gender)
-  5. NetITH + Clinical (multivariate, full nomogram)
+Summary:
+    Loads per-patient nomogram risk scores (written by run_nomogram.py) and the
+    tri-modal NetITH table, then compares four decision strategies per TCGA
+    cancer type: treat all, treat none, NetITH-only (univariate Cox on the
+    nomogram risk score), clinical-only (age, AJCC stage, gender) and the full
+    NetITH + Clinical nomogram. Net benefit NB(tau) = (TP - w*FP) / N with
+    w = tau/(1-tau) is computed on the 5-year (1825-day) survival endpoint across
+    decision thresholds tau in [0.01, 0.50]; the threshold range where the full
+    model beats the best reference defines its clinical utility. Writes the
+    long-format net-benefit table, the tau = 0.10/0.20/0.30 summary, and
+    per-cancer plus pan-cancer DCA figures (Supplementary Table 20; SI-N5).
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - results/tcga/nomogram_patient_scores.csv: per-patient risk_score, OS, OS.time, cancer (from run_nomogram.py)
+    - results/tcga/tcga_tri_modal_merged.csv: tri-modal NetITH table (sample, cancer) used for patient-ID derivation and clinical merging
+    - {DATA_ROOT}/GraphHMM/clinical_real_tcga/{cancer}_tcga_clinical_survival.csv: per-cancer clinical survival (age, AJCC stage, gender) for the clinical-only model
 
 Outputs:
-  results/tcga/dca_net_benefit.csv         — Net benefit at each threshold
-  results/tcga/dca_summary.csv             — Threshold range of clinical utility
-  results/tcga/figures/dca_pancancer.png   — Pan-cancer DCA summary
-  results/tcga/figures/dca_{cancer}.png    — Per-cancer DCA curves
+    - results/tcga/dca_net_benefit.csv: net benefit per model at each threshold, per cancer
+    - results/tcga/dca_summary.csv: net benefit at tau = 0.10/0.20/0.30, deltas vs clinical-only and treat-all, clinical utility range (Supplementary Table 20)
+    - results/tcga/figures/dca_{cancer}.png: per-cancer DCA curves (reference lines, model curves, utility region)
+    - results/tcga/figures/dca_pancancer.png: pan-cancer 2x2 summary (overlaid curves, incremental NB, utility ranges, tau = 0.20 comparison)
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/06_clinical/run_dca_analysis.py
 """
+
+from pathlib import Path
 
 import pandas as pd
 import numpy as np
@@ -37,6 +45,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 
 SEED = 42
+# Decision thresholds tau over [0.01, 0.50]; the manuscript summary reports tau = 0.10/0.20/0.30.
 THRESHOLDS = np.linspace(0.01, 0.50, 50)  # clinical decision thresholds
 OUTPUT_DIR = 'results/tcga'
 os.makedirs(f'{OUTPUT_DIR}/figures', exist_ok=True)
@@ -59,6 +68,7 @@ def load_tri_modal() -> pd.DataFrame:
     path = f'{OUTPUT_DIR}/tcga_tri_modal_merged.csv'
     df = pd.read_csv(path)
     # Derive patient ID
+    # TCGA sample barcodes (TCGA.XX.AAAA.01) -> patient IDs (TCGA-XX-AAAA) for merging with clinical tables.
     def sample_to_patient(s):
         parts = s.split('.')
         if len(parts) >= 3:
@@ -74,6 +84,7 @@ def load_clinical_data(cancer: str, base_dir: str) -> pd.DataFrame:
     path = f"{base_dir}/{cancer}_tcga_clinical_survival.csv"
     try:
         df = pd.read_csv(path)
+        # Alias submitter_id to patient so clinical rows merge with NetITH rows on patient ID.
         df['patient'] = df['submitter_id']
         return df
     except FileNotFoundError:
@@ -86,6 +97,7 @@ def parse_ajcc_stage(stage_str):
     s = stage_str.strip().lower()
     if 'stage x' in s or 'not reported' in s or s == '':
         return np.nan
+    # AJCC roman numerals I-IV -> 1-4; 'Stage X' / 'not reported' already mapped to NaN above.
     for roman, arabic in [('iv', 4), ('iii', 3), ('ii', 2), ('i', 1)]:
         if roman in s:
             return float(arabic)
@@ -110,11 +122,13 @@ def build_clinical_only_risk(cancer: str, df: pd.DataFrame,
     clin['age'] = clin['age_at_diagnosis'] / 365.25 if 'age_at_diagnosis' in clin.columns else np.nan
     clin['gender_male'] = (clin['gender'].str.lower() == 'male').astype(float)
 
+    # Inner-join NetITH patients with clinical records; too few matched patients -> no clinical model.
     merged = df.merge(clin, on='patient', how='inner')
     if len(merged) < 50:
         return None
 
     clinical_vars = []
+    # Keep clinical covariates (age, AJCC stage, gender) only if >= 20 non-missing values.
     for col in ['age', 'stage_numeric', 'gender_male']:
         if col in merged.columns and merged[col].notna().sum() >= 20:
             clinical_vars.append(col)
@@ -127,6 +141,7 @@ def build_clinical_only_risk(cancer: str, df: pd.DataFrame,
         return None
 
     try:
+        # Clinical-only reference model: ridge-penalized Cox PH on clinical covariates alone; risk = partial hazard.
         cph = CoxPHFitter(penalizer=0.1)
         cph.fit(mv[['OS.time', 'OS'] + clinical_vars],
                 duration_col='OS.time', event_col='OS')
@@ -168,6 +183,7 @@ def compute_net_benefit(risk: np.ndarray, event: np.ndarray,
     # (conservative: treat as non-event)
     
     n = len(risk)
+    # Vickers & Elkin DCA: NB(tau) = (TP - w*FP) / N with w = tau/(1-tau); treat-none has NB = 0.
     nb = np.full(len(thresholds), np.nan)
     
     for i, tau in enumerate(thresholds):
@@ -196,6 +212,7 @@ def compute_treat_all_nb(event: np.ndarray, time: np.ndarray,
     event_rate = event_5yr.mean()
     n = len(event)
     
+    # Treat-all baseline: everyone is positive, so NB(tau) = event_rate - w * (1 - event_rate).
     nb = np.zeros(len(thresholds))
     for i, tau in enumerate(thresholds):
         w = tau / (1 - tau)
@@ -216,6 +233,7 @@ def run_dca_for_cancer(cancer: str, df_patients: pd.DataFrame,
     print(f"\n[DCA] {cancer}: {len(pts)} patients, "
           f"events={pts['OS'].sum():.0f}")
     
+    # Require >= 30 patients and >= 5 events per cancer for stable DCA curves.
     if len(pts) < 30 or pts['OS'].sum() < 5:
         print(f"  Insufficient data, skipping")
         return {'cancer': cancer, 'status': 'insufficient'}
@@ -224,6 +242,7 @@ def run_dca_for_cancer(cancer: str, df_patients: pd.DataFrame,
     time = pts['OS.time'].values
     
     # 1. NetITH-only risk (univariate Cox)
+    # Univariate Cox refit on the nomogram risk score; falls back to the raw score if the fit fails.
     try:
         cph_uv = CoxPHFitter(penalizer=0.1)
         uv_data = pts[['OS.time', 'OS', 'risk_score']].dropna()
@@ -245,6 +264,7 @@ def run_dca_for_cancer(cancer: str, df_patients: pd.DataFrame,
         risk_clinical = None
     
     # 3. NetITH + Clinical (full nomogram risk = existing risk_score)
+    # Full-model risk = the multivariate nomogram partial hazard already saved by run_nomogram.py.
     risk_full = pts['risk_score'].values
     
     # 4. Compute net benefits
@@ -267,6 +287,7 @@ def run_dca_for_cancer(cancer: str, df_patients: pd.DataFrame,
     else:
         ref = nb_treat_all
     
+    # Clinical utility = thresholds where the full model beats the best available reference.
     utility_mask = nb_full > ref
     utility_range = (THRESHOLDS[utility_mask].min() if utility_mask.any() else None,
                      THRESHOLDS[utility_mask].max() if utility_mask.any() else None)
@@ -321,6 +342,7 @@ def plot_dca_single(cancer: str, result: dict, output_dir: str):
     fig, ax = plt.subplots(figsize=(10, 7))
     
     # Reference lines
+    # Treat-all and treat-none define the decision boundaries every model curve is judged against.
     ax.plot(thresholds, result['nb_treat_all'], 'k--', linewidth=1.5,
             label='Treat All', alpha=0.7)
     ax.plot(thresholds, result['nb_treat_none'], 'k:', linewidth=1.5,
@@ -407,6 +429,7 @@ def plot_dca_pancancer(results: list, output_dir: str):
     
     # Panel B: ΔNet Benefit (Full - Clinical) at τ=0.10, 0.20, 0.30
     ax = axes[0, 1]
+    # Manuscript thresholds for the incremental-net-benefit comparison (Supplementary Table 20, tau = 0.10-0.30).
     tau_points = [0.10, 0.20, 0.30]
     x = np.arange(len(success))
     width = 0.25
@@ -523,6 +546,7 @@ def main():
     
     # 1. Load data
     print("\n[1] Loading data...")
+    # Nomogram risk scores (run_nomogram.py) and the tri-modal NetITH table feed all per-cancer DCAs.
     df_patients = load_patient_scores()
     df_tri = load_tri_modal()
     
@@ -550,6 +574,7 @@ def main():
     print(f"  -> Saved dca_net_benefit.csv ({len(df_nb)} rows)")
     
     # Summary
+    # Headline numbers at tau = 0.10/0.20/0.30: NB of the full model and deltas vs clinical-only / treat-all (Supplementary Table 20).
     summary_rows = []
     for r in all_results:
         if r.get('status') == 'success':

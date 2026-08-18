@@ -1,13 +1,36 @@
+"""Large-Scale NetITH (800-gene CollecTRI set) vs Focused 239-Gene Set — validates that the focused approximation preserves NetITH ranking
+
+Pipeline: scripts/01_core/ (see repository README for pipeline order)
+
+Summary:
+    Builds an ~800-gene CollecTRI TF-target GRN (top genes by expression
+    variance x mean) from GDSC expression and computes per-cell-line von
+    Neumann entropy over the normalized graph Laplacian. Compares this
+    large-scale NetITH with the focused 239-gene NetITH via Spearman/Pearson
+    concordance, top/bottom-quartile overlap, and per-drug IC50 correlations,
+    and benchmarks a randomized-SVD low-rank entropy approximation. Writes four
+    tables and a six-panel figure under results/depmap/.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - data/gdsc/rna_expr.csv: GDSC expression matrix (ENSG rows x cell-line columns)
+    - data/gdsc/cell_annot.csv: cell-line annotation (maps array IDs to cell-line names)
+    - data/gdsc/ensg_symbol_map.csv: ENSG -> gene symbol mapping
+    - /tmp/collectri_net.pkl: pickled CollecTRI TF-target network (source/target/weight)
+    - results/focused_genes_collectri.txt: focused 239-gene set used by the main pipeline
+    - results/gdsc/gdsc_netith_cell_lines.csv: focused-set NetITH per cell line
+    - <DATA_ROOT>/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug sensitivity (LN_IC50)
+
+Outputs:
+    - results/depmap/netith_large_800.csv: per-cell-line NetITH from the 800-gene GRN
+    - results/depmap/netith_focused_vs_large.csv: aligned focused vs large NetITH per cell line
+    - results/depmap/drug_large_vs_focused_netith.csv: per-drug IC50 correlation comparison (large vs focused)
+    - results/depmap/randomized_svd_entropy_validation.csv: k-rank SVD entropy approximation errors
+    - results/depmap/figures/largescale_netith_comparison.png: six-panel focused-vs-large comparison figure
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_largescale_netith.py
+"""
 import os
-"""
-Large-scale NetITH: Full CollecTRI Gene Set vs Focused Gene Set
-(Direction 10 / §3.15)
-
-Uses ~800 top CollecTRI genes (by expression variance) to compute
-von Neumann entropy, validating against the 239-gene focused set.
-
-Key comparison: does the focused-gene approximation preserve NetITH ranking?
-"""
 
 import numpy as np
 import pandas as pd
@@ -64,6 +87,7 @@ expr_sym = expr_named.loc[matched].copy()
 expr_sym.index = [ensg_to_sym[g] for g in expr_sym.index]
 expr_sym = expr_sym[~expr_sym.index.duplicated(keep='first')]
 
+# Load the CollecTRI TF-target network (pickled DataFrame of source/target/weight edges)
 # Load CollecTRI
 with open('/tmp/collectri_net.pkl', 'rb') as f:
     net = pickle.load(f)
@@ -79,6 +103,7 @@ with open(focused_file) as f:
     focused = set(line.strip() for line in f if line.strip())
 
 # Select top N genes by expression variance × mean
+# Rank CollecTRI genes by variance x mean expression to select the ~800-gene set
 expr_sub_all = expr_sym.loc[collectri_in_gdsc]
 gene_var = expr_sub_all.var(axis=1)
 gene_mean = expr_sub_all.mean(axis=1)
@@ -90,6 +115,7 @@ print(f"  Large gene set: {len(top_genes)} (top by var×mean)")
 print(f"  Focused genes in large set: {len(set(top_genes) & focused)}/{len(focused)}")
 
 # Build CollecTRI edges for large gene set
+# Subset the CollecTRI network to edges whose both endpoints are in the large gene set
 gene_to_idx_large = {g: i for i, g in enumerate(top_genes)}
 edges_large = []
 tf_set_large = set()
@@ -118,12 +144,14 @@ cell_names = expr_large.columns.tolist()
 n_cells = len(cell_names)
 
 # Z-score
+# Z-score the 800-gene expression matrix per gene, clipped to [-3, 3]
 expr_vals = expr_large.values.T
 expr_mean = expr_vals.mean(axis=0)
 expr_std = expr_vals.std(axis=0) + 1e-10
 expr_z = np.clip((expr_vals - expr_mean) / expr_std, -3, 3)
 
 # Build adjacency matrix per cell and compute entropy
+# Per cell line: edge weight = CollecTRI weight x |z(TF)| x |z(target)|, then entropy over the graph Laplacian
 n_edges = len(edges_large)
 entropies_large = np.zeros(n_cells)
 
@@ -147,6 +175,7 @@ for cell_i in range(n_cells):
         L = np.diag(D_diag) - A
         # Density matrix
         rho = L / trace_L
+        # von Neumann entropy S = -sum(lambda * log2(lambda)) over positive eigenvalues
         # von Neumann entropy
         eigenvalues = eigvalsh(rho)
         eigenvalues = eigenvalues[eigenvalues > 1e-12]
@@ -182,6 +211,7 @@ focused_aligned = netith_focused.loc[common_cells]
 
 print(f"  Common cells: {len(common_cells)}")
 
+# Concordance tests between large- and focused-set NetITH (null: no monotonic / linear association)
 # Correlation
 r_s, p_s = spearmanr(large_aligned, focused_aligned)
 r_p, p_p = pearsonr(large_aligned, focused_aligned)
@@ -189,6 +219,7 @@ print(f"  Spearman ρ = {r_s:.4f} (p={p_s:.2g})")
 print(f"  Pearson r  = {r_p:.4f} (p={p_p:.2g})")
 
 # Rank preservation: what fraction of top/bottom quartile preserved?
+# Quartile preservation: fraction of top/bottom-quartile cell lines shared between the two gene sets
 n_q = len(common_cells) // 4
 top_focused = set(focused_aligned.nlargest(n_q).index)
 top_large = set(large_aligned.nlargest(n_q).index)
@@ -205,6 +236,7 @@ print(f"  Bottom quartile overlap: {bottom_overlap:.1%}")
 # ═══════════════════════════════════════════════════════════
 print("\n[4/5] Large-scale NetITH vs Drug Sensitivity...")
 
+# Load GDSC2 LN_IC50 and pivot to a cell-line x drug matrix
 # Load IC50
 GDSC_DIR_IC50 = f"{DATA_ROOT}/gdsc_download"
 ic50_raw = pd.read_csv(f"{GDSC_DIR_IC50}/GDSC2_IC50_all.csv")
@@ -221,6 +253,7 @@ focused_drug = focused_aligned.loc[drug_cells]
 ic50_drug = ic50_mat.loc[drug_cells]
 
 # Compare drug correlations: large NetITH vs focused NetITH
+# Per drug (n >= 30 cell lines): Spearman r of NetITH (large and focused) with LN_IC50
 drug_comparison = []
 for drug in ic50_drug.columns:
     ic50_vals = ic50_drug[drug].dropna()
@@ -246,6 +279,7 @@ print(f"  Drugs compared: {len(drug_df)}")
 print(f"  Mean |Δr|: {drug_df['abs_delta'].mean():.4f}")
 print(f"  Max |Δr|: {drug_df['abs_delta'].max():.4f}")
 
+# Spearman concordance of per-drug effects between the two gene sets (null: no association)
 # Correlation between large and focused drug effects
 r_drug, p_drug = spearmanr(drug_df['r_large'], drug_df['r_focused'])
 print(f"  Drug effect correlation (large vs focused): ρ = {r_drug:.4f}")
@@ -268,6 +302,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 
 # Test on a subset of cells: how well does k-rank approximation preserve entropy?
+# Benchmark k-rank randomized-SVD entropy against exact eigenvalues on a random subset of 30 cells
 test_cells = np.random.choice(n_cells, min(30, n_cells), replace=False)
 approx_results = []
 
@@ -335,6 +370,7 @@ if len(approx_df) > 0:
 print("\n" + "=" * 70)
 print("Saving results...")
 
+# Write all result tables: large NetITH, focused-vs-large, drug comparison, SVD validation
 # Save large NetITH
 large_netith_df = pd.DataFrame({'cell_line': large_netith.index, 'NetITH_large': large_netith.values})
 large_netith_df.to_csv(OUTPUT_DIR / "netith_large_800.csv", index=False)
@@ -358,6 +394,7 @@ approx_df.to_csv(OUTPUT_DIR / "randomized_svd_entropy_validation.csv", index=Fal
 # ═══════════════════════════════════════════════════════════
 print("Creating visualizations...")
 
+# Six-panel figure: scatter, rank preservation, drug effects, distributions, SVD accuracy, summary
 fig, axes = plt.subplots(2, 3, figsize=(18, 13))
 fig.suptitle('Large-Scale NetITH (800 genes) vs Focused (239 genes)', fontsize=14, fontweight='bold', y=0.98)
 

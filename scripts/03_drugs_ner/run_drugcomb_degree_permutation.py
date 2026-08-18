@@ -7,6 +7,12 @@ Pre-defined synergy threshold: median ZIP synergy > 10 across cell lines for a p
 
 Question: is the 8/14 concordance of GDSC-predicted pairs with DrugComb-recorded
 synergy beyond what random pairs of the same drug-degree distribution would give?
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - results/depmap/drug_combination_predictions.csv
+Outputs:
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/run_drugcomb_degree_permutation.py
 """
 import pandas as pd, numpy as np, json, os, re
 from pathlib import Path

@@ -2,6 +2,12 @@
 GSE131907 External Validation: NetITH in Lung Cancer (v3 - shell-assisted streaming)
 
 Uses gunzip -c piped through grep for fast gene-level filtering.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+Outputs:
+    - gse131907_validation.png
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/04_singlecell/run_gse131907_validation_v3.py
 """
 import numpy as np
 import pandas as pd

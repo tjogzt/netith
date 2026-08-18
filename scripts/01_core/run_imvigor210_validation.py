@@ -3,6 +3,14 @@ IMvigor210 Immunotherapy Validation: NetITH predicts anti-PD-L1 response
 
 Bladder cancer (metastatic urothelial carcinoma), n=348, atezolizumab (anti-PD-L1).
 Tests: NetITH → immunotherapy response (CR/PR vs SD/PD), immune phenotype, survival.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - {DATA_DIR}/counts.csv
+    - {DATA_DIR}/pheno.csv
+Outputs:
+    - results/imvigor210/imvigor210_netith_results.csv (OR/HR models, Extended Data Table 2 data)
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_imvigor210_validation.py
 """
 
 import numpy as np

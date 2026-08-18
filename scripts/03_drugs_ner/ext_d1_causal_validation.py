@@ -1,35 +1,35 @@
-import os
-"""
-Track 1: NetITH Causal Validation — Causal Discovery + Instrumental Variable Analysis
-===================================================================================
+"""NetITH causal validation — PC/LiNGAM causal discovery, 2SLS instrumental-variable analysis, CRISPR stratification — supports Extended Data Fig. 1
 
-Three-pronged causal validation:
+Pipeline: scripts/03_drugs_ner/ (see repository README for pipeline order)
 
-A. Causal Discovery (PC Algorithm + LiNGAM):
-   - Variables: NetITH, key TF expression, drug sensitivity
-   - PC algorithm learns causal skeleton from conditional independence
-   - LiNGAM determines directional causal ordering
+Summary:
+    Validates NetITH causally with three complementary analyses on GDSC +
+    DepMap: (A) causal discovery (simplified PC skeleton via partial-correlation
+    independence tests plus LiNGAM-style residual-based direction inference)
+    over NetITH, TF expression, proliferation and drug sensitivity; (B) 2SLS
+    instrumental-variable analysis using DepMap CRISPR gene-effect scores as
+    instruments for the causal effect of NetITH on drug sensitivity; (C)
+    CRISPR-dependency-stratified comparison of the NetITH–drug-sensitivity
+    association (Fisher z interaction test).
 
-B. Instrumental Variable (IV) Analysis:
-   - Uses DepMap CRISPR gene effect scores as instruments
-   - For genes whose CRISPR dependency predicts NetITH: 2SLS
-   - Causal effect of NetITH → drug sensitivity, de-confounded
-
-C. CRISPR Stratification Validation:
-   - Split cell lines by CRISPR dependency on top TFs
-   - Compare NetITH-drug sensitivity rho between high/low dependency groups
-   - Interaction test: Dependency × NetITH → drug response
-
-Data Sources:
-  - DepMap CRISPRGeneEffect.csv (420MB, 18531 genes × ~1100 cell lines)
-  - GDSC expression + IC50
-  - Existing NetITH scores
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - data/gdsc/rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv: GDSC expression, CEL→cell-line map, ENSG→symbol map
+    - results/gdsc/gdsc_netith_cell_lines.csv: per-cell-line NetITH
+    - $DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug IC50 table
+    - $DATA_ROOT/CRISPRGeneEffect.csv: DepMap CRISPR gene-effect scores (instrument genes)
+    - data/external/depmap_metadata.csv: DepMap ACH ID → cell-line-name mapping
+    - results/depmap/tf_rf_importance.csv: optional TF importance ranking for the causal variables
 
 Outputs:
-  results/depmap/ext_d1_causal_discovery.csv     — PC/LiNGAM results
-  results/depmap/ext_d1_iv_analysis.csv           — 2SLS IV results
-  results/depmap/ext_d1_crispr_stratification.csv — Dependency-stratified results
+    - results/depmap/ext_d1_crispr_netith_correlations.csv: Spearman CRISPR→NetITH associations per gene
+    - results/depmap/ext_d1_iv_analysis.csv: 2SLS IV results per drug × instrument gene (F>10 kept)
+    - results/depmap/ext_d1_causal_discovery.csv: PC-skeleton edges with LiNGAM-style direction inference
+    - results/depmap/ext_d1_crispr_stratification.csv: dependency-stratified NetITH–IC50 correlations and interaction p-values
+
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/ext_d1_causal_validation.py
 """
+import os
 
 import numpy as np
 import pandas as pd
@@ -60,6 +60,7 @@ print("=" * 70)
 print("\n[1] Loading data...", flush=True)
 
 # --- GDSC expression ---
+# Rename CEL columns to cell line names and convert the ENSG index to gene symbols
 expr_raw = pd.read_csv(f"{DATA_DIR}/rna_expr.csv", index_col=0)
 annot = pd.read_csv(f"{DATA_DIR}/cell_annot.csv", index_col=0)
 gene_map = pd.read_csv(f"{DATA_DIR}/ensg_symbol_map.csv")
@@ -102,6 +103,7 @@ print(f"  IC50: {ic50_mat.shape[0]} cells × {ic50_mat.shape[1]} drugs")
 
 # --- DepMap CRISPR ---
 print("  Loading DepMap CRISPR (this may take a minute)...", flush=True)
+# Load DepMap CRISPR gene-effect scores (negative values = stronger dependency) as IV instruments
 crispr_raw = pd.read_csv(DEPMAP_CRISPR, index_col=0)
 # Parse gene names from columns: "A1BG (1)" → "A1BG"
 crispr_raw.columns = [c.split(' (')[0] for c in crispr_raw.columns]
@@ -134,6 +136,7 @@ gdsc_stripped_to_orig = {}
 for n in gdsc_names:
     gdsc_stripped_to_orig[n.replace(' ', '').replace('-', '').replace('.', '').upper()] = n
 
+# Align DepMap and GDSC cell lines: ACH ID → stripped cell line name → GDSC name
 # Map: DepMap index (ACH ID) → GDSC cell line name
 mapper = {}
 for dep_idx in crispr_raw.index:
@@ -179,6 +182,7 @@ crispr_common = crispr.loc[[n for n in common_all if n in crispr.index]]
 
 netith_vals = netith.loc[crispr_common.index, 'NetITH'].values
 
+# Instrument discovery: Spearman test (null: no association) of each gene's CRISPR dependency vs NetITH
 crispr_netith_corrs = []
 for gene in crispr_common.columns:
     gene_vals = crispr_common[gene].values
@@ -211,6 +215,7 @@ crispr_netith_df.to_csv(RESULTS_DIR / "ext_d1_crispr_netith_correlations.csv", i
 print(f"\n[3] Instrumental Variable (2SLS) Analysis...", flush=True)
 
 # For top instrument genes, run 2SLS:
+# (Validity assumption: CRISPR dependency is a strong, exogenous instrument whose effect on IC50 runs through NetITH)
 # Stage 1: NetITH ~ CRISPR_dependency
 # Stage 2: IC50 ~ NetITH_hat
 # Causal effect = Stage 2 coefficient
@@ -283,6 +288,7 @@ for drug in sorted(ic50_mat.columns)[:200]:  # top 200 drugs
         })
 
 iv_df = pd.DataFrame(iv_results)
+# Keep only drug–gene pairs whose stage-1 F > 10 (rule-of-thumb: not a weak instrument)
 iv_df = iv_df[iv_df['F_stat_stage1'] > 10]  # F>10: not weak instrument
 iv_df = iv_df.sort_values('F_stat_stage1', ascending=False)
 
@@ -295,6 +301,7 @@ if len(iv_df) > 0:
     print(f"    Mean β_IV  = {iv_df['beta_iv'].mean():.4f}")
     print(f"    Mean Δ(IV-OLS) = {iv_df['delta_iv_ols'].mean():.4f}")
     
+    # Write 2SLS instrumental-variable results (drug × instrument gene)
     iv_df.to_csv(RESULTS_DIR / "ext_d1_iv_analysis.csv", index=False)
     
     # Top significant IV findings
@@ -364,6 +371,7 @@ n_vars = X.shape[1]
 # Step 2: Test conditional independence for each edge
 # Remove edge if X_i ⟂ X_j | any subset
 
+# Partial correlation of Xi, Xj given Z: regress each on Z and correlate the residuals
 def partial_corr(X, i, j, cond_set=None):
     """Compute partial correlation: ρ(Xi, Xj | Z)"""
     if cond_set is None or len(cond_set) == 0:
@@ -381,6 +389,7 @@ n = X.shape[0]
 adj = np.ones((n_vars, n_vars)) - np.eye(n_vars)  # full graph, no self-loops
 sep_set = {}  # separation sets
 
+# PC skeleton discovery: Fisher z-test of (partial) correlation; remove edges whose independence p > alpha
 # Level 0: marginal independence
 for i in range(n_vars):
     for j in range(i+1, n_vars):
@@ -432,6 +441,7 @@ for i in range(n_vars):
                   f"r={r:+.4f}  sep_set={{{sep_str}}}")
 
 # --- LiNGAM-style directional inference ---
+# Direction inference assumes a linear model; the causal direction is the one with lower |corr(cause, residual)|
 # For each edge, test directionality:
 # If X→Y: X is independent of residual Y - b*X
 # If Y→X: Y is independent of residual X - b*Y
@@ -476,6 +486,7 @@ for i in range(n_vars):
             })
 
 edge_dir_df = pd.DataFrame(edge_directions)
+# Write causal skeleton with inferred edge directions
 edge_dir_df.to_csv(RESULTS_DIR / "ext_d1_causal_discovery.csv", index=False)
 
 # ═══════════════════════════════════════════════════════════
@@ -509,6 +520,7 @@ for gene in top_tf_instruments[:6]:  # limit to top 6
     if len(gene_valid) < 100:
         continue
     
+    # Stratify cell lines by median CRISPR dependency (more negative = more dependent)
     median_dep = np.median(gene_valid)
     high_dep = gene_valid < median_dep  # more negative = more dependent
     low_dep = ~high_dep
@@ -530,6 +542,7 @@ for gene in top_tf_instruments[:6]:  # limit to top 6
         rho_high, _ = spearmanr(n_valid[high_idx], ic50_valid[high_idx])
         rho_low, _ = spearmanr(n_valid[low_idx], ic50_valid[low_idx])
         
+        # Fisher z-transformation test (null: equal correlations in the two dependency groups)
         # Fisher Z-test for difference
         z_high = np.arctanh(rho_high)
         z_low = np.arctanh(rho_low)
@@ -550,6 +563,7 @@ for gene in top_tf_instruments[:6]:  # limit to top 6
         })
 
 strat_df = pd.DataFrame(strat_results)
+# Write dependency-stratified NetITH–IC50 correlations and interaction tests
 strat_df.to_csv(RESULTS_DIR / "ext_d1_crispr_stratification.csv", index=False)
 
 if len(strat_df) > 0:

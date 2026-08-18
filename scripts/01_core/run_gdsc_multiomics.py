@@ -1,6 +1,15 @@
 """
 GDSC Multi-omics: NetITH (functional entropy) vs CNV entropy (genomic entropy)
 — independent contributions to drug sensitivity.
+
+Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+    - {DATA_DIR}/cnv_expr.csv
+    - {OUTPUT_DIR}/gdsc_netith_cell_lines.csv
+    - {GDSC_DIR}/GDSC2_IC50_all.csv
+Outputs:
+    - results/gdsc/gdsc_multiomics_results.csv
+Usage:
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_gdsc_multiomics.py
 """
 
 import numpy as np
