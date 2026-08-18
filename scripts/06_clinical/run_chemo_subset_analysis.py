@@ -324,6 +324,8 @@ def make_figure(tcga, pan_results, cancer_results, output_path):
     fig.suptitle('TCGA Chemotherapy-Stratified NetITH Survival Analysis',
                  fontsize=13, fontweight='bold', y=1.01)
     fig.savefig(output_path, dpi=300, facecolor='white')
+
+    export_panels(fig, "EDFig8_treatment_stratified")
     plt.close()
     print(f"\n[Figure] → {output_path}")
 
@@ -365,6 +367,21 @@ def main():
     
     print("\n[Done] Analysis 3/6 complete.\n")
 
+
+# --- panel export (per-panel PDF + 300dpi PNG for review/patchwork assembly) ---
+PANEL_DIR = PROJECT_ROOT / "results/figures/panels"
+def export_panels(fig, base_name):
+    PANEL_DIR.mkdir(parents=True, exist_ok=True)
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    for i, ax in enumerate(fig.axes):
+        if not ax.get_visible():
+            continue
+        letter = chr(65 + i)
+        extent = ax.get_tightbbox(renderer).transformed(fig.dpi_scale_trans.inverted())
+        for ext, kw in (("pdf", {}), ("png", {"dpi": 300})):
+            fig.savefig(PANEL_DIR / f"{base_name}_panel{letter}.{ext}",
+                        bbox_inches=extent, facecolor="white", **kw)
 
 if __name__ == '__main__':
     main()

@@ -57,6 +57,26 @@ C = {
     "sig": "#3C5488", "ns": "#B0B0B0", "pos": "#E64B35", "neg": "#4DBBD5",
 }
 
+
+PANEL_DIR = ROOT / "results/figures/panels"
+
+
+def export_panels(fig, base_name):
+    """Export each panel of a composite figure as its own PDF + 300-dpi PNG
+    (panel letters A, B, ... follow axes creation order). The composite figure
+    itself is unchanged. Output: results/figures/panels/{base}_panel{letter}.pdf/.png"""
+    PANEL_DIR.mkdir(parents=True, exist_ok=True)
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    for i, ax in enumerate(fig.axes):
+        if not ax.get_visible():
+            continue
+        letter = chr(65 + i)
+        extent = ax.get_tightbbox(renderer).transformed(fig.dpi_scale_trans.inverted())
+        for ext, kw in (("pdf", {}), ("png", {"dpi": 300})):
+            fig.savefig(PANEL_DIR / f"{base_name}_panel{letter}.{ext}",
+                        bbox_inches=extent, facecolor="white", **kw)
+
 def load(path):
     if not os.path.exists(path):
         raise RuntimeError(f"missing data file: {path}")
@@ -149,6 +169,7 @@ def fig1():
     for _t in fig.findobj(plt.Text):
         if _t.get_fontsize() < 7: _t.set_fontsize(7)
     fig.savefig(OUT_DIR / "Fig1_netith_definition_distribution.pdf", facecolor="white")
+    export_panels(fig, "Fig1_netith_definition_distribution")
     fig.canvas.draw()  # force tick/axis generation before font enforcement
     for _ax in fig.axes: _ax.tick_params(labelsize=7)
     for _t in fig.findobj(plt.Text):
@@ -274,6 +295,7 @@ def fig2():
     for _t in fig.findobj(plt.Text):
         if _t.get_fontsize() < 7: _t.set_fontsize(7)
     fig.savefig(OUT_DIR / "Fig2_drug_response_clinical.pdf", facecolor="white")
+    export_panels(fig, "Fig2_drug_response_clinical")
     fig.canvas.draw()  # force tick/axis generation before font enforcement
     for _ax in fig.axes: _ax.tick_params(labelsize=7)
     for _t in fig.findobj(plt.Text):
@@ -392,6 +414,7 @@ def fig3():
     for _t in fig.findobj(plt.Text):
         if _t.get_fontsize() < 7: _t.set_fontsize(7)
     fig.savefig(OUT_DIR / "Fig3_robustness_construct_validity.pdf", facecolor="white")
+    export_panels(fig, "Fig3_robustness_construct_validity")
     fig.canvas.draw()  # force tick/axis generation before font enforcement
     for _ax in fig.axes: _ax.tick_params(labelsize=7)
     for _t in fig.findobj(plt.Text):
@@ -463,6 +486,7 @@ def fig4():
     for _t in fig.findobj(plt.Text):
         if _t.get_fontsize() < 7: _t.set_fontsize(7)
     fig.savefig(OUT_DIR / "Fig4_ner_hypothesis_generation.pdf", facecolor="white")
+    export_panels(fig, "Fig4_ner_hypothesis_generation")
     fig.canvas.draw()  # force tick/axis generation before font enforcement
     for _ax in fig.axes: _ax.tick_params(labelsize=7)
     for _t in fig.findobj(plt.Text):
@@ -522,6 +546,7 @@ def fig_s12():
     for _t in fig.findobj(plt.Text):
         if _t.get_fontsize() < 7: _t.set_fontsize(7)
     fig.savefig(OUT_DIR / "FigS1_spatial_transcriptomics.pdf", facecolor="white")
+    export_panels(fig, "FigS1_spatial_transcriptomics")
     fig.canvas.draw()  # force tick/axis generation before font enforcement
     for _ax in fig.axes: _ax.tick_params(labelsize=7)
     for _t in fig.findobj(plt.Text):
@@ -573,6 +598,7 @@ def fig_s13():
     for _t in fig.findobj(plt.Text):
         if _t.get_fontsize() < 7: _t.set_fontsize(7)
     fig.savefig(OUT_DIR / "EDFig10_calibration_dca_nomogram.pdf", facecolor="white")
+    export_panels(fig, "EDFig10_calibration_dca_nomogram")
     fig.canvas.draw()  # force tick/axis generation before font enforcement
     for _ax in fig.axes: _ax.tick_params(labelsize=7)
     for _t in fig.findobj(plt.Text):

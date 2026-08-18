@@ -30,6 +30,20 @@ import matplotlib.pyplot as plt
 import pandas as pd, numpy as np, json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
+# --- panel export (per-panel PDF + 300dpi PNG for review/patchwork assembly) ---
+PANEL_DIR = ROOT / "results/figures/panels"
+def export_panels(fig, base_name):
+    PANEL_DIR.mkdir(parents=True, exist_ok=True)
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    for i, ax in enumerate(fig.axes):
+        if not ax.get_visible():
+            continue
+        letter = chr(65 + i)
+        extent = ax.get_tightbbox(renderer).transformed(fig.dpi_scale_trans.inverted())
+        for ext, kw in (("pdf", {}), ("png", {"dpi": 300})):
+            fig.savefig(PANEL_DIR / f"{base_name}_panel{letter}.{ext}",
+                        bbox_inches=extent, facecolor="white", **kw)
 DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 
 OUT = Path(f'{ROOT}/results/figures/manuscript')
@@ -72,6 +86,11 @@ ax.set_title('C: construct consistency', loc='left', fontsize=10)
 
 fig.tight_layout()
 # Export vector PDF and 300-dpi PNG for Supplementary Figure 3.
+
 fig.savefig(OUT / 'FigS3_tf_subset_50pct.pdf')
+export_panels(fig, "FigS3_tf_subset_50pct")
+
 fig.savefig(OUT / 'FigS3_tf_subset_50pct.png', dpi=300)
 print("FigS3 saved:", OUT / 'FigS3_tf_subset_50pct.pdf')
+
+

@@ -556,6 +556,8 @@ def main():
     fig_path = f"{OUTPUT_DIR}/figures/emt_stemness_dtp_anchoring.png"
     # Save the anchoring figure as PNG and PDF
     fig.savefig(fig_path, dpi=300, facecolor='white')
+
+    export_panels(fig, "EDFig7_emt_stemness_dtp")
     fig.savefig(fig_path.replace('.png', '.pdf'), facecolor='white')
     print(f"Figure saved to {fig_path}")
     
@@ -572,6 +574,21 @@ def main():
     
     return results
 
+
+# --- panel export (per-panel PDF + 300dpi PNG for review/patchwork assembly) ---
+PANEL_DIR = ROOT / "results/figures/panels"
+def export_panels(fig, base_name):
+    PANEL_DIR.mkdir(parents=True, exist_ok=True)
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    for i, ax in enumerate(fig.axes):
+        if not ax.get_visible():
+            continue
+        letter = chr(65 + i)
+        extent = ax.get_tightbbox(renderer).transformed(fig.dpi_scale_trans.inverted())
+        for ext, kw in (("pdf", {}), ("png", {"dpi": 300})):
+            fig.savefig(PANEL_DIR / f"{base_name}_panel{letter}.{ext}",
+                        bbox_inches=extent, facecolor="white", **kw)
 
 if __name__ == '__main__':
     main()

@@ -24,6 +24,20 @@ import matplotlib.pyplot as plt
 from scipy.stats import mannwhitneyu
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+# --- panel export (per-panel PDF + 300dpi PNG for review/patchwork assembly) ---
+PANEL_DIR = ROOT / "results/figures/panels"
+def export_panels(fig, base_name):
+    PANEL_DIR.mkdir(parents=True, exist_ok=True)
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    for i, ax in enumerate(fig.axes):
+        if not ax.get_visible():
+            continue
+        letter = chr(65 + i)
+        extent = ax.get_tightbbox(renderer).transformed(fig.dpi_scale_trans.inverted())
+        for ext, kw in (("pdf", {}), ("png", {"dpi": 300})):
+            fig.savefig(PANEL_DIR / f"{base_name}_panel{letter}.{ext}",
+                        bbox_inches=extent, facecolor="white", **kw)
 OUT = ROOT / "results/figures/manuscript"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -122,9 +136,14 @@ ax.set_title("(C)  NetITH by response", loc="left", fontweight="bold", fontsize=
 for _a in axes:
     _a.xaxis.set_minor_formatter(plt.NullFormatter())
     _a.yaxis.set_minor_formatter(plt.NullFormatter())
+
 fig.savefig(OUT / "FigS11_neoadjuvant_pcr.pdf", facecolor='white')
+export_panels(fig, "EDFig9_neoadjuvant_pcr")
+
 fig.savefig(OUT / "FigS11_neoadjuvant_pcr.png", dpi=300, facecolor='white')
 print("Fig S11 saved:", OUT / "FigS11_neoadjuvant_pcr.pdf")
 for _, r in forest.iterrows():
     print(f"  {r['label']}: OR={r['or']:.3f} [{r['lo']:.3f}-{r['hi']:.3f}] p={r['p']:.4f}")
 print("  tertile rates:", (tr['mean']*100).round(1).tolist(), "| MW p:", round(mw_p, 4))
+
+
