@@ -14,7 +14,7 @@ OUT = 'results/control'
 os.makedirs(OUT, exist_ok=True)
 
 t0 = time.time()
-expr = pd.read_csv(f'{DATA_ROOT}/data/xena/tcgapancan/tcga_expected_count.gz',
+expr = pd.read_csv(f'{DATA_ROOT}/xena/tcgapancan/tcga_expected_count.gz',
                    sep='\t', compression='gzip', index_col=0)
 print(f"counts {expr.shape} ({time.time()-t0:.0f}s)")
 total = expr.sum(axis=0)

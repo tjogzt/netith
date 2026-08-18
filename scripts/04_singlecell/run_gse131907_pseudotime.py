@@ -38,7 +38,7 @@ np.random.seed(SEED)
 # ═══════════════════════════════════════════════════════════
 print("[1/5] Extracting epithelial cells from GSE131907...")
 
-EXPR_PATH = f"{DATA_ROOT}/data/geo/GSE131907/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz"
+EXPR_PATH = f"{DATA_ROOT}/geo/GSE131907/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz"
 FOCUSED_FILE = f"{ROOT}/results/focused_genes_collectri.txt"
 
 with open(FOCUSED_FILE) as f:

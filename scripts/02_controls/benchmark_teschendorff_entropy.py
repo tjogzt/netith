@@ -36,7 +36,7 @@ DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 
 # ─── Paths ────────────────────────────────────────────────
 DATA_DIR = f"{ROOT}/data/gdsc"
-GDSC_DIR = f"{DATA_ROOT}/data/gdsc_download"
+GDSC_DIR = f"{DATA_ROOT}/gdsc_download"
 OUTPUT_DIR = Path(f"{ROOT}/results/gdsc")
 os.makedirs(OUTPUT_DIR / "figures", exist_ok=True)
 os.makedirs(OUTPUT_DIR / "teschendorff", exist_ok=True)

@@ -465,7 +465,7 @@ def main():
     # Paths
     tri_modal_path = 'results/tcga/tcga_tri_modal_merged.csv'
     ensg_map_path = 'data/gdsc/ensg_symbol_map.csv'
-    pancan_path = f'{DATA_ROOT}/data/GraphHMM/tcga_pancan/tcga_pancan_toil_rsem_tpm.gz'
+    pancan_path = f'{DATA_ROOT}/GraphHMM/tcga_pancan/tcga_pancan_toil_rsem_tpm.gz'
 
     print("=" * 60)
     print("N: Cross-Cancer GRN Module Conservation")

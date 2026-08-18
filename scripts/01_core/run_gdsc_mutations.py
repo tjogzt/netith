@@ -41,7 +41,7 @@ def extract_mutations():
     if not os.path.exists(mut_csv):
         r_cmd = f"""
 library(SummarizedExperiment)
-mf <- readRDS("{DATA_ROOT}/data/gdsc_download/GDSC2_molecularProfiles.rds")
+mf <- readRDS("{DATA_ROOT}/gdsc_download/GDSC2_molecularProfiles.rds")
 mut_se <- mf$mutation_exome
 mat <- assays(mut_se)[[1]]
 bin_mat <- matrix(0, nrow=nrow(mat), ncol=ncol(mat))
@@ -92,7 +92,7 @@ def load_and_merge(mut, burden):
     netith = netith_df['NetITH']
     
     # Load IC50
-    GDSC_DIR = f"{DATA_ROOT}/data/gdsc_download"
+    GDSC_DIR = f"{DATA_ROOT}/gdsc_download"
     ic50_raw = pd.read_csv(f"{GDSC_DIR}/GDSC2_IC50_all.csv")
     ic50_mat = ic50_raw.pivot_table(
         index='CELL_LINE_NAME', columns='DRUG_NAME',
@@ -216,7 +216,7 @@ def mediation_analysis(netith, mut_sub, ic50_mat, mut_genes_sig):
     """Tier 3: For top NetITH-associated genes, check if NetITH → IC50 is mediated by mutation."""
     print("[6/6] Mediation analysis (NetITH → IC50, controlling for top mutations)...")
     
-    GDSC_DIR = f"{DATA_ROOT}/data/gdsc_download"
+    GDSC_DIR = f"{DATA_ROOT}/gdsc_download"
     ic50_raw = pd.read_csv(f"{GDSC_DIR}/GDSC2_IC50_all.csv")
     
     # Load previous NetITH-drug correlations

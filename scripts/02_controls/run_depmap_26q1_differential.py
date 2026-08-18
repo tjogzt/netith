@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-CRISPR = f'{DATA_ROOT}/data/CRISPRGeneEffect.csv'
+CRISPR = f'{DATA_ROOT}/CRISPRGeneEffect.csv'
 
 def normalize_name(s):
     if not isinstance(s, str): return ""

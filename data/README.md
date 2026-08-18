@@ -23,3 +23,13 @@ The exact file names, accessions, and download dates are recorded in
 `results/submission/ENVIRONMENT.txt` and in the manuscript's Online Methods
 (Data Provenance). Processed NetITH matrices are deposited on Zenodo
 (DOI at submission) and mirrored in `results/`.
+
+## Data layout convention
+
+Scripts locate external data via `NETITH_DATA_ROOT` (environment variable,
+default `<repo>/data`). With the default, place datasets directly under
+`data/` exactly as named in the table above (e.g. `data/gdsc_download/GDSC2_IC50_all.csv`,
+`data/xena/...`, `data/geo/GSE131907/...`). If your data live elsewhere, set
+`NETITH_DATA_ROOT=/path/to/data/root` — the layout below that root must match
+the paths used in the scripts (see `scripts/02_controls/run_tf_activity_baseline.py`
+for the simplest example).

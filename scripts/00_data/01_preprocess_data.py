@@ -14,7 +14,7 @@ Supported inputs:
 Usage:
   python scripts/01_preprocess_data.py --input data/raw/luad.h5ad --cancer LUAD
   python scripts/01_preprocess_data.py --input data/raw/GSE123456/ --cancer LUAD --format 10x
-  python scripts/01_preprocess_data.py --all --data_dir {DATA_ROOT}/data/
+  python scripts/01_preprocess_data.py --all --data_dir {DATA_ROOT}/
 """
 
 import argparse

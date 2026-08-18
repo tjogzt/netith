@@ -40,7 +40,7 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 # ─── Paths ────────────────────────────────────────────────────
-BRCA_PATH = f"{DATA_ROOT}/data/GraphHMM/processed/multi_cancer/BRCA_standardized.h5ad"
+BRCA_PATH = f"{DATA_ROOT}/GraphHMM/processed/multi_cancer/BRCA_standardized.h5ad"
 OUTPUT_DIR = Path(f"{ROOT}/results/depmap")
 FIG_DIR = OUTPUT_DIR / "figures"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

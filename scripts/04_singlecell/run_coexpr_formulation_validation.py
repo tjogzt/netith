@@ -22,7 +22,7 @@ import time
 DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-DATA_PATH = f"{DATA_ROOT}/data/scrnaseq_reference/134d34af-cbcd-4837-9310-3d1f83ec6f18.h5ad"
+DATA_PATH = f"{DATA_ROOT}/scrnaseq_reference/134d34af-cbcd-4837-9310-3d1f83ec6f18.h5ad"
 OUT = ROOT / "results/scrnaseq_validation"
 MIN_CELLS_PER_PATIENT = 10
 MIN_GENES_PER_CELL = 200

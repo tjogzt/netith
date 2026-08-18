@@ -33,7 +33,7 @@ DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 
 GDSC_DATA = 'data/gdsc'
 DEPMAP_OUTPUT = 'results/depmap'
-GDSC_IC50 = f'{DATA_ROOT}/data/gdsc_download/GDSC2_IC50_all.csv'
+GDSC_IC50 = f'{DATA_ROOT}/gdsc_download/GDSC2_IC50_all.csv'
 
 os.makedirs(f'{DEPMAP_OUTPUT}/figures', exist_ok=True)
 

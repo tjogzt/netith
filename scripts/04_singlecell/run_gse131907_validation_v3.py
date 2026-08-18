@@ -20,7 +20,7 @@ DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-DATA_DIR = f"{DATA_ROOT}/data/geo/GSE131907"
+DATA_DIR = f"{DATA_ROOT}/geo/GSE131907"
 EXPR_PATH = f"{DATA_DIR}/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz"
 ANNO_PATH = f"{DATA_DIR}/GSE131907_Lung_Cancer_cell_annotation.txt.gz"
 OUTPUT_DIR = Path(f"{ROOT}/results/gse131907")

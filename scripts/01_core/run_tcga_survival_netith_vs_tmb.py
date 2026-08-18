@@ -39,8 +39,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 # ─── Config ───────────────────────────────────────────────────
 
-MC3_PATH = f"{DATA_ROOT}/data/xena/tcgapancan/mc3.v0.2.8.PUBLIC.nonsilentGene.xena.gz"
-TCGA_SURV_PATH = f"{DATA_ROOT}/data/xena/tcgapancan/Survival_SupplementalTable_S1_20171025_xena_sp"
+MC3_PATH = f"{DATA_ROOT}/xena/tcgapancan/mc3.v0.2.8.PUBLIC.nonsilentGene.xena.gz"
+TCGA_SURV_PATH = f"{DATA_ROOT}/xena/tcgapancan/Survival_SupplementalTable_S1_20171025_xena_sp"
 NETITH_PATH = f"{ROOT}/results/tcga/tcga_netith.csv"
 OUTPUT_DIR = Path(f"{ROOT}/results/tcga/tmb_vs_netith")
 MIN_SAMPLES = 30

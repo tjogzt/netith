@@ -44,8 +44,8 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 # ─── Paths ────────────────────────────────────────────────────
-XENIUM_H5 = f"{DATA_ROOT}/data/Xenium_V1_FFPE_Human_Breast_IDC_outs/cell_feature_matrix.h5"
-XENIUM_CELLS = f"{DATA_ROOT}/data/Xenium_V1_FFPE_Human_Breast_IDC_outs/cells.csv.gz"
+XENIUM_H5 = f"{DATA_ROOT}/Xenium_V1_FFPE_Human_Breast_IDC_outs/cell_feature_matrix.h5"
+XENIUM_CELLS = f"{DATA_ROOT}/Xenium_V1_FFPE_Human_Breast_IDC_outs/cells.csv.gz"
 OUTPUT_DIR = Path(f"{ROOT}/results/depmap")
 FIG_DIR = OUTPUT_DIR / "figures"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

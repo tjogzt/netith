@@ -26,8 +26,8 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 DATA_DIR = Path(f"{ROOT}/data/gdsc")
-GDSC_DIR = Path(f"{DATA_ROOT}/data/gdsc_download")
-TCGA_DIR = Path(f"{DATA_ROOT}/data/xena/tcgapancan")
+GDSC_DIR = Path(f"{DATA_ROOT}/gdsc_download")
+TCGA_DIR = Path(f"{DATA_ROOT}/xena/tcgapancan")
 OUTPUT_DIR = Path(f"{ROOT}/results/depmap")
 BENCH_DIR = OUTPUT_DIR / "benchmark"
 BENCH_DIR.mkdir(parents=True, exist_ok=True)

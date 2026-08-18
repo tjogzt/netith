@@ -27,8 +27,8 @@ DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-METH_PATH = f"{DATA_ROOT}/data/xena/tcgapancan/jhu-usc.edu_PANCAN_HumanMethylation450.betaValue_whitelisted.tsv.synapse_download_5096262.xena.gz"
-SURV_PATH = f"{DATA_ROOT}/data/xena/tcgapancan/Survival_SupplementalTable_S1_20171025_xena_sp"
+METH_PATH = f"{DATA_ROOT}/xena/tcgapancan/jhu-usc.edu_PANCAN_HumanMethylation450.betaValue_whitelisted.tsv.synapse_download_5096262.xena.gz"
+SURV_PATH = f"{DATA_ROOT}/xena/tcgapancan/Survival_SupplementalTable_S1_20171025_xena_sp"
 TCGA_DIR = Path(f"{ROOT}/results/tcga")
 OUTPUT_DIR = TCGA_DIR
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -168,7 +168,7 @@ def load_tcga_tri_modal():
 def compute_tcga_cnv_entropy():
     """Quick CNV entropy from GDSC-style CNV data (gene-level)."""
     # TCGA CNV from Xena
-    cnv_path = f"{DATA_ROOT}/data/xena/tcgapancan/Gistic2_CopyNumber_Gistic2_all_thresholded.by_genes.gz"
+    cnv_path = f"{DATA_ROOT}/xena/tcgapancan/Gistic2_CopyNumber_Gistic2_all_thresholded.by_genes.gz"
     if not os.path.exists(cnv_path):
         print("  WARNING: TCGA CNV file not found, using zeros")
         return pd.DataFrame({'cnv_entropy': 0.0}, 

@@ -32,7 +32,7 @@ SEED = 42
 # ═══════════════════════════════════════════════════════════
 print("[1/4] Streaming focused gene expression from GSE131907...")
 
-EXPR_PATH = f"{DATA_ROOT}/data/geo/GSE131907/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz"
+EXPR_PATH = f"{DATA_ROOT}/geo/GSE131907/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz"
 FOCUSED_FILE = f"{ROOT}/results/focused_genes_collectri.txt"
 
 # Load focused genes

@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 # ─── Paths ───
 DATA_DIR = Path(f"{ROOT}/data")
 GDSC_DIR = Path(f"{ROOT}/results/gdsc")
-DEPMAP_CSV = Path(f"{DATA_ROOT}/data/CRISPRGeneEffect.csv")
+DEPMAP_CSV = Path(f"{DATA_ROOT}/CRISPRGeneEffect.csv")
 META_CSV = DATA_DIR / "external" / "depmap_metadata.csv"
 OUTPUT_DIR = Path(f"{ROOT}/results/depmap")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

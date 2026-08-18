@@ -206,7 +206,7 @@ print(f"  Bottom quartile overlap: {bottom_overlap:.1%}")
 print("\n[4/5] Large-scale NetITH vs Drug Sensitivity...")
 
 # Load IC50
-GDSC_DIR_IC50 = f"{DATA_ROOT}/data/gdsc_download"
+GDSC_DIR_IC50 = f"{DATA_ROOT}/gdsc_download"
 ic50_raw = pd.read_csv(f"{GDSC_DIR_IC50}/GDSC2_IC50_all.csv")
 ic50_mat = ic50_raw.pivot_table(
     index='CELL_LINE_NAME', columns='DRUG_NAME',

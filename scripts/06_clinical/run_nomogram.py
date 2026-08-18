@@ -509,7 +509,7 @@ def main():
 
     # Paths
     tri_modal_path = 'results/tcga/tcga_tri_modal_merged.csv'
-    clinical_dir = f'{DATA_ROOT}/data/GraphHMM/clinical_real_tcga'
+    clinical_dir = f'{DATA_ROOT}/GraphHMM/clinical_real_tcga'
     output_dir = 'results/tcga'
     os.makedirs(f'{output_dir}/figures', exist_ok=True)
 

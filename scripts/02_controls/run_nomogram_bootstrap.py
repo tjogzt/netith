@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-CLINICAL_DIR = f'{DATA_ROOT}/data/GraphHMM/clinical_real_tcga'
+CLINICAL_DIR = f'{DATA_ROOT}/GraphHMM/clinical_real_tcga'
 TRI_MODAL = f'{ROOT}/results/tcga/tcga_tri_modal_merged.csv'
 CANCERS = ['BLCA','BRCA','CRC','HNSC','KIRC','LIHC','LUAD']
 B = 1000

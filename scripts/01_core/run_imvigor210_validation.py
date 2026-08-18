@@ -106,7 +106,7 @@ def fallback_gene_map(entrez_ids):
     """Fallback: use common gene name mapping file or simple numeric mapping."""
     # Try to load from existing mapping
     map_paths = [
-        f"{DATA_ROOT}/data/metadata/gene_map.csv",
+        f"{DATA_ROOT}/metadata/gene_map.csv",
         f"{ROOT}/data/gene_map.csv",
     ]
     for mp in map_paths:

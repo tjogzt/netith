@@ -91,7 +91,7 @@ def load_all_platforms():
     
     # DepMap lineage
     try:
-        model_info = pd.read_csv(f'{DATA_ROOT}/data/depmap/Model.csv')
+        model_info = pd.read_csv(f'{DATA_ROOT}/depmap/Model.csv')
         lineage_map = dict(zip(model_info['ModelID'].str.strip(),
                                model_info.get('OncotreeLineage', 'Unknown')))
         depmap['cancer_type'] = depmap['depmap_id'].map(lineage_map).fillna('Unknown')

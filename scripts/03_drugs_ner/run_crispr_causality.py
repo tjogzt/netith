@@ -414,7 +414,7 @@ def run_drug_causal_chain(expr_z, edges, tf_to_edges, gene_to_idx, n_genes,
     print("=" * 60)
 
     # Load drug sensitivity data
-    ic50_raw_path = '{DATA_ROOT}/data/gdsc_download/GDSC2_IC50_all.csv'
+    ic50_raw_path = '{DATA_ROOT}/gdsc_download/GDSC2_IC50_all.csv'
     if not os.path.exists(ic50_raw_path):
         print("  IC50 matrix not found, skipping drug analysis")
         return None

@@ -53,7 +53,7 @@ common = netith.dropna().index.intersection(mad_gdsc.dropna().index)
 r_mad, p_mad = spearmanr(netith.loc[common], mad_gdsc.loc[common])
 print(f"GDSC NetITH vs expression MAD: rho={r_mad:.3f} (p={p_mad:.2g}), n={len(common)}")
 
-ic50 = pd.read_csv(f'{DATA_ROOT}/data/gdsc_download/GDSC2_IC50_all.csv')
+ic50 = pd.read_csv(f'{DATA_ROOT}/gdsc_download/GDSC2_IC50_all.csv')
 ic50_mat = ic50.pivot_table(index='CELL_LINE_NAME', columns='DRUG_NAME', values='LN_IC50', aggfunc='mean')
 rows = []
 for d in ic50_mat.columns:
@@ -74,7 +74,7 @@ print(f"GDSC drugs: n={len(df_drug)}; median raw rho={df_drug['rho_raw'].median(
 # ───────── Control 2: TCGA MAD ─────────
 print("[TCGA] loading Xena expression...")
 t0 = time.time()
-expr_tcga = pd.read_csv(f'{DATA_ROOT}/data/xena/tcgapancan/EB++AdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena.gz',
+expr_tcga = pd.read_csv(f'{DATA_ROOT}/xena/tcgapancan/EB++AdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena.gz',
                         sep='\t', compression='gzip', index_col=0).T
 print(f"  TCGA expr {expr_tcga.shape} ({time.time()-t0:.0f}s)")
 mad_tcga = col_mad(expr_tcga, 1)

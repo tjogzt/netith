@@ -22,7 +22,7 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 DATA_DIR = f"{ROOT}/data/gdsc"
-GDSC_DIR = f"{DATA_ROOT}/data/gdsc_download"
+GDSC_DIR = f"{DATA_ROOT}/gdsc_download"
 OUTPUT_DIR = Path(f"{ROOT}/results/gdsc")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 (OUTPUT_DIR / "figures").mkdir(exist_ok=True)

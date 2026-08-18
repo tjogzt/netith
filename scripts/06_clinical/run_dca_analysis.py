@@ -519,7 +519,7 @@ def main():
     print("DCA: Decision Curve Analysis for NetITH Nomogram")
     print("=" * 60)
     
-    clinical_dir = '{DATA_ROOT}/data/GraphHMM/clinical_real_tcga'
+    clinical_dir = '{DATA_ROOT}/GraphHMM/clinical_real_tcga'
     
     # 1. Load data
     print("\n[1] Loading data...")

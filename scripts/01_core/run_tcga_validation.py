@@ -31,8 +31,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 # ─── Config ───────────────────────────────────────────────────
 
-TCGA_EXPR_PATH = f"{DATA_ROOT}/data/xena/tcgapancan/EB++AdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena.gz"
-TCGA_SURV_PATH = f"{DATA_ROOT}/data/xena/tcgapancan/Survival_SupplementalTable_S1_20171025_xena_sp"
+TCGA_EXPR_PATH = f"{DATA_ROOT}/xena/tcgapancan/EB++AdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena.gz"
+TCGA_SURV_PATH = f"{DATA_ROOT}/xena/tcgapancan/Survival_SupplementalTable_S1_20171025_xena_sp"
 OUTPUT_DIR = Path(f"{ROOT}/results/tcga")
 MIN_SAMPLES_CANCER = 30
 N_TOP_GENES = 300

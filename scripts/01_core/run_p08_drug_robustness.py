@@ -17,7 +17,7 @@ from scipy.stats import spearmanr, mannwhitneyu
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-GDSC_DIR = f"{DATA_ROOT}/data/gdsc_download"
+GDSC_DIR = f"{DATA_ROOT}/gdsc_download"
 OUT = ROOT / "results/depmap/p08_drug_robustness"
 OUT.mkdir(parents=True, exist_ok=True)
 

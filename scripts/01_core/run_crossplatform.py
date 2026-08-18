@@ -71,7 +71,7 @@ def load_depmap_data():
     netith['cancer_type'] = 'Unknown'
     
     # Try to get lineage from DepMap sample info
-    sample_info_path = f'{DATA_ROOT}/data/depmap/Model.csv'
+    sample_info_path = f'{DATA_ROOT}/depmap/Model.csv'
     try:
         model_info = pd.read_csv(sample_info_path)
         model_info['ModelID'] = model_info['ModelID'].str.strip()

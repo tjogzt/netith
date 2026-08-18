@@ -21,7 +21,7 @@ B = 50
 np.random.seed(SEED)
 
 DATA_DIR = f"{ROOT}/data/gdsc"
-GDSC_DIR = f"{DATA_ROOT}/data/gdsc_download"
+GDSC_DIR = f"{DATA_ROOT}/gdsc_download"
 OUT = Path(f"{ROOT}/results/control")
 OUT.mkdir(parents=True, exist_ok=True)
 

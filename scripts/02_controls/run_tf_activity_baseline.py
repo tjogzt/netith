@@ -12,6 +12,7 @@ import numpy as np, pandas as pd
 from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 expr = pd.read_csv(f'{ROOT}/data/gdsc/rna_expr.csv', index_col=0)
 ensg = pd.read_csv(f'{ROOT}/data/gdsc/ensg_symbol_map.csv'); ensg.columns=['ensg','symbol']
 sym = dict(zip(ensg['ensg'], ensg['symbol']))
@@ -79,7 +80,7 @@ for k, v in agg.items():
     print(f"{k} vs NetITH: rho={r:.3f} (p={p:.2e})")
 
 # drug associations: NetITH vs activity-wm var on 286 drugs
-ic50 = pd.read_csv(f'{DATA_ROOT}/data/gdsc_download/GDSC2_IC50_all.csv')
+ic50 = pd.read_csv(f'{DATA_ROOT}/gdsc_download/GDSC2_IC50_all.csv')
 ic50_mat = ic50.pivot_table(index='CELL_LINE_NAME', columns='DRUG_NAME', values='LN_IC50', aggfunc='mean')
 from scipy.stats import spearmanr as spr
 rows = []
@@ -96,8 +97,6 @@ print(f"\ndrugs: n={len(df)}; median rho NetITH={df['rho_netith'].median():.3f} 
       f"(pos {(df['rho_netith']>0).sum()}); median rho actvar={df['rho_actvar'].median():.3f} "
       f"(pos {(df['rho_actvar']>0).sum()})")
 import json, os
-ROOT = Path(__file__).resolve().parent.parent.parent
-DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 os.makedirs(f'{ROOT}/results/control', exist_ok=True)
 json.dump({'aggregates': res, 'n_drugs': int(len(df)),
            'median_rho_netith': float(df['rho_netith'].median()),
@@ -180,7 +179,7 @@ def run_extension():
         print(f"  JUN activity ({m}) vs NetITH: rho={r:.3f} (p={p:.1e})")
 
     # drug associations
-    ic50 = pd.read_csv(f'{DATA_ROOT}/data/gdsc_download/GDSC2_IC50_all.csv')
+    ic50 = pd.read_csv(f'{DATA_ROOT}/gdsc_download/GDSC2_IC50_all.csv')
     ic50_mat = ic50.pivot_table(index='CELL_LINE_NAME', columns='DRUG_NAME', values='LN_IC50', aggfunc='mean')
     drug_rows = {}
     for key, v in {**{f'act_{k}_var': agg[f'act_{k}_var'] for k in ['ulm','wm']},
@@ -202,5 +201,68 @@ def run_extension():
     print("saved results/control/tf_activity_baseline_ext.json")
 
 
+
+# =====================================================================
+# true-ulm stage: per-TF univariate activity (act = sum w*E / sum w^2)
+# produces results/control/tf_activity_ulm_true.json (SI-N16)
+# =====================================================================
+def run_true_ulm():
+    import numpy as np, pandas as pd
+    from scipy.stats import spearmanr
+    expr = pd.read_csv(f'{ROOT}/data/gdsc/rna_expr.csv', index_col=0)
+    ensg = pd.read_csv(f'{ROOT}/data/gdsc/ensg_symbol_map.csv'); ensg.columns = ['ensg', 'symbol']
+    sym = dict(zip(ensg['ensg'], ensg['symbol']))
+    annot = pd.read_csv(f'{ROOT}/data/gdsc/cell_annot.csv', index_col=0)
+    cl_map = {cel: str(row.get('Characteristics.cell.line.', '')) for cel, row in annot.iterrows()}
+    common_cels = [c for c in expr.columns if c in cl_map]
+    en = expr[common_cels].copy(); en.columns = [cl_map[c] for c in common_cels]
+    en = en.loc[:, ~en.columns.duplicated()]
+    matched = en.index.isin(ensg['ensg'])
+    en_sym = en.loc[matched].copy(); en_sym.index = [sym[g] for g in en_sym.index]
+    en_sym = en_sym[~en_sym.index.duplicated(keep='first')]
+    net = pd.read_csv(f'{ROOT}/data/collectri_network.csv')
+    focused = set(l.strip() for l in open(f'{ROOT}/results/focused_genes_collectri.txt') if l.strip())
+    common = sorted(focused & set(en_sym.index))
+    gi = {g: i for i, g in enumerate(common)}
+    Z = np.clip(((en_sym.loc[common].T - en_sym.loc[common].mean(axis=1)) / (en_sym.loc[common].std(axis=1) + 1e-10)).values, -3, 3)
+    cells = en_sym.columns.tolist()
+    tfs = sorted({r['source'] for _, r in net.iterrows() if r['source'] in gi and r['source'] in en_sym.index})
+    wtab = {(r['source'], r['target']): float(r['weight']) for _, r in net.iterrows()}
+    edges_by_tf = {}
+    for _, r in net.iterrows():
+        edges_by_tf.setdefault(r['source'], []).append(r['target'])
+    act = np.zeros((len(Z), len(tfs)))
+    for k, t in enumerate(tfs):
+        tgt = [g for g in edges_by_tf.get(t, []) if g in gi]
+        if not tgt:
+            continue
+        ws = np.array([wtab[(t, g)] for g in tgt])
+        act[:, k] = (ws * Z[:, [gi[g] for g in tgt]]).sum(axis=1) / (ws ** 2).sum()
+    netith = pd.read_csv(f'{ROOT}/results/gdsc/gdsc_netith_cell_lines.csv', index_col=0)['NetITH'].reindex(cells)
+    var = act.var(axis=1)
+    r, p = spearmanr(var, netith.values)
+    jun_idx = tfs.index('JUN')
+    rj, pj = spearmanr(act[:, jun_idx], netith.values)
+    ic50 = pd.read_csv(f'{DATA_ROOT}/gdsc_download/GDSC2_IC50_all.csv')
+    ic50_mat = ic50.pivot_table(index='CELL_LINE_NAME', columns='DRUG_NAME', values='LN_IC50', aggfunc='mean')
+    rs = []
+    for d in ic50_mat.columns:
+        y = ic50_mat[d].dropna()
+        c = netith.dropna().index.intersection(y.index)
+        if len(c) < 30:
+            continue
+        rs.append(spearmanr(var[[list(cells).index(i) for i in c]], y[c])[0])
+    rs = np.array(rs)
+    import json, os
+    os.makedirs(f'{ROOT}/results/control', exist_ok=True)
+    json.dump({'ulm_true_var_vs_netith_rho': float(r), 'ulm_true_var_vs_netith_p': float(p),
+               'ulm_true_jun_rho': float(rj), 'ulm_true_jun_p': float(pj),
+               'ulm_true_var_drug_median': float(np.median(rs)),
+               'ulm_true_var_drug_pos': int((rs > 0).sum()), 'n_drugs': int(len(rs))},
+              open(f'{ROOT}/results/control/tf_activity_ulm_true.json', 'w'), indent=2)
+    print("saved results/control/tf_activity_ulm_true.json")
+
+
 if __name__ == "__main__":
     run_extension()
+    run_true_ulm()
