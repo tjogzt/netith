@@ -66,7 +66,7 @@ results: `results_backup_rerun_20260817/`.
 
 ## Artifacts
 
-- Scripts: scripts/run_depmap_26q1_differential.py, scripts/run_depmap_26q1_audit.py,
+- Scripts: scripts/02_controls/run_depmap_26q1_differential.py (initial audit: scripts/archive/run_depmap_26q1_audit.py),
   scripts/run_mediation_bootstrap.py, scripts/run_tf_activity_baseline.py, scripts/run_nomogram_bootstrap.py,
   scripts/run_p1_robustness.py, scripts/run_control_*.py
 - Tables replaced with rerun outputs: S4 (CRISPR differential), S14 (Teschendorff), S15 (EMT),

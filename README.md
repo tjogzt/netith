@@ -32,6 +32,8 @@ scripts/
 `scripts/07_figures/generate_manuscript_figures_v2.py` regenerates all main figures;
 `scripts/08_tests/verify_consistency.py` runs 22 automated data-integrity checks.
 
+Pipeline scripts: 59 (each script = one manuscript analysis); exploratory/legacy scripts are kept in `scripts/archive/` and are not part of the published pipeline.
+
 ## Environment
 
 ```bash
