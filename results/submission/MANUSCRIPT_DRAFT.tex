@@ -452,25 +452,27 @@ with drug sensitivity for 99.7\% of drugs (SI-N9; Supplementary Table
 \item
   \textbf{Cell-line drivers do not transfer to tumours.} (Fig. 3h) In
   GDSC the \emph{JUN}/AP-1 regulon {[}22{]} dominates NetITH
-  (\emph{JUN}-only R²=0.28, rising to 0.60 with all focused TFs under
-  LASSO and 0.82 under random forest) although \emph{JUN} expression
-  itself is uncorrelated with NetITH (ρ=0.037) --- it is the network
-  context of \emph{JUN} activity, not its abundance, that matters;
-  TF--TF correlation clustering identifies three modules (AP-1/Stress,
+  (\emph{JUN}-only R²=0.28, Pearson r=−0.53 --- \emph{JUN} edge
+  contribution and NetITH are inversely related, consistently across
+  platforms; rising to 0.60 with all focused TFs under LASSO and 0.82
+  under random forest) although \emph{JUN} expression itself is
+  uncorrelated with NetITH (ρ=0.037) --- it is the network context of
+  \emph{JUN} activity, not its abundance, that matters; TF--TF
+  correlation clustering identifies three modules (AP-1/Stress,
   Epigenetic/Developmental, Differentiation) with the AP-1/Stress module
   contributing a median \textasciitilde50\% of explained variance in
   TCGA (SI-N15). When recomputed on the same fixed 239-gene network and
-  the same \emph{JUN} edge-contribution definition in TCGA (11,069
-  tumours), \emph{JUN}-only R² was 0.126 pan-cancer (median 0.173 across
-  33 cancer types) --- a \textasciitilde2-fold attenuation with
-  conserved direction rather than the \textasciitilde40-fold collapse
-  reported under the earlier definition-mismatched comparison (the
-  previously reported 0.007 combined a definition mismatch ---
-  expression level rather than edge contribution --- with a different
-  network construction): module-level shared architecture coexists with
-  partial TF-level attenuation, so transfer to tumours requires
-  re-estimating the TF→entropy mapping rather than re-using cell-line
-  coefficients.
+  the same \emph{JUN} edge-contribution definition in TCGA (235/239
+  genes expressed; 641 CollecTRI edges; 11,069 tumours), \emph{JUN}-only
+  R² was 0.126 pan-cancer (median 0.173 across 33 cancer types) --- a
+  \textasciitilde2-fold attenuation with conserved direction rather than
+  the \textasciitilde40-fold collapse reported under the earlier
+  definition-mismatched comparison (the previously reported 0.007
+  combined a definition mismatch --- expression level rather than edge
+  contribution --- with a different network construction): module-level
+  shared architecture coexists with partial TF-level attenuation, so
+  transfer to tumours requires re-estimating the TF→entropy mapping
+  rather than re-using cell-line coefficients.
 \end{itemize}
 
 \subsubsection{Hypothesis Generation for Entropy-Modulating

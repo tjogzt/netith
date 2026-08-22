@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.28)  23 AUG 2026 01:38
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.28)  23 AUG 2026 01:42
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1173,47 +1173,46 @@ LaTeX Font Info:    Font shape `TU/STIXGeneral(0)/m/n' will be
 LaTeX Font Info:    Font shape `TU/STIXGeneral(0)/m/it' will be
 (Font)              scaled to size 10.0pt on input line 428.
  [5] [6] [7] [8]
-Overfull \hbox (3.32611pt too wide) in paragraph at lines 780--781
+Overfull \hbox (3.32611pt too wide) in paragraph at lines 782--783
 []\TU/STIXGeneral(0)/m/n/10 Construction  
  []
 
 
-Overfull \hbox (5.1661pt too wide) in paragraph at lines 800--800
+Overfull \hbox (5.1661pt too wide) in paragraph at lines 802--802
 []|\TU/STIXGeneral(0)/m/n/10 NetITH_bulk|  
  []
 
 
-Overfull \hbox (14.38611pt too wide) in paragraph at lines 804--804
+Overfull \hbox (14.38611pt too wide) in paragraph at lines 806--806
 []|\TU/STIXGeneral(0)/m/n/10 NetITH_coexpr|  
  []
 
 
-Overfull \hbox (7.02611pt too wide) in paragraph at lines 804--804
+Overfull \hbox (7.02611pt too wide) in paragraph at lines 806--806
 \TU/STIXGeneral(0)/m/n/10 neighborhood 
  []
 
 
-Overfull \hbox (3.37592pt too wide) in paragraph at lines 805--805
+Overfull \hbox (3.37592pt too wide) in paragraph at lines 807--807
 []|\TU/STIXGeneral(0)/m/n/10 |ρ(TF,target)| 
  []
 
 
-Overfull \hbox (1.82611pt too wide) in paragraph at lines 807--807
+Overfull \hbox (1.82611pt too wide) in paragraph at lines 809--809
 []|\TU/STIXGeneral(0)/m/n/10 NetITH_cell|  
  []
 
 
-Overfull \hbox (1.82611pt too wide) in paragraph at lines 810--810
+Overfull \hbox (1.82611pt too wide) in paragraph at lines 812--812
 \TU/STIXGeneral(0)/m/n/10 NetITH_cell 
  []
 
 
-Overfull \hbox (5.1661pt too wide) in paragraph at lines 812--813
+Overfull \hbox (5.1661pt too wide) in paragraph at lines 814--815
 \TU/STIXGeneral(0)/m/n/10 NetITH_bulk|  
  []
 
-
-ignored: Infinite glue shrinkage found in box being split [9]
+[9]
 
 Package xeCJK Warning: Unknown CJK family `\CJKttdefault' is being ignored.
 (xeCJK)                
@@ -1229,10 +1228,10 @@ L3 programming layer <2026/07/01>
 Here is how much of TeX's memory you used:
  20819 strings out of 470148
  403691 string characters out of 5476707
- 996015 words of memory out of 5000000
+ 995015 words of memory out of 5000000
  49133 multiletter control sequences out of 15000+600000
  634850 words of font info for 110 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 90i,9n,116p,4835b,581s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,9n,116p,4835b,577s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on MANUSCRIPT_DRAFT.pdf (20 pages).
