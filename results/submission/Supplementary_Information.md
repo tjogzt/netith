@@ -241,6 +241,9 @@ Per-dataset funnel of sample numbers from raw profiling to final analysis (GDSC,
 (A) Per-subset median Spearman ρ between NetITH and ln(IC50) across 286 GDSC drugs (box; dashed line: full-set median ρ=0.235). Subset median ρ: 0.168 (IQR 0.114–0.199). (B) Per-subset count of drugs with ρ>0: median 283/286 (range 162–286; dashed line at 286). (C) Spearman correlation of subset NetITH with full-set NetITH per subset (median ρ=0.69, range 0.37–0.83). Subset construction: 32 of 64 focused TFs drawn at random per subset; only edges from selected TFs retained; per-cell-line NetITH recomputed with the identical pipeline (symmetrized Laplacian, eigvalsh). Source: `results/control/tf_subset_50pct_per_subset.csv`.
 
 ---
+![Supplementary Figure 4](figures/FigS4_signed_vs_unsigned.png)
+**Supplementary Figure 4: Spectral comparison of the signed vs. unsigned constructions.** (A) Normalised Laplacian eigenvalue spectra (λᵢ/tr(L)) for three representative GDSC cell lines at the 10th/50th/90th NetITH percentiles; the signed construction (solid) and the unsigned |w| construction (dashed) share the same topology and weight magnitudes, differing only in edge signs. (B) Information-gain decomposition of the 286-drug median Spearman ρ (NetITH vs. ln(IC50)): sign-null (signs randomised, 50 draws) 0.016 → unsigned 0.174 → signed 0.232; the signed direction contributes ≈58% of the association strength (signed − unsigned = 0.058). (C) NetITH distributions across 1,013 GDSC cell lines for both constructions (medians 5.699 vs. 5.692; Spearman ρ=0.813 between constructions).
+
 
 ## Supplementary Tables
 
