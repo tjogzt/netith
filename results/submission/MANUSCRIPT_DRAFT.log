@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.28)  23 AUG 2026 03:17
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.28)  23 AUG 2026 03:46
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1111,108 +1111,107 @@ LaTeX Font Info:    Font shape `TU/STIXGeneral(0)/m/n' will be
 LaTeX Font Info:    Font shape `TU/STIXGeneral(0)/b/n' will be
 (Font)              scaled to size 12.0pt on input line 146.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 12.52899pt on input line 166.
+(Font)              scaled to size 12.52899pt on input line 167.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 8.35266pt on input line 166.
+(Font)              scaled to size 8.35266pt on input line 167.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 6.2645pt on input line 166.
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 166.
+(Font)              scaled to size 6.2645pt on input line 167.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 167.
 (/Users/taozhu/Library/TinyTeX/texmf-dist/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 12.53027pt on input line 166.
+(Font)              scaled to size 12.53027pt on input line 167.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 8.35352pt on input line 166.
+(Font)              scaled to size 8.35352pt on input line 167.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 6.26514pt on input line 166.
+(Font)              scaled to size 6.26514pt on input line 167.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 12.52771pt on input line 166.
+(Font)              scaled to size 12.52771pt on input line 167.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 8.3518pt on input line 166.
+(Font)              scaled to size 8.3518pt on input line 167.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.26385pt on input line 166.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 166.
+(Font)              scaled to size 6.26385pt on input line 167.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 167.
  (/Users/taozhu/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (/Users/taozhu/Library/TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 166.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 167.
  (/Users/taozhu/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (/Users/taozhu/Library/TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    Font shape `TU/STIXGeneral(0)/b/it' will be
-(Font)              scaled to size 12.0pt on input line 166.
+(Font)              scaled to size 12.0pt on input line 167.
  [1
 
 ]
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 7.30858pt on input line 247.
+(Font)              scaled to size 7.30858pt on input line 248.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 5.22041pt on input line 247.
+(Font)              scaled to size 5.22041pt on input line 248.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.4419pt on input line 247.
+(Font)              scaled to size 10.4419pt on input line 248.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 7.30933pt on input line 247.
+(Font)              scaled to size 7.30933pt on input line 248.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 5.22095pt on input line 247.
+(Font)              scaled to size 5.22095pt on input line 248.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 10.43976pt on input line 247.
+(Font)              scaled to size 10.43976pt on input line 248.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 7.30783pt on input line 247.
+(Font)              scaled to size 7.30783pt on input line 248.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 5.21988pt on input line 247.
+(Font)              scaled to size 5.21988pt on input line 248.
 LaTeX Font Info:    Font shape `TU/STSong(0)/m/n' will be
-(Font)              scaled to size 10.08972pt on input line 248.
+(Font)              scaled to size 10.08972pt on input line 249.
 LaTeX Font Info:    Font shape `TU/STIXGeneral(0)/m/n' will be
-(Font)              scaled to size 7.0pt on input line 280.
+(Font)              scaled to size 7.0pt on input line 281.
  [2] [3] [4]
 LaTeX Font Info:    Font shape `TU/STIXGeneral(0)/m/it' will be
-(Font)              scaled to size 10.0pt on input line 428.
- [5] [6] [7] [8]
-Overfull \hbox (3.32611pt too wide) in paragraph at lines 782--783
+(Font)              scaled to size 10.0pt on input line 439.
+ [5] [6] [7] [8] [9]
+Overfull \hbox (3.32611pt too wide) in paragraph at lines 799--800
 []\TU/STIXGeneral(0)/m/n/10 Construction  
  []
 
 
-Overfull \hbox (5.1661pt too wide) in paragraph at lines 802--802
+Overfull \hbox (5.1661pt too wide) in paragraph at lines 819--819
 []|\TU/STIXGeneral(0)/m/n/10 NetITH_bulk|  
  []
 
 
-Overfull \hbox (14.38611pt too wide) in paragraph at lines 806--806
+Overfull \hbox (14.38611pt too wide) in paragraph at lines 823--823
 []|\TU/STIXGeneral(0)/m/n/10 NetITH_coexpr|  
  []
 
 
-Overfull \hbox (7.02611pt too wide) in paragraph at lines 806--806
+Overfull \hbox (7.02611pt too wide) in paragraph at lines 823--823
 \TU/STIXGeneral(0)/m/n/10 neighborhood 
  []
 
 
-Overfull \hbox (3.37592pt too wide) in paragraph at lines 807--807
+Overfull \hbox (3.37592pt too wide) in paragraph at lines 824--824
 []|\TU/STIXGeneral(0)/m/n/10 |ρ(TF,target)| 
  []
 
 
-Overfull \hbox (1.82611pt too wide) in paragraph at lines 809--809
+Overfull \hbox (1.82611pt too wide) in paragraph at lines 826--826
 []|\TU/STIXGeneral(0)/m/n/10 NetITH_cell|  
  []
 
 
-Overfull \hbox (1.82611pt too wide) in paragraph at lines 812--812
+Overfull \hbox (1.82611pt too wide) in paragraph at lines 829--829
 \TU/STIXGeneral(0)/m/n/10 NetITH_cell 
  []
 
 
-Overfull \hbox (5.1661pt too wide) in paragraph at lines 814--815
+Overfull \hbox (5.1661pt too wide) in paragraph at lines 831--832
 \TU/STIXGeneral(0)/m/n/10 NetITH_bulk|  
  []
 
-[9]
 
 Package xeCJK Warning: Unknown CJK family `\CJKttdefault' is being ignored.
 (xeCJK)                
@@ -1227,11 +1226,11 @@ L3 programming layer <2026/07/01>
  ) 
 Here is how much of TeX's memory you used:
  20819 strings out of 470148
- 403695 string characters out of 5476707
- 996053 words of memory out of 5000000
+ 403744 string characters out of 5476707
+ 996616 words of memory out of 5000000
  49133 multiletter control sequences out of 15000+600000
  634850 words of font info for 110 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 90i,9n,116p,4835b,577s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,9n,116p,5047b,571s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on MANUSCRIPT_DRAFT.pdf (20 pages).

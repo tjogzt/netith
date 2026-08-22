@@ -928,6 +928,38 @@ quantity carries information that activity vectors do not
 \texttt{tf\_activity\_baseline\_ext.json},
 \texttt{tf\_activity\_ulm\_true.json}).
 
+\textbf{Signed-permutation null.} To test whether the \emph{sign} of
+each curated CollecTRI interaction carries association signal beyond
+topology, we randomly flipped edge signs (topology and
+\textbar w\textbar{} preserved; 50 draws; seed 49) and recomputed NetITH
+and the 286-drug associations on the GDSC panel: the real median ρ=0.232
+exceeds the sign-null distribution (mean 0.016, SD 0.054, range −0.115
+to 0.134; empirical p=1/51; z=3.96), so the signed construction is not
+an arbitrary modelling choice
+(\texttt{code/R/07\_signed\_permutation\_null.R};
+\texttt{results/control/signed\_permutation\_null.json}). For reference,
+a sign-agnostic scalar baseline on the same genes (focused-gene MAD)
+gives median ρ=0.274
+(\texttt{results/control/focused\_mad\_baseline.md}); the head-to-head
+with Teschendorff STRING signaling entropy on 507 shared cell lines
+gives SR median drug ρ=0.158 (versus 0.232 for NetITH on the same lines)
+with NetITH--SR construct correlation ρ=0.193
+(\texttt{results/control/signed\_permutation\_null.json}).
+
+\textbf{AUC-readout sensitivity (PRISM root-cause substitute).} The
+GDSC2 AUC readout was available for all 286 drugs; recomputing the
+NetITH associations on AUC instead of ln(IC50) abolishes them (median
+ρ=0.022; 160/286 drugs positive; versus 0.232 and 286/286 for ln(IC50);
+cross-drug Spearman ρ(IC50, AUC)=0.248;
+\texttt{code/R/08\_auc\_sensitivity.R};
+\texttt{results/control/auc\_sensitivity.json}). The PRISM Repurposing
+19Q4 raw matrix on the data disk is a 403 placeholder, so a full
+cross-platform root-cause decomposition (drug-spectrum vs
+cell-line-coverage vs construction) could not be performed; the
+within-GDSC readout comparison plus the published PRISM summary (median
+ρ=0.002; 0/1,482 FDR\textless0.05) locate the assay specificity in the
+IC50 readout rather than in the network construction.
+
 \textbf{Signed-edge sensitivity.} Because the main construction uses
 signed weights (w ∈ \{−1,+1\}; negative eigenvalues of \textbf{L} =
 \textbf{D} − \textbf{A} clipped to zero), we additionally evaluated an
