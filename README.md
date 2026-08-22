@@ -2,7 +2,7 @@
 
 **Repository**: `github.com/tjogzt/netith`
 
-**Manuscript**: *Spectral entropy of transcription-factor networks is a context-dependent, poorly transferable descriptor of tumour regulatory state* (Tao Zhu; target: *Nature Computational Science*).
+**Manuscript**: *NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations* (Tao Zhu; target: *Nature Computational Science*).
 
 NetITH is the von Neumann entropy of a sample-specific Laplacian built on a curated, signed CollecTRI TF→target graph with cohort-level expression weights. This repository contains the complete analysis pipeline: from public transcriptomic data to the manuscript's figures, tables, and every reported statistic.
 
@@ -82,4 +82,4 @@ MIT — see [LICENSE](LICENSE).
 
 ## Citation
 
-Tao Zhu. Spectral entropy of transcription-factor networks is a context-dependent, poorly transferable descriptor of tumour regulatory state. *Nature Computational Science* (under review). DOI to be added upon acceptance.
+Tao Zhu. NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations. *Nature Computational Science* (under review). DOI to be added upon acceptance.

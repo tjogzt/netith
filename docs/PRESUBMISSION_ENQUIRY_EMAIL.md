@@ -21,7 +21,7 @@ ORCID: 0009-0001-0779-2245
 
 Attached / pasted below for reference:
 
-Title: Spectral entropy of transcription-factor networks is a context-dependent, poorly transferable descriptor of tumour regulatory state
+Title: NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations
 
 Abstract: Tumour transcriptomes differ not only in abundance but in how transcription-factor–target interactions are engaged. We define NetITH as the von Neumann entropy of a sample-specific Laplacian on a CollecTRI TF–target graph (239 nodes) with cohort-level expression weights, and evaluate it in 1,013 cell lines, 11,069 tumours and 31,777 single cells. NetITH is independent of mutation burden. It tracks higher drug IC50 for all 286 GDSC compounds (276 with FDR<0.05), yet the effect size matches an expression-dispersion baseline and incremental R² is 0.003. In TCGA the survival association is directionally protective but inconclusive (HR=0.83, p=0.12); a neoadjuvant cohort trends in the opposite direction to cell-line resistance. Cell-line TF coefficients do not transfer to tumours (*JUN*-only R² 0.28→0.007). Predicted drug combinations show no DrugComb enrichment (p=0.75). NetITH is therefore a characterized network-state descriptor, not a biomarker. We distill a four-test reporting protocol for such descriptors.
 ---

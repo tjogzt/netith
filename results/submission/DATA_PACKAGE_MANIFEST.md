@@ -1,6 +1,6 @@
 # NetITH Submission Data Package Manifest
 
-**Manuscript**: Spectral entropy of transcription-factor networks is a context-dependent, poorly transferable descriptor of tumour regulatory state (Draft v5.6, 2026-08-16)
+**Manuscript**: NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations (Draft v5.6, 2026-08-16)
 **Target journal**: *Nature Computational Science*
 **Status**: Deposition-ready mapping. All files listed below exist under `results/` in the project repository `/Volumes/thinkplus/network/subject10`.
 

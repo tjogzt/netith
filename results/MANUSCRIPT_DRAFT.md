@@ -1,4 +1,4 @@
-# Spectral entropy of transcription-factor networks is a context-dependent, poorly transferable descriptor of tumour regulatory state
+# NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations
 
 
 ---

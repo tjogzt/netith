@@ -1,6 +1,6 @@
 # Inventory of Supporting Information
 
-**Manuscript**: Spectral entropy of transcription-factor networks is a context-dependent, poorly transferable descriptor of tumour regulatory state.
+**Manuscript**: NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations.
 
 This inventory lists every display item and supporting item in the submission, its legend/title, and its location. The full legends are in the manuscript (Figure Legends / Extended Data Legends) and in the Supplementary Information file.
 

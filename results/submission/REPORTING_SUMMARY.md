@@ -2,7 +2,7 @@
 
 **Corresponding author**: Tao Zhu (zhutao@tjh.tjmu.edu.cn; ORCID 0009-0001-0779-2245)
 **Date of submission**: August 2026
-**Manuscript**: Spectral entropy of transcription-factor networks is a context-dependent, poorly transferable descriptor of tumour regulatory state
+**Manuscript**: NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations
 
 This study analysed only publicly available, de-identified data from their source consortia. No new experimental data, human participants, or animals were involved.
 
