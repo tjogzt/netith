@@ -544,15 +544,20 @@ group-specific edges (mean Δ\textbar ρ\textbar=0.0105; SI-N11). Across a
 7-cancer scRNA-seq compendium (24,943 cells, 113 patients),
 patient-level NetITH\_E distinguished favourable from unfavourable
 outcome (d=0.69, p=0.017; β≈−0.99; one pre-specified test on the primary
-construction), directionally consistent with TCGA --- a
-single-compendium exploratory observation without replication; the
-co-expression formulation did not reach significance (d=0.22, p=0.37),
-so the signal is construction-sensitive; a co-expression formulation
-(which removes TF--target directionality) reproduced the direction with
-attenuated, statistically inconclusive signal (d=0.22, p=0.37; ρ=0.34
-between formulations; Supplementary Table 25; SI-M2) --- the construct
-is sensitive to network-construction choice, so the two formulations are
-reported separately rather than as mutual replication.
+construction; bootstrap 95\% CI 0.37--0.87 on the pooled-SD definition),
+directionally consistent with TCGA --- a single-compendium exploratory
+observation without replication; the signal is strongly
+construction-specific: it is carried by the Shannon-entropy formulation
+NetITH\_E alone, whereas von-Neumann-entropy variants of the same
+per-cell distribution are null (mean/median/variance d≤0.08, p≥0.72) and
+the co-expression formulation did not reach significance (d=0.22,
+p=0.37); NetITH\_E is near-orthogonal to the vN variants (Spearman
+ρ=−0.05; statistical-hardening analyses in SI-N15); a co-expression
+formulation (which removes TF--target directionality) reproduced the
+direction with attenuated, statistically inconclusive signal (d=0.22,
+p=0.37; ρ=0.34 between formulations; Supplementary Table 25; SI-M2) ---
+the construct is sensitive to network-construction choice, so the two
+formulations are reported separately rather than as mutual replication.
 
 Spatially, on a BRCA Visium section (3,377 spots; Supplementary Fig.
 1a), spot-level NetITH is lowest in the tumour core and peaks at the

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.28)  23 AUG 2026 03:58
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.28)  23 AUG 2026 04:49
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1180,42 +1180,42 @@ Package xeCJK Warning: Unknown CJK family `\CJKttdefault' is being ignored.
 LaTeX Font Info:    Font shape `TU/STIXGeneral(0)/m/it' will be
 (Font)              scaled to size 10.0pt on input line 447.
  [5] [6] [7] [8] [9]
-Overfull \hbox (3.32611pt too wide) in paragraph at lines 809--810
+Overfull \hbox (3.32611pt too wide) in paragraph at lines 814--815
 []\TU/STIXGeneral(0)/m/n/10 Construction  
  []
 
 
-Overfull \hbox (5.1661pt too wide) in paragraph at lines 829--829
+Overfull \hbox (5.1661pt too wide) in paragraph at lines 834--834
 []|\TU/STIXGeneral(0)/m/n/10 NetITH_bulk|  
  []
 
 
-Overfull \hbox (14.38611pt too wide) in paragraph at lines 833--833
+Overfull \hbox (14.38611pt too wide) in paragraph at lines 838--838
 []|\TU/STIXGeneral(0)/m/n/10 NetITH_coexpr|  
  []
 
 
-Overfull \hbox (7.02611pt too wide) in paragraph at lines 833--833
+Overfull \hbox (7.02611pt too wide) in paragraph at lines 838--838
 \TU/STIXGeneral(0)/m/n/10 neighborhood 
  []
 
 
-Overfull \hbox (3.37592pt too wide) in paragraph at lines 834--834
+Overfull \hbox (3.37592pt too wide) in paragraph at lines 839--839
 []|\TU/STIXGeneral(0)/m/n/10 |ρ(TF,target)| 
  []
 
 
-Overfull \hbox (1.82611pt too wide) in paragraph at lines 836--836
+Overfull \hbox (1.82611pt too wide) in paragraph at lines 841--841
 []|\TU/STIXGeneral(0)/m/n/10 NetITH_cell|  
  []
 
 
-Overfull \hbox (1.82611pt too wide) in paragraph at lines 839--839
+Overfull \hbox (1.82611pt too wide) in paragraph at lines 844--844
 \TU/STIXGeneral(0)/m/n/10 NetITH_cell 
  []
 
 
-Overfull \hbox (5.1661pt too wide) in paragraph at lines 841--842
+Overfull \hbox (5.1661pt too wide) in paragraph at lines 846--847
 \TU/STIXGeneral(0)/m/n/10 NetITH_bulk|  
  []
 
@@ -1232,6 +1232,6 @@ Here is how much of TeX's memory you used:
  49133 multiletter control sequences out of 15000+600000
  634850 words of font info for 110 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 90i,9n,116p,5047b,565s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,9n,116p,5047b,563s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on MANUSCRIPT_DRAFT.pdf (20 pages).
