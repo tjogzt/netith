@@ -3,7 +3,6 @@
 \PassOptionsToPackage{hyphens}{url}
 \PassOptionsToPackage{space}{xeCJK}
 \documentclass[
-  11pt,
 ]{article}
 \usepackage{xcolor}
 \usepackage{amsmath,amssymb}
@@ -21,7 +20,7 @@
 \usepackage{lmodern}
 \ifPDFTeX\else
   % xetex/luatex font selection
-  \setmainfont[]{STIX Two Text}
+  \setmainfont[]{STIXGeneral}
   \ifXeTeX
     \usepackage{xeCJK}
     \setCJKmainfont[]{STSong}
@@ -100,6 +99,31 @@
 \newunicodechar{ᵀ}{\textsuperscript{T}}
 \newunicodechar{↑}{$\uparrow$}
 \newunicodechar{∝}{$\propto$}
+% --- super/subscript glyphs (missing in STIXGeneral fallback) ---
+\newunicodechar{⁰}{$^{0}$}
+\newunicodechar{¹}{$^{1}$}
+\newunicodechar{²}{$^{2}$}
+\newunicodechar{³}{$^{3}$}
+\newunicodechar{⁴}{$^{4}$}
+\newunicodechar{⁵}{$^{5}$}
+\newunicodechar{⁶}{$^{6}$}
+\newunicodechar{⁷}{$^{7}$}
+\newunicodechar{⁸}{$^{8}$}
+\newunicodechar{⁹}{$^{9}$}
+\newunicodechar{⁺}{$^{+}$}
+\newunicodechar{⁻}{$^{-}$}
+\newunicodechar{₀}{$_{0}$}
+\newunicodechar{₁}{$_{1}$}
+\newunicodechar{₂}{$_{2}$}
+\newunicodechar{₃}{$_{3}$}
+\newunicodechar{₄}{$_{4}$}
+\newunicodechar{₅}{$_{5}$}
+\newunicodechar{₆}{$_{6}$}
+\newunicodechar{₇}{$_{7}$}
+\newunicodechar{₈}{$_{8}$}
+\newunicodechar{₉}{$_{9}$}
+\newunicodechar{₊}{$_{+}$}
+\newunicodechar{₋}{$_{-}$}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
@@ -227,11 +251,12 @@ control; 261/286 after rank-partial adjustment for expression MAD;
 \texttt{results/control/mad\_partial\_fdr\_recompute.csv},
 \texttt{prolif\_partial\_fdr\_recompute.csv}). To formally quantify
 proliferation's mediating role, we performed Sobel mediation analysis
-{[}16{]} across 200 GDSC drugs with the proliferation metagene as
+{[}16{]} across 286 GDSC drugs with the proliferation metagene as
 mediator. The median mediated proportion estimated by bootstrap (B=1,000
 resamples per drug, percentile 95\% CI) was 14.8\% (IQR 11.9--18.9\%
-across drugs), with the indirect-effect CI excluding zero for 274/286
-drugs and positive point estimates for 270/286. Because Sobel's normal
+across drugs; a single-mediator, cross-sectional, observational
+estimate), with the indirect-effect CI excluding zero for 274/286 drugs
+and positive point estimates for 270/286. Because Sobel's normal
 approximation produces pathological estimates for a few drugs (range
 −37.2 to 0.24 under the normal-approximation formula, reflecting
 suppression effects), we report bootstrap percentile intervals rather
@@ -242,24 +267,30 @@ sensitivity relationship --- the association is dominated by a
 proliferation-independent direct effect (Extended Data Fig. 3).
 
 \textbf{Drug-association robustness (P0-8 analyses).} (i) Lineage
-stratification (20 lineages with ≥15 cell lines): median NetITH--IC50
-Spearman ρ was positive in every lineage (range 0.02--0.26; strongest in
-small-cell lung carcinoma). (ii) Lineage-adjusted partial correlations:
-264/286 drugs remained ρ\textgreater0 after adjustment (raw: 286/286).
-(iii) Incremental prediction: adding NetITH to a baseline of lineage +
-expression MAD + expression PC1 + proliferation metagene improved
-ln(IC50) prediction by mean ΔR²=0.003 (median 0.002; positive for 100\%
-of 30 sampled drugs) --- directionally consistent but quantitatively
-small; NetITH is a descriptive regulatory-diversity measure, not a
-strong IC50 predictor. (iv) Drug inter-correlation: median
-\textbar ρ\textbar{} between drugs = 0.43; effective number of
-independent tests ≈19 of 286 (Cheverud--Nyholt {[}48{]} {[}49{]}), so
-FDR calls should be interpreted at drug-class level. (v) IC50
-missingness: strata insufficient for a robust test. (vi) We did not
-analyse the CTRP or PRISM pharmacogenomic panels; their curated response
-profiles were not accessible under this project's data arrangements, so
-cross-dataset confirmation of the GDSC associations remains an open
-validation target (results/depmap/p08\_drug\_robustness/).
+stratification (25 lineages with ≥15 cell lines): median NetITH--IC50
+Spearman ρ was positive in 13/25 and negative in 12/25 lineages (range
+−0.26 to +0.26; strongest positive in small-cell lung carcinoma, +0.264;
+strongest negative in B-lymphoblastic leukaemia, −0.257, with
+B-cell/lymphoid lineages such as B-NHL among the most negative) ---
+directionally consistent with the B-cell-lineage enrichment in the
+convergence analysis (SI-N7) and indicative of a minor
+immune-composition component (purity controls, SI-N14). (ii)
+Lineage-adjusted partial correlations: 264/286 drugs remained
+ρ\textgreater0 after adjustment (raw: 286/286). (iii) Incremental
+prediction: adding NetITH to a baseline of lineage + expression MAD +
+expression PC1 + proliferation metagene improved ln(IC50) prediction by
+mean ΔR²=0.003 (median 0.002; positive for 100\% of 30 sampled drugs)
+--- directionally consistent but quantitatively small; NetITH is a
+descriptive regulatory-diversity measure, not a strong IC50 predictor.
+(iv) Drug inter-correlation: median \textbar ρ\textbar{} between drugs =
+0.43; effective number of independent tests ≈19 of 286 (Cheverud--Nyholt
+{[}48{]} {[}49{]}), so FDR calls should be interpreted at drug-class
+level. (v) IC50 missingness: strata insufficient for a robust test. (vi)
+We did not analyse the CTRP or PRISM pharmacogenomic panels; their
+curated response profiles were not accessible under this project's data
+arrangements, so cross-dataset confirmation of the GDSC associations
+remains an open validation target
+(results/depmap/p08\_drug\_robustness/).
 
 \subsubsection{SI-N4 · Cross-platform calibration statistics
 (Supplementary Table 19
@@ -435,8 +466,9 @@ applied to GSE25066: Spearman ρ=−0.057, p=0.32. Stable estimation
 requires ≥5,000 expressed genes with CollecTRI overlap (SI-N8).
 
 \textbf{GRN ablation specifications.} Rows/columns of each TF zeroed in
-the Laplacian, NetITH recomputed per cell line, change tested against
-1,000 degree-preserving shuffles (permutation p): JUN +0.74\%
+the Laplacian, NetITH recomputed per cell line, change tested with a
+paired Wilcoxon signed-rank test across 200 cell lines (wilcoxon\_p in
+\texttt{results/depmap/grn\_ablation\_results.csv}): JUN +0.74\%
 (p=5.9×10⁻⁴); FOS −0.90\%, STAT1 −0.90\%, SPI1 −0.88\%, CEBPD −0.61\%
 (all p\textless10⁻²³); no TF exceeds ±1\%. The ablation is a
 computational perturbation of network structure, not a causal
@@ -769,14 +801,15 @@ median Spearman ρ of 0.232 with all 286 drugs directionally positive,
 versus a null distribution with mean median-ρ = 0.130 (SD 0.030, range
 0.049--0.199) and a mean of 281.7/286 (98.5\%) directionally positive
 drugs (range 245--286). The real-network median ρ exceeds all 50 null
-networks (empirical p = 0.000; z = 3.45, two-sided p = 5.7×10⁻⁴),
-demonstrating a significant contribution of the curated CollecTRI
-topology to association strength. The high directional consistency of
-the null networks themselves (98.5\%) shows that part of the
-drug-association signal is carried jointly by expression magnitudes and
-network degree structure rather than by the specific edge set --- an
-explicit decomposition of the NetITH--drug association into
-topology-dependent and degree/expression-dependent components
+networks (empirical p = 1/51 ≈ 0.02, the smallest value attainable with
+50 rewires; z = 3.45, two-sided p = 5.7×10⁻⁴), demonstrating a
+significant contribution of the curated CollecTRI topology to
+association strength. The high directional consistency of the null
+networks themselves (98.5\%) shows that part of the drug-association
+signal is carried jointly by expression magnitudes and network degree
+structure rather than by the specific edge set --- an explicit
+decomposition of the NetITH--drug association into topology-dependent
+and degree/expression-dependent components
 (scripts/02\_controls/run\_control\_random\_graph\_null.py;
 results/control/random\_graph\_null\_*).
 
@@ -811,11 +844,28 @@ control} fixes the curated topology and shuffles the per-sample z-scores
 (gene-wise and sample-wise; B=100 each). Real NetITH reproduces the
 published values exactly (ρ=1.000), whereas both permutation schemes
 eliminate the signal entirely (mean ρ=−0.000 ± 0.028 and 0.000 ± 0.028
-vs published NetITH; empirical p=0.000 in both cases;
+vs published NetITH; empirical p=1/101≈0.01 in both cases under the
+finite-null convention (count\_ge+1)/(B+1) with B=100;
 \texttt{scripts/02\_controls/run\_expression\_permutation.py};
 \texttt{results/control/expression\_permutation.json}). NetITH is
 therefore jointly determined by the expression patterns and the curated
 edge set --- neither alone generates the descriptor.
+
+\textbf{(d) z-clip threshold sensitivity (GDSC; review-batch-A item
+12).} The primary pipeline clips cohort-level z-scores to {[}−3, 3{]}
+before computing edge weights (Online Methods). To test sensitivity to
+this choice, NetITH was recomputed on the same 1,013 GDSC cell lines
+with z-clip thresholds of ±2, ±4, and no clipping, and the 286-drug
+ln(IC50) correlations were recomputed with the identical R pipeline
+(\texttt{code/R/figures/figS\_zclip\_sensitivity.R};
+\texttt{results/control/zclip\_sensitivity\_median\_rho.csv},
+\texttt{zclip\_sensitivity.json}): median Spearman ρ (NetITH × ln(IC50))
+was 0.185 (285/286 drugs ρ\textgreater0; 272 FDR\textless0.05) at ±2,
+0.232 (286/286; 276) at ±3 (the manuscript reference), 0.247 (286/286;
+278) at ±4, and 0.259 (286/286; 278) without clipping. Directional
+consistency and FDR significance are therefore robust to the clipping
+choice; tighter clipping monotonically attenuates association strength,
+and no threshold reverses the direction.
 
 Together, these controls show that NetITH's drug-sensitivity and
 clinical associations are not explained by random network structure
@@ -878,17 +928,18 @@ quantity carries information that activity vectors do not
 \texttt{tf\_activity\_baseline\_ext.json},
 \texttt{tf\_activity\_ulm\_true.json}).
 
-\textbf{Signed-edge sensitivity.} Because NetITH uses
-\textbar w\textbar{} (absolute CollecTRI weights), we recomputed the
-GDSC drug associations retaining only positive (activation) edges (514
-of 613 focused edges; 99 negative/repression edges dropped;
-\texttt{results/control/signed\_edge\_sensitivity.json}).
+\textbf{Signed-edge sensitivity.} Because the main construction uses
+signed weights (w ∈ \{−1,+1\}; negative eigenvalues of \textbf{L} =
+\textbf{D} − \textbf{A} clipped to zero), we additionally evaluated an
+activation-only variant in which the 99 repressive edges (of 613 focused
+edges in GDSC) are dropped
+(\texttt{results/control/signed\_edge\_sensitivity.json}).
 Activation-only NetITH correlates strongly with the full construction
 (ρ=0.841 across cell lines) and the drug associations remain
 directionally consistent albeit slightly weaker: median ρ=0.170 with
 283/286 positive and 263 FDR\textless0.05, versus median ρ=0.232 with
-286/286 positive for the full signed-magnitude construction. The
-unsigned choice is therefore not the source of the drug-association
+286/286 positive for the full signed construction. The direction of the
+curated prior is therefore not the source of the drug-association
 signal.
 
 \subsubsection{SI-N17 · DepMap 26Q1 version
@@ -951,8 +1002,9 @@ FDR\textless0.05
 association (286/286 directional, 276 FDR\textless0.05) therefore does
 not generalize to the PRISM assay --- a difference plausibly reflecting
 assay design (concentration--response AUC vs single-dose IC50), compound
-overlap, and cohort composition. This is reported as a further boundary
-of the cell-line drug-response association.
+overlap, and cohort composition. This non-replication is stated in the
+main text (Results, Drug sensitivity (GDSC)) and reported as a further
+boundary of the cell-line drug-response association.
 
 \subsection{SI Discussion}\label{si-discussion}
 
@@ -972,7 +1024,8 @@ reflect differentiation status rather than a distinct ``entropy''
 dimension. Our formal Sobel mediation analysis {[}16{]} (detailed in
 SI-N3; Extended Data Fig. 3) showed a median mediated proportion of only
 14.8\% of the NetITH--drug sensitivity association (bootstrap percentile
-CI; IQR 11.9--18.9\%), indicating that the dominant signal is
+CI; IQR 11.9--18.9\%; a single-mediator, cross-sectional, observational
+estimate), indicating that the dominant signal is
 proliferation-independent.
 
 \subsubsection{SI-D2 · Limitations
@@ -994,14 +1047,15 @@ vitro--in vivo biological differences. The context-dependent association
 pattern is constructed from cross-platform comparisons (TCGA survival
 vs.~GDSC drug sensitivity), with within-system validation limited to a
 TCGA treatment-stratified comparison (interaction p=0.54) constrained by
-incomplete treatment records; IMvigor210 showed only non-significant,
-resistance-consistent trends (response OR=0.88 per SD, p=0.36; OS
-HR=1.18, p=0.051). A within-system neoadjuvant chemotherapy analysis
-(GSE25066) showed the opposite direction: higher NetITH associated with
-higher pCR (OR=1.27 per SD, p=0.13; MD Anderson OR=1.44, p=0.050;
-Supplementary Table 26), indicating that the GDSC-derived resistance
-association may be cell-line-specific rather than a general clinical
-property. Verification in clinical trial cohorts where both
+incomplete treatment records; IMvigor210 showed a non-significant
+response association (OR=0.88 per SD {[}0.66--1.16{]}, p=0.36) but a
+nominally significant resistance-consistent OS trend (HR=1.14 per SD
+{[}1.01--1.28{]}, p=0.036). A within-system neoadjuvant chemotherapy
+analysis (GSE25066) showed the opposite direction: higher NetITH
+associated with higher pCR (OR=1.27 per SD, p=0.13; MD Anderson OR=1.44,
+p=0.050; Supplementary Table 26), indicating that the GDSC-derived
+resistance association may be cell-line-specific rather than a general
+clinical property. Verification in clinical trial cohorts where both
 transcriptomic and uniform treatment response are measured in the same
 patients is needed. We also note that after clinical adjustment TMB
 retains independent prognostic value in BLCA, SKCM, and KIRC while
@@ -1069,16 +1123,17 @@ both transcriptomic data and uniform treatment response are available
 replication of Sobel mediation {[}16{]} in in vivo models (PDX, GEMM) to
 distinguish cell-culture-specific proliferation confounds from
 tumour-intrinsic proliferation-NetITH relationships --- the current
-analysis establishes a median mediated proportion of only 14.8\% in
-GDSC, but in vivo proliferation dynamics may differ substantially; (4)
-Development of a reduced ``clinical NetITH'' --- our gene subset
-analysis (see main text) shows that simple variance-based gene filtering
-within the CollecTRI focused set fails to preserve NetITH fidelity
-(ρ\_max=0.78 at 200 genes), indicating that more sophisticated
-approaches are required. Potential strategies include: (a) curated
-selection of regulatory edges with maximum entropy information content
-rather than gene-level filtering; (b) transfer learning from genome-wide
-NetITH to panel-compatible surrogate models using the GDSC-TCGA quantile
+analysis establishes a median mediated proportion of only 14.8\% in GDSC
+(single-mediator, cross-sectional, observational), but in vivo
+proliferation dynamics may differ substantially; (4) Development of a
+reduced ``clinical NetITH'' --- our gene subset analysis (see main text)
+shows that simple variance-based gene filtering within the CollecTRI
+focused set fails to preserve NetITH fidelity (ρ\_max=0.78 at 200
+genes), indicating that more sophisticated approaches are required.
+Potential strategies include: (a) curated selection of regulatory edges
+with maximum entropy information content rather than gene-level
+filtering; (b) transfer learning from genome-wide NetITH to
+panel-compatible surrogate models using the GDSC-TCGA quantile
 normalization bridge; (c) integration of NetITH with complementary
 panel-compatible metrics (e.g., proliferation signatures) to construct
 composite clinical assays that capture the functional heterogeneity
@@ -1124,7 +1179,7 @@ DATA\_PACKAGE\_MANIFEST.md for checksums).
 \item
   Cover (this page)
 \item
-  Supplementary Notes (SI-N1--SI-N15)
+  Supplementary Notes (SI-N1--SI-N19)
 \item
   Supplementary Methods (SI-M1--SI-M2)
 \item
@@ -1145,7 +1200,7 @@ DATA\_PACKAGE\_MANIFEST.md for checksums).
 
 \textbf{Supplementary Figure 1: Spatial transcriptomics (single
 sections; hypothesis-generating, Extended-Data style).}
-\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 1}]{figures/FigS1_spatial_transcriptomics.png}}
+\pandocbounded{\includegraphics[keepaspectratio]{figures/FigS1_spatial_transcriptomics.png}}
 (A) BRCA Visium (one section, n=3,377 spots): mean spot-level NetITH by
 distance from centroid; Spearman ρ=+0.152, p=8.6×10⁻¹⁹ (two-sided).
 Spots are spatial units within one section (not independent biological
@@ -1156,7 +1211,7 @@ n=4,205 spots): ρ=−0.017, p=0.28 --- no radial gradient (negative
 control).
 
 \textbf{Supplementary Figure 2: Sample-flow diagrams.}
-\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 2}]{figures/FigS2_sample_flow.png}}
+\pandocbounded{\includegraphics[keepaspectratio]{figures/FigS2_sample_flow.png}}
 Per-dataset funnel of sample numbers from raw profiling to final
 analysis (GDSC, TCGA, GSE25066, IMvigor210, single-cell compendium);
 each stage labeled with the actual number of samples/cells retained and
@@ -1168,7 +1223,7 @@ the filtering rationale (Online Methods, Data Provenance).
 
 \textbf{Supplementary Figure 3: Random 50\% TF-subset robustness (GDSC,
 n=50 subsets).}
-\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 3}]{figures/FigS3_tf_subset_50pct.png}}
+\pandocbounded{\includegraphics[keepaspectratio]{figures/FigS3_tf_subset_50pct.png}}
 (A) Per-subset median Spearman ρ between NetITH and ln(IC50) across 286
 GDSC drugs (box; dashed line: full-set median ρ=0.235). Subset median ρ:
 0.168 (IQR 0.114--0.199). (B) Per-subset count of drugs with
@@ -1254,7 +1309,7 @@ where informative.
   \texttt{tables/Supplementary\_Table\_13\_gdsc\_ith\_benchmark\_summary.csv}
 \item
   \textbf{Supplementary Table 14}: Teschendorff signaling-entropy
-  benchmark (n=507 cell lines; ρ=0.067) ---
+  benchmark (n=507 cell lines; ρ=0.193) ---
   \texttt{tables/Supplementary\_Table\_14\_teschendorff\_benchmark\_results.csv}
 \item
   \textbf{Supplementary Table 15}: EMT/stemness/DTP biological anchoring
@@ -1301,13 +1356,14 @@ where informative.
   \texttt{tables/Supplementary\_Table\_24\_ext\_d6\_drug\_comparison.csv}
 \item
   \textbf{Supplementary Table 25}: Co-expression formulation sensitivity
-  analysis (113 patients; ρ=0.343 with NetITH\_E; outcome d=+0.687,
-  p=0.017) ---
+  analysis (113 patients; ρ=0.343 with NetITH\_E; outcome d=0.22,
+  p=0.37) ---
   \texttt{tables/Supplementary\_Table\_25\_coexpr\_formulation\_patients.csv}
 \item
   \textbf{Supplementary Table 26}: Within-system chemotherapy validation
-  (GSE25066, 306 patients with pCR; OR=1.27 per SD {[}0.93--1.74{]},
-  p=0.13) ---
+  (GSE25066, 306 patients with pCR; fixed-network OR=0.86 per SD
+  {[}0.64--1.14{]}, p=0.29; reduced-construction variant OR=1.27,
+  p=0.13; DRFS HR=1.17 per SD {[}0.91--1.51{]}, p=0.23) ---
   \texttt{tables/Supplementary\_Table\_26\_gse25066\_netith\_pcr.csv}
 \end{itemize}
 
@@ -1319,6 +1375,6 @@ script→output mapping in the repository README, 82 Python modules in
 github.com/tjogzt/netith) and in the Code Ocean capsule (link to be
 provided at submission). Reproducibility verification:
 \texttt{REPRODUCIBILITY\_REPORT.md}; automated consistency:
-\texttt{scripts/08\_tests/verify\_consistency.py} (22 checks).
+\texttt{scripts/08\_tests/verify\_consistency.py} (23 checks).
 
 \end{document}

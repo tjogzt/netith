@@ -30,6 +30,18 @@ R 优先开发语言、真实数据、SCI 投稿图表规范(180mm 直出、字�
 所有图中统计量均来自 results/ 下缓存 CSV/JSON,与论文数值一致;
 核心重算(R vs Python)验证结果记录在各脚本运行输出与 REVISION_CHECKLIST.md。
 
+## 随机种子一致性说明(R 49 vs Python 42)
+- R 重实现与 Python 管线使用**不同的全局随机种子**:R 为 49(`00_global_config.R` 中 `SEED <- 49L`),
+  Python 为 42(`scripts/01_core/run_gdsc_drug_sensitivity.py` 等处的 `SEED = 42`)。
+- 该差异**仅影响**涉及随机子采样/绘图的环节(如 30,000 细胞的 Xenium 分层子样本、图内抽样散点),
+  **不影响核心熵计算**:NetITH 的 von Neumann 熵是确定性函数(给定表达矩阵与边集,
+  eigvalsh 谱分解 + 迹归一,无随机性),因此 R 与 Python 的 NetITH 一致 ρ=0.999999,
+  药物关联一致(median ρ=0.232、276 FDR<0.05),一致性结论不受种子差异影响。
+- 具体种子披露见主文 Online Methods(Statistical Analysis):"Random seeds: 42 (Python pipeline),
+  49 (R re-implementation); DrugComb cell-line permutation seed 7; Xenium 30,000-cell subsample seed-fixed"。
+- 如需复现 R 图与论文完全一致,直接运行本目录脚本即可(每个脚本入口 `set.seed(SEED)`)。
+
+
 ## 复现
 ```bash
 cd /Volumes/thinkplus/network/subject10

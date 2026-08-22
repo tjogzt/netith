@@ -99,14 +99,19 @@ for k in range(N_PERM):
     s2 = netith_from_z(Zs)
     rs_sample.append(spearmanr(s2, netith_gdsc.reindex(cells))[0])
 
-# Empirical p: fraction of permuted |rho| >= |real rho|, per shuffle scheme
+# Empirical p: fraction of permuted |rho| >= |real rho|, per shuffle scheme.
 rs_gene, rs_sample = np.array(rs_gene), np.array(rs_sample)
 print(f"\ngene-wise shuffle: rho vs published: {rs_gene.mean():.3f} ± {rs_gene.std():.3f} (real {r_real:.3f})")
 print(f"sample-wise shuffle: {rs_sample.mean():.3f} ± {rs_sample.std():.3f}")
-# real rho vs null
-p_gene = (np.abs(rs_gene) >= np.abs(r_real)).mean()
-p_samp = (np.abs(rs_sample) >= np.abs(r_real)).mean()
-print(f"empirical p: gene-wise {p_gene:.3f}, sample-wise {p_samp:.3f}")
+# FIX(review-batch-A): empirical p cannot be exactly 0 with a finite null;
+# use (count_ge + 1)/(B + 1), the standard finite-null convention (same as the
+# 1/51 null-model p in SI-N14).
+B = 100
+p_gene = (np.abs(rs_gene) >= np.abs(r_real)).sum() + 1
+p_samp = (np.abs(rs_sample) >= np.abs(r_real)).sum() + 1
+p_gene = p_gene / (B + 1)
+p_samp = p_samp / (B + 1)
+print(f"empirical p (finite-null, +1/(B+1)): gene-wise {p_gene:.4f}, sample-wise {p_samp:.4f}")
 
 import json, os
 ROOT = Path(__file__).resolve().parent.parent.parent

@@ -8,7 +8,7 @@ This repository contains the analysis code for the manuscript. Data inputs are p
 
 - Python 3.12 (tested); pinned environment in `environment.yml` and `ENVIRONMENT.txt` (submission package).
 - Full rerun verification: `REPRODUCIBILITY_REPORT.md` (24 numbers reproduced as published + 18 corrected).
-- Automated consistency checks: `python3 scripts/08_tests/verify_consistency.py` (22 checks).
+- Automated consistency checks: `python3 scripts/08_tests/verify_consistency.py` (23 checks).
 - Code Ocean capsule: to be created at submission (capsule link placeholder).
 
 ## Code Map

@@ -1,0 +1,2 @@
+code/R/05_gse25066_fixed_network.R,2026-08-23,2026-08-23,completed,A239:213g/567e OR=0.855 p=0.292; B224:199g/529e OR=0.858 p=0.302; validate spearman=0.9999996
+code/R/06_tcga_jun_fixed_network.R,2026-08-23,2026-08-23,completed,GDSC jun r2=0.2797; TCGA pan r2=0.1261 spearman=-0.339; per-cancer median 0.1731; expr-def 0.0281

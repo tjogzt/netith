@@ -4,6 +4,7 @@
   "gene_shuffle_sd": 0.027754003673418872,
   "sample_shuffle_mean": 0.00043262782046552917,
   "sample_shuffle_sd": 0.02771022425661276,
-  "p_gene": 0.0,
-  "p_sample": 0.0
+  "p_gene": 0.009900990099009901,
+  "p_sample": 0.009900990099009901,
+  "note": "p values recomputed 2026-08-23 with finite-null convention (count_ge+1)/(B+1) = 1/101; script run_expression_permutation.py updated accordingly"
 }

@@ -85,7 +85,7 @@ This inventory lists every display item and supporting item in the submission, i
 | Supplementary Table 11 | Expression-stratification landscape (17,201 genes; max \|Δ\|=0.23) and perturbation effect sizes |
 | Supplementary Table 12 | CRISPR–expression convergence (3,106 candidate genes; 7 concordant-significant) and activity-vs-expression comparison |
 | Supplementary Table 13 | ITH benchmark: 6 metrics × 286 drugs (correlations, summary, partial correlations; TCGA samples and survival) |
-| Supplementary Table 14 | Teschendorff signaling-entropy benchmark (n=507 cell lines; ρ=0.067) |
+| Supplementary Table 14 | Teschendorff signaling-entropy benchmark (n=507 cell lines; ρ=0.193) |
 | Supplementary Table 15 | EMT/stemness/DTP biological anchoring (EMT ρ=0.03, p=0.37; mRNAsi ρ=−0.14, p=2×10⁻⁴³; EREG ρ=−0.16; DTP Fisher p=0.96) |
 | Supplementary Table 16 | NER-2 TF perturbation search (6,175 combinations) |
 | Supplementary Table 17 | NER-3 drug sensitization ranking and NER-4 entropy reduction index (286 drugs) |
@@ -96,7 +96,7 @@ This inventory lists every display item and supporting item in the submission, i
 | Supplementary Table 22 | Instrumental-variable analysis (2,738 drug–gene pairs; all F>10; IV/OLS ratio 1.49) |
 | Supplementary Table 23 | Combinatorial TF interaction screening (190 TF pairs; 7 significant) |
 | Supplementary Table 24 | Phospho-NetITH drug prediction comparison (286 drugs; ρ=0.52 with expression NetITH; 1/286 improved) |
-| Supplementary Table 25 | Co-expression formulation sensitivity analysis (113 patients; ρ=0.343 with NetITH_E; outcome d=+0.687, p=0.017) |
+| Supplementary Table 25 | Co-expression formulation sensitivity analysis (113 patients; ρ=0.343 with NetITH_E; outcome d=0.22, p=0.37) |
 | Supplementary Table 26 | Within-system chemotherapy validation (GSE25066, 306 patients with pCR; OR=1.27 per SD [0.93–1.74], p=0.13) |
 
 ## Supplementary Data files

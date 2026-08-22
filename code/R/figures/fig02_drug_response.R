@@ -75,17 +75,22 @@ pcr <- fread(file.path(RESULTS_DIR, "neoadjuvant", "gse25066_netith_pcr.csv"))
 pcr <- pcr[!is.na(pcr_bin) & !is.na(netith_z)]
 pcr[, tert := cut(netith_z, breaks = quantile(netith_z, c(0, 1/3, 2/3, 1)),
                   labels = c("Low", "Mid", "High"), include.lowest = TRUE)]
-rate <- pcr[, .(rate = 100 * mean(pcr_bin), n = .N), by = tert]
+# Fixed 239-gene network construction (R2 recomputation; cached 62-edge variant was a
+# construction artefact: OR 1.27 -> 0.86 when the network was held fixed)
+fix <- data.table::fread(file.path(RESULTS_DIR, "neoadjuvant", "gse25066_fixed_network_netith.csv"))
+fix[, tert := cut(NetITH_239, breaks = quantile(NetITH_239, c(0, 1/3, 2/3, 1)),
+                  labels = c("Low", "Mid", "High"), include.lowest = TRUE)]
+rate <- fix[, .(rate = 100 * mean(pcr_bin), n = .N), by = tert]
 rate[, tert := factor(tert, levels = c("Low", "Mid", "High"))]
-nj <- jsonlite::fromJSON(file.path(RESULTS_DIR, "neoadjuvant", "gse25066_summary.json"))
+nj <- jsonlite::fromJSON(file.path(RESULTS_DIR, "neoadjuvant", "gse25066_fixed_network_summary.json"))$construction_A
 pC <- ggplot(rate, aes(tert, rate, fill = tert)) +
   geom_col(width = 0.6, alpha = 0.75) +
   geom_text(aes(label = sprintf("%.1f%%\n(n=%d)", rate, n)), vjust = -0.4, size = 7/.pt) +
   scale_fill_manual(values = c(Low = COL_TCGA, Mid = COL_NS, High = COL_GDSC), guide = "none") +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = 7/.pt, colour = COL_SIG,
-           label = sprintf("OR=%.2f per SD\np=%.2f (logistic)", nj$or_per_sd, nj$p)) +
+           label = sprintf("OR=%.2f per SD [%.2f-%.2f]\np=%.2f (logistic)", nj$or_per_sd, nj$ci[1], nj$ci[2], nj$p)) +
   coord_cartesian(ylim = c(0, max(rate$rate) * 1.35)) +
-  labs(title = "C  Neoadjuvant chemotherapy (GSE25066; n=306 patients)",
+  labs(title = "C  Neoadjuvant chemotherapy (GSE25066; n=306 patients, fixed network)",
        x = "NetITH tertile", y = "pCR rate (%)") +
   theme_pub()
 

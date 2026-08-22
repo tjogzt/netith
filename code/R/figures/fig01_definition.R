@@ -1,7 +1,7 @@
 # ============================================================================
 # Purpose : Figure 1 (R/ggplot2): NetITH definition and distributions.
 #           (A) computation schematic; (B) GDSC/TCGA distributions;
-#           (C) TCGA tumour vs matched normal (positive control);
+#           (C) TCGA primary tumour vs matched normal;
 #           (D) drug-association strength vs degree-preserving null.
 #           Replaces matplotlib version; numbers identical to manuscript.
 # Inputs  : results/gdsc/gdsc_netith_cell_lines.csv, results/tcga/tcga_netith.csv,
@@ -57,7 +57,7 @@ pB <- ggplot() +
   geom_histogram(aes(t_vals, after_stat(density)), bins = 60, fill = COL_TCGA,
                  alpha = 0.45, colour = NA) +
   annotate("label", x = Inf, y = Inf, hjust = 1.05, vjust = 1.1, size = 7/.pt,
-           label = sprintf("GDSC (n=%s cell lines)\nmedian=%.2f\n\nTCGA (n=%s tumors)\nmedian=%.2f",
+           label = sprintf("GDSC (n=%s cell lines)\nmedian=%.2f\n\nTCGA (n=%s tumour + normal samples)\nmedian=%.2f",
                            format(length(g_vals), big.mark = ","), median(g_vals),
                            format(length(t_vals), big.mark = ","), median(t_vals)),
            fill = "white", label.size = NA) +
@@ -66,8 +66,11 @@ pB <- ggplot() +
 
 # ---- Panel C: TCGA tumour vs normal -------------------------------------------
 samp <- as.character(tcga$sample)
-is_tum <- !endsWith(samp, "11")
-tv <- tcga$netith_bulk[is_tum]; nv <- tcga$netith_bulk[!is_tum]
+# Primary tumours = sample-type code "01", matched normals = "11"
+# (TCGA barcode positions 14-15; other codes (02/03/05/06/07 metastases/other) excluded)
+is_tum <- endsWith(samp, "01")
+is_norm <- endsWith(samp, "11")
+tv <- tcga$netith_bulk[is_tum]; nv <- tcga$netith_bulk[is_norm]
 mw_p <- suppressWarnings(wilcox.test(tv, nv)$p.value)
 pC <- ggplot() +
   geom_histogram(aes(tv, after_stat(density)), bins = 60, fill = COL_TCGA,
@@ -82,7 +85,7 @@ pC <- ggplot() +
   annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -0.6, size = 7/.pt,
            colour = "dimgrey",
            label = sprintf("Mann-Whitney p=%.1e", mw_p)) +
-  labs(title = "C  TCGA tumour vs. matched normal (positive control)",
+  labs(title = "C  TCGA primary tumour vs. matched normal",
        x = "NetITH", y = "Density") +
   theme_pub()
 

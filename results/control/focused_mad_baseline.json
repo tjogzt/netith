@@ -1,0 +1,20 @@
+{
+  "n_focused_genes": 224,
+  "n_cell_lines": 1013,
+  "n_cell_lines_ic50": 911,
+  "focused_mad_vs_netith": {
+    "rho": 0.2015,
+    "p": 9.7333e-11,
+    "n": 1013
+  },
+  "n_drugs": 286,
+  "median_rho": 0.2736,
+  "n_rho_pos": 270,
+  "n_fdr05": 264,
+  "netith_reference": {
+    "median_rho": 0.2317,
+    "n_rho_pos": 286,
+    "n_fdr05": 276,
+    "n_drugs": 286
+  }
+}

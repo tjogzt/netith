@@ -114,6 +114,28 @@ exact = [r for r in refs if "*" not in r and not re.search(r"\.(?:md|tex)/", r)]
 missing = [r for r in exact if not os.path.exists(os.path.join(ROOT, r))]
 check(f"{len(exact)} exact manifest references, {len(missing)} missing", len(missing) == 0, str(missing[:5]))
 
+# ── 5) BH-FDR recomputation from source CSV (review-batch-A check 23) ────────
+print("== 5) GDSC BH-FDR recomputation (review-batch-A check 23) ==")
+try:
+    dc = pd.read_csv(os.path.join(ROOT, "results/gdsc/gdsc_drug_netith_correlations.csv"))
+    pv = dc["p_spearman"].values
+    order = np.argsort(pv); ranks = np.argsort(order)
+    n = len(pv)
+    q = pv[order] * n / np.arange(1, n + 1)
+    q = np.minimum.accumulate(q[::-1])[::-1]
+    bh_q = np.clip(q[ranks], 0, 1)
+    n_sig = int((bh_q < 0.05).sum())
+    exp = int(master["drugs_fdr"]["value"])
+    needle_ok = "276 FDR" in all_text
+    check(
+        f"BH FDR<0.05 from p_spearman = {n_sig} (master drugs_fdr = {exp}; "
+        f"manuscript needle '276 FDR' present = {needle_ok})",
+        n_sig == exp and needle_ok,
+        f"BH={n_sig}, master={exp}, needle={needle_ok}",
+    )
+except Exception as e:
+    check("BH FDR recomputation", False, str(e))
+
 print(f"\n{checks} checks, {len(problems)} problems")
 if problems:
     for name, d in problems:

@@ -39,8 +39,8 @@ NOMO_MV_P,nomogram MV NetITH p (all),>0.19,min 0.192 (KIRC),same,Results,SI-N13,
 NOMO_N,nomogram patients,"2,092",7 cancer types,same,Results,,,verified
 GSE25066_OR,GSE25066 NetITH-pCR OR,1.27 per SD,"CI 0.93-1.74, p=0.13; MDACC 1.44 p=0.050; I-SPY 0.78",gse25066_summary.json,Results,Table S26,,verified
 GSE25066_TER,GSE25066 tertile pCR rates,14.7/17.6/23.5%,,same,Results,,,verified
-IMV_OR,IMvigor210 response OR (per SD),0.88,"CI 0.39-1.16, p=0.36; n=298",recomputed,Results/Fig2D,SI,former 0.91/0.52 corrected,corrected
-IMV_HR,IMvigor210 OS HR,1.18,"CI 1.00-1.39, p=0.051; n=348",recomputed,Results/Discussion,,former 1.13/0.089 corrected,corrected
+IMV_OR,IMvigor210 response OR (per SD),0.875,"CI 0.659-1.162, p=0.356; n=298",recomputed,Results/Fig2D,SI,former 0.88 [0.39-1.16] p=0.36 (CI not reproducible); corrected to univariable logistic on imvigor210_netith_results.csv,corrected
+IMV_HR,IMvigor210 OS HR (per SD),1.138,"CI 1.008-1.283, p=0.036; n=348",recomputed,Results/Discussion,,former 1.18 [1.00-1.39] p=0.051 (not reproducible); corrected to univariable Cox on imvigor210_netith_results.csv,corrected
 IMV_MV_OR,IMvigor multivariable NetITH OR,0.91,"CI 0.63-1.32, p=0.62; TMB OR 1.11 p<0.001",recomputed,ED Table 2,,former 0.94/0.72 corrected,corrected
 TREATED_HR,TCGA treated-stratum HR,0.845,p=0.081; untreated 1.002; int p=0.536,chemo_results.json,Results,SI-N6,,verified
 SC_COMP_N,compendium patients,113,"24,943 cells; 7 types; 167 samples from 223 patients (full 355,941 cells)",patient_netith.csv,Methods,SI-N11,,verified

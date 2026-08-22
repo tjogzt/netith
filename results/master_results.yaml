@@ -19,9 +19,9 @@ results:
     source: same
     label: drugs rho>0
   drugs_fdr:
-    value: 247
+    value: 276
     source: same
-    label: drugs FDR<0.05
+    label: drugs FDR<0.05 (BH; recomputed from p_spearman)
   drugs_med_rho:
     value: 0.232
     source: same
@@ -94,6 +94,14 @@ results:
     value: 298
     source: same
     label: IMvigor response n
+  imvigor_or_per_sd:
+    value: 0.875
+    source: recomputed 2026-08-23 (univariable logistic on imvigor210_netith_results.csv)
+    label: IMvigor response OR per SD [0.659-1.162] p=0.356
+  imvigor_os_hr_per_sd:
+    value: 1.138
+    source: recomputed 2026-08-23 (univariable Cox on imvigor210_netith_results.csv)
+    label: IMvigor OS HR per SD [1.008-1.283] p=0.036
   sc_patients:
     value: 113
     source: results/scrnaseq_validation/patient_netith.csv
@@ -180,6 +188,10 @@ results:
     value: 0.06
     source: same
     label: empirical p (real n_pos vs null)
+  null_empirical_p_median_rho:
+    value: 0.0196
+    source: computed 1/51 (real median rho exceeds all 50 null networks)
+    label: empirical p (real median rho vs 50 null networks; 1/51 ≈ 0.02)
   null_z_p:
     value: 0.00057
     source: computed z=3.45 two-sided

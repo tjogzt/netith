@@ -21,8 +21,13 @@ NAME <- "EDFig9_neoadjuvant_pcr"
 H_MM <- 2.8906 / 7.0866 * 180   # 73.4 mm (Python figsize 7.0866 x 2.8906 in)
 
 NEO_D <- file.path(RESULTS_DIR, "neoadjuvant")
-df <- fread(file.path(NEO_D, "gse25066_netith_pcr.csv"))
-sj <- fromJSON(file.path(NEO_D, "gse25066_summary.json"))
+# Fixed 239-gene network construction (R2 recomputation; cached 62-edge variant was a
+# construction artefact). Use fixed-network NetITH and summary for all panels.
+df <- fread(file.path(NEO_D, "gse25066_fixed_network_netith.csv"))
+df[, NetITH := NetITH_239]
+sj <- fromJSON(file.path(NEO_D, "gse25066_fixed_network_summary.json"))$construction_A
+# keep sj compatible with cached summary accessors used below
+sj$n <- nrow(df); sj$n_pcr <- sum(df$pcr_bin == 1)
 
 dd <- df[!is.na(pcr_bin)]
 dd[, netith_z := (NetITH - mean(NetITH)) / sd(NetITH)]

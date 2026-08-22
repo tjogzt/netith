@@ -9,7 +9,7 @@ results: `results_backup_rerun_20260817/`.
 | Result | Manuscript | Rerun | Status |
 |---|---|---|---|
 | GDSC NetITH median / range | 5.70 / 5.05–6.73 | 5.699 / same | ✓ |
-| Drug associations (286 drugs) | ρ=0.232; 286/286 pos; 247 FDR | identical | ✓ |
+| Drug associations (286 drugs) | ρ=0.232; 286/286 pos; 276 FDR (BH) | identical | ✓ |
 | TCGA NetITH | n=11,069, median 2.96 | 2.962 | ✓ |
 | Survival meta (TCGA) | RE 0.827 [0.651–1.051] p=0.121, I²=60.0%; FE 0.852; HK 0.645–1.062; LOO 0.79–0.89 | identical | ✓ |
 | TMB orthogonality / I² | ρ=0.026; 0% vs 70.2% | ✓ | ✓ |
@@ -40,7 +40,7 @@ results: `results_backup_rerun_20260817/`.
 | CRISPR differential dependency | 3,456 tested / 14 FDR / NCKAP1L d=−1.56 | **18,435 tested / 109 FDR / FERMT2 d=−0.64, PTK2 −0.54** (NCKAP1L n.s.) |
 | GRN ablation | no TF >0.4% besides JUN | FOS −0.90%, STAT1 −0.90%, SPI1 −0.88% (all <1%; JUN +0.74% unchanged) |
 | Diffusion pseudotime (GSE131907) | ρ=+0.237 p=5e-13; mBrain 0.422; tLung 0.411 | **ρ=−0.015 p=0.66; mixed per-origin signs** |
-| IMvigor210 | OR=0.91 [0.68–1.22] p=0.52; HR=1.13 [0.98–1.31] p=0.089 | **OR=0.88 [0.39–1.16] p=0.36; HR=1.18 [1.00–1.39] p=0.051; MV OR=0.91 [0.63–1.32] p=0.62** |
+| IMvigor210 | OR=0.91 [0.68–1.22] p=0.52; HR=1.13 [0.98–1.31] p=0.089 | **OR=0.88 [0.39–1.16] p=0.36; HR=1.18 [1.00–1.39] p=0.051; MV OR=0.91 [0.63–1.32] p=0.62** | ⚠ superseded (review-batch-A): univariable OR=0.875 [0.659–1.162] p=0.356 (n=298); OS HR=1.138 [1.008–1.283] p=0.036 (n=348) recomputed from `imvigor210_netith_results.csv` |
 | Teschendorff STRING entropy | ρ=0.067 p=0.13 (orthogonal) | **ρ=0.193 p=1.2e-5 (weakly correlated)** |
 | GRN rewiring | 413 edges; 94% conserved; 5 group-specific | **656 edges; 0 sign reversals; 10 group-specific (98.5% conserved)** |
 | EMT/stemness/DTP | −0.042 / −0.039 / Fisher 0.74 | **+0.03 (p=0.37) / −0.14 (p=2e-43) / Fisher 0.96** |

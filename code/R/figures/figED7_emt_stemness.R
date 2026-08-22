@@ -3,10 +3,11 @@
 #           EMT, stemness (mRNAsi/EREG) and drug-tolerant-persister (DTP)
 #           connections. Panels:
 #             A - GDSC 76-gene EMT score vs NetITH (Spearman);
-#             B - TCGA Hallmark EMT ssGSEA (data unavailable -> placeholder);
-#             C - TCGA mRNAsi (Malta 2018) vs bulk NetITH;
-#             D - DTP gene enrichment volcano (per-gene NetITH correlations);
-#             E - biological anchoring summary bars.
+#             B - TCGA mRNAsi (Malta 2018) vs bulk NetITH;
+#             C - DTP gene enrichment volcano (per-gene NetITH correlations);
+#             D - biological anchoring summary bars.
+#           (Former placeholder panel B, TCGA Hallmark EMT ssGSEA, removed:
+#           ssGSEA scores were unavailable; the EMT GDSC panel A suffices.)
 # Inputs  : data/gdsc/{rna_expr,cell_annot,ensg_symbol_map}.csv,
 #           results/gdsc/gdsc_netith_cell_lines.csv,
 #           results/tcga/tcga_netith.csv,
@@ -113,17 +114,7 @@ pA <- ggplot(emt_d, aes(emt, NetITH)) +
   theme_pub()
 
 # ==============================================================================
-#  Panel B: TCGA Hallmark EMT ssGSEA — unavailable in cached results
-# ==============================================================================
-pB <- ggplot() + xlim(0, 1) + ylim(0, 1) +
-  annotate("text", x = 0.5, y = 0.5, label = "TCGA EMT\n(ssGSEA data unavailable)",
-           hjust = 0.5, size = 7/.pt, colour = "grey40") +
-  labs(title = "TCGA: EMT vs NetITH", x = "Hallmark EMT (ssGSEA)", y = "NetITH (bulk)") +
-  theme_pub()
-cat(sprintf("  [B] TCGA EMT ssGSEA: cached n=%d -> placeholder shown\n", res$emt_tcga_n))
-
-# ==============================================================================
-#  Panel C: TCGA mRNAsi / EREG (Malta 2018) vs bulk NetITH
+#  Panel B: TCGA mRNAsi / EREG (Malta 2018) vs bulk NetITH
 # ==============================================================================
 cat("=== [EDFig7] loading TCGA mRNAsi (Xena stemness) ===\n")
 stem_file <- file.path(DATA_ROOT, "xena", "tcgapancan", "StemnessScores_RNAexp_20170127.2.tsv.gz")
@@ -152,13 +143,13 @@ md <- merge(stem[, .(sample_id, RNAss, EREG.EXPss)], tnet, by = "sample_id")
 md <- md[is.finite(RNAss) & is.finite(EREG.EXPss) & is.finite(netith_bulk)]
 st_m <- spearman_test(md$RNAss, md$netith_bulk)
 st_e <- spearman_test(md$EREG.EXPss, md$netith_bulk)
-cat(sprintf("  [C] mRNAsi: rho=%.4f, p=%.2e, n=%d (cached: %.4f, %.2e, %d)\n",
+cat(sprintf("  [B] mRNAsi: rho=%.4f, p=%.2e, n=%d (cached: %.4f, %.2e, %d)\n",
             st_m["rho"], st_m["p"], st_m["n"], res$mrnasi_rho, res$mrnasi_p, res$mrnasi_n))
-cat(sprintf("  [E] EREG  : rho=%.4f, p=%.2e, n=%d (cached: %.4f, %.2e)\n",
+cat(sprintf("  [B] EREG  : rho=%.4f, p=%.2e, n=%d (cached: %.4f, %.2e)\n",
             st_e["rho"], st_e["p"], st_e["n"], res$ereg_rho, res$ereg_p))
 stopifnot(abs(st_m["rho"] - res$mrnasi_rho) < 0.01, st_m["n"] == res$mrnasi_n)
 
-pC <- ggplot(md, aes(RNAss, netith_bulk)) +
+pB <- ggplot(md, aes(RNAss, netith_bulk)) +
   geom_point(colour = NPG_COLORS[7], alpha = 0.3, size = 0.8) +
   geom_smooth(method = "lm", se = FALSE, colour = COL_GDSC, linewidth = 0.5) +
   annotate("text", x = quantile(md$RNAss, 0.97), y = quantile(md$netith_bulk, 0.02),
@@ -169,7 +160,7 @@ pC <- ggplot(md, aes(RNAss, netith_bulk)) +
   theme_pub()
 
 # ==============================================================================
-#  Panel D: DTP gene enrichment volcano (per-gene NetITH correlations, GDSC)
+#  Panel C: DTP gene enrichment volcano (per-gene NetITH correlations, GDSC)
 # ==============================================================================
 cat("=== [EDFig7] per-gene NetITH correlations (Spearman) ===\n")
 rnk <- t(apply(m, 1, rank, ties.method = "average"))
@@ -189,8 +180,8 @@ dtp_expr <- intersect(DTP_UPREGULATED, corr_df$gene)
 a_ <- sum(dtp_expr %in% top10); b_ <- length(dtp_expr) - a_
 c_ <- length(setdiff(top10, dtp_expr)); d_ <- nrow(corr_df) - a_ - b_ - c_
 ft <- fisher.test(matrix(c(a_, b_, c_, d_), nrow = 2), alternative = "greater")
-cat(sprintf("  [D] DTP-up in expr: %d | overlap with top10%%|rho|: %d\n", length(dtp_expr), a_))
-cat(sprintf("  [D] Fisher exact (one-sided greater): OR=%.3f, p=%.4f (cached: OR=%.3f, p=%.4f, overlap=%d/%d)\n",
+cat(sprintf("  [C] DTP-up in expr: %d | overlap with top10%%|rho|: %d\n", length(dtp_expr), a_))
+cat(sprintf("  [C] Fisher exact (one-sided greater): OR=%.3f, p=%.4f (cached: OR=%.3f, p=%.4f, overlap=%d/%d)\n",
             ft$estimate, ft$p.value, res$dtp_odds_ratio, res$dtp_fisher_p,
             res$dtp_overlap_n, res$dtp_total_up))
 stopifnot(abs(ft$p.value - res$dtp_fisher_p) < 0.05, a_ == res$dtp_overlap_n,
@@ -204,7 +195,7 @@ vol <- rbind(
   corr_df[gene %in% dtp_expr, .(rho, pval, grp = sprintf("DTP-up (n=%d)", length(dtp_expr)))])
 vol[, neglogp := -log10(pmax(pval, 1e-300))]
 
-pD <- ggplot(vol, aes(rho, neglogp, colour = grp)) +
+pC <- ggplot(vol, aes(rho, neglogp, colour = grp)) +
   geom_hline(yintercept = -log10(0.05), linetype = "dashed", colour = "grey50", linewidth = 0.3) +
   geom_vline(xintercept = 0, colour = "grey50", linewidth = 0.3) +
   geom_point(data = vol[grp == "All genes"], alpha = 0.3, size = 0.4) +
@@ -218,7 +209,7 @@ pD <- ggplot(vol, aes(rho, neglogp, colour = grp)) +
   theme_pub() + theme(legend.position = "top", legend.title = element_blank())
 
 # ==============================================================================
-#  Panel E: biological anchoring summary bars (cached statistics)
+#  Panel D: biological anchoring summary bars (cached statistics)
 # ==============================================================================
 bar_d <- data.table(
   label = c("EMT\n(GDSC)", "mRNAsi\n(TCGA)", "EREG\n(TCGA)"),
@@ -227,7 +218,7 @@ bar_d <- data.table(
   col   = c(COL_SIG, NPG_COLORS[7], NPG_COLORS[8]))
 bar_d[, sig := ifelse(p < 0.001, "***", ifelse(p < 0.01, "**", ifelse(p < 0.05, "*", "ns")))]
 
-pE <- ggplot(bar_d, aes(label, rho)) +
+pD <- ggplot(bar_d, aes(label, rho)) +
   geom_col(aes(fill = label), width = 0.6, alpha = 0.75, colour = "black", linewidth = 0.3) +
   scale_fill_manual(values = setNames(bar_d$col, bar_d$label), guide = "none") +
   geom_hline(yintercept = 0, linewidth = 0.3) +
@@ -240,17 +231,16 @@ pE <- ggplot(bar_d, aes(label, rho)) +
 # ==============================================================================
 #  composite + save
 # ==============================================================================
-p <- wrap_plots(list(pA, pB, pC, pD, pE), design = "ABC\nDDE") +
+p <- wrap_plots(list(pA, pB, pC, pD), design = "AB\nCD") +
   plot_annotation(title = paste("NetITH Biological Anchoring: EMT, Stemness, and",
                                 "Drug-Tolerant Persister Connections"),
                   theme = theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5)))
 save_fig(p, NAME, height_mm = H_MM)
-save_panels(list(pA, pB, pC, pD, pE), NAME)
+save_panels(list(pA, pB, pC, pD), NAME)
 
 # ---- print key numbers ----------------------------------------------------------
 cat("\n=== EDFig7 key numbers ===\n")
 cat(sprintf("  EMT (GDSC):    rho=%.4f, p=%.2e, n=%d\n", st_emt["rho"], st_emt["p"], st_emt["n"]))
-cat(sprintf("  EMT (TCGA):    unavailable (ssGSEA; cached n=%d)\n", res$emt_tcga_n))
 cat(sprintf("  mRNAsi (TCGA): rho=%.4f, p=%.2e, n=%d\n", st_m["rho"], st_m["p"], st_m["n"]))
 cat(sprintf("  EREG.EXPss:    rho=%.4f, p=%.2e, n=%d\n", st_e["rho"], st_e["p"], st_e["n"]))
 cat(sprintf("  DTP enrichment: Fisher p=%.4f, OR=%.2f, overlap=%d/%d\n",

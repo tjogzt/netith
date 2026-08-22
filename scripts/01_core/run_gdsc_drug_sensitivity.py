@@ -23,6 +23,7 @@ import os, sys, pickle, warnings
 from pathlib import Path
 from scipy.stats import spearmanr, mannwhitneyu
 from scipy.linalg import eigvalsh
+from statsmodels.stats.multitest import multipletests
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -244,9 +245,13 @@ def correlate_drugs(netith, ic50_mat, ic50_raw):
         })
     
     results_df = pd.DataFrame(results)
-    results_df['fdr'] = results_df['p_spearman'].apply(
-        lambda x: min(x * len(results_df), 1.0)
-    )
+    # FIX(review-batch-A): previously Bonferroni (fdr = p × n) mislabeled as FDR.
+    # Switch to standard Benjamini-Hochberg FDR (statsmodels multipletests,
+    # method='fdr_bh'), equivalent to R p.adjust(..., 'BH') used by the R
+    # pipeline; yields 276/286 FDR<0.05, matching master_results.yaml and text.
+    results_df['fdr'] = multipletests(
+        results_df['p_spearman'].values, method='fdr_bh'
+    )[1]
     results_df = results_df.sort_values('rho')
     
     print(f"\n  Tested {len(results_df)} drugs")
