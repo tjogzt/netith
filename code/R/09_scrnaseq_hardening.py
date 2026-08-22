@@ -47,8 +47,9 @@ unf = pt.loc[pt["outcome"] == "Unfavourable", "netith_e"].values
 d_prim = cohen_d_pooled(fav, unf)
 ci_prim = boot_ci_d(fav, unf)
 p_prim = mw_p(fav, unf)
+lev_p = float(stats.levene(fav, unf).pvalue)
 res["primary"] = {"n_fav": int(len(fav)), "n_unfav": int(len(unf)),
-                  "cohen_d": d_prim, "ci95": ci_prim, "mw_p": p_prim}
+                  "cohen_d": d_prim, "ci95": ci_prim, "mw_p": p_prim, "levene_p": lev_p}
 print(f"[1] primary pooled: d={d_prim:.3f} CI={ci_prim} p={p_prim:.4f} (n={len(fav)}/{len(unf)})")
 
 # ---- 2) exploratory BH across 15 tests ----
@@ -155,6 +156,7 @@ try:
                 f = hi.loc[hi["outcome"] == "Favourable", "netith_e"].values
                 u = hi.loc[hi["outcome"] == "Unfavourable", "netith_e"].values
                 if len(f) >= 2 and len(u) >= 2:
+                    ct_res["tumor_high_outcome_n"] = [int(len(f)), int(len(u))]
                     ct_res["tumor_high_outcome_d"] = cohen_d_pooled(f, u)
                     ct_res["tumor_high_outcome_p"] = mw_p(f, u)
 except Exception as e:
