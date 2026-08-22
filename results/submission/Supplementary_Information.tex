@@ -958,7 +958,15 @@ cross-platform root-cause decomposition (drug-spectrum vs
 cell-line-coverage vs construction) could not be performed; the
 within-GDSC readout comparison plus the published PRISM summary (median
 ρ=0.002; 0/1,482 FDR\textless0.05) locate the assay specificity in the
-IC50 readout rather than in the network construction.
+IC50 readout rather than in the network construction. Two limitations of
+this substitute diagnosis are acknowledged: (i) Hill-slope heterogeneity
+can bias IC50 estimates by 2--3 log units (Iorio et al., Nature 2016),
+and the GDSC2 release does not expose per-drug Hill slopes, so a
+slope-stratified sensitivity could not be run; (ii) the
+signed-permutation null uses 50 draws (empirical p resolution 1/51); the
+unsigned-\textbar w\textbar{} comparison (median ρ=0.174) provides an
+independent, deterministic counterpart that does not rely on permutation
+resolution.
 
 \textbf{Signed-edge sensitivity.} Because the main construction uses
 signed weights (w ∈ \{−1,+1\}; negative eigenvalues of \textbf{L} =

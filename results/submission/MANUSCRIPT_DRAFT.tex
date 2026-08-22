@@ -318,17 +318,25 @@ null (randomly flipping edge signs with topology and
 0.016 (SD 0.054; empirical p=1/51; z=3.96) --- the sign of each curated
 interaction, not merely the topology, carries most of the association
 signal, and the signed construction used throughout is therefore not an
-arbitrary modelling choice (SI-N14). Second, a simple dispersion
-baseline: NetITH correlates moderately with expression MAD (ρ=0.335
-GDSC; 0.225 TCGA), and its drug associations remain directionally
-positive for 284/286 compounds after MAD partial adjustment (261
-FDR\textless0.05), but incremental prediction over lineage and
-expression features is small (ΔR²=0.003) --- the network prior
-contributes interpretability, not accuracy (SI-N14). On the focused
-239-gene set itself, a scalar expression-MAD baseline shows comparable
-raw drug-association strength (median ρ=0.274 versus 0.232; 264 versus
-276 FDR\textless0.05) with lower directional consistency (270/286 versus
-286/286 drugs ρ\textgreater0;
+arbitrary modelling choice (SI-N14). Quantitatively, the information
+gain decomposes as: sign-null (signs randomised) median ρ=0.016 →
+unsigned (\textbar w\textbar) 0.174 → signed 0.232, i.e.~the signed
+direction contributes ≈58\% of the association strength and the
+topology/expression structure ≈42\%; head-to-head with Teschendorff
+STRING signaling entropy on 507 shared cell lines and the same 286
+drugs, NetITH's median ρ (0.217) exceeds SR's (0.158; paired Wilcoxon
+p=1.3×10⁻³¹; permutation p=0.001;
+\texttt{results/control/sr\_head\_to\_head.json}). Second, a simple
+dispersion baseline: NetITH correlates moderately with expression MAD
+(ρ=0.335 GDSC; 0.225 TCGA), and its drug associations remain
+directionally positive for 284/286 compounds after MAD partial
+adjustment (261 FDR\textless0.05), but incremental prediction over
+lineage and expression features is small (ΔR²=0.003) --- the network
+prior contributes interpretability, not accuracy (SI-N14). On the
+focused 239-gene set itself, a scalar expression-MAD baseline shows
+comparable raw drug-association strength (median ρ=0.274 versus 0.232;
+264 versus 276 FDR\textless0.05) with lower directional consistency
+(270/286 versus 286/286 drugs ρ\textgreater0;
 results/control/focused\_mad\_baseline.md), so the network construction
 adds interpretability and directional consistency rather than raw
 association strength over dispersion of the same genes. Third, no
@@ -535,14 +543,16 @@ cells showed no qualitative rewiring: zero sign reversals and only 10
 group-specific edges (mean Δ\textbar ρ\textbar=0.0105; SI-N11). Across a
 7-cancer scRNA-seq compendium (24,943 cells, 113 patients),
 patient-level NetITH\_E distinguished favourable from unfavourable
-outcome (d=0.69, p=0.017; β≈−0.99), directionally consistent with TCGA
---- a single-compendium exploratory observation without replication; a
-co-expression formulation (which removes TF--target directionality)
-reproduced the direction with attenuated, statistically inconclusive
-signal (d=0.22, p=0.37; ρ=0.34 between formulations; Supplementary Table
-25; SI-M2) --- the construct is sensitive to network-construction
-choice, so the two formulations are reported separately rather than as
-mutual replication.
+outcome (d=0.69, p=0.017; β≈−0.99; one pre-specified test on the primary
+construction), directionally consistent with TCGA --- a
+single-compendium exploratory observation without replication; the
+co-expression formulation did not reach significance (d=0.22, p=0.37),
+so the signal is construction-sensitive; a co-expression formulation
+(which removes TF--target directionality) reproduced the direction with
+attenuated, statistically inconclusive signal (d=0.22, p=0.37; ρ=0.34
+between formulations; Supplementary Table 25; SI-M2) --- the construct
+is sensitive to network-construction choice, so the two formulations are
+reported separately rather than as mutual replication.
 
 Spatially, on a BRCA Visium section (3,377 spots; Supplementary Fig.
 1a), spot-level NetITH is lowest in the tumour core and peaks at the
