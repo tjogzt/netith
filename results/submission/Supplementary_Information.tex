@@ -1278,6 +1278,27 @@ Laplacian, eigvalsh). Source:
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \pandocbounded{\includegraphics[keepaspectratio]{figures/FigS4_signed_vs_unsigned.png}}
+\textbf{Cross-cohort localisation of the single-cell signal
+(three-cohort picture).} The patient-level NetITH\_E outcome association
+in the primary compendium (d=0.62--0.69, p=0.017;
+Shannon-construction-specific) was probed in two independent cohorts
+with identical constructions
+(\texttt{code/R/11\_gse120575\_replication.py},
+\texttt{12\_gse72056\_replication.py}): (i) GSE120575 (Sade-Feldman et
+al., Science 2018; 16,291 CD45-sorted immune cells, 48 sampling points,
+17 responders/31 non-responders; 236/239 focused genes) showed no
+responder-vs-non-responder NetITH\_E difference (d=0.091 {[}95\% CI
+−0.45, 0.68{]}, p=0.71); (ii) GSE72056 (Tirosh et al., Science 2016;
+4,645 whole-tumour cells, 19 patients; 237/239 genes) showed tumour
+cells exceeding immune/stromal cells in per-cell NetITH (d=0.571,
+p=2.65×10⁻⁴⁷; 1,257 malignant versus 3,388 non-malignant cells), an
+effect size comparable to the primary outcome signal. Together with the
+immune-cell null, the signal localises to the tumour-cell compartment
+rather than an immune-intrinsic property. Tirosh 2016 contains no formal
+survival endpoint, so outcome-level replication remains future work
+(\texttt{results/scrnaseq\_validation/gse120575\_replication.md},
+\texttt{gse72056\_replication.md}).
+
 \textbf{Supplementary Figure 4: Spectral comparison of the signed
 vs.~unsigned constructions.} (A) Normalised Laplacian eigenvalue spectra
 (λᵢ/tr(L)) for three representative GDSC cell lines at the
