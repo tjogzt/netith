@@ -41,7 +41,7 @@ z_all <- t(apply(expr_sub, 1, function(g) {
 }))
 
 # drug IC50 (LN_IC50 pivoted) for association recomputation
-ic50 <- fread("/Volumes/tjogzt4T/data/gdsc_download/GDSC2_IC50_all.csv")
+ic50 <- fread(file.path(DATA_DISK, "data", "gdsc_download", "GDSC2_IC50_all.csv"))
 ic50_mat <- dcast(ic50, CELL_LINE_NAME ~ DRUG_NAME, value.var = "LN_IC50", fun.aggregate = mean)
 
 netith_construction <- function(weights) {

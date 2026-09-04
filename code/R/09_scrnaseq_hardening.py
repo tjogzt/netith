@@ -18,6 +18,7 @@ import pandas as pd
 from scipy import stats
 
 ROOT = "/Volumes/thinkplus/network/subject10"
+DATA_DISK = os.environ.get("NETITH_DATA_DISK", "/Volumes/tjogzt4T")  # external data-disk mount root
 RNG = np.random.RandomState(49)
 OUT = os.path.join(ROOT, "results", "scrnaseq_validation")
 
@@ -115,7 +116,7 @@ print("    corr matrix:\n", corr_mat.round(2).to_string())
 ct_res = {"status": "not-run"}
 try:
     import anndata as ad
-    adata = ad.read_h5ad("/Volumes/tjogzt4T/data/scrnaseq_reference/134d34af-cbcd-4837-9310-3d1f83ec6f18.h5ad")
+    adata = ad.read_h5ad(os.path.join(DATA_DISK, "data", "scrnaseq_reference", "134d34af-cbcd-4837-9310-3d1f83ec6f18.h5ad"))
     obs = adata.obs
     # find patient id field matching patient_netith.csv
     pt_ids = set(pt["patient"])
@@ -167,7 +168,7 @@ print(f"[4] cell type: {ct_res.get('status', '?')}")
 # ---- 5) GSE131907 construction consistency ----
 gse = {"status": "not-run"}
 try:
-    gz = "/Volumes/tjogzt4T/data/geo/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz"
+    gz = os.path.join(DATA_DISK, "data", "geo", "GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz")
     if os.path.exists(gz):
         m = pd.read_csv(gz, sep="\t", index_col=0, compression="gzip", nrows=5)
         gse = {"status": "file readable", "shape_preview": list(m.shape), "index_head": list(m.index[:3])[:3]}

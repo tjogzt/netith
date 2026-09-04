@@ -91,7 +91,7 @@ compute_netith_w <- function(expr, edges_df, focused, wfun = identity) {
 # ---- drug sensitivity correlation (mirrors 03_gdsc_drug_sensitivity.R) ------
 drug_correlations <- function(netith_vec, netith_names) {
   find_ic50 <- function() {
-    cand <- c(file.path("/Volumes", "tjogzt4T", "data", "gdsc_download", "GDSC2_IC50_all.csv"),
+    cand <- c(file.path(DATA_DISK, "data", "gdsc_download", "GDSC2_IC50_all.csv"),
               file.path(DATA_DIR, "gdsc", "GDSC2_IC50_all.csv"))
     hit <- cand[file.exists(cand)]
     if (length(hit) == 0L) stop("GDSC2_IC50_all.csv not found")

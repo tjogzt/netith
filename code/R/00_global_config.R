@@ -28,6 +28,8 @@ PANEL_DIR   <- file.path(RESULTS_DIR, "figures", "r", "panels") # per-panel expo
 # ---- random seed (project-wide standard, see project norms) ---------------
 SEED <- 49L
 set.seed(SEED)
+DATA_DISK <- Sys.getenv("NETITH_DATA_DISK", unset = "/Volumes/tjogzt4T")  # external data-disk mount root (override via env var)
+
 
 # ---- unified NPG (Nature Publishing Group) colour palette ----------------
 # NetITH is #4DBBD5 (cyan) throughout; GDSC red; TCGA green; signature blue.

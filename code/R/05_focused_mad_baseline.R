@@ -7,7 +7,7 @@
 #           comparison with the NetITH drug associations.
 # Inputs  : results/focused_genes_collectri.txt,
 #           data/gdsc/{rna_expr,ensg_symbol_map,cell_annot}.csv,
-#           GDSC2_IC50_all.csv (data disk /Volumes/tjogzt4T/data/gdsc_download/
+#           GDSC2_IC50_all.csv (data disk $NETITH_DATA_DISK/data/gdsc_download/
 #           first, then data/gdsc/),
 #           results/gdsc/gdsc_netith_cell_lines.csv,
 #           results/gdsc/gdsc_drug_netith_correlations.csv (drug list + NetITH stats)
@@ -64,10 +64,10 @@ message(sprintf("NetITH cache: %d drugs (median rho %.3f)", length(netith_drugs)
                 median(drug_corr$rho)))
 
 # ---- 3. IC50 matrix (data disk first, then local copy) -----------------------
-ic50_cand <- c(file.path("/Volumes", "tjogzt4T", "data", "gdsc_download", "GDSC2_IC50_all.csv"),
+ic50_cand <- c(file.path(DATA_DISK, "data", "gdsc_download", "GDSC2_IC50_all.csv"),
                file.path(DATA_DIR, "gdsc", "GDSC2_IC50_all.csv"))
 ic50_file <- ic50_cand[file.exists(ic50_cand)][1]
-if (is.na(ic50_file)) stop("GDSC2_IC50_all.csv not found (mount /Volumes/tjogzt4T or copy into data/gdsc/)")
+if (is.na(ic50_file)) stop("GDSC2_IC50_all.csv not found (mount $NETITH_DATA_DISK or copy into data/gdsc/)")
 ic50 <- fread(ic50_file)
 stopifnot(all(c("CELL_LINE_NAME", "DRUG_NAME", "LN_IC50") %in% names(ic50)))
 ic50_mat <- dcast(ic50, CELL_LINE_NAME ~ DRUG_NAME, value.var = "LN_IC50", fun.aggregate = mean)

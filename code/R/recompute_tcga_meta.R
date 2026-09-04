@@ -104,7 +104,7 @@ main <- function() {
   samples <- cache_net$sample
   stopifnot(length(samples) == length(nt_abs))
 
-  surv_path <- file.path("/Volumes", "tjogzt4T", "data", "xena", "tcgapancan",
+  surv_path <- file.path(DATA_DISK, "data", "xena", "tcgapancan",
                          "Survival_SupplementalTable_S1_20171025_xena_sp")
   if (!file.exists(surv_path)) stop("Xena survival file not found")
   surv <- load_survival(surv_path)

@@ -18,7 +18,7 @@ source(file.path(CODE_DIR, "00_global_config.R"))
 suppressPackageStartupMessages(library(data.table))
 
 netith <- fread(file.path(RESULTS_DIR, "gdsc", "netith_r_cell_lines.csv"))
-ic50 <- fread("/Volumes/tjogzt4T/data/gdsc_download/GDSC2_IC50_all.csv")
+ic50 <- fread(file.path(DATA_DISK, "data", "gdsc_download", "GDSC2_IC50_all.csv"))
 stopifnot("AUC" %in% names(ic50))
 
 auc_mat <- dcast(ic50, CELL_LINE_NAME ~ DRUG_NAME, value.var = "AUC", fun.aggregate = mean)

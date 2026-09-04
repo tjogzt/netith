@@ -18,8 +18,8 @@
 #           data/gdsc/ensg_symbol_map.csv, data/collectri_network.csv,
 #           results/focused_genes_collectri.txt,
 #           results/gdsc/gdsc_netith_cell_lines.csv (cached GDSC NetITH),
-#           /Volumes/tjogzt4T/data/xena/tcgapancan/EB++AdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena.gz,
-#           /Volumes/tjogzt4T/data/xena/tcgapancan/Survival_SupplementalTable_S1_20171025_xena_sp
+#           $NETITH_DATA_DISK/data/xena/tcgapancan/EB++AdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena.gz,
+#           $NETITH_DATA_DISK/data/xena/tcgapancan/Survival_SupplementalTable_S1_20171025_xena_sp
 # Outputs : results/tcga/tcga_netith_fixed_network.csv,
 #           results/tcga/tcga_jun_activity_fixed_network.csv,
 #           results/tcga/jun_transfer_fixed_network_summary.json,
@@ -36,8 +36,8 @@ CODE_DIR <- file.path(PROJECT_ROOT, "code", "R")
 source(file.path(CODE_DIR, "00_global_config.R"))
 source(file.path(CODE_DIR, "02_netith_core.R"))
 
-TCGA_XENA <- "/Volumes/tjogzt4T/data/xena/tcgapancan/EB++AdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena.gz"
-TCGA_SURV <- "/Volumes/tjogzt4T/data/xena/tcgapancan/Survival_SupplementalTable_S1_20171025_xena_sp"
+TCGA_XENA <- file.path(DATA_DISK, "data", "xena", "tcgapancan", "EB++AdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena.gz")
+TCGA_SURV <- file.path(DATA_DISK, "data", "xena", "tcgapancan", "Survival_SupplementalTable_S1_20171025_xena_sp")
 OUT_DIR <- file.path(RESULTS_DIR, "tcga")
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
 

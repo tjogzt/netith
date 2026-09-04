@@ -20,10 +20,10 @@ suppressPackageStartupMessages(library(data.table))
 
 # ---- locate IC50 table (data disk first, then local copy) -------------------
 find_ic50 <- function() {
-  cand <- c(file.path("/Volumes", "tjogzt4T", "data", "gdsc_download", "GDSC2_IC50_all.csv"),
+  cand <- c(file.path(DATA_DISK, "data", "gdsc_download", "GDSC2_IC50_all.csv"),
             file.path(DATA_DIR, "gdsc", "GDSC2_IC50_all.csv"))
   hit <- cand[file.exists(cand)]
-  if (length(hit) == 0L) stop("GDSC2_IC50_all.csv not found (mount /Volumes/tjogzt4T or copy into data/gdsc/)")
+  if (length(hit) == 0L) stop(paste("GDSC2_IC50_all.csv not found (mount", DATA_DISK, "or copy into data/gdsc/)"))
   hit[1]
 }
 

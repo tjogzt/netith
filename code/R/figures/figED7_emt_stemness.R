@@ -14,7 +14,7 @@
 #           $NETITH_DATA_ROOT/xena/tcgapancan/StemnessScores_RNAexp_20170127.2.tsv.gz,
 #           results/depmap/emt_stemness_results.csv (cached headline stats)
 # Outputs : results/figures/r/EDFig7_emt_stemness_dtp.{pdf,png} + panels
-# Usage   : NETITH_DATA_ROOT=/Volumes/tjogzt4T/data Rscript code/R/figures/figED7_emt_stemness.R
+# Usage   : NETITH_DATA_ROOT=$NETITH_DATA_DISK/data Rscript code/R/figures/figED7_emt_stemness.R
 # ============================================================================
 
 .d <- getwd()

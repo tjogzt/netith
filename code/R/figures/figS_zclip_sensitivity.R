@@ -7,7 +7,7 @@
 # Inputs  : data/collectri_network.csv, data/gdsc/rna_expr.csv,
 #           data/gdsc/cell_annot.csv, data/gdsc/ensg_symbol_map.csv,
 #           results/focused_genes_collectri.txt,
-#           GDSC2_IC50_all.csv (data disk /Volumes/tjogzt4T/data/gdsc_download)
+#           GDSC2_IC50_all.csv (data disk $NETITH_DATA_DISK/data/gdsc_download)
 # Outputs : results/control/zclip_sensitivity.json
 #           results/control/zclip_sensitivity_median_rho.csv
 # Usage   : Rscript code/R/figures/figS_zclip_sensitivity.R
@@ -64,7 +64,7 @@ compute_netith_clip <- function(expr, edges_df, focused, clip) {
 }
 
 # ---- IC50 table --------------------------------------------------------------
-ic50_path <- c(file.path("/Volumes", "tjogzt4T", "data", "gdsc_download", "GDSC2_IC50_all.csv"),
+ic50_path <- c(file.path(DATA_DISK, "data", "gdsc_download", "GDSC2_IC50_all.csv"),
                file.path(DATA_DIR, "gdsc", "GDSC2_IC50_all.csv"))
 ic50_path <- ic50_path[file.exists(ic50_path)][1]
 stopifnot(!is.na(ic50_path))
