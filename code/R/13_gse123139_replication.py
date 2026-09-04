@@ -1,3 +1,4 @@
+import replication_common as rc
 # ============================================================================
 # Purpose : Independent replication on GSE123139 (Li et al. 2019 Nat Med, MGH
 #           melanoma, immune cells sorted from tumors, 204 MARS-seq plates).
@@ -22,13 +23,13 @@ from scipy import stats, linalg
 from collections import Counter
 from multiprocessing import Pool
 
-ROOT = "/Volumes/thinkplus/network/subject10"
+ROOT = rc.ROOT
 RNG = np.random.RandomState(49)
 RAW = f"{ROOT}/data/external/gse123139/raw"
 MAP = f"{ROOT}/data/external/gse123139/sample_patients.tsv"
 CACHE = f"{ROOT}/data/external/gse123139/focused_expr.npz"
 
-focused = [l.strip() for l in open(f"{ROOT}/results/focused_genes_collectri.txt") if l.strip()]
+focused = sorted(rc.focused_gene_set())
 focused_set = set(focused)
 
 def parse_one(path):
@@ -86,50 +87,15 @@ def main():
     print(f"  focused genes: {len(common)}/239; cells: {df.shape[1]}", flush=True)
     expr = df.loc[common].T.astype(np.float32)
 
-    net = pd.read_csv(f"{ROOT}/data/collectri_network.csv")
-    g2i = {g: i for i, g in enumerate(common)}
-    edges = [(g2i[r["source"]], g2i[r["target"]], float(r["weight"]))
-             for _, r in net.iterrows() if r["source"] in g2i and r["target"] in g2i]
-    print(f"  edges: {len(edges)}", flush=True)
+    e_tf, e_tg, e_w, n_genes = rc.build_edges(common)
+    print(f"  edges: {len(e_tf)}", flush=True)
 
     vals = expr.values
-    mu = vals.mean(axis=0); sd = vals.std(axis=0) + 1e-10
-    z = np.clip((vals - mu) / sd, -3, 3).astype(np.float32)
-    n_genes, n_cells = len(common), vals.shape[0]
-    e_tf = np.array([e[0] for e in edges]); e_tg = np.array([e[1] for e in edges]); e_w = np.array([e[2] for e in edges])
+    n_cells = vals.shape[0]
+    z = rc.cohort_zscore(vals)
     print(f"[2/5] per-cell vN entropy ({n_cells} cells)...", flush=True)
-    ent = np.zeros(n_cells)
-    for i in range(n_cells):
-        za = np.abs(z[i, e_tf]) * np.abs(z[i, e_tg])
-        w = e_w * za
-        k = w != 0
-        if k.sum() == 0:
-            continue
-        A = np.zeros((n_genes, n_genes))
-        A[e_tf[k], e_tg[k]] = w[k]
-        A = A + A.T
-        deg = A.sum(1)
-        L = np.diag(deg) - A
-        tr = deg.sum()
-        if tr < 1e-10:
-            continue
-        eigs = linalg.eigvalsh(L)
-        rho = np.clip(np.clip(eigs, 0, None) / (tr + 1e-10), 1e-12, 1.0)
-        ent[i] = -np.sum(rho * np.log2(rho))
-        if (i + 1) % 20000 == 0:
-            print(f"    cell {i+1}/{n_cells}", flush=True)
+    ent = rc.vn_entropy_per_cell(z, e_tf, e_tg, e_w, n_genes)
     print(f"  entropy range [{ent.min():.3f}, {ent.max():.3f}]", flush=True)
-
-    def shannon_hist(x, n_bins=20):
-        x = x[np.isfinite(x)]
-        if len(x) < 10:
-            return np.nan
-        lo, hi = x.min(), x.max()
-        if hi <= lo:
-            return 0.0
-        counts, _ = np.histogram(x, bins=n_bins, range=(lo, hi))
-        p = (counts + 1e-10) / counts.sum()
-        return float(-np.sum(p * np.log2(p)))
 
     print("[3/5] patient aggregation...", flush=True)
     cols = df.columns
@@ -157,34 +123,20 @@ def main():
             if mm.sum() < 10:
                 continue
             pat[f"{pid}|{src}"] = {"patient": pid, "source": src, "status": status_of(pid),
-                                   "n_cells": int(mm.sum()), "netith_e": shannon_hist(ent[mm])}
+                                   "n_cells": int(mm.sum()), "netith_e": rc.shannon_hist(ent[mm])}
     pats = pd.DataFrame(pat).T
     tum = pats[pats.source == "Tumor"].dropna(subset=["netith_e"])
     print(f"  tumor patients: {len(tum)} (IT {sum(tum.status=='IT')}, N {sum(tum.status=='N')}, T {sum(tum.status=='T')})", flush=True)
-
-    def contrast(a, b, label_a, label_b):
-        a = a.dropna().astype(float).values; b = b.dropna().astype(float).values
-        if len(a) < 3 or len(b) < 3:
-            return {"label": f"{label_a} vs {label_b}", "n_a": len(a), "n_b": len(b), "cohen_d": np.nan, "ci95": [np.nan, np.nan], "mw_p": np.nan}
-        d = (a.mean() - b.mean()) / np.sqrt(((len(a)-1)*a.var(ddof=1) + (len(b)-1)*b.var(ddof=1)) / (len(a)+len(b)-2))
-        p = stats.mannwhitneyu(a, b, alternative="two-sided").pvalue
-        boots = []
-        for _ in range(2000):
-            ba = RNG.choice(a, len(a), replace=True); bb = RNG.choice(b, len(b), replace=True)
-            boots.append((ba.mean() - bb.mean()) / np.sqrt(((len(ba)-1)*ba.var(ddof=1) + (len(bb)-1)*bb.var(ddof=1)) / (len(ba)+len(bb)-2)))
-        ci = (np.percentile(boots, 2.5), np.percentile(boots, 97.5))
-        return {"label": f"{label_a} vs {label_b}", "n_a": int(len(a)), "n_b": int(len(b)),
-                "cohen_d": float(d), "ci95": [float(ci[0]), float(ci[1])], "mw_p": float(p)}
 
     print("[4/5] IT vs N contrast (tumor)...", flush=True)
     itv = tum.loc[tum.status == "IT", "netith_e"]
     nv = tum.loc[tum.status == "N", "netith_e"]
     tv = tum.loc[tum.status == "T", "netith_e"]
-    res_itn = contrast(itv, nv, "IT", "N")
+    res_itn = rc.contrast(itv, nv, "IT", "N")
     print(f"  IT vs N: n_IT={res_itn['n_a']} n_N={res_itn['n_b']} d={res_itn['cohen_d']:.3f} "
           f"CI={tuple(round(x,3) for x in res_itn['ci95'])} p={res_itn['mw_p']:.4f}", flush=True)
-    res_tn = contrast(tv, nv, "T", "N")
-    res_itt = contrast(itv, tv, "IT", "T")
+    res_tn = rc.contrast(tv, nv, "T", "N")
+    res_itt = rc.contrast(itv, tv, "IT", "T")
 
     print("[5/5] merge with GSE120575...", flush=True)
     g = {}
@@ -229,7 +181,7 @@ def main():
             m = pids2 == pid
             if m.sum() < 50:
                 continue
-            e = shannon_hist(ent2[m])
+            e = rc.shannon_hist(ent2[m])
             if not np.isfinite(e):
                 continue
             pat2[pid] = {"patient": pid, "source": "Tumor", "status": resp_of.get(pid, "?"),
@@ -237,7 +189,7 @@ def main():
         pats2 = pd.DataFrame(pat2).T
         r2 = pats2.loc[pats2.status == "Responder", "netith_e"]
         nr2 = pats2.loc[pats2.status == "Non-responder", "netith_e"]
-        res_120575 = contrast(r2, nr2, "Responder", "Non-responder")
+        res_120575 = rc.contrast(r2, nr2, "Responder", "Non-responder")
         print(f"  GSE120575: n_R={res_120575['n_a']} n_NR={res_120575['n_b']} "
               f"d={res_120575['cohen_d']:.3f} p={res_120575['mw_p']:.4f}", flush=True)
         g = {"gse120575": res_120575,

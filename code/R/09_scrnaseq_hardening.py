@@ -19,7 +19,6 @@ from scipy import stats
 
 ROOT = "/Volumes/thinkplus/network/subject10"
 DATA_DISK = os.environ.get("NETITH_DATA_DISK", "/Volumes/tjogzt4T")  # external data-disk mount root
-RNG = np.random.RandomState(49)
 OUT = os.path.join(ROOT, "results", "scrnaseq_validation")
 
 def cohen_d_pooled(a, b):

@@ -84,6 +84,7 @@ real_rho <- median(drug_assoc(real_nt))
 n_perm <- 50
 null_med <- numeric(n_perm)
 for (k in seq_len(n_perm)) {
+  set.seed(SEED)  # reset before every random permutation (project standard)
   w_perm <- e$weight * sample(c(-1, 1), nrow(e), replace = TRUE)
   nt_k <- netith_construction(w_perm)
   null_med[k] <- median(drug_assoc(nt_k))

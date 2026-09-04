@@ -1,3 +1,4 @@
+import replication_common as rc
 # ============================================================================
 # Purpose : Independent replication on GSE115978 (Jerby-Arnon et al. Cell 2018,
 #           melanoma whole-tumour scRNA-seq, 7,186 cells / 32 samples, 10 cell
@@ -17,8 +18,7 @@ import pandas as pd
 from scipy import stats, linalg
 from collections import Counter
 
-ROOT = "/Volumes/thinkplus/network/subject10"
-RNG = np.random.RandomState(49)
+ROOT = rc.ROOT
 
 print("[1/5] loading GSE115978...", flush=True)
 ann = pd.read_csv(f"{ROOT}/data/external/gse115978/GSE115978_cell.annotations.csv.gz")
@@ -27,7 +27,7 @@ ann["samples"] = ann["samples"].str.strip('"')
 with gzip.open(f"{ROOT}/data/external/gse115978/GSE115978_counts.csv.gz", "rt") as f:
     hdr = f.readline().strip().split(",")
     cells = [c.strip('"') for c in hdr[1:]]
-    focused0 = [l.strip() for l in open(f"{ROOT}/results/focused_genes_collectri.txt") if l.strip()]
+    focused0 = sorted(rc.focused_gene_set())
     focused_set = set(focused0)
     rows = {}
     for ln in f:
@@ -45,49 +45,17 @@ common = sorted(focused_set & set(df.index))
 expr = df.loc[common].T.astype(np.float32)
 
 # ---- edges ----
-net = pd.read_csv(f"{ROOT}/data/collectri_network.csv")
-g2i = {g: i for i, g in enumerate(common)}
-edges = [(g2i[r["source"]], g2i[r["target"]], float(r["weight"]))
-         for _, r in net.iterrows() if r["source"] in g2i and r["target"] in g2i]
-print(f"  edges: {len(edges)}", flush=True)
+e_tf, e_tg, e_w, n_genes = rc.build_edges(common)
+print(f"  edges: {len(e_tf)}", flush=True)
 
 # ---- per-cell z + vN entropy ----
 print("[2/5] per-cell vN entropy...", flush=True)
 vals = expr.values
-mu = vals.mean(axis=0); sd = vals.std(axis=0) + 1e-10
-z = np.clip((vals - mu) / sd, -3, 3).astype(np.float32)
+z = rc.cohort_zscore(vals)
 n_genes, n_cells = len(common), vals.shape[0]
 e_tf = np.array([e[0] for e in edges]); e_tg = np.array([e[1] for e in edges]); e_w = np.array([e[2] for e in edges])
-ent = np.zeros(n_cells)
-for i in range(n_cells):
-    za = np.abs(z[i, e_tf]) * np.abs(z[i, e_tg])
-    w = e_w * za
-    k = w != 0
-    if k.sum() == 0:
-        continue
-    A = np.zeros((n_genes, n_genes))
-    A[e_tf[k], e_tg[k]] = w[k]
-    A = A + A.T
-    deg = A.sum(1)
-    L = np.diag(deg) - A
-    tr = deg.sum()
-    if tr < 1e-10:
-        continue
-    eigs = linalg.eigvalsh(L)
-    rho = np.clip(np.clip(eigs, 0, None) / (tr + 1e-10), 1e-12, 1.0)
-    ent[i] = -np.sum(rho * np.log2(rho))
+ent = rc.vn_entropy_per_cell(z, e_tf, e_tg, e_w, n_genes)
 print(f"  entropy range [{ent.min():.3f}, {ent.max():.3f}]", flush=True)
-
-def shannon_hist(x, n_bins=20):
-    x = x[np.isfinite(x)]
-    if len(x) < 10:
-        return np.nan
-    lo, hi = x.min(), x.max()
-    if hi <= lo:
-        return 0.0
-    counts, _ = np.histogram(x, bins=n_bins, range=(lo, hi))
-    p = (counts + 1e-10) / counts.sum()
-    return float(-np.sum(p * np.log2(p)))
 
 # ---- sample/patient response ----
 print("[3/5] response mapping...", flush=True)
@@ -112,7 +80,7 @@ for s in samples:
     if m.sum() < 10:
         continue
     samp[s] = {"sample": s, "patient": patient_of(s), "group": s2g.get(s, ""),
-               "n_cells": int(m.sum()), "netith_e": shannon_hist(ent[m])}
+               "n_cells": int(m.sum()), "netith_e": rc.shannon_hist(ent[m])}
 sdf = pd.DataFrame(samp).T
 print(f"  samples: {len(sdf)} (resistant {sum(sdf.group=='Post-ICI (resistant)')}, untreated {sum(sdf.group=='Untreated')})", flush=True)
 
@@ -127,33 +95,18 @@ for p in sorted(set(patient_of(s) for s in samples)):
     grp = Counter(g).most_common(1)[0][0] if g else ""
     mal_cells_frac = float((cell_mal[m]).mean())
     pats[p] = {"patient": p, "group": grp, "n_cells": int(m.sum()),
-               "netith_e": shannon_hist(ent[m]), "mal_frac": mal_cells_frac}
+               "netith_e": rc.shannon_hist(ent[m]), "mal_frac": mal_cells_frac}
 pdf = pd.DataFrame(pats).T
 print(f"  patients: {len(pdf)} (resistant {sum(pdf.group=='Post-ICI (resistant)')}, untreated {sum(pdf.group=='Untreated')})", flush=True)
-
-def contrast(a, b, la, lb):
-    a = a.dropna().astype(float).values; b = b.dropna().astype(float).values
-    if len(a) < 3 or len(b) < 3:
-        return {"label": f"{la} vs {lb}", "n_a": len(a), "n_b": len(b),
-                "cohen_d": np.nan, "ci95": [np.nan, np.nan], "mw_p": np.nan}
-    d = (a.mean() - b.mean()) / np.sqrt(((len(a)-1)*a.var(ddof=1) + (len(b)-1)*b.var(ddof=1)) / (len(a)+len(b)-2))
-    p = stats.mannwhitneyu(a, b, alternative="two-sided").pvalue
-    boots = []
-    for _ in range(2000):
-        ba = RNG.choice(a, len(a), replace=True); bb = RNG.choice(b, len(b), replace=True)
-        boots.append((ba.mean() - bb.mean()) / np.sqrt(((len(ba)-1)*ba.var(ddof=1) + (len(bb)-1)*bb.var(ddof=1)) / (len(ba)+len(bb)-2)))
-    ci = (np.percentile(boots, 2.5), np.percentile(boots, 97.5))
-    return {"label": f"{la} vs {lb}", "n_a": int(len(a)), "n_b": int(len(b)),
-            "cohen_d": float(d), "ci95": [float(ci[0]), float(ci[1])], "mw_p": float(p)}
 
 print("[4/5] contrasts...", flush=True)
 rs = sdf.loc[sdf.group == "Post-ICI (resistant)", "netith_e"]
 ut = sdf.loc[sdf.group == "Untreated", "netith_e"]
-res_samp = contrast(rs, ut, "Resistant", "Untreated")
+res_samp = rc.contrast(rs, ut, "Resistant", "Untreated")
 print(f"  sample-level: n_R={res_samp['n_a']} n_U={res_samp['n_b']} d={res_samp['cohen_d']:.3f} p={res_samp['mw_p']:.4f}", flush=True)
 rp = pdf.loc[pdf.group == "Post-ICI (resistant)", "netith_e"]
 up = pdf.loc[pdf.group == "Untreated", "netith_e"]
-res_pat = contrast(rp, up, "Resistant", "Untreated")
+res_pat = rc.contrast(rp, up, "Resistant", "Untreated")
 print(f"  patient-level: n_R={res_pat['n_a']} n_U={res_pat['n_b']} d={res_pat['cohen_d']:.3f} p={res_pat['mw_p']:.4f}", flush=True)
 
 # malignant-only vs non-malignant-only contrasts (tumour-cell hypothesis)
@@ -165,11 +118,11 @@ for label, mask in [("malignant", cell_mal == 1), ("non-malignant", cell_mal == 
         if m.sum() < 10:
             continue
         smp[s] = {"sample": s, "group": s2g.get(s, ""), "n_cells": int(m.sum()),
-                  "netith_e": shannon_hist(ent[m])}
+                  "netith_e": rc.shannon_hist(ent[m])}
     s2 = pd.DataFrame(smp).T
     r = s2.loc[s2.group == "Post-ICI (resistant)", "netith_e"]
     u = s2.loc[s2.group == "Untreated", "netith_e"]
-    res_mal_s[label] = contrast(r, u, "Resistant", "Untreated")
+    res_mal_s[label] = rc.contrast(r, u, "Resistant", "Untreated")
     print(f"  [{label}] sample-level: d={res_mal_s[label]['cohen_d']:.3f} p={res_mal_s[label]['mw_p']:.4f} (n={res_mal_s[label]['n_a']}/{res_mal_s[label]['n_b']})", flush=True)
 
 print("[5/5] output...", flush=True)

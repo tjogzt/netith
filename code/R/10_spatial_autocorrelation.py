@@ -17,7 +17,6 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-RNG = np.random.RandomState(49)
 OUT = "results/depmap/spatial_autocorrelation.json"
 
 def morans_i(x, coords, k=8):

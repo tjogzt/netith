@@ -1,3 +1,4 @@
+import replication_common as rc
 # ============================================================================
 # Purpose : HCC outcome replication on Xue et al. 2022 Nature atlas subset
 #           (SexTumorDB LIHC_Xue2022, 26 patients, 13M/13F) with OS/FPS from
@@ -16,8 +17,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats, linalg
 
-ROOT = "/Volumes/thinkplus/network/subject10"
-RNG = np.random.RandomState(49)
+ROOT = rc.ROOT
 EXPR = f"{ROOT}/data/external/xue2022_hcc/expr.tsv.gz"
 META = f"{ROOT}/data/external/xue2022_hcc/meta.tsv"
 SURV = f"{ROOT}/data/external/xue2022_hcc_survival.csv"
@@ -34,55 +34,21 @@ print("  SampleID sample:", meta['SampleID'].unique()[:5] if 'SampleID' in meta 
 
 df = pd.read_csv(EXPR, sep="\t", index_col=0)  # genes x cells
 print(f"  expr: {df.shape}", flush=True)
-focused_set = set(l.strip() for l in open(f"{ROOT}/results/focused_genes_collectri.txt") if l.strip())
+focused_set = rc.focused_gene_set()
 common = sorted(focused_set & set(df.index))
 print(f"  focused genes: {len(common)}/239", flush=True)
 expr = df.loc[common].T.astype(np.float32)  # cells x genes
 
-net = pd.read_csv(f"{ROOT}/data/collectri_network.csv")
-g2i = {g: i for i, g in enumerate(common)}
-edges = [(g2i[r["source"]], g2i[r["target"]], float(r["weight"]))
-         for _, r in net.iterrows() if r["source"] in g2i and r["target"] in g2i]
-print(f"  edges: {len(edges)}", flush=True)
+e_tf, e_tg, e_w, n_genes = rc.build_edges(common)
+print(f"  edges: {len(e_tf)}", flush=True)
 
 print("[2/5] per-cell vN entropy...", flush=True)
 vals = expr.values
-mu = vals.mean(axis=0); sd = vals.std(axis=0) + 1e-10
-z = np.clip((vals - mu) / sd, -3, 3).astype(np.float32)
+z = rc.cohort_zscore(vals)
 n_genes, n_cells = len(common), vals.shape[0]
 e_tf = np.array([e[0] for e in edges]); e_tg = np.array([e[1] for e in edges]); e_w = np.array([e[2] for e in edges])
-ent = np.zeros(n_cells)
-for i in range(n_cells):
-    za = np.abs(z[i, e_tf]) * np.abs(z[i, e_tg])
-    w = e_w * za
-    k = w != 0
-    if k.sum() == 0:
-        continue
-    A = np.zeros((n_genes, n_genes))
-    A[e_tf[k], e_tg[k]] = w[k]
-    A = A + A.T
-    deg = A.sum(1)
-    L = np.diag(deg) - A
-    tr = deg.sum()
-    if tr < 1e-10:
-        continue
-    eigs = linalg.eigvalsh(L)
-    rho = np.clip(np.clip(eigs, 0, None) / (tr + 1e-10), 1e-12, 1.0)
-    ent[i] = -np.sum(rho * np.log2(rho))
-    if (i + 1) % 50000 == 0:
-        print(f"    cell {i+1}/{n_cells}", flush=True)
+ent = rc.vn_entropy_per_cell(z, e_tf, e_tg, e_w, n_genes)
 print(f"  entropy range [{ent.min():.3f}, {ent.max():.3f}]", flush=True)
-
-def shannon_hist(x, n_bins=20):
-    x = x[np.isfinite(x)]
-    if len(x) < 10:
-        return np.nan
-    lo, hi = x.min(), x.max()
-    if hi <= lo:
-        return 0.0
-    counts, _ = np.histogram(x, bins=n_bins, range=(lo, hi))
-    p = (counts + 1e-10) / counts.sum()
-    return float(-np.sum(p * np.log2(p)))
 
 # ---- patient key: DonorID (or SampleID fallback) ----
 print("[3/5] patient aggregation...", flush=True)
@@ -100,7 +66,7 @@ for k in sorted(set(keys)):
     m = np.array([str(x) == k for x in keys])
     if m.sum() < 10:
         continue
-    e = shannon_hist(ent[m])
+    e = rc.shannon_hist(ent[m])
     if not np.isfinite(e):
         continue
     pat[k] = {"patient": k, "n_cells": int(m.sum()), "netith_e": e}

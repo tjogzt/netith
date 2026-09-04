@@ -1,3 +1,4 @@
+import replication_common as rc
 # ============================================================================
 # Purpose : FIRST overall-survival (OS) outcome replication on GSE120575
 #           (Sade-Feldman et al. Cell 2018, melanoma checkpoint immunotherapy,
@@ -17,55 +18,23 @@ import pandas as pd
 from scipy import stats, linalg
 from collections import Counter
 
-ROOT = "/Volumes/thinkplus/network/subject10"
-RNG = np.random.RandomState(49)
+ROOT = rc.ROOT
 
 # ---- [1] per-cell vN entropy from cache (same construction as 11) ----
 print("[1/4] per-cell vN entropy...", flush=True)
 arr = np.load(f"{ROOT}/data/external/gse120575/focused_expr.npz", allow_pickle=True)
 df = pd.DataFrame(arr["expr"], index=arr["genes"], columns=arr["cells"]).T.astype(np.float32)
-focused_set = set(l.strip() for l in open(f"{ROOT}/results/focused_genes_collectri.txt") if l.strip())
+focused_set = rc.focused_gene_set()
 common = sorted(focused_set & set(df.columns))
 expr = df[common]
-net = pd.read_csv(f"{ROOT}/data/collectri_network.csv")
-g2i = {g: i for i, g in enumerate(common)}
-edges = [(g2i[r["source"]], g2i[r["target"]], float(r["weight"]))
-         for _, r in net.iterrows() if r["source"] in g2i and r["target"] in g2i]
+e_tf, e_tg, e_w, n_genes = rc.build_edges(common)
+print(f"  edges: {len(e_tf)}", flush=True)
 vals = expr.values
-mu = vals.mean(axis=0); sd = vals.std(axis=0) + 1e-10
-z = np.clip((vals - mu) / sd, -3, 3).astype(np.float32)
+z = rc.cohort_zscore(vals)
 n_genes, n_cells = len(common), vals.shape[0]
 e_tf = np.array([e[0] for e in edges]); e_tg = np.array([e[1] for e in edges]); e_w = np.array([e[2] for e in edges])
-ent = np.zeros(n_cells)
-for i in range(n_cells):
-    za = np.abs(z[i, e_tf]) * np.abs(z[i, e_tg])
-    w = e_w * za
-    k = w != 0
-    if k.sum() == 0:
-        continue
-    A = np.zeros((n_genes, n_genes))
-    A[e_tf[k], e_tg[k]] = w[k]
-    A = A + A.T
-    deg = A.sum(1)
-    L = np.diag(deg) - A
-    tr = deg.sum()
-    if tr < 1e-10:
-        continue
-    eigs = linalg.eigvalsh(L)
-    rho = np.clip(np.clip(eigs, 0, None) / (tr + 1e-10), 1e-12, 1.0)
-    ent[i] = -np.sum(rho * np.log2(rho))
+ent = rc.vn_entropy_per_cell(z, e_tf, e_tg, e_w, n_genes)
 print(f"  entropy range [{ent.min():.3f}, {ent.max():.3f}]", flush=True)
-
-def shannon_hist(x, n_bins=20):
-    x = x[np.isfinite(x)]
-    if len(x) < 10:
-        return np.nan
-    lo, hi = x.min(), x.max()
-    if hi <= lo:
-        return 0.0
-    counts, _ = np.histogram(x, bins=n_bins, range=(lo, hi))
-    p = (counts + 1e-10) / counts.sum()
-    return float(-np.sum(p * np.log2(p)))
 
 # ---- [2] patient mapping (cell -> timepoint via pids cache, -> patient via Table S1) ----
 print("[2/4] patient mapping + OS...", flush=True)
@@ -82,7 +51,7 @@ for pid in sorted(set(tp2pid.values())):
     m = np.array([pids_arr[i] in tps for i in range(len(pids_arr))])
     if m.sum() < 50:
         continue
-    e = shannon_hist(ent[m])
+    e = rc.shannon_hist(ent[m])
     if not np.isfinite(e):
         continue
     osd = [tp2os[t][0] for t in tps if t in tp2os]
@@ -101,7 +70,7 @@ for t in sorted(set(pids_arr)):
     m = np.array([pids_arr[i] == t for i in range(len(pids_arr))])
     if m.sum() < 50:
         continue
-    e = shannon_hist(ent[m])
+    e = rc.shannon_hist(ent[m])
     if not np.isfinite(e):
         continue
     tps_pat.append({"timepoint": t, "patient": tp2pid[t], "netith_e": e,

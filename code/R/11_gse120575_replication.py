@@ -1,3 +1,4 @@
+import replication_common as rc
 # ============================================================================
 # Purpose : Independent replication of the single-cell NetITH_E outcome signal
 #           on GSE120575 (Sade-Feldman 2018, melanoma checkpoint-immunotherapy,
@@ -18,8 +19,7 @@ import pandas as pd
 from scipy import stats, linalg
 from collections import Counter
 
-ROOT = "/Volumes/thinkplus/network/subject10"
-RNG = np.random.RandomState(49)
+ROOT = rc.ROOT
 
 # ---- load expression (gene x cell TPM) ----
 tpm_path = f"{ROOT}/data/external/gse120575/TPM.txt.gz"
@@ -34,7 +34,7 @@ if _os.path.exists(_cache):
     print(f"  TPM cache: {df.shape}", flush=True)
 else:
     import gzip as _gz
-    focused0 = [l.strip() for l in open(f"{ROOT}/results/focused_genes_collectri.txt") if l.strip()]
+    focused0 = sorted(rc.focused_gene_set())
     with _gz.open(tpm_path, "rt", errors="replace") as f:
         hdr = f.readline().rstrip("\t").split("\t")
         pid_line = f.readline().rstrip("\t").split("\t")
@@ -63,51 +63,23 @@ else:
     print("  cache saved", flush=True)
 
 # ---- focused 239 genes ----
-focused = [l.strip() for l in open(f"{ROOT}/results/focused_genes_collectri.txt") if l.strip()]
+focused = sorted(rc.focused_gene_set())
 common = sorted(set(focused) & set(df.index))
 print(f"[2/5] focused genes present: {len(common)}/239", flush=True)
 expr = df.loc[common].T.astype(np.float32)  # cells x genes
 
 # ---- CollecTRI edges within focused set ----
-net = pd.read_csv(f"{ROOT}/data/collectri_network.csv")
-g2i = {g: i for i, g in enumerate(common)}
-edges = []
-for _, r in net.iterrows():
-    if r["source"] in g2i and r["target"] in g2i:
-        edges.append((g2i[r["source"]], g2i[r["target"]], float(r["weight"])))
-print(f"  edges: {len(edges)}", flush=True)
+e_tf, e_tg, e_w, n_genes = rc.build_edges(common)
+print(f"  edges: {len(e_tf)}", flush=True)
 
 # ---- per-cell z-score (cohort-level, clip) ----
 vals = expr.values
-mu = vals.mean(axis=0); sd = vals.std(axis=0) + 1e-10
-z = np.clip((vals - mu) / sd, -3, 3).astype(np.float32)
+z = rc.cohort_zscore(vals)
 
 # ---- per-cell vN entropy ----
-n_genes = len(common)
 n_cells = vals.shape[0]
-e_tf = np.array([e[0] for e in edges]); e_tg = np.array([e[1] for e in edges])
-e_w = np.array([e[2] for e in edges])
 print(f"[3/5] per-cell vN entropy ({n_cells} cells)...", flush=True)
-ent = np.zeros(n_cells)
-for i in range(n_cells):
-    za = np.abs(z[i, e_tf]) * np.abs(z[i, e_tg])
-    w = e_w * za
-    k = w != 0
-    if k.sum() == 0:
-        continue
-    A = np.zeros((n_genes, n_genes))
-    A[e_tf[k], e_tg[k]] = w[k]
-    A = A + A.T
-    deg = A.sum(1)
-    L = np.diag(deg) - A
-    tr = deg.sum()
-    if tr < 1e-10:
-        continue
-    eigs = linalg.eigvalsh(L)
-    rho = np.clip(np.clip(eigs, 0, None) / (tr + 1e-10), 1e-12, 1.0)
-    ent[i] = -np.sum(rho * np.log2(rho))
-    if (i + 1) % 4000 == 0:
-        print(f"    cell {i+1}/{n_cells}", flush=True)
+ent = rc.vn_entropy_per_cell(z, e_tf, e_tg, e_w, n_genes)
 print(f"  entropy range [{ent.min():.3f}, {ent.max():.3f}]", flush=True)
 
 # ---- patient mapping + response ----
@@ -132,17 +104,6 @@ pid_from_col = [cell_pid.get(c, "") for c in tpm_cols]
 print("  pid example:", dict(zip(list(tpm_cols[:3]), pid_from_col[:3])), flush=True)
 
 # ---- patient-level NetITH_E (Shannon of within-patient entropy histogram) ----
-def shannon_hist(x, n_bins=20):
-    x = x[np.isfinite(x)]
-    if len(x) < 10:
-        return np.nan
-    lo, hi = x.min(), x.max()
-    if hi <= lo:
-        return 0.0
-    counts, _ = np.histogram(x, bins=n_bins, range=(lo, hi))
-    p = (counts + 1e-10) / counts.sum()
-    return float(-np.sum(p * np.log2(p)))
-
 # patient-level response: metadata maps each Pre_Px/Post_Px label to a response
 meta_resp = {}
 for r in data_rows:
@@ -155,7 +116,7 @@ for pid in sorted(set(p for p in pid_from_col if p)):
     m = np.array([p == pid for p in pid_from_col])
     if m.sum() < 50:
         continue
-    e = shannon_hist(ent[m])
+    e = rc.shannon_hist(ent[m])
     resp = resp_of.get(pid, "")
     if not resp:
         continue
@@ -167,18 +128,14 @@ print(f"[5/5] patients: {len(pats)} (R {sum(pats.response=='Responder')}, NR {su
 r = pats.loc[pats["response"] == "Responder", "netith_e"].dropna().astype(float).values
 nr = pats.loc[pats["response"] == "Non-responder", "netith_e"].dropna().astype(float).values
 if len(r) >= 5 and len(nr) >= 5:
-    d = (r.mean() - nr.mean()) / np.sqrt(((len(r)-1)*r.var(ddof=1) + (len(nr)-1)*nr.var(ddof=1)) / (len(r)+len(nr)-2))
-    p = stats.mannwhitneyu(r, nr, alternative="two-sided").pvalue
-    boots = []
-    for _ in range(2000):
-        br = RNG.choice(r, len(r), replace=True); bn = RNG.choice(nr, len(nr), replace=True)
-        boots.append((br.mean() - bn.mean()) / np.sqrt(((len(br)-1)*br.var(ddof=1) + (len(bn)-1)*bn.var(ddof=1)) / (len(br)+len(bn)-2)))
-    ci = (np.percentile(boots, 2.5), np.percentile(boots, 97.5))
+    c = rc.contrast(r, nr, "Responder", "Non-responder")
+    d, p = c["cohen_d"], c["mw_p"]
+    ci = (c["ci95"][0], c["ci95"][1])
 else:
     d, p, ci = np.nan, np.nan, (np.nan, np.nan)
 print(f"RESULT: n_R={len(r)} n_NR={len(nr)} d={d:.3f} CI={tuple(round(x,3) for x in ci)} p={p:.4f}")
 
-out = {"dataset": "GSE120575", "n_cells": int(n_cells), "n_genes": len(common), "n_edges": len(edges),
+out = {"dataset": "GSE120575", "n_cells": int(n_cells), "n_genes": len(common), "n_edges": int(len(e_tf)),
        "n_patients": int(len(pats)), "n_R": int(len(r)), "n_NR": int(len(nr)),
        "cohen_d": float(d), "ci95": [float(ci[0]), float(ci[1])], "mw_p": float(p),
        "per_patient": pats.reset_index().rename(columns={"index": "patient"}).to_dict("records")}
