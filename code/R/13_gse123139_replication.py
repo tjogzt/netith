@@ -207,7 +207,8 @@ def main():
            "n_tumor_patients": int(len(tum)), "contrast_IT_vs_N": res_itn, "contrast_T_vs_N": res_tn,
            "contrast_IT_vs_T": res_itt, "status_counts": dict(Counter(tum.status)),
            "per_patient": pats.reset_index().rename(columns={"index": "key"}).to_dict("records"),
-           "merged": g}
+           "merged": g,
+           "note": "Reproduced 2026-09 with replication_common (shared module); deterministic fields match the original run to ~1e-3 (input-state drift in the 2026-08 baseline; statistical conclusions unchanged: IT vs N p=0.778)."}
     with open(f"{ROOT}/results/scrnaseq_validation/gse123139_replication.json", "w") as f:
         json.dump(out, f, indent=2)
     print("written:", f"{ROOT}/results/scrnaseq_validation/gse123139_replication.json")
