@@ -32,7 +32,6 @@ print(f"  edges: {len(e_tf)}", flush=True)
 vals = expr.values
 z = rc.cohort_zscore(vals)
 n_genes, n_cells = len(common), vals.shape[0]
-e_tf = np.array([e[0] for e in edges]); e_tg = np.array([e[1] for e in edges]); e_w = np.array([e[2] for e in edges])
 ent = rc.vn_entropy_per_cell(z, e_tf, e_tg, e_w, n_genes)
 print(f"  entropy range [{ent.min():.3f}, {ent.max():.3f}]", flush=True)
 
@@ -80,71 +79,23 @@ tpdf = pd.DataFrame(tps_pat)
 print(f"  timepoints with OS: {len(tpdf)} (events {tpdf['status'].sum()})", flush=True)
 
 # ---- [3] Cox regression (netith_e -> OS) ----
-def cox_hr(x, t, e):
-    """Univariable Cox PH via Newton-Raphson on partial likelihood."""
-    x = np.asarray(x, float); t = np.asarray(t, float); e = np.asarray(e, float)
-    order = np.argsort(-t)
-    x, t, e = x[order], t[order], e[order]
-    beta = 0.0
-    for _ in range(50):
-        expxb = np.exp(beta * x)
-        # risk set sums
-        r0 = np.cumsum(expxb[::-1])[::-1]
-        r1 = np.cumsum((x * expxb)[::-1])[::-1]
-        r2 = np.cumsum((x ** 2 * expxb)[::-1])[::-1]
-        num = e * (x - r1 / r0)
-        den = e * (r2 / r0 - (r1 / r0) ** 2)
-        den = np.where(den > 1e-12, den, np.nan)
-        score = np.nansum(num)
-        info = np.nansum(den)
-        if info < 1e-12:
-            break
-        step = score / info
-        beta -= step
-        if abs(step) < 1e-8:
-            break
-    se = 1.0 / np.sqrt(max(info, 1e-12))
-    hr = float(np.exp(beta)); ci = (float(np.exp(beta - 1.96 * se)), float(np.exp(beta + 1.96 * se)))
-    z = beta / se
-    p = 2 * stats.norm.sf(abs(z))
-    return {"hr": hr, "ci95": ci, "wald_p": float(p), "beta": float(beta), "se": float(se)}
-
-def logrank(x, t, e, split_median=True):
-    """Median-split high vs low -> log-rank p (chi2 approximation)."""
-    med = np.median(x)
-    g = np.array([1 if v >= med else 0 for v in x])
-    if len(set(g)) < 2:
-        return {"n_high": 0, "n_low": 0, "p": np.nan}
-    # log-rank via counting process
-    order = np.argsort(-np.asarray(t, float))
-    tt = np.asarray(t, float)[order]; ee = np.asarray(e, float)[order]; gg = g[order]
-    obs = np.zeros(2); exp = np.zeros(2); var = np.zeros(2)
-    n = len(tt)
-    for i in range(n):
-        if ee[i] == 0:
-            continue
-        at_risk = np.arange(i, n)
-        r0 = len(at_risk)
-        r1 = int(gg[at_risk].sum())
-        obs[gg[i]] += 1
-        exp[gg[i]] += r1 / r0
-        var[gg[i]] += (r1 / r0) * (1 - r1 / r0) * (r0 - 1) / max(r0 - 1, 1) if r0 > 1 else 0
-    v = var.sum()
-    z = (obs[0] - exp[0]) / np.sqrt(v) if v > 1e-12 else np.nan
-    p = 2 * stats.norm.sf(abs(z)) if np.isfinite(z) else np.nan
-    return {"n_high": int((g == 1).sum()), "n_low": int((g == 0).sum()),
-            "obs_high": float(obs[1]), "exp_high": float(exp[1]), "p": float(p)}
-
-print("[3/4] Cox + log-rank (patient level)...", flush=True)
-x = pats["netith_e"].values; t = pats["os_days"].values; e = pats["status"].values
-res_cox_pat = cox_hr(x, t, e)
-res_lr_pat = logrank(x, t, e)
-print(f"  patient Cox: HR={res_cox_pat['hr']:.3f} CI={tuple(round(v,2) for v in res_cox_pat['ci95'])} p={res_cox_pat['wald_p']:.4f}", flush=True)
-print(f"  patient log-rank: p={res_lr_pat['p']:.4f}", flush=True)
-
-res_cox_tp = cox_hr(tpdf["netith_e"].values, tpdf["os_days"].values, tpdf["status"].values)
-res_lr_tp = logrank(tpdf["netith_e"].values, tpdf["os_days"].values, tpdf["status"].values)
-print(f"  timepoint Cox: HR={res_cox_tp['hr']:.3f} p={res_cox_tp['wald_p']:.4f}; log-rank p={res_lr_tp['p']:.4f}", flush=True)
+# ---- [3] exact Cox + log-rank via R survival (authoritative) ----
+print("[3/4] Cox + log-rank (R survival)...", flush=True)
+lvl = pd.concat([
+    pats.assign(level="patient")[["netith_e", "os_days", "status", "level"]].rename(columns={"status": "os_event"}),
+    tpdf.assign(level="timepoint")[["netith_e", "os_days", "status", "level"]].rename(columns={"status": "os_event"}),
+])
+lvl.to_csv(f"{ROOT}/data/external/gse120575/os_netith_levels.csv")
+os.system("/opt/homebrew/bin/Rscript {ROOT}/code/R/15_gse120575_os_cox.R".format(ROOT=ROOT))
+rres = json.load(open(f"{ROOT}/data/external/gse120575/os_cox_results.json"))
+rp = rres["patient"]; rt = rres["timepoint"]
+res_cox_pat = {"hr": rp["hr"], "ci95": rp["ci95"], "wald_p": rp["wald_p"]}
+res_lr_pat = {"p": rp["logrank_p"]}
+res_cox_tp = {"hr": rt["hr"], "ci95": rt["ci95"], "wald_p": rt["wald_p"]}
+res_lr_tp = {"p": rt["logrank_p"]}
+print(f"  patient Cox: HR={rp['hr']:.3f} CI={tuple(round(v,2) for v in rp['ci95'])} p={rp['wald_p']:.4f}", flush=True)
+print(f"  patient log-rank: p={rp['logrank_p']:.4f}", flush=True)
+print(f"  timepoint Cox: HR={rt['hr']:.3f} p={rt['wald_p']:.4f}; log-rank p={rt['logrank_p']:.4f}", flush=True)
 
 # R/NR contrast for reference (timepoint level, as in 11)
 r = tpdf.loc[tpdf.response == "Responder", "netith_e"].dropna().values

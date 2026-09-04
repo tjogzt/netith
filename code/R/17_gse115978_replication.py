@@ -53,7 +53,6 @@ print("[2/5] per-cell vN entropy...", flush=True)
 vals = expr.values
 z = rc.cohort_zscore(vals)
 n_genes, n_cells = len(common), vals.shape[0]
-e_tf = np.array([e[0] for e in edges]); e_tg = np.array([e[1] for e in edges]); e_w = np.array([e[2] for e in edges])
 ent = rc.vn_entropy_per_cell(z, e_tf, e_tg, e_w, n_genes)
 print(f"  entropy range [{ent.min():.3f}, {ent.max():.3f}]", flush=True)
 
@@ -126,7 +125,7 @@ for label, mask in [("malignant", cell_mal == 1), ("non-malignant", cell_mal == 
     print(f"  [{label}] sample-level: d={res_mal_s[label]['cohen_d']:.3f} p={res_mal_s[label]['mw_p']:.4f} (n={res_mal_s[label]['n_a']}/{res_mal_s[label]['n_b']})", flush=True)
 
 print("[5/5] output...", flush=True)
-out = {"dataset": "GSE115978", "n_cells": int(n_cells), "n_genes": len(common), "n_edges": len(edges),
+out = {"dataset": "GSE115978", "n_cells": int(n_cells), "n_genes": len(common), "n_edges": int(len(e_tf)),
        "n_samples": int(len(sdf)), "n_patients": int(len(pdf)),
        "entropy_range": [round(float(ent.min()), 3), round(float(ent.max()), 3)],
        "contrast_sample_res_vs_untreated": res_samp,
