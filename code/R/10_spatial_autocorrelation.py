@@ -10,7 +10,7 @@
 # Inputs  : results/depmap/spatial_visium_netith.csv,
 #           results/depmap/spatial_visium_OV_netith.csv
 # Outputs : results/depmap/spatial_autocorrelation.json
-# Usage   : /opt/anaconda3/bin/python code/R/10_spatial_autocorrelation.R
+# Usage   : /opt/anaconda3/bin/python code/R/10_spatial_autocorrelation.py
 # ============================================================================
 import json
 import numpy as np
