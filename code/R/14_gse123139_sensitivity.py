@@ -1,4 +1,3 @@
-import replication_common as rc
 # ============================================================================
 # Purpose : Sensitivity analysis for GSE123139 replication. MARS-seq dropout is
 #           extreme (median 11/239 non-zero genes per cell), so per-cell vN
@@ -7,10 +6,12 @@ import replication_common as rc
 #           variants: (A) entropy clipped to [0, 7.9]; (B) cells with <5
 #           non-zero focused genes removed. Reports patient-level IT vs N for
 #           the main construction and both variants.
-# Usage   : /opt/anaconda3/bin/python code/R/14_gse123139_sensitivity.py
+# Inputs  : data/external/gse123139/focused_expr.npz (239-gene cache),
+#           data/external/gse123139/sample_patients.tsv
 # Outputs : results/scrnaseq_validation/gse123139_sensitivity.{json,md}
+# Usage   : /opt/anaconda3/bin/python code/R/14_gse123139_sensitivity.py
 # ============================================================================
-import gzip, json, os, re
+import replication_common as rc
 import numpy as np
 import pandas as pd
 from scipy import stats, linalg

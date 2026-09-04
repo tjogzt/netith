@@ -11,6 +11,9 @@
 #           data disk Xena survival file (OS/time + cancer type)
 # Outputs : results/tcga/tcga_meta_abs_vs_signed.csv
 # Usage   : Rscript code/R/recompute_tcga_meta.R
+# Note    : ONE-OFF audit script (R1 recomputation for the abs-vs-signed review). Kept for
+#           audit traceability; not part of the run_all chain. Prefer 02/03/04 for
+#           reproducible analysis.
 # ============================================================================
 
 .d <- getwd()

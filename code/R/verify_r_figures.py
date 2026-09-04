@@ -1,5 +1,10 @@
-# Purpose : Verify all R-generated figures: PDF width ~180mm (<=183), min font >=7pt,
-#           PNG >=300dpi. Prints a pass/fail table. Usage: python3 code/R/verify_r_figures.py
+# ============================================================================
+# Purpose : Verify all R-generated figures: PDF width ~180mm (<=183), min font
+#           >=7pt, PNG >=300dpi. Prints a pass/fail table.
+# Inputs  : results/figures/r/** (PDF/PNG outputs of the figure scripts)
+# Outputs : (none; console pass/fail table)
+# Usage   : /opt/anaconda3/bin/python code/R/verify_r_figures.py
+# ============================================================================
 import fitz, os, sys
 from collections import Counter
 from PIL import Image

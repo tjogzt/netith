@@ -46,7 +46,6 @@ print("[2/5] per-cell vN entropy...", flush=True)
 vals = expr.values
 z = rc.cohort_zscore(vals)
 n_genes, n_cells = len(common), vals.shape[0]
-e_tf = np.array([e[0] for e in edges]); e_tg = np.array([e[1] for e in edges]); e_w = np.array([e[2] for e in edges])
 ent = rc.vn_entropy_per_cell(z, e_tf, e_tg, e_w, n_genes)
 print(f"  entropy range [{ent.min():.3f}, {ent.max():.3f}]", flush=True)
 
@@ -125,7 +124,7 @@ if len(matched) >= 10:
     matched.to_csv(f"{ROOT}/data/external/xue2022_hcc/patient_netith_os.csv", index=True)
 
 out = {"dataset": "Xue2022_HCC_SexTumorDB", "n_cells": int(n_cells), "n_genes": len(common),
-       "n_edges": len(edges), "n_patients_total": int(len(pats)),
+       "n_edges": int(len(e_tf)), "n_patients_total": int(len(pats)),
        "n_matched_os": int(len(matched)) if len(matched) >= 10 else 0,
        "stats": results,
        "per_patient": pats.reset_index().rename(columns={"index": "patient"}).to_dict("records"),

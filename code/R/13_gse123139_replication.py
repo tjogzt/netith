@@ -202,7 +202,7 @@ def main():
             "GSE123139 IT vs T": res_itt,
         }
 
-    out = {"dataset": "GSE123139", "n_cells": int(n_cells), "n_genes": len(common), "n_edges": len(edges),
+    out = {"dataset": "GSE123139", "n_cells": int(n_cells), "n_genes": len(common), "n_edges": int(len(e_tf)),
            "n_tumor_samples": int((src_arr == "Tumor").sum()), "n_pbmc_samples": int((src_arr == "PBMC").sum()),
            "n_tumor_patients": int(len(tum)), "contrast_IT_vs_N": res_itn, "contrast_T_vs_N": res_tn,
            "contrast_IT_vs_T": res_itt, "status_counts": dict(Counter(tum.status)),
