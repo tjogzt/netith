@@ -54,7 +54,7 @@ pA <- ggplot(fa, aes(hr, label)) +
   geom_point(aes(colour = label), size = 2.2) +
   scale_colour_manual(values = setNames(fa$col, fa$label), guide = "none") +
   annotate("text", x = fa$hi + 0.02, y = fa$label,
-           label = sprintf("HR=%.3f %s", fa$hr, fa$star), size = 7/.pt, hjust = 0) +
+           label = sprintf("HR=%.3f %s", fa$hr, fa$star), size = FONT_BASE/.pt, hjust = 0) +
   coord_cartesian(xlim = c(0.55, 1.70)) +
   labs(title = "(A) NetITH HR by\nTreatment Status", x = "Hazard Ratio (95% CI)", y = NULL) +
   theme_pub()
@@ -75,7 +75,7 @@ cat(sprintf("  [B] 3-year survival groups: %s\n",
 pB <- ggplot(g, aes(lbl, surv3)) +
   geom_col(aes(fill = lbl), width = 0.6) +
   scale_fill_manual(values = setNames(g$col, g$lbl), guide = "none") +
-  geom_text(aes(label = sprintf("%.2f", surv3)), vjust = -0.4, size = 7/.pt) +
+  geom_text(aes(label = sprintf("%.2f", surv3)), vjust = -0.4, size = FONT_BASE/.pt) +
   scale_y_continuous(limits = c(0, 1), labels = scales::percent_format(accuracy = 1)) +
   labs(title = "(B) 3-Year Survival by\nNetITH x Treatment",
        x = NULL, y = "3-Year Survival Rate") +
@@ -93,7 +93,7 @@ pC <- ggplot(pv, aes(Treated, Untreated)) +
   geom_vline(xintercept = 1, linetype = "dotted", colour = "grey60", linewidth = 0.3) +
   geom_point(aes(colour = col), size = 1.8, alpha = 0.7) +
   scale_colour_identity() +
-  geom_text(aes(label = cancer), size = 7/.pt, alpha = 0.7, vjust = -0.8) +
+  geom_text(aes(label = cancer), size = FONT_BASE/.pt, alpha = 0.7, vjust = -0.8) +
   coord_cartesian(xlim = c(0.2, 2.0), ylim = c(0.2, 2.0)) +
   labs(title = "(C) Per-Cancer: Treated vs\nUntreated HR",
        x = "HR Treated", y = "HR Untreated") +
@@ -142,7 +142,7 @@ if (is.finite(int_p) && int_p < 0.05) {
              "  over chemosensitivity.")
 }
 pF <- ggplot() + xlim(0, 1) + ylim(0, 1) +
-  annotate("text", x = 0.04, y = 0.96, hjust = 0, vjust = 1, size = 7/.pt,
+  annotate("text", x = 0.04, y = 0.96, hjust = 0, vjust = 1, size = FONT_BASE/.pt,
            label = paste(lines, collapse = "\n")) +
   theme_void()
 

@@ -40,7 +40,7 @@ pA <- ggplot(cal_d, aes(x, w)) +
   geom_col(aes(fill = x), width = 0.5, alpha = 0.75) +
   scale_fill_manual(values = c(COL_GDSC, COL_TCGA), guide = "none") +
   scale_x_discrete(labels = c("raw", "quantile\nnormalized")) +
-  geom_text(aes(label = sprintf("%.3f", w)), vjust = -0.4, size = 7/.pt) +
+  geom_text(aes(label = sprintf("%.3f", w)), vjust = -0.4, size = FONT_BASE/.pt) +
   labs(title = "A  Cross-platform calibration\n(GDSC to TCGA)",
        x = NULL, y = "Wasserstein distance") +
   theme_pub()

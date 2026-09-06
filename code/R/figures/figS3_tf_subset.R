@@ -61,9 +61,9 @@ pC <- ggplot(df, aes(rho_with_full)) +
 
 # ---- assemble: 1x3, double-column 180 mm (original 7.0866 x 2.0247) ---------
 panels <- list(pA, pB, pC)
-composite <- pA | pB | pC
-HEIGHT_MM <- round(2.0247 / 7.0866 * 180, 1)          # 51.4 mm
-save_fig(composite, NAME, height_mm = HEIGHT_MM)
+composite <- pA / pB / pC
+HEIGHT_MM <- round(3 * (2.0247 / 7.0866 * 180), 1)     # 154.2 mm (vertical A/B/C)
+save_fig(composite, NAME, height_mm = HEIGHT_MM, width_mm = 85)
 save_panels(panels, NAME)
 
 # ---- key numbers (must match cached CSV / JSON / manuscript) -----------------

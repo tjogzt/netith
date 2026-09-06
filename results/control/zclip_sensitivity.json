@@ -1,35 +1,12 @@
 {
- "note": "NetITH z-clip sensitivity (review-batch-A item 12): GDSC cell lines, 286 drugs, Spearman rho vs ln(IC50), BH FDR; clip=3 is the manuscript reference",
- "n_cell_lines": 1013,
- "n_drugs": 286,
- "rows": [
-  {
-   "clip": "2",
-   "median_rho": 0.1854,
-   "n_pos": 285,
-   "n_fdr05": 272,
-   "n_drugs": 286
-  },
-  {
-   "clip": "3",
-   "median_rho": 0.2318,
-   "n_pos": 286,
-   "n_fdr05": 276,
-   "n_drugs": 286
-  },
-  {
-   "clip": "4",
-   "median_rho": 0.247,
-   "n_pos": 286,
-   "n_fdr05": 278,
-   "n_drugs": 286
-  },
-  {
-   "clip": "none",
-   "median_rho": 0.2585,
-   "n_pos": 286,
-   "n_fdr05": 278,
-   "n_drugs": 286
+  "note": ["NetITH z-clip sensitivity (review-batch-A item 12): GDSC cell lines, 286 drugs, Spearman rho vs ln(IC50), BH FDR; clip=3 is the manuscript reference"],
+  "n_cell_lines": [1013],
+  "n_drugs": [286],
+  "rows": {
+    "clip": ["2", "3", "4", "none"],
+    "median_rho": [0.1854, 0.2318, 0.247, 0.2585],
+    "n_pos": [285, 286, 286, 286],
+    "n_fdr05": [272, 276, 278, 278],
+    "n_drugs": [286, 286, 286, 286]
   }
- ]
 }

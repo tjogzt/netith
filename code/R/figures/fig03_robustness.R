@@ -38,7 +38,7 @@ DEP_D <- file.path(RESULTS_DIR, "depmap")
 TCGA_D <- file.path(RESULTS_DIR, "tcga")
 
 # === Figure parameters (fixed block, do not scatter) =====================
-.base_fs  <- 7            # pt: all axis/legend text (theme_pub default)
+.base_fs  <- 8            # pt: all axis/legend text (theme_pub default)
 .title_fs <- 8            # pt: panel titles (theme_pub default)
 .annot9   <- 9 / .pt      # large in-panel annotation (~9 pt)
 .annot8   <- 8 / .pt      # secondary in-panel annotation (~8 pt)

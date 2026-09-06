@@ -107,7 +107,7 @@ pA <- ggplot(emt_d, aes(emt, NetITH)) +
   geom_point(colour = COL_SIG, alpha = 0.4, size = 1.2) +
   geom_smooth(method = "lm", se = FALSE, colour = COL_GDSC, linewidth = 0.5) +
   annotate("text", x = quantile(emt_d$emt, 0.97), y = quantile(emt_d$NetITH, 0.02),
-           hjust = 1, size = 7/.pt, colour = "grey40",
+           hjust = 1, size = FONT_BASE/.pt, colour = "grey40",
            label = sprintf("n=%d", st_emt["n"])) +
   labs(title = sprintf("GDSC: EMT vs NetITH\nρ=%.3f, p=%.1e", st_emt["rho"], st_emt["p"]),
        x = "EMT Score (76-gene)", y = "NetITH") +
@@ -153,7 +153,7 @@ pB <- ggplot(md, aes(RNAss, netith_bulk)) +
   geom_point(colour = NPG_COLORS[7], alpha = 0.3, size = 0.8) +
   geom_smooth(method = "lm", se = FALSE, colour = COL_GDSC, linewidth = 0.5) +
   annotate("text", x = quantile(md$RNAss, 0.97), y = quantile(md$netith_bulk, 0.02),
-           hjust = 1, size = 7/.pt, colour = "grey40",
+           hjust = 1, size = FONT_BASE/.pt, colour = "grey40",
            label = sprintf("n=%d", st_m["n"])) +
   labs(title = sprintf("TCGA: Stemness vs NetITH\nρ=%.3f, p=%.1e", st_m["rho"], st_m["p"]),
        x = "mRNAsi (Malta 2018)", y = "NetITH (bulk)") +
@@ -224,7 +224,7 @@ pD <- ggplot(bar_d, aes(label, rho)) +
   geom_hline(yintercept = 0, linewidth = 0.3) +
   geom_text(aes(y = rho + ifelse(rho >= 0, 0.012, -0.045),
                 label = sprintf("r=%.3f\n%s", rho, sig)),
-            size = 7/.pt, fontface = "bold") +
+            size = FONT_BASE/.pt, fontface = "bold") +
   labs(title = "Biological Anchoring Summary", x = NULL, y = "Spearman ρ with NetITH") +
   theme_pub()
 

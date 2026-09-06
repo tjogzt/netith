@@ -35,7 +35,7 @@ n_ph <- nrow(ph)
 
 pA <- ggplot(ph, aes(original_netith, phospho_netith)) +
   geom_point(colour = COL_NETITH, size = 0.5, alpha = 0.3, shape = 16) +
-  annotate("text", x = Inf, y = -Inf, hjust = 1.1, vjust = -0.8, size = 7 / .pt,
+  annotate("text", x = Inf, y = -Inf, hjust = 1.1, vjust = -0.8, size = FONT_BASE/.pt,
            fontface = "bold",
            label = sprintf("\u03c1=%.2f\nn=%d", rho5, n_ph)) +
   labs(title = "A  Phospho-NetITH vs. expression NetITH",
@@ -57,7 +57,7 @@ pB <- ggplot(top12) +
   geom_col(aes(abs(rho_phospho), drug, fill = "Phospho-NetITH |\u03c1|"),
            alpha = 0.6, width = 0.5) +
   geom_text(aes(ymax + 0.005, drug, label = sprintf("%+.0f%%", improvement)),
-            size = 7 / .pt, fontface = "bold", colour = COL_NER, hjust = 0) +
+            size = FONT_BASE/.pt, fontface = "bold", colour = COL_NER, hjust = 0) +
   scale_fill_manual(values = c("Phospho-NetITH |\u03c1|" = COL_PHOSPHO,
                                "Expression NetITH |\u03c1|" = COL_NS),
                     breaks = c("Phospho-NetITH |\u03c1|", "Expression NetITH |\u03c1|"),

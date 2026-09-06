@@ -39,7 +39,7 @@ overall <- mean(med$prop_mediated)
 pA <- ggplot(cp, aes(pathway, m)) +
   geom_col(fill = COL_NETITH, alpha = 0.6, width = 0.6) +
   geom_hline(yintercept = overall, linetype = "dashed", colour = COL_NER, linewidth = 0.5) +
-  annotate("text", x = -Inf, y = overall, hjust = -0.02, vjust = -0.8, size = 7 / .pt,
+  annotate("text", x = -Inf, y = overall, hjust = -0.02, vjust = -0.8, size = FONT_BASE/.pt,
            fontface = "bold", colour = COL_NER,
            label = sprintf("Overall = %.1f%%", 100 * overall)) +
   labs(title = "A  Mediated proportion by drug class",
@@ -58,7 +58,7 @@ pB <- ggplot(ms, aes(rank, neg_log_sobel)) +
   geom_col(aes(fill = sigb), width = 1, alpha = 0.7) +
   scale_fill_manual(values = c(`TRUE` = COL_SIG, `FALSE` = COL_NS), guide = "none") +
   geom_hline(yintercept = -log10(0.05), linetype = "dashed", colour = "grey50", linewidth = 0.3) +
-  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = 7 / .pt,
+  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt,
            fontface = "bold", colour = COL_SIG,
            label = sprintf("%d/%d sig\n(%.1f%%)", n_sig_b, nrow(ms), 100 * n_sig_b / nrow(ms))) +
   labs(title = "B  Per-drug Sobel mediation p-values",
@@ -73,7 +73,7 @@ mean_rho <- mean(rho_b)
 pC <- ggplot(data.frame(rho = rho_b), aes(rho)) +
   geom_histogram(bins = 40, fill = COL_NETITH, alpha = 0.6, colour = "white", linewidth = 0.2) +
   geom_vline(xintercept = mean_rho, linetype = "dashed", colour = COL_NER, linewidth = 0.5) +
-  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = 7 / .pt,
+  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt,
            fontface = "bold",
            label = sprintf("%d/%d positive\nmean \u03c1=%.3f", n_pos, length(rho_b), mean_rho)) +
   labs(title = "C  NetITH\u2013IC\u2085\u2080 \u03c1: before vs. after proliferation adjustment",

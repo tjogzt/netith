@@ -34,9 +34,9 @@ pA <- ggplot(cr, aes(rho_crispr_netith, neg_log_p)) +
   geom_hline(yintercept = -log10(bonf), linetype = "dashed", colour = "grey50", linewidth = 0.3) +
   geom_vline(xintercept = 0, colour = "grey50", linewidth = 0.3) +
   annotate("text", x = min(cr$rho_crispr_netith), y = -log10(bonf), hjust = 0, vjust = -0.6,
-           size = 7 / .pt, colour = "grey40",
+           size = FONT_BASE/.pt, colour = "grey40",
            label = sprintf("Bonferroni (%.2e)", bonf)) +
-  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = 7 / .pt,
+  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt,
            fontface = "bold", colour = COL_SIG,
            label = sprintf("%d / %d genes FDR<0.05", n_sig, n_g)) +
   labs(title = "CRISPR\u2013NetITH genome-wide (DepMap)",
@@ -44,7 +44,7 @@ pA <- ggplot(cr, aes(rho_crispr_netith, neg_log_p)) +
        y = "-log\u2081\u2080(p)") +
   theme_pub()
 
-save_fig(pA, NAME, height_mm = 139.7)
+save_fig(pA, NAME, height_mm = 139.7, width_mm = 85)
 save_panels(list(pA), NAME)
 
 cat(sprintf("  Genes tested: %d\n", n_g))

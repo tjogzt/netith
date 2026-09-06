@@ -38,7 +38,7 @@ pA <- ggplot() + xlim(0, 8) + ylim(0, 6) +
            label = c("TF\u2192Target\n(CollecTRI)", "Weighted graph\nA = |z|\u00b7|z\u2032|",
                      "Laplacian\nL = D \u2212 A", "Eigendecomp.\n\u03bb\u2081 \u2026 \u03bb\u2099",
                      "vN entropy\nH = \u2212\u03a3 \u03bb\u0303\u1d62 log\u2082 \u03bb\u0303\u1d62", "NetITH"),
-           size = 7 / .pt, fontface = "bold", colour = c(COL_NETITH, COL_NETITH, COL_NETITH,
+           size = FONT_BASE/.pt, fontface = "bold", colour = c(COL_NETITH, COL_NETITH, COL_NETITH,
                                                          COL_NETITH, COL_NER, COL_NER)) +
   annotate("segment", x = c(2.5, 7.5, 7.5), xend = c(3.0, 5.5, 5.5),
            y = c(4.8, 4.8, 3.4), yend = c(4.8, 3.4, 3.4),
@@ -56,7 +56,7 @@ pB <- ggplot() +
                  alpha = 0.45, colour = NA) +
   geom_histogram(aes(t_vals, after_stat(density)), bins = 60, fill = COL_TCGA,
                  alpha = 0.45, colour = NA) +
-  annotate("label", x = Inf, y = Inf, hjust = 1.05, vjust = 1.1, size = 7/.pt,
+  annotate("label", x = Inf, y = Inf, hjust = 1.05, vjust = 1.1, size = FONT_BASE/.pt,
            label = sprintf("GDSC (n=%s cell lines)\nmedian=%.2f\n\nTCGA (n=%s tumour + normal samples)\nmedian=%.2f",
                            format(length(g_vals), big.mark = ","), median(g_vals),
                            format(length(t_vals), big.mark = ","), median(t_vals)),
@@ -77,12 +77,12 @@ pC <- ggplot() +
                  alpha = 0.5, colour = NA) +
   geom_histogram(aes(nv, after_stat(density)), bins = 60, fill = COL_GDSC,
                  alpha = 0.5, colour = NA) +
-  annotate("label", x = Inf, y = Inf, hjust = 1.05, vjust = 1.1, size = 7/.pt,
+  annotate("label", x = Inf, y = Inf, hjust = 1.05, vjust = 1.1, size = FONT_BASE/.pt,
            label = sprintf("tumour (n=%s)\nmedian=%.2f\n\nnormal (n=%s)\nmedian=%.2f",
                            format(length(tv), big.mark = ","), median(tv),
                            format(length(nv), big.mark = ","), median(nv)),
            fill = "white", label.size = NA) +
-  annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -0.6, size = 7/.pt,
+  annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -0.6, size = FONT_BASE/.pt,
            colour = "dimgrey",
            label = sprintf("Mann-Whitney p=%.1e", mw_p)) +
   labs(title = "C  TCGA primary tumour vs. matched normal",
@@ -100,10 +100,10 @@ pD <- ggplot(data.frame(x = c("CollecTRI\nnetwork", "50 rewired\nnetworks"),
   labs(title = "D  Drug-association strength vs. degree-preserving null",
        x = NULL, y = "median Spearman \u03c1 (286 drugs)") +
   scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
-  annotate("text", x = 1, y = null$real_median_rho, vjust = -0.8, size = 7/.pt,
+  annotate("text", x = 1, y = null$real_median_rho, vjust = -0.8, size = FONT_BASE/.pt,
            label = sprintf("%.3f", null$real_median_rho)) +
   annotate("text", x = 2, y = null$null_median_rho_mean + null$null_median_rho_sd,
-           vjust = -0.8, size = 7/.pt,
+           vjust = -0.8, size = FONT_BASE/.pt,
            label = sprintf("%.3f \u00b1 %.3f", null$null_median_rho_mean, null$null_median_rho_sd)) +
   theme_pub()
 

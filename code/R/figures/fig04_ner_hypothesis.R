@@ -27,9 +27,9 @@ NAME <- "Fig4_ner_hypothesis_generation"
 DEP_D <- file.path(RESULTS_DIR, "depmap")
 
 # === Figure parameters (fixed block) =====================================
-.base_fs  <- 7            # pt: axis/legend text (theme_pub default)
+.base_fs  <- 8            # pt: axis/legend text (theme_pub default)
 .title_fs <- 8            # pt: panel titles
-.annot7   <- 7 / .pt      # in-panel annotation (~7 pt)
+.annot7   <- FONT_BASE/.pt      # in-panel annotation (~7 pt)
 .hist_alpha <- 0.6
 .bar_alpha  <- 0.7
 # ========================================================================

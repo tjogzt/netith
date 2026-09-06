@@ -42,7 +42,7 @@ stopifnot(abs(rho - bm$sr_netith_rho[1]) < 1e-3)
 pA <- ggplot(d, aes(NetITH, signaling_entropy)) +
   geom_point(colour = COL_SIG, alpha = 0.4, size = 1.2) +
   annotate("text", x = quantile(d$NetITH, 0.97), y = quantile(d$signaling_entropy, 0.03),
-           hjust = 1, size = 7/.pt, colour = "grey40", label = sprintf("n=%d", nn)) +
+           hjust = 1, size = FONT_BASE/.pt, colour = "grey40", label = sprintf("n=%d", nn)) +
   labs(title = sprintf("SR vs NetITH\nρ=%.3f, p=%.1e", rho, pv),
        x = "NetITH (CollecTRI)", y = "Signaling Entropy (STRING PPI)") +
   theme_pub()
@@ -95,7 +95,7 @@ lines <- c(
   "represent complementary network views",
   "of tumor functional heterogeneity.")
 pD <- ggplot() + xlim(0, 1) + ylim(0, 1) +
-  annotate("text", x = 0.04, y = 0.96, hjust = 0, vjust = 1, size = 7/.pt,
+  annotate("text", x = 0.04, y = 0.96, hjust = 0, vjust = 1, size = FONT_BASE/.pt,
            label = paste(lines, collapse = "\n")) +
   theme_void() +
   labs(title = "Benchmark Summary") +

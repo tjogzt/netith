@@ -50,7 +50,7 @@ pA <- ggplot() +
   scale_linewidth_continuous(range = c(0.3, 2.0), guide = "none") +
   geom_point(data = nd, aes(x, y), size = 7, shape = 21, fill = COL_NETITH,
              colour = COL_NETITH, alpha = 0.85) +
-  geom_text(data = nd, aes(x, y, label = name), size = 7 / .pt, fontface = "bold") +
+  geom_text(data = nd, aes(x, y, label = name), size = FONT_BASE/.pt, fontface = "bold") +
   coord_equal(xlim = range(nd$x) + c(-1, 1) * 0.5 * diff(range(nd$x)),
               ylim = range(nd$y) + c(-1, 1) * 0.5 * diff(range(nd$y))) +
   labs(title = sprintf("DirectLiNGAM: %d directed edges | AP-1 family dominant", nrow(edges))) +
@@ -58,7 +58,7 @@ pA <- ggplot() +
   theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5),
         plot.margin = margin(2, 2, 2, 2, "mm"))
 
-save_fig(pA, NAME, height_mm = 139.7)
+save_fig(pA, NAME, height_mm = 139.7, width_mm = 85)
 save_panels(list(pA), NAME)
 
 cat(sprintf("  %d directed edges, %d nodes\n", nrow(edges), igraph::vcount(g)))

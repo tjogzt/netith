@@ -74,9 +74,9 @@ col_plot <- function(title, stages) {
       annotate("rect", xmin = 0.02, xmax = 0.98,
                ymin = yc[i] - 0.10, ymax = yc[i] + 0.10,
                fill = COL_NETITH, alpha = 0.10, colour = COL_NETITH, linewidth = 0.5) +
-      annotate("text", x = 0.5, y = yc[i] + 0.048, size = 7/.pt, fontface = "bold",
+      annotate("text", x = 0.5, y = yc[i] + 0.048, size = FONT_BASE/.pt, fontface = "bold",
                label = stages[[i]][1]) +
-      annotate("text", x = 0.5, y = yc[i] - 0.055, size = 7/.pt, colour = COL_SIG,
+      annotate("text", x = 0.5, y = yc[i] - 0.055, size = FONT_BASE/.pt, colour = COL_SIG,
                label = stages[[i]][2])
     if (i < n) {
       p <- p + annotate("segment", x = 0.5, xend = 0.5,

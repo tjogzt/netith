@@ -33,18 +33,18 @@ DATA_DISK <- Sys.getenv("NETITH_DATA_DISK", unset = "/Volumes/tjogzt4T")  # exte
 
 # ---- unified NPG (Nature Publishing Group) colour palette ----------------
 # NetITH is #4DBBD5 (cyan) throughout; GDSC red; TCGA green; signature blue.
-COL_NETITH <- "#4DBBD5"   # NetITH (main)
-COL_GDSC   <- "#E64B35"   # GDSC / drug-response datasets
-COL_TCGA   <- "#00A087"   # TCGA / clinical datasets
-COL_SIG    <- "#3C5488"   # signature / comparison methods
-COL_NER    <- "#F39B7F"   # NER / AP-1 related
-COL_NS     <- "#8491B4"   # non-significant / neutral
-COL_REF    <- "#B09C85"   # reference line / secondary
+COL_NETITH <- "#2E6F8E"   # NetITH (main)
+COL_GDSC   <- "#C03A2B"   # GDSC / drug-response datasets
+COL_TCGA   <- "#4A7C59"   # TCGA / clinical datasets
+COL_SIG    <- "#374E6E"   # signature / comparison methods
+COL_NER    <- "#D9922E"   # NER / AP-1 related
+COL_NS     <- "#9C8AA5"   # non-significant / neutral
+COL_REF    <- "#8A7B6C"   # reference line / secondary
 COL_GREY   <- "#E0E0E0"   # background points
 COL_BLACK  <- "#000000"
 
 NPG_COLORS <- c(COL_NETITH, COL_GDSC, COL_TCGA, COL_SIG, COL_NER, COL_NS,
-                "#4DAF4A", "#FF7F00", "#984EA3", "#A65628")
+                "#668B6E", "#D9922E", "#7A6F9E", "#8C6D5D")
 
 # ---- journal canvas constants (double column = 180 mm, direct output) ------
 # Rule: target size straight out; NEVER generate large then shrink.
@@ -53,12 +53,12 @@ PANEL_W_FULL    <- 180 * MM2IN   # 7.0866 in double-column full width
 PANEL_W_HALF    <-  85 * MM2IN   # single column
 PANEL_W_THIRD   <-  57 * MM2IN   # one third of double column
 PANEL_W_QUARTER <-  45 * MM2IN   # one quarter of double column
-FONT_BASE   <- 7    # base font size (pt) at final print size
+FONT_BASE   <- 8    # base font size (pt) at final print size
 FONT_TITLE  <- 8    # panel titles
 FONT_LABEL  <- 9    # panel letters (A/B/C, bold)
 
 # ---- ggplot2 publication theme -------------------------------------------------
-theme_pub <- function(base_size = FONT_BASE, base_family = "") {
+theme_pub <- function(base_size = FONT_BASE, base_family = "Arial") {
   theme_minimal(base_size = base_size, base_family = base_family) +
     theme(
       axis.line          = element_line(linewidth = 0.3, colour = "black"),
@@ -88,7 +88,7 @@ save_fig <- function(plot, name, height_mm, width_mm = 180, dir = FIG_DIR) {
   h_in <- height_mm * MM2IN
   pdf_path <- file.path(dir, paste0(name, ".pdf"))
   png_path <- file.path(dir, paste0(name, ".png"))
-  grDevices::cairo_pdf(pdf_path, width = w_in, height = h_in, family = "sans")
+  grDevices::cairo_pdf(pdf_path, width = w_in, height = h_in, family = "Arial")
   print(plot)
   grDevices::dev.off()
   ggplot2::ggsave(png_path, plot = plot, width = w_in, height = h_in,

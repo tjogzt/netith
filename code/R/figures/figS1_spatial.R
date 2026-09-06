@@ -51,7 +51,7 @@ n_spots <- format(sum(rad$n_spots), big.mark = ",")
 pA <- ggplot(rad, aes(dist_mid, netith_mean)) +
   geom_line(colour = COL_NETITH, linewidth = 0.6) +
   geom_point(colour = COL_NETITH, size = 1.4) +
-  annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -0.35, size = 7/.pt,
+  annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -0.35, size = FONT_BASE/.pt,
            colour = COL_SIG,
            label = sprintf("\u03c1=%+.3f\np=%s", stA["rho"], fmt_exp(stA["p"], 1))) +
   labs(title = sprintf("A  BRCA Visium (1 section,\nn = %s spots)", n_spots),
@@ -80,7 +80,7 @@ pB <- ggplot(bar_df, aes(group, median, fill = group)) +
   scale_x_discrete(labels = c(sprintf("tumor\n(n=%s)", format(length(tu), big.mark = ",")),
                               sprintf("non-tumor\n(n=%s)", format(length(nt), big.mark = ",")))) +
   coord_cartesian(ylim = c(ymin, ymax)) +
-  annotate("text", x = 1.5, y = ymax - 0.004, size = 7/.pt, colour = COL_SIG,
+  annotate("text", x = 1.5, y = ymax - 0.004, size = FONT_BASE/.pt, colour = COL_SIG,
            label = sprintf("tumor > non-tumor\np=%s (Mann-Whitney)", fmt_exp(mw_p, 0))) +
   labs(title = "B  Xenium (1 IDC section;\n30,000-cell sample: 15k+15k)",
        x = NULL, y = "NetITH (per-cell)") +
@@ -90,7 +90,7 @@ pB <- ggplot(bar_df, aes(group, median, fill = group)) +
 stC <- spearman_test(ov$dist_norm, ov$NetITH)            # rho=-0.017, p=0.28
 pC <- ggplot(ov, aes(dist_norm, NetITH)) +
   geom_point(colour = COL_TCGA, alpha = 0.25, size = 0.5) +
-  annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -0.35, size = 7/.pt,
+  annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -0.35, size = FONT_BASE/.pt,
            colour = "grey45",
            label = sprintf("\u03c1=%.3f\np=%.2f (no gradient)", stC["rho"], stC["p"])) +
   labs(title = "C  Ovarian Visium\n(1 section; negative control)",

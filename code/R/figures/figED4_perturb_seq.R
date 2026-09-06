@@ -69,7 +69,7 @@ mean_rp <- mean(rp)
 pC <- ggplot(data.frame(rho = rp), aes(rho)) +
   geom_histogram(bins = 40, fill = COL_NETITH, alpha = 0.55, colour = "white", linewidth = 0.2) +
   geom_vline(xintercept = mean_rp, linetype = "dashed", colour = COL_NER, linewidth = 0.5) +
-  annotate("text", x = -Inf, y = Inf, hjust = -0.05, vjust = 1.4, size = 7 / .pt,
+  annotate("text", x = -Inf, y = Inf, hjust = -0.05, vjust = 1.4, size = FONT_BASE/.pt,
            fontface = "bold", colour = COL_NER,
            label = sprintf("%d/%d negative\nmean \u03c1=%.3f", n_neg, length(rp), mean_rp)) +
   labs(title = "C  Perturbation-drug signature coherence",
@@ -88,7 +88,7 @@ db <- data.frame(status = factor(c("Significant", "Not significant"),
 pD <- ggplot(db, aes(status, n, fill = status)) +
   geom_col(alpha = 0.6, width = 0.5) +
   scale_fill_manual(values = c("Significant" = COL_SIG, "Not significant" = COL_NS), guide = "none") +
-  annotate("text", x = 1, y = n_sig_comb + 2, size = 7 / .pt, fontface = "bold",
+  annotate("text", x = 1, y = n_sig_comb + 2, size = FONT_BASE/.pt, fontface = "bold",
            colour = COL_SIG,
            label = sprintf("%d\n(%.1f%%)", n_sig_comb, 100 * n_sig_comb / n_comb)) +
   labs(title = "D  Combinatorial TF interactions",

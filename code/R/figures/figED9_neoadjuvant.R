@@ -82,7 +82,7 @@ pA <- ggplot(fa, aes(or, y)) +
   geom_errorbar(aes(xmin = lo, xmax = hi, y = y), width = 0.15, linewidth = 0.5, orientation = "y",
                  colour = ifelse(fa$p < 0.05, COL_NETITH, COL_NS)) +
   geom_point(size = 2.2, colour = ifelse(fa$p < 0.05, COL_NETITH, COL_NS)) +
-  annotate("text", x = fa$hi + 0.06, y = fa$y, hjust = 0, vjust = 0.5, size = 7/.pt,
+  annotate("text", x = fa$hi + 0.06, y = fa$y, hjust = 0, vjust = 0.5, size = FONT_BASE/.pt,
            label = sprintf("%.2f\n[%.2f-%.2f] %s", fa$or, fa$lo, fa$hi, fa$star)) +
   scale_y_continuous(breaks = fa$y, labels = fa$label) +
   scale_x_log10(limits = c(0.45, 4.2), breaks = c(0.5, 1, 2), labels = c("0.5", "1", "2")) +
@@ -93,8 +93,8 @@ pA <- ggplot(fa, aes(or, y)) +
 pB <- ggplot(tr, aes(tert, rate_pct, fill = tert)) +
   geom_col(width = 0.55, alpha = 0.8, colour = "black", linewidth = 0.3) +
   scale_fill_manual(values = c(Low = COL_TCGA, Mid = COL_NS, High = COL_GDSC), guide = "none") +
-  geom_text(aes(label = sprintf("%.1f%%", rate_pct)), vjust = -0.8, size = 7/.pt, fontface = "bold") +
-  geom_text(aes(label = sprintf("n=%d", n)), y = -3, size = 7/.pt, colour = "dimgray") +
+  geom_text(aes(label = sprintf("%.1f%%", rate_pct)), vjust = -0.8, size = FONT_BASE/.pt, fontface = "bold") +
+  geom_text(aes(label = sprintf("n=%d", n)), y = -3, size = FONT_BASE/.pt, colour = "dimgray") +
   scale_y_continuous(limits = c(0, 32)) +
   labs(title = "(B)  pCR by NetITH tertile", x = NULL, y = "pCR rate (%)") +
   theme_pub()
@@ -113,7 +113,7 @@ pC <- ggplot(dd, aes(resp, NetITH)) +
                     guide = "none") +
   geom_jitter(width = 0.06, size = 0.3, alpha = 0.35) +
   annotate("text", x = 1.5, y = max(dd$NetITH) + 0.1 * diff(range(dd$NetITH)), hjust = 0.5,
-           size = 7/.pt, label = sprintf("Mann-Whitney %s (p=%.3f)", mw_lab, mw$p.value)) +
+           size = FONT_BASE/.pt, label = sprintf("Mann-Whitney %s (p=%.3f)", mw_lab, mw$p.value)) +
   labs(title = "(C)  NetITH by response", x = NULL, y = "NetITH") +
   theme_pub()
 

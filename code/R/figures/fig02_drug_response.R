@@ -41,9 +41,9 @@ pA <- ggplot(surv, aes(cox_hr, cancer, colour = sig)) +
   annotate("point", x = meta$re_hr, y = 0.3, shape = 23, size = 2.6, fill = COL_NER, colour = COL_NER) +
   annotate("errorbarh", xmin = meta$re_ci_lower, xmax = meta$re_ci_upper, y = 0.3,
            height = 0.2, colour = COL_NER, linewidth = 0.9) +
-  annotate("text", x = meta$re_hr, y = 1.2, size = 7/.pt, fontface = "bold", colour = COL_NER,
+  annotate("text", x = meta$re_hr, y = 1.2, size = FONT_BASE/.pt, fontface = "bold", colour = COL_NER,
            label = sprintf("RE HR=%.3f\nI\u00b2=%.1f%%", meta$re_hr, meta$I2)) +
-  annotate("text", x = 0.02, y = 0.05, hjust = 0, size = 7/.pt, colour = "grey40",
+  annotate("text", x = 0.02, y = 0.05, hjust = 0, size = FONT_BASE/.pt, colour = "grey40",
            label = sprintf("FE HR=%.3f, p=%.3f\n(RE p=0.12, n=26 cancers)", meta$fe_hr, meta$fe_p)) +
   scale_x_log10(labels = scales::label_number(accuracy = 0.5)) +
   coord_cartesian(xlim = c(0.1, 10), ylim = c(0, length(surv) + 1.5)) +
@@ -62,7 +62,7 @@ pB <- ggplot(dc, aes(rho, y, fill = pathway)) +
   geom_col(width = 0.8, alpha = 0.55) +
   geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50", linewidth = 0.3) +
   scale_fill_manual(values = rep(NPG_COLORS, length.out = uniqueN(dc$pathway)), guide = "none") +
-  annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -0.6, size = 7/.pt,
+  annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -0.6, size = FONT_BASE/.pt,
            fontface = "bold", colour = COL_NER,
            label = sprintf("%.0f%% positive\ndirection", 100 * mean(dc$rho > 0))) +
   labs(title = "B  GDSC pan-drug resistance (n=286 drugs, one bar per drug)",
@@ -85,9 +85,9 @@ rate[, tert := factor(tert, levels = c("Low", "Mid", "High"))]
 nj <- jsonlite::fromJSON(file.path(RESULTS_DIR, "neoadjuvant", "gse25066_fixed_network_summary.json"))$construction_A
 pC <- ggplot(rate, aes(tert, rate, fill = tert)) +
   geom_col(width = 0.6, alpha = 0.75) +
-  geom_text(aes(label = sprintf("%.1f%%\n(n=%d)", rate, n)), vjust = -0.4, size = 7/.pt) +
+  geom_text(aes(label = sprintf("%.1f%%\n(n=%d)", rate, n)), vjust = -0.4, size = FONT_BASE/.pt) +
   scale_fill_manual(values = c(Low = COL_TCGA, Mid = COL_NS, High = COL_GDSC), guide = "none") +
-  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = 7/.pt, colour = COL_SIG,
+  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = COL_SIG,
            label = sprintf("OR=%.2f per SD [%.2f-%.2f]\np=%.2f (logistic)", nj$or_per_sd, nj$ci[1], nj$ci[2], nj$p)) +
   coord_cartesian(ylim = c(0, max(rate$rate) * 1.35)) +
   labs(title = "C  Neoadjuvant chemotherapy (GSE25066; n=306 patients, fixed network)",
@@ -107,9 +107,9 @@ glm_d <- suppressWarnings(glm(bres ~ z, family = binomial(), data = imv))
 or_d <- exp(coef(glm_d)[["z"]]); p_d <- summary(glm_d)$coefficients["z", 4]
 pD <- ggplot(rate2, aes(tert, rate, fill = tert)) +
   geom_col(width = 0.6, alpha = 0.75) +
-  geom_text(aes(label = sprintf("%.1f%%\n(n=%d)", rate, n)), vjust = -0.4, size = 7/.pt) +
+  geom_text(aes(label = sprintf("%.1f%%\n(n=%d)", rate, n)), vjust = -0.4, size = FONT_BASE/.pt) +
   scale_fill_manual(values = c(Low = COL_TCGA, Mid = COL_NS, High = COL_GDSC), guide = "none") +
-  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = 7/.pt, colour = "grey40",
+  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = "grey40",
            label = sprintf("OR=%.2f per SD\np=%.2f", or_d, p_d)) +
   coord_cartesian(ylim = c(0, max(rate2$rate) * 1.35)) +
   labs(title = "D  Immunotherapy (IMvigor210; n=298 with response)",

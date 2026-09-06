@@ -64,7 +64,7 @@ pA <- ggplot(spec_df, aes(idx, lambda, colour = construction, linetype = constru
   facet_wrap(~cell, nrow = 1, scales = "free_x") +
   scale_colour_manual(values = c("signed" = COL_NETITH, "unsigned (|w|)" = COL_GDSC)) +
   scale_linetype_manual(values = c("signed" = "solid", "unsigned (|w|)" = "dashed")) +
-  labs(title = "A  Normalised Laplacian eigenvalue spectra (representative GDSC cell lines)",
+  labs(title = "A  Normalised Laplacian eigenvalue spectra\n(representative GDSC cell lines)",
        x = "eigenvalue rank", y = "normalised eigenvalue (lambda/tr(L))") +
   theme_pub() + theme(legend.position = "top", legend.title = element_blank())
 
@@ -74,13 +74,13 @@ gain <- data.table(
   median_rho = c(0.016, 0.174, 0.232))
 pB <- ggplot(gain, aes(construction, median_rho, fill = construction)) +
   geom_col(width = 0.6, alpha = 0.85) +
-  geom_text(aes(label = sprintf("%.3f", median_rho)), vjust = -0.5, size = 7/.pt) +
+  geom_text(aes(label = sprintf("%.3f", median_rho)), vjust = -0.5, size = FONT_BASE/.pt) +
   scale_fill_manual(values = c("sign-null\n(signs randomised)" = COL_NS, "unsigned (|w|)" = COL_GDSC,
                                "signed" = COL_NETITH), guide = "none") +
   coord_cartesian(ylim = c(0, 0.27)) +
-  annotate("text", x = 3, y = 0.255, hjust = 0.5, size = 7/.pt, colour = COL_SIG,
+  annotate("text", x = 3, y = 0.255, hjust = 0.5, size = FONT_BASE/.pt, colour = COL_SIG,
            label = "signed - unsigned = 0.058\n(~58% of association strength\nattributable to edge signs)") +
-  labs(title = "B  Information-gain decomposition (286 GDSC drugs)",
+  labs(title = "B  Information-gain decomposition\n(286 GDSC drugs)",
        x = NULL, y = "median Spearman \u03c1 (NetITH vs ln(IC50))") +
   theme_pub()
 
@@ -94,13 +94,13 @@ dist_df <- rbind(
 pC <- ggplot(dist_df, aes(NetITH, fill = construction)) +
   geom_histogram(aes(y = after_stat(density)), bins = 60, alpha = 0.45, colour = NA) +
   scale_fill_manual(values = c("signed" = COL_NETITH, "unsigned (|w|)" = COL_GDSC)) +
-  labs(title = "C  NetITH distributions (n=1,013 GDSC cell lines)",
+  labs(title = "C  NetITH distributions\n(n=1,013 GDSC cell lines)",
        x = "NetITH", y = "Density") +
   theme_pub() + theme(legend.position = "top", legend.title = element_blank())
 
 panels <- list(pA, pB, pC)
-composite <- pA / (pB | pC)
-save_fig(composite, NAME, height_mm = 140)
+composite <- pA / pB / pC
+save_fig(composite, NAME, height_mm = 240, width_mm = 85)
 save_panels(panels, NAME)
 cat(sprintf("[figS4] done; signed median=%.4f | unsigned median=%.4f | gain=%.4f\n",
             median(nt_signed), median(nt_abs), median(nt_signed) - median(nt_abs)))
