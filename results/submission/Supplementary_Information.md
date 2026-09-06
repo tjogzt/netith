@@ -226,7 +226,7 @@ This file is self-contained: all supplementary notes, methods, figures (embedded
 
 **Supplementary Figure 1: Spatial transcriptomics (single sections; hypothesis-generating, Extended-Data style).**
 ![Supplementary Figure 1](figures/FigS1_spatial_transcriptomics.png)
-(A) BRCA Visium (one section, n=3,377 spots): mean spot-level NetITH by distance from centroid; Spearman ρ=+0.152, p=8.6×10⁻¹⁹ (two-sided). Spots are spatial units within one section (not independent biological replicates). (B) Xenium single-cell (one IDC section; 30,000-cell random sample: 15,000 tumour vs. 15,000 non-tumour cells): per-cell NetITH with medians; Mann-Whitney p=2×10⁻⁹⁵. (C) Ovarian Visium (one section, n=4,205 spots): ρ=−0.017, p=0.28 — no radial gradient (negative control).
+(A) BRCA Visium (one section, n=3,377 spots): mean spot-level NetITH by distance from centroid; Spearman ρ=+0.152, p=8.6×10⁻¹⁹ (two-sided). Spots are spatial units within one section (not independent biological replicates). (B) Xenium single-cell (one IDC section; 30,000-cell random sample: 15,000 tumour vs. 15,000 non-tumour cells): per-cell NetITH with medians (error bars: median ± 3 SE; n=15,000 per group); Mann-Whitney p=2×10⁻⁹⁵. (C) Ovarian Visium (one section, n=4,205 spots): ρ=−0.017, p=0.28 — no radial gradient (negative control).
 
 **Supplementary Figure 2: Sample-flow diagrams.**
 ![Supplementary Figure 2](figures/FigS2_sample_flow.png)

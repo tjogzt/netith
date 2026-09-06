@@ -128,7 +128,7 @@ lines <- c(
   sprintf("  All:     HR = %.3f", pan$All$hr),
   sprintf("  Treated: HR = %.3f", pan$Treated$hr),
   sprintf("  Untreated: HR = %.3f", pan$Untreated$hr),
-  sprintf("  Interaction p = %.4f", int_p), "",
+  sprintf("  Interaction p = %.2f", int_p), "",
   "  Interpretation:")
 if (is.finite(int_p) && int_p < 0.05) {
   lines <- c(lines, "  Significant treatment interaction,",

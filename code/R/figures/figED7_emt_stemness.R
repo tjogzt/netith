@@ -109,7 +109,8 @@ pA <- ggplot(emt_d, aes(emt, NetITH)) +
   annotate("text", x = quantile(emt_d$emt, 0.97), y = quantile(emt_d$NetITH, 0.02),
            hjust = 1, size = FONT_BASE/.pt, colour = "grey40",
            label = sprintf("n=%d", st_emt["n"])) +
-  labs(title = sprintf("GDSC: EMT vs NetITH\nρ=%.3f, p=%.1e", st_emt["rho"], st_emt["p"]),
+  labs(title = sprintf("GDSC: EMT vs NetITH\nρ=%.2f, p=%s", st_emt["rho"],
+          ifelse(st_emt["p"] < 0.001, sprintf("%.1e", st_emt["p"]), sprintf("%.2f", st_emt["p"]))),
        x = "EMT Score (76-gene)", y = "NetITH") +
   theme_pub()
 
@@ -155,7 +156,8 @@ pB <- ggplot(md, aes(RNAss, netith_bulk)) +
   annotate("text", x = quantile(md$RNAss, 0.97), y = quantile(md$netith_bulk, 0.02),
            hjust = 1, size = FONT_BASE/.pt, colour = "grey40",
            label = sprintf("n=%d", st_m["n"])) +
-  labs(title = sprintf("TCGA: Stemness vs NetITH\nρ=%.3f, p=%.1e", st_m["rho"], st_m["p"]),
+  labs(title = sprintf("TCGA: Stemness vs NetITH\nρ=%.2f, p=%s", st_m["rho"],
+          ifelse(st_m["p"] < 0.001, sprintf("%.1e", st_m["p"]), sprintf("%.2f", st_m["p"]))),
        x = "mRNAsi (Malta 2018)", y = "NetITH (bulk)") +
   theme_pub()
 

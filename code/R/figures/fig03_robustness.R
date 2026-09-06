@@ -95,7 +95,7 @@ n_conc_d <- cv[(both_sig == TRUE) & (concordant == TRUE), .N]
 max_d_expr <- cv[, max(abs(dnetith_expr))]
 pD <- ggplot() +
   annotate("text", x = 0.5, y = 0.55, hjust = 0.5, vjust = 0.5, size = .annot9,
-           label = sprintf("%d concordant significant genes\nof %s tested",
+           label = sprintf("%s/%s concordant significant genes",
                            n_conc_d, format(nrow(cv), big.mark = ","))) +
   annotate("text", x = 0.5, y = 0.32, hjust = 0.5, vjust = 0.5, size = .annot8, colour = "grey45",
            label = sprintf("max |d_expr| = %.2f\n(no gene changes NetITH >0.5)", max_d_expr)) +

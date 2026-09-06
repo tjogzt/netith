@@ -44,7 +44,7 @@ pA <- ggplot(surv, aes(cox_hr, cancer, colour = sig)) +
   annotate("text", x = meta$re_hr, y = 1.2, size = FONT_BASE/.pt, fontface = "bold", colour = COL_NER,
            label = sprintf("RE HR=%.3f\nI\u00b2=%.1f%%", meta$re_hr, meta$I2)) +
   annotate("text", x = 0.02, y = 0.05, hjust = 0, size = FONT_BASE/.pt, colour = "grey40",
-           label = sprintf("FE HR=%.3f, p=%.3f\n(RE p=0.12, n=26 cancers)", meta$fe_hr, meta$fe_p)) +
+           label = sprintf("FE HR=%.3f, p=%.3f\n(RE p=%.3f, n=26 cancers)", meta$fe_hr, meta$fe_p, meta$re_p)) +
   scale_x_log10(labels = scales::label_number(accuracy = 0.5)) +
   coord_cartesian(xlim = c(0.1, 10), ylim = c(0, length(surv) + 1.5)) +
   labs(title = "A  TCGA pan-cancer survival meta-analysis",
