@@ -81,9 +81,9 @@ pB <- ggplot(dep, aes(cohens_d)) +
 vp <- fread(file.path(DEP_D, "perturbation", "virtual_perturbation_genome_wide.csv"))
 vp_max_abs <- vp[, max(abs(delta_netith))]
 pC <- ggplot(vp, aes(delta_netith)) +
-  geom_histogram(bins = 80, fill = COL_TCGA, alpha = .hist_alpha, colour = NA) +
+  geom_histogram(bins = 80, fill = COL_NETITH, alpha = .hist_alpha, colour = NA) +
   geom_vline(xintercept = 0, colour = "grey50", linewidth = 0.3) +
-  geom_vline(xintercept = c(-0.5, 0.5), colour = COL_GDSC, linetype = "dashed", linewidth = 0.4) +
+  geom_vline(xintercept = c(-0.5, 0.5), colour = COL_REF, linetype = "dashed", linewidth = 0.4) +
   labs(title = sprintf("C  Virtual perturbation (%s genes; none |\u0394|>0.5)",
                        format(nrow(vp), big.mark = ",")),
        x = "\u0394NetITH (expression-tertile stratification)", y = "genes") +
@@ -116,7 +116,7 @@ r2 <- data.table(
 pE <- ggplot(r2, aes(model, r2, fill = model)) +
   geom_col(width = 0.55, alpha = .bar_alpha) +
   scale_fill_manual(values = c("4-TF in-sample (RF)" = COL_GDSC,
-                               "4-TF nested-CV (LASSO)" = COL_TCGA,
+                               "4-TF nested-CV (LASSO)" = COL_ACCENT,
                                "top-1,000 Lasso" = COL_NS), guide = "none") +
   geom_text(aes(label = sprintf("%.2f", r2)), vjust = -0.5, size = .base_fs / .pt) +
   scale_y_continuous(limits = c(0, 0.85), breaks = seq(0, 0.8, 0.2)) +

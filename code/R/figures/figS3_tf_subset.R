@@ -52,7 +52,7 @@ pB <- ggplot(df, aes(n_pos)) +
 
 # ---- Panel C: construct consistency (subset vs full-set NetITH) --------------
 pC <- ggplot(df, aes(rho_with_full)) +
-  geom_histogram(bins = 12, fill = COL_TCGA, alpha = 0.35,
+  geom_histogram(bins = 12, fill = COL_NETITH, alpha = 0.35,
                  colour = "black", linewidth = 0.2) +
   labs(title = "C  Construct consistency",
        x = "Spearman \u03c1 (subset vs full-set NetITH)",

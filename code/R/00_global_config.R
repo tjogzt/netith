@@ -41,6 +41,7 @@ COL_NER    <- "#D9922E"   # NER / AP-1 related
 COL_NS     <- "#9C8AA5"   # non-significant / neutral
 COL_REF    <- "#8A7B6C"   # reference line / secondary
 COL_GREY   <- "#E0E0E0"   # background points
+COL_ACCENT <- "#5B8C5A"   # semantic-free emphasis (e.g. concordant/selected marks)
 COL_BLACK  <- "#000000"
 
 NPG_COLORS <- c(COL_NETITH, COL_GDSC, COL_TCGA, COL_SIG, COL_NER, COL_NS,

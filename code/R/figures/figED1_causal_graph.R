@@ -46,7 +46,9 @@ pA <- ggplot() +
   geom_curve(data = edf, aes(x, y, xend = xend, yend = yend, colour = ap1, linewidth = w),
              curvature = 0.15, alpha = 0.55, lineend = "round",
              arrow = arrow(type = "closed", length = unit(0.09, "inches"))) +
-  scale_colour_manual(values = c(`TRUE` = COL_TCGA, `FALSE` = COL_REF), guide = "none") +
+  # AP-1-family edges (JUN/FOS/ATF sources) in COL_NER, matching the JUN/AP-1
+  # emphasis colour used in Fig3F; COL_TCGA/COL_GDSC are reserved for cohorts.
+  scale_colour_manual(values = c(`TRUE` = COL_NER, `FALSE` = COL_REF), guide = "none") +
   scale_linewidth_continuous(range = c(0.3, 2.0), guide = "none") +
   geom_point(data = nd, aes(x, y), size = 7, shape = 21, fill = COL_NETITH,
              colour = COL_NETITH, alpha = 0.85) +
