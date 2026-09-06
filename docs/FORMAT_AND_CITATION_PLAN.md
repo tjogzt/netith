@@ -1,7 +1,8 @@
 # Panel 级格式与文稿图形引用修订方案(待用户批准)
 
 **来源**: Panel 级细审(机器扫描+视觉抽审+代码语义)+ 文稿图形引用核对(`results/panel_review_draft.md`、`results/figure_citation_check.md`)
-**状态**: ⏸ 待批准——批准后执行;涉及科学内容取舍处标 ❓ 需你定夺
+**状态**: ✅ 2026-09 已按用户答复执行("按照你的建议来";A→删 EDFig1 B 描述 + SI-N2 15;B→EDFig2 图注迁就脚本;C→EDFig3 脚本改 median+bootstrap;D→EDFig5 图注 12;E→补引按语义锚点;F→默认批准)
+**执行记录**: 语义色纪律 → commit 9e9607a/39b5fa3;图注+补引+纠错 → commit 6cfb80d(变更明细见 results/block2_citation_change_log.md);格式统一(§三.1-4)与 Fig3D 密度(§三.6)待块 3;§三.5 色纪律已执行;§三.7 Fig3H 量纲已在图注落地(面板口径取舍见 log 第 3 节,待用户)
 
 ## 任务 3 收尾(已执行)
 - ✅ 数据盘挂载 → figED7 重渲染成功 → **verify 18/18 全通过**(8pt/300dpi/尺寸合规)
