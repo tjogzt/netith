@@ -1,7 +1,8 @@
 # ============================================================================
 # Purpose : Extended Data Figure 3 (R/ggplot2 rewrite of manuscript FigS5):
-#           proliferation mediation (D3). (A) mean mediated proportion by drug
-#           pathway; (B) per-drug Sobel mediation p-values; (C) NetITH-IC50
+#           proliferation mediation (D3). (A) bootstrap median mediated
+#           proportion by drug pathway; (B) per-drug bootstrap indirect-effect
+#           estimates (percentile CI excludes zero for 274/286); (C) NetITH-IC50
 #           Spearman rho distribution.
 # Inputs  : results/depmap/ext_d3_proliferation_mediation.csv,
 #           results/gdsc/gdsc_drug_netith_correlations.csv
@@ -22,47 +23,44 @@ GDSC <- file.path(RESULTS_DIR, "gdsc")
 
 cat("=== EDFig3: Proliferation mediation ===\n")
 
-med <- fread(file.path(DEP, "ext_d3_proliferation_mediation.csv"))
-dc  <- fread(file.path(GDSC, "gdsc_drug_netith_correlations.csv"))
+med  <- fread(file.path(DEP, "ext_d3_proliferation_mediation.csv"))
+medb <- fread(file.path(RESULTS_DIR, "control", "mediation_bootstrap.csv"))
+dc   <- fread(file.path(GDSC, "gdsc_drug_netith_correlations.csv"))
 stopifnot(all(c("drug", "sobel_p", "prop_mediated") %in% names(med)),
+          all(c("drug", "prop_median", "ind_ci_excludes_0") %in% names(medb)),
           all(c("drug", "rho", "pathway") %in% names(dc)))
 
 # ---- Panel A: mean mediated proportion by drug pathway -----------------------
-med[, drug_upper := toupper(drug)]
+medb[, drug_upper := toupper(drug)]
 dc[, drug_upper := toupper(drug)]
-m2 <- merge(med, dc[, .(drug_upper, pathway)], by = "drug_upper", all.x = TRUE)
-m2[is.na(pathway), pathway := "Other"]
-cp <- m2[, .(m = mean(prop_mediated)), by = pathway][order(-m)]
-cp[, pathway := factor(pathway, levels = pathway)]
-overall <- mean(med$prop_mediated)
-
-pA <- ggplot(cp, aes(pathway, m)) +
-  geom_col(fill = COL_NETITH, alpha = 0.6, width = 0.6) +
-  geom_hline(yintercept = overall, linetype = "dashed", colour = COL_NER, linewidth = 0.5) +
-  annotate("text", x = -Inf, y = overall, hjust = -0.02, vjust = -0.8, size = FONT_BASE/.pt,
-           fontface = "bold", colour = COL_NER,
-           label = sprintf("Overall = %.1f%%", 100 * overall)) +
-  labs(title = "A  Mediated proportion by drug class",
-       x = NULL, y = "Mean mediated proportion") +
+mb <- merge(medb, dc[, .(drug_upper, pathway)], by = "drug_upper", allow.cartesian = TRUE)
+cp <- mb[, .(m = median(prop_median)), by = pathway][order(-m)]
+overall <- median(mb$prop_median)
+pA <- ggplot(cp, aes(pathway, 100 * m)) +
+  geom_col(fill = COL_NER, alpha = 0.85, width = 0.6) +
+  geom_hline(yintercept = 100 * overall, linetype = "dashed", colour = COL_SIG, linewidth = 0.4) +
+  coord_flip() +
+  annotate("text", x = 0.6, y = Inf, hjust = 1.05, vjust = 1.1, size = FONT_BASE/.pt,
+           label = sprintf("Overall median = %.1f%%", 100 * overall)) +
+  labs(title = "A  Bootstrap median mediated proportion by drug class",
+       x = NULL, y = "Median mediated proportion (%)") +
   theme_pub() +
-  theme(axis.text.x = element_text(angle = 30, hjust = 1))
+  theme(axis.text.y = element_text(size = FONT_BASE))
 
-# ---- Panel B: per-drug Sobel mediation p-values (waterfall) -------------------
-ms <- med[order(sobel_p)]
-ms[, rank := seq_len(.N)]
-ms[, neg_log_sobel := -log10(pmax(sobel_p, 1e-50))]
-ms[, sigb := sobel_p < 0.05]
-n_sig_b <- sum(ms$sigb)
-
-pB <- ggplot(ms, aes(rank, neg_log_sobel)) +
-  geom_col(aes(fill = sigb), width = 1, alpha = 0.7) +
-  scale_fill_manual(values = c(`TRUE` = COL_SIG, `FALSE` = COL_NS), guide = "none") +
-  geom_hline(yintercept = -log10(0.05), linetype = "dashed", colour = "grey50", linewidth = 0.3) +
-  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt,
-           fontface = "bold", colour = COL_SIG,
-           label = sprintf("%d/%d sig\n(%.1f%%)", n_sig_b, nrow(ms), 100 * n_sig_b / nrow(ms))) +
-  labs(title = "B  Per-drug Sobel mediation p-values",
-       x = "Drug rank", y = "-log\u2081\u2080(Sobel p)") +
+# ---- Panel B: per-drug bootstrap indirect-effect estimates (waterfall) ------
+ms <- medb[order(-prop_median)]
+ms[, rank := .I]
+ms[, ci0 := ind_ci_excludes_0 %in% c(TRUE, "True", "TRUE")]
+ms[, col := ifelse(ci0, COL_SIG, COL_NS)]
+pB <- ggplot(ms, aes(rank, 100 * prop_median)) +
+  geom_col(aes(fill = col), width = 0.8) +
+  scale_fill_identity() +
+  geom_hline(yintercept = 0, linewidth = 0.3, colour = "grey30") +
+  annotate("text", x = 0.02 * nrow(ms), y = Inf, hjust = 0, vjust = 1.4,
+           size = FONT_BASE/.pt, colour = COL_SIG,
+           label = sprintf("%d/286 CI excludes zero", sum(ms$ci0))) +
+  labs(title = "B  Per-drug bootstrap indirect-effect estimates",
+       x = "Drug rank", y = "Bootstrap median mediated proportion (%)") +
   theme_pub()
 
 # ---- Panel C: NetITH-IC50 rho distribution -----------------------------------
@@ -84,11 +82,10 @@ p <- pA / pB / pC
 save_fig(p, NAME, height_mm = 185.7)
 save_panels(list(pA, pB, pC), NAME)
 
-cat(sprintf("  A: %d drugs, %d pathways; overall mean mediated = %.1f%%\n",
-            nrow(med), nrow(cp), 100 * overall))
-cat(sprintf("  A: extreme pathway mean: %s = %.2f (driven by Sepantronium bromide, prop=%.1f)\n",
-            as.character(cp$pathway[nrow(cp)]), cp$m[nrow(cp)], med[drug == "Sepantronium bromide"]$prop_mediated))
-cat(sprintf("  B: Sobel p < 0.05: %d / %d (%.1f%%)\n", n_sig_b, nrow(ms), 100 * n_sig_b / nrow(ms)))
+cat(sprintf("  A: %d drugs, %d pathways; overall bootstrap median = %.1f%%\n",
+            nrow(medb), nrow(cp), 100 * overall))
+cat(sprintf("  B: bootstrap CI excludes zero: %d / %d (%.1f%%)\n",
+            sum(ms$ci0), nrow(ms), 100 * sum(ms$ci0) / nrow(ms)))
 cat(sprintf("  C: rho distribution: %d/%d positive, mean rho = %.3f\n",
             n_pos, length(rho_b), mean_rho))
 cat(sprintf("  PDF: %s\n", file.path(FIG_DIR, paste0(NAME, ".pdf"))))
