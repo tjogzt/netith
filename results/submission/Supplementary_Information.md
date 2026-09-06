@@ -20,7 +20,7 @@ A focused set of 239 CollecTRI genes (64 TF-role and 175 target-role genes) was 
 
 ### SI-N2 · Exploratory directional analyses (DirectLiNGAM and instrumental variables, details)
 
-**Exploratory directional analyses.** Correlation alone cannot establish causality. To probe whether the NetITH–drug sensitivity association carries causal signal, we turned to DirectLiNGAM causal discovery [20] applied to the 239-gene CollecTRI focused-set expression matrix across 1,013 GDSC cell lines. The algorithm identified 14 directed causal edges, dominated by the AP-1 family: JUN→FOS (ρ=0.284, confidence=1.82×10⁻¹⁷), JUN→FOSL1 (ρ=0.354), and JUN→ATF3 (ρ=0.325), with one reverse edge (STAT3→JUN, ρ=0.220). All 14 edges reflect TF-TF regulatory relationships with non-zero directional confidence under the DirectLiNGAM assumptions (no hidden confounding, linear non-Gaussian SEM); because the 239-gene focused set across 1,013 cell lines of mixed tissue origin violates these assumptions in principle, we treat this as an exploratory directional analysis, not causal validation (Extended Data Fig. 1). Furthermore, instrumental variable (IV) analysis using CRISPR gene dependency (Chronos score) as instrument for 2,738 drug-gene pairs (all F-statistic >10, satisfying the strong-instrument criterion) yielded IV estimates on average 49% larger than OLS (δ_IV−OLS=0.490). Because Chronos dependency plausibly affects cell viability and drug sensitivity directly, the exclusion restriction is unlikely to hold strictly; the IV results are therefore reported as exploratory directional evidence, not as causal effect estimates (Supplementary Table 22).
+**Exploratory directional analyses.** Correlation alone cannot establish causality. To probe whether the NetITH–drug sensitivity association carries causal signal, we turned to DirectLiNGAM causal discovery [20] applied to the 239-gene CollecTRI focused-set expression matrix across 1,013 GDSC cell lines. The algorithm identified 15 directed causal edges, dominated by the AP-1 family: JUN→FOS (ρ=0.284, confidence=1.82×10⁻¹⁷), JUN→FOSL1 (ρ=0.354), and JUN→ATF3 (ρ=0.325), with one reverse edge (STAT3→JUN, ρ=0.220). All 15 directed edges carry non-zero directional confidence under the DirectLiNGAM assumptions (no hidden confounding, linear non-Gaussian SEM); because the 239-gene focused set across 1,013 cell lines of mixed tissue origin violates these assumptions in principle, we treat this as an exploratory directional analysis, not causal validation (Extended Data Fig. 1). Furthermore, instrumental variable (IV) analysis using CRISPR gene dependency (Chronos score) as instrument for 2,738 drug-gene pairs (all F-statistic >10, satisfying the strong-instrument criterion) yielded IV estimates on average 49% larger than OLS (δ_IV−OLS=0.490). Because Chronos dependency plausibly affects cell viability and drug sensitivity directly, the exclusion restriction is unlikely to hold strictly; the IV results are therefore reported as exploratory directional evidence, not as causal effect estimates (Supplementary Table 22).
 
 ### SI-N3 · Proliferation mediation analysis (Sobel, details)
 
@@ -212,7 +212,7 @@ This file is self-contained: all supplementary notes, methods, figures (embedded
 2. Supplementary Notes (SI-N1–SI-N19)
 3. Supplementary Methods (SI-M1–SI-M2)
 4. Supplementary Discussion (SI-D1–SI-D3)
-5. Supplementary Figures S1–S3 (embedded)
+5. Supplementary Figures S1–S4 (embedded)
 6. Supplementary Tables S1–S26
 7. Code Map
 
