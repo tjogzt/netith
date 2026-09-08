@@ -5,9 +5,15 @@
 #               GDSC cell lines (10th/50th/90th NetITH percentile), signed vs
 #               unsigned; (B) information-gain decomposition of the 286-drug
 #               median Spearman rho (sign-null / unsigned / signed); (C) NetITH
-#               distributions across 1,013 cell lines for both constructions.
+#               distributions across 1,013 cell lines for both constructions;
+#           (D) channel decomposition of the 286-drug median rho: amplitude-only
+#               (focused-MAD) / full (NetITH) / wiring+sign-only
+#               (amplitude-equalized, E2 null) / rewired-equalized null
+#               (results/control/amplitude_equalized_null.json).
 # Inputs  : data/collectri_network.csv, data/gdsc/rna_expr.csv, focused genes,
-#           results/gdsc/gdsc_drug_netith_correlations{,_abs_weight}.csv
+#           results/gdsc/gdsc_drug_netith_correlations{,_abs_weight}.csv,
+#           results/control/amplitude_equalized_null.json,
+#           results/control/focused_mad_baseline.json
 # Outputs : results/figures/r/FigS4_signed_vs_unsigned.{pdf,png} + panels
 # Usage   : Rscript code/R/figures/figS4_signed_vs_unsigned.R
 # ============================================================================
@@ -98,9 +104,30 @@ pC <- ggplot(dist_df, aes(NetITH, fill = construction)) +
        x = "NetITH", y = "Density") +
   theme_pub() + theme(legend.position = "top", legend.title = element_blank())
 
-panels <- list(pA, pB, pC)
-composite <- pA / pB / pC
-save_fig(composite, NAME, height_mm = 240, width_mm = 85)
+# ---- Panel D: channel decomposition (E2 amplitude-matched null) ---------------
+e2 <- jsonlite::fromJSON(file.path(RESULTS_DIR, "control", "amplitude_equalized_null.json"))
+mad_ref <- jsonlite::fromJSON(file.path(RESULTS_DIR, "control", "focused_mad_baseline.json"))
+chan <- data.table(
+  channel = factor(c("MAD\n(amplitude-only)", "NetITH\n(full)", "amplitude-equalized\n(wiring+sign)", "rewired\nequalized null"),
+                   levels = c("MAD\n(amplitude-only)", "NetITH\n(full)", "amplitude-equalized\n(wiring+sign)", "rewired\nequalized null")),
+  median_rho = c(mad_ref$median_rho, e2$full_median_rho, e2$equalized_median_rho, e2$rewire_null_mean),
+  sd = c(NA, NA, NA, e2$rewire_null_sd))
+pD <- ggplot(chan, aes(channel, median_rho, fill = channel)) +
+  geom_col(width = 0.62, alpha = 0.85) +
+  geom_errorbar(aes(ymin = median_rho - ifelse(is.na(sd), 0, sd),
+                    ymax = median_rho + ifelse(is.na(sd), 0, sd)), width = 0.15) +
+  geom_text(aes(label = sprintf("%.3f", median_rho)), vjust = -0.6, size = FONT_BASE/.pt) +
+  scale_fill_manual(values = c("MAD\n(amplitude-only)" = COL_NS, "NetITH\n(full)" = COL_NETITH,
+                               "amplitude-equalized\n(wiring+sign)" = COL_NER, "rewired\nequalized null" = COL_REF),
+                    guide = "none") +
+  coord_cartesian(ylim = c(0, 0.32)) +
+  labs(title = "D  Channel decomposition\n(286 GDSC drugs)",
+       x = NULL, y = "median Spearman \u03c1 (vs ln(IC50))") +
+  theme_pub()
+
+panels <- list(pA, pB, pC, pD)
+composite <- pA / pB / pC / pD
+save_fig(composite, NAME, height_mm = 320, width_mm = 85)
 save_panels(panels, NAME)
-cat(sprintf("[figS4] done; signed median=%.4f | unsigned median=%.4f | gain=%.4f\n",
-            median(nt_signed), median(nt_abs), median(nt_signed) - median(nt_abs)))
+cat(sprintf("[figS4] done; signed median=%.4f | unsigned median=%.4f | gain=%.4f | equalized=%.4f\n",
+            median(nt_signed), median(nt_abs), median(nt_signed) - median(nt_abs), e2$equalized_median_rho))

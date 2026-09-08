@@ -289,3 +289,35 @@ results:
     value: FERMT2 d=-0.641
     source: same
     label: largest differential-dependency effect
+  prism_rootcause_shared_drugs:
+    value: 97
+    source: results/control/prism_root_cause.json
+    label: PRISM root-cause paired shared drugs (name-normalized)
+  prism_rootcause_paired_ic50:
+    value: 0.236
+    source: same
+    label: paired shared-drug median rho GDSC ln(IC50)
+  prism_rootcause_paired_auc:
+    value: 0.058
+    source: same
+    label: paired shared-drug median rho GDSC AUC
+  prism_rootcause_paired_prism:
+    value: 0.031
+    source: same
+    label: paired shared-drug median rho PRISM
+  prism_rootcause_subsample_mean:
+    value: 0.231
+    source: same
+    label: GDSC 487-line subsample null mean (100 draws)
+  amplitude_eq_median_rho:
+    value: 0.158
+    source: results/control/amplitude_equalized_null.json
+    label: amplitude-equalized NetITH median drug rho (wiring+sign channel)
+  amplitude_eq_rewire_null:
+    value: 0.102
+    source: same
+    label: rewired-equalized null mean (100 draws)
+  amplitude_eq_n_pos:
+    value: 285
+    source: same
+    label: amplitude-equalized drugs rho>0

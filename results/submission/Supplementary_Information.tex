@@ -20,7 +20,7 @@
 \usepackage{lmodern}
 \ifPDFTeX\else
   % xetex/luatex font selection
-  \setmainfont[]{STIXGeneral}
+  \setmainfont[]{STIX Two Text}
   \ifXeTeX
     \usepackage{xeCJK}
     \setCJKmainfont[]{STSong}
@@ -222,23 +222,23 @@ establish causality. To probe whether the NetITH--drug sensitivity
 association carries causal signal, we turned to DirectLiNGAM causal
 discovery {[}20{]} applied to the 239-gene CollecTRI focused-set
 expression matrix across 1,013 GDSC cell lines. The algorithm identified
-14 directed causal edges, dominated by the AP-1 family: JUN→FOS
+15 directed causal edges, dominated by the AP-1 family: JUN→FOS
 (ρ=0.284, confidence=1.82×10⁻¹⁷), JUN→FOSL1 (ρ=0.354), and JUN→ATF3
-(ρ=0.325), with one reverse edge (STAT3→JUN, ρ=0.220). All 14 edges
-reflect TF-TF regulatory relationships with non-zero directional
-confidence under the DirectLiNGAM assumptions (no hidden confounding,
-linear non-Gaussian SEM); because the 239-gene focused set across 1,013
-cell lines of mixed tissue origin violates these assumptions in
-principle, we treat this as an exploratory directional analysis, not
-causal validation (Extended Data Fig. 1). Furthermore, instrumental
-variable (IV) analysis using CRISPR gene dependency (Chronos score) as
-instrument for 2,738 drug-gene pairs (all F-statistic \textgreater10,
-satisfying the strong-instrument criterion) yielded IV estimates on
-average 49\% larger than OLS (δ\_IV−OLS=0.490). Because Chronos
-dependency plausibly affects cell viability and drug sensitivity
-directly, the exclusion restriction is unlikely to hold strictly; the IV
-results are therefore reported as exploratory directional evidence, not
-as causal effect estimates (Supplementary Table 22).
+(ρ=0.325), with one reverse edge (STAT3→JUN, ρ=0.220). All 15 directed
+edges carry non-zero directional confidence under the DirectLiNGAM
+assumptions (no hidden confounding, linear non-Gaussian SEM); because
+the 239-gene focused set across 1,013 cell lines of mixed tissue origin
+violates these assumptions in principle, we treat this as an exploratory
+directional analysis, not causal validation (Extended Data Fig. 1).
+Furthermore, instrumental variable (IV) analysis using CRISPR gene
+dependency (Chronos score) as instrument for 2,738 drug-gene pairs (all
+F-statistic \textgreater10, satisfying the strong-instrument criterion)
+yielded IV estimates on average 49\% larger than OLS (δ\_IV−OLS=0.490).
+Because Chronos dependency plausibly affects cell viability and drug
+sensitivity directly, the exclusion restriction is unlikely to hold
+strictly; the IV results are therefore reported as exploratory
+directional evidence, not as causal effect estimates (Supplementary
+Table 22).
 
 \subsubsection{SI-N3 · Proliferation mediation analysis (Sobel,
 details)}\label{si-n3-proliferation-mediation-analysis-sobel-details}
@@ -286,11 +286,12 @@ descriptive regulatory-diversity measure, not a strong IC50 predictor.
 0.43; effective number of independent tests ≈19 of 286 (Cheverud--Nyholt
 {[}48{]} {[}49{]}), so FDR calls should be interpreted at drug-class
 level. (v) IC50 missingness: strata insufficient for a robust test. (vi)
-We did not analyse the CTRP or PRISM pharmacogenomic panels; their
-curated response profiles were not accessible under this project's data
-arrangements, so cross-dataset confirmation of the GDSC associations
-remains an open validation target
-(results/depmap/p08\_drug\_robustness/).
+The CTRP pharmacogenomic panel was not analysed because its curated
+response profiles were not accessible under this project's data
+arrangements; the independent PRISM screen (SI-N19) showed no
+NetITH--sensitivity association (median ρ=0.002; 0/1,482 compounds
+FDR\textless0.05). Cross-dataset confirmation of the GDSC associations
+therefore remains an open validation target.
 
 \subsubsection{SI-N4 · Cross-platform calibration statistics
 (Supplementary Table 19
@@ -867,12 +868,35 @@ consistency and FDR significance are therefore robust to the clipping
 choice; tighter clipping monotonically attenuates association strength,
 and no threshold reverses the direction.
 
+\textbf{(e) Amplitude-matched null (wiring vs amplitude channel;
+four-team round-4 gatekeeper).} To separate the network-wiring
+contribution from the node-amplitude channel, NetITH was recomputed with
+per-sample rank-equalized node magnitudes (\textbar z\textbar{} replaced
+by rank(\textbar z\textbar)/n within each sample, removing all
+cross-node amplitude information;
+\texttt{code/R/21\_amplitude\_equalized\_null.R};
+\texttt{results/control/amplitude\_equalized\_null.\{json,md\}}). The
+amplitude-free construction retains median Spearman ρ=0.158 across the
+286 drugs with 285/286 positive --- the curated wiring and edge signs
+alone carry roughly two-thirds of the association strength --- and the
+specific wiring exceeds a degree-preserving rewired null on the same
+construction (0.158 versus 0.102±0.029, 100 draws, empirical p=0.02).
+The equalized construction is near-orthogonal to the amplitude channel
+(Spearman ρ=−0.098 versus per-sample focused-gene MAD; ρ=0.713 versus
+full NetITH), confirming that it isolates the topology channel. Channels
+are not additive (the entropy mixes them nonlinearly): the amplitude
+channel alone (focused-gene MAD, median ρ=0.274) is the stronger raw
+drug predictor, which is why the full construction (0.232) does not beat
+the scalar baseline in raw strength while adding directional consistency
+(286/286 versus 270/286) and interpretability.
+
 Together, these controls show that NetITH's drug-sensitivity and
 clinical associations are not explained by random network structure
 alone, generic expression dispersion, tumour purity, or sequencing
-depth; the curated TF--target topology contributes significantly to the
-drug-association strength, while the residual signal carried by degree
-structure and expression magnitudes is documented explicitly above.
+depth; the curated TF--target topology contributes a substantial
+amplitude-independent component (median ρ=0.158 after amplitude
+equalization), while the amplitude channel contributes the remainder and
+is individually the stronger raw predictor.
 
 \subsubsection{SI-N15 · TF module structure and variance decomposition
 (supports main-text
@@ -1027,24 +1051,51 @@ is dominated by near-zero modes, which wash out sample-level
 differences; the non-normalized choice is therefore not a tuning
 decision but a precondition for the reported associations.
 
-\subsubsection{SI-N19 · PRISM Repurposing secondary
-validation}\label{si-n19-prism-repurposing-secondary-validation}
+\subsubsection{SI-N19 · PRISM Repurposing secondary validation and
+root-cause
+attribution}\label{si-n19-prism-repurposing-secondary-validation-and-root-cause-attribution}
 
 As an independent pharmacogenomic screen, the PRISM Repurposing 19Q4
-secondary dataset (log2 AUC; lower = more sensitive; 727 cell lines ×
-1,482 compounds) was matched to GDSC NetITH via DepMap model identifiers
-(487 matched cell lines). Across all 1,482 compounds with ≥30 matched
-lines, NetITH showed \textbf{no association} with drug sensitivity:
-median Spearman ρ = 0.002, 759/1,482 (51\%) positive, and 0 compounds
+secondary dataset (viability log2 fold change; 727 cell lines × 1,482
+compounds) was matched to GDSC NetITH via DepMap model identifiers (487
+matched cell lines). Across all 1,482 compounds with ≥30 matched lines,
+NetITH showed \textbf{no association} with drug sensitivity: median
+Spearman ρ = 0.002, 759/1,482 (51\%) positive, and 0 compounds
 FDR\textless0.05
 (\texttt{scripts/02\_controls/run\_prism\_validation.py};
 \texttt{results/control/prism\_validation.json}). The strong GDSC
 association (286/286 directional, 276 FDR\textless0.05) therefore does
-not generalize to the PRISM assay --- a difference plausibly reflecting
-assay design (concentration--response AUC vs single-dose IC50), compound
-overlap, and cohort composition. This non-replication is stated in the
-main text (Results, Drug sensitivity (GDSC)) and reported as a further
-boundary of the cell-line drug-response association.
+not generalize to the PRISM assay.
+
+\textbf{Three-factor attribution
+(\texttt{code/R/22\_prism\_root\_cause.R};
+\texttt{results/control/prism\_root\_cause.\{json,md\}};
+\texttt{prism\_root\_cause\_drugs.csv}).} The PRISM raw matrix was not
+re-obtainable (the figshare distribution returns 403 from our network),
+so the attribution uses the archived per-drug PRISM results plus
+GDSC-side data, as follows. (1) \emph{Readout factor}: on the 97
+compounds shared between the two screens after name normalization, the
+paired median Spearman ρ is 0.236 (GDSC ln(IC50)) versus 0.058 (GDSC
+AUC) versus 0.031 (PRISM); paired Wilcoxon p=1.6×10⁻¹⁷ (GDSC IC50
+vs.~PRISM) and p=0.003 (GDSC AUC vs.~PRISM). Most of the GDSC-to-PRISM
+collapse is therefore reproduced by switching the readout within GDSC
+itself, consistent with the proliferation-rate confounding of IC50
+metrics {[}18{]} and with PRISM's viability log2-fold-change readout
+belonging to the AUC family. (2) \emph{Drug-spectrum/coverage factor}:
+the PRISM null is uniform across compound-coverage strata (median ρ
+0.006 / −0.009 / −0.020 / 0.041 for 301--500 / 201--300 / 101--200 /
+51--100 matched lines; 0 FDR in every stratum), so reduced per-compound
+power does not explain the null. (3) \emph{Cell-line factor}: a GDSC
+subsample null at the PRISM-matched size (100 random draws of 487 lines)
+retains the association (median ρ mean 0.231, sd 0.020, range
+0.180--0.291), so the 487-line coverage alone cannot abolish it; the
+PRISM median (0.002) lies \textasciitilde11 sd below that null. (4)
+\emph{Residual}: after the readout comparison, a modest residual remains
+(paired median PRISM−GDSC-AUC = −0.027, p=0.003), plausibly reflecting
+the distinct compound sets, dose ranges, and pooled-barcode assay
+design; without the raw matrix this residual cannot be further
+decomposed and is reported as an honesty bound. The attribution is a
+methodological diagnosis, not a claim that NetITH is assay-robust.
 
 \subsection{SI Discussion}\label{si-discussion}
 
@@ -1225,7 +1276,7 @@ DATA\_PACKAGE\_MANIFEST.md for checksums).
 \item
   Supplementary Discussion (SI-D1--SI-D3)
 \item
-  Supplementary Figures S1--S3 (embedded)
+  Supplementary Figures S1--S5 (embedded)
 \item
   Supplementary Tables S1--S26
 \item
@@ -1240,18 +1291,18 @@ DATA\_PACKAGE\_MANIFEST.md for checksums).
 
 \textbf{Supplementary Figure 1: Spatial transcriptomics (single
 sections; hypothesis-generating, Extended-Data style).}
-\pandocbounded{\includegraphics[keepaspectratio]{figures/FigS1_spatial_transcriptomics.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 1}]{figures/FigS1_spatial_transcriptomics.png}}
 (A) BRCA Visium (one section, n=3,377 spots): mean spot-level NetITH by
 distance from centroid; Spearman ρ=+0.152, p=8.6×10⁻¹⁹ (two-sided).
 Spots are spatial units within one section (not independent biological
 replicates). (B) Xenium single-cell (one IDC section; 30,000-cell random
 sample: 15,000 tumour vs.~15,000 non-tumour cells): per-cell NetITH with
-medians; Mann-Whitney p=2×10⁻⁹⁵. (C) Ovarian Visium (one section,
-n=4,205 spots): ρ=−0.017, p=0.28 --- no radial gradient (negative
-control).
+medians (error bars: median ± 3 SE; n=15,000 per group); Mann-Whitney
+p=2×10⁻⁹⁵. (C) Ovarian Visium (one section, n=4,205 spots): ρ=−0.017,
+p=0.28 --- no radial gradient (negative control).
 
 \textbf{Supplementary Figure 2: Sample-flow diagrams.}
-\pandocbounded{\includegraphics[keepaspectratio]{figures/FigS2_sample_flow.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 2}]{figures/FigS2_sample_flow.png}}
 Per-dataset funnel of sample numbers from raw profiling to final
 analysis (GDSC, TCGA, GSE25066, IMvigor210, single-cell compendium);
 each stage labeled with the actual number of samples/cells retained and
@@ -1263,7 +1314,7 @@ the filtering rationale (Online Methods, Data Provenance).
 
 \textbf{Supplementary Figure 3: Random 50\% TF-subset robustness (GDSC,
 n=50 subsets).}
-\pandocbounded{\includegraphics[keepaspectratio]{figures/FigS3_tf_subset_50pct.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 3}]{figures/FigS3_tf_subset_50pct.png}}
 (A) Per-subset median Spearman ρ between NetITH and ln(IC50) across 286
 GDSC drugs (box; dashed line: full-set median ρ=0.235). Subset median ρ:
 0.168 (IQR 0.114--0.199). (B) Per-subset count of drugs with
@@ -1277,16 +1328,15 @@ Laplacian, eigvalsh). Source:
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\pandocbounded{\includegraphics[keepaspectratio]{figures/FigS4_signed_vs_unsigned.png}}
-\textbf{Cross-cohort localisation of the single-cell signal
-(three-cohort picture).} The patient-level NetITH\_E outcome association
-in the primary compendium (d=0.62--0.69, p=0.017;
-Shannon-construction-specific) was probed in two independent cohorts
-with identical constructions
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 4}]{figures/FigS4_signed_vs_unsigned.png}}
+\textbf{Cross-cohort localisation of the single-cell signal.} The
+patient-level NetITH\_E outcome association in the primary compendium
+(d=0.62--0.69, p=0.017; Shannon-construction-specific) was probed in two
+independent cohorts with identical constructions
 (\texttt{code/R/11\_gse120575\_replication.py},
 \texttt{12\_gse72056\_replication.py}): (i) GSE120575 (Sade-Feldman et
-al., Science 2018; 16,291 CD45-sorted immune cells, 48 sampling points,
-17 responders/31 non-responders; 236/239 focused genes) showed no
+al., Cell 2018; 16,291 CD45-sorted immune cells, 48 sampling points, 17
+responders/31 non-responders; 236/239 focused genes) showed no
 responder-vs-non-responder NetITH\_E difference (d=0.091 {[}95\% CI
 −0.45, 0.68{]}, p=0.71); (ii) GSE72056 (Tirosh et al., Science 2016;
 4,645 whole-tumour cells, 19 patients; 237/239 genes) showed tumour
@@ -1294,10 +1344,24 @@ cells exceeding immune/stromal cells in per-cell NetITH (d=0.571,
 p=2.65×10⁻⁴⁷; 1,257 malignant versus 3,388 non-malignant cells), an
 effect size comparable to the primary outcome signal. Together with the
 immune-cell null, the signal localises to the tumour-cell compartment
-rather than an immune-intrinsic property. Tirosh 2016 contains no formal
-survival endpoint, so outcome-level replication remains future work
-(\texttt{results/scrnaseq\_validation/gse120575\_replication.md},
-\texttt{gse72056\_replication.md}).
+rather than an immune-intrinsic property. Outcome-level replications
+with the identical construction in further annotated cohorts
+(\texttt{results/scrnaseq\_validation/*.md}): GSE115978 (Jerby-Arnon et
+al., Cell 2018; 15 post-ICI-resistant versus 14 untreated samples)
+d=−0.50 {[}−1.37, 0.19{]}, p=0.20; GSE123139 (Li et al., Nat Med 2019;
+immunotherapy-treated versus naive, 11/8 patients) d=−0.20 {[}−1.22,
+0.90{]}, p=0.78; overall survival in GSE120575 (HR=1.39 per SD {[}0.63,
+3.06{]}, p=0.41; 32 patients, 9 events) and in a 26-patient
+hepatocellular-carcinoma cohort (Xue et al., Nature 2022; HR=1.08
+{[}0.68, 1.72{]}, p=0.74; 22 events) --- no cohort reproduced the
+outcome association at nominal significance (Supplementary Figure 5).
+Multiplicity: the primary test was pre-specified on the Shannon
+construction; a conservative Bonferroni correction for the five related
+constructions examined on the same comparison (Shannon, three
+von-Neumann variants, co-expression) yields p=0.086, so the compendium
+signal is reported as an effect-size observation (bootstrap 95\% CI
+0.37--0.87, pooled-SD definition), not a multiplicity-controlled
+finding.
 
 \textbf{Supplementary Figure 4: Spectral comparison of the signed
 vs.~unsigned constructions.} (A) Normalised Laplacian eigenvalue spectra
@@ -1310,7 +1374,38 @@ vs.~ln(IC50)): sign-null (signs randomised, 50 draws) 0.016 → unsigned
 0.174 → signed 0.232; the signed direction contributes ≈58\% of the
 association strength (signed − unsigned = 0.058). (C) NetITH
 distributions across 1,013 GDSC cell lines for both constructions
-(medians 5.699 vs.~5.692; Spearman ρ=0.813 between constructions).
+(medians 5.699 vs.~5.692; Spearman ρ=0.813 between constructions). (D)
+Channel decomposition of the 286-drug median ρ: amplitude-only
+(focused-gene MAD) 0.274; full NetITH 0.232; wiring+sign-only
+(amplitude-equalized construction, per-sample rank-equalized node
+magnitudes) 0.158; degree-preserving rewired null on the equalized
+construction 0.102 ± 0.029 (100 draws; empirical p=0.02). The equalized
+construction is near-orthogonal to the amplitude channel (Spearman
+ρ=−0.098 vs per-sample MAD).
+
+\clearpage
+
+\textbf{Supplementary Figure 5: Cross-cohort forest plot of the
+single-cell outcome signal.} (A) Cohen's d (95\% CI) for the discovery
+compendium (favourable vs.~unfavourable outcome, 113 patients; pooled-SD
+definition) and the replication/localisation cohorts GSE115978
+(post-ICI-resistant vs.~untreated), GSE120575 (immune cells, responders
+vs.~non-responders), GSE123139 (immunotherapy-treated vs.~naive) and
+GSE72056 (tumour vs.~immune cells; analytic 95\% CI, in-script
+computation). (B) Overall-survival hazard ratios (95\% CI) for GSE120575
+(32 patients, 9 events) and the Xue 2022 hepatocellular-carcinoma cohort
+(26 patients, 22 events). No cohort reproduced the compendium
+association at nominal significance; the discovery estimate is not
+multiplicity-controlled (conservative Bonferroni over the five related
+constructions: p=0.086). Source:
+\texttt{results/scrnaseq\_validation/*.json};
+\texttt{code/R/figures/figS5\_sc\_cohort\_forest.R}.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 5}]{figures/FigS5_sc_cohort_forest.png}}
+\caption{Supplementary Figure 5}
+\end{figure}
 
 \subsection{Supplementary Tables}\label{supplementary-tables}
 

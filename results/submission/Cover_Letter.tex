@@ -20,7 +20,7 @@
 \usepackage{lmodern}
 \ifPDFTeX\else
   % xetex/luatex font selection
-  \setmainfont[]{STIXGeneral}
+  \setmainfont[]{STIX Two Text}
   \ifXeTeX
     \usepackage{xeCJK}
     \setCJKmainfont[]{STSong}
@@ -113,9 +113,9 @@
 
 \section{Cover Letter}\label{cover-letter}
 
-\textbf{Date}: August 16, 2026
+\textbf{Date}: September 9, 2026
 
-\textbf{To}: The Editor, \emph{Nature Computational Science}
+\textbf{To}: The Editor, \emph{Bioinformatics} (Oxford University Press)
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -123,14 +123,14 @@ Dear Editor,
 
 We submit our manuscript, ``NetITH: a spectral-entropy descriptor of
 transcription-factor networks with context-dependent, partly
-transferable clinical associations,'' for consideration as an
-\textbf{Article} in \emph{Nature Computational Science}. We introduce
-NetITH, a spectral entropy descriptor of sample-specific
-transcription-factor--target networks (von Neumann entropy of a
-CollecTRI-informed TF--target Laplacian), and evaluate its mathematical
-robustness and biological associations across public bulk (GDSC, 1,013
-cell lines; TCGA, 11,069 tumour and matched-normal samples), single-cell
-(31,777 cells), and spatial transcriptomic datasets.
+transferable clinical associations,'' for consideration in
+\emph{Bioinformatics}. We introduce NetITH, a spectral entropy
+descriptor of sample-specific transcription-factor--target networks (von
+Neumann entropy of a CollecTRI-informed TF--target Laplacian), and
+evaluate its mathematical robustness and biological associations across
+public bulk (GDSC, 1,013 cell lines; TCGA, 11,069 tumour and
+matched-normal samples), single-cell (31,777 cells), and spatial
+transcriptomic datasets.
 
 The central result is not a universally prognostic biomarker, but a
 \textbf{context-dependent network state}: NetITH is consistently
@@ -139,41 +139,45 @@ directionally positive; 276 FDR\textless0.05; 264/286 drugs remain
 ρ\textgreater0 after lineage adjustment) --- an association that is
 GDSC-assay-specific, since it did not replicate in the independent PRISM
 Repurposing screen (median ρ=0.002; 0/1,482 compounds FDR\textless0.05;
-reported in the main text) --- whereas its clinical associations are
-heterogeneous (random-effects meta-analysis HR=0.83, inconclusive;
-neoadjuvant-chemotherapy evidence directionally protective), and the
-regulatory determinants learned in cell lines transfer poorly to primary
-tumours (JUN-only R² 0.28→0.007). An exploratory prioritization workflow
-(NER) generated ranked combination hypotheses; database concordance was
+a three-factor attribution in SI-N19 locates most of the cross-screen
+collapse in the readout: paired shared-drug median ρ 0.236 (GDSC
+ln(IC50)) → 0.058 (GDSC AUC) → 0.031 (PRISM)) --- whereas its clinical
+associations are heterogeneous (random-effects meta-analysis HR=0.83,
+inconclusive; no neoadjuvant association under the fixed network,
+OR=0.86, p=0.29), and the regulatory determinants learned in cell lines
+attenuate in tumours (JUN-only R² 0.28→0.126 under the fixed network and
+matched definition). An exploratory prioritization workflow (NER)
+generated ranked combination hypotheses; database concordance was
 threshold-dependent and showed \textbf{no enrichment against
 degree-matched controls (p=0.75)}, which we report as a negative result
 and treat as a limit on computational corroboration.
 
-\textbf{Why Nature Computational Science.} We believe this work offers
-computational scientists three things. First, a complete
-characterization of von Neumann graph entropy under a curated, signed
-prior (edge weights
+\textbf{Why Bioinformatics.} We believe this work offers the journal's
+readership three things. First, a complete characterization of von
+Neumann graph entropy under a curated, signed prior (edge weights
 w·\textbar z(TF)\textbar·\textbar z(target)\textbar{} with w ∈
 \{−1,+1\}; negative eigenvalues clipped before trace normalization) with
 per-sample activity: exact spectral construction, numerical validation
 (unit tests; SVD approximation error ≤0.022 bits), and construct
 controls (degree-preserving random-network null models, a simple
-dispersion baseline, and purity/depth confounding checks) --- answering,
-for this descriptor class, what the quantity actually measures. Second,
-a formalized four-test reporting protocol --- (1) topology versus a
+dispersion baseline, an amplitude-matched null that isolates the wiring
+contribution, and purity/depth confounding checks) --- answering, for
+this descriptor class, what the quantity actually measures. Second, a
+formalized four-test reporting protocol --- (1) topology versus a
 degree-preserving null, (2) scalar dispersion baseline on the same gene
 set, (3) purity/depth confounding, and (4) fixed-network cross-platform
 transfer --- each test with a pre-specified criterion and applied to two
 existing descriptors (TF-activity aggregates and Teschendorff signaling
 entropy), which we propose for any network-state descriptor. Third, a
 quantified warning about cell-line→tumour transfer: regulatory
-coefficients learned in one system do not transfer to another (JUN R²
-0.28→0.007; per-TF coefficients uncorrelated across platforms), a lesson
+coefficients learned in one system attenuate in another (JUN R²
+0.28→0.126; per-TF coefficients uncorrelated across platforms), a lesson
 with direct consequences for computational biology practice. The paper
-follows the journal's computational-discovery structure: metric
+is structured as a methods-oriented characterization --- metric
 definition → mathematical/numerical characterization → systematic
-benchmarking (vs.~5 ITH metrics) → biological discovery → hypothesis
-generation.
+benchmarking (vs.~5 ITH metrics) → boundary results → a reporting
+protocol --- of the kind published in the journal's Methods and
+Applications Reports section.
 
 To our knowledge, NetITH is distinct in combining a curated TF--target
 prior with a sample-specific spectral entropy formulation and in
@@ -183,11 +187,9 @@ enrichment, and poor cross-system transferability.
 
 \textbf{Declarations.} This manuscript has not been published elsewhere,
 is not under consideration by another journal, and has not been posted
-as a preprint. It is not a transfer from another Nature Portfolio
-journal. We have not previously submitted a presubmission enquiry for
-this work. All analyses used publicly available, de-identified data
-under their respective data-use agreements; no ethics approval was
-required. All authors have approved the submission.
+as a preprint. All authors have approved the submission. All analyses
+used publicly available, de-identified data under their respective
+data-use agreements; no ethics approval was required.
 
 Sincerely,
 
@@ -202,18 +204,17 @@ office)}\label{manuscript-information-for-the-editorial-office}
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Submission type}: Article (double-anonymized review available
-  on request --- we would welcome it)
+  \textbf{Submission type}: Original Paper (methods-oriented; Methods
+  and Applications Reports candidate)
 \item
-  \textbf{Word count (main text)}: 3,349 (Introduction through
-  Discussion; excludes abstract, Methods, references, figure legends;
-  limit 3,500)
+  \textbf{Main text}: \textasciitilde3,500 words (Introduction through
+  Discussion; excludes abstract, Methods, references, figure legends)
 \item
   \textbf{Abstract}: 143 words
 \item
-  \textbf{Display items}: Main: 4 figures (within the limit of 6).
-  Extended Data: 10 figures + 2 tables (≤10 figures). Supplementary: 3
-  figures, 26 tables, Supplementary Data files (CSV).
+  \textbf{Display items}: Main: 4 figures. Extended Data: 10 figures + 2
+  tables. Supplementary: 5 figures, 26 tables, Supplementary Data files
+  (CSV).
 \item
   \textbf{Suggested reviewers} (names/affiliations to be verified by the
   corresponding author in the submission system). These recommended
@@ -255,13 +256,12 @@ office)}\label{manuscript-information-for-the-editorial-office}
   \end{itemize}
 \item
   \textbf{Code}: a Code Ocean capsule (one-click reproduction of all
-  main figures) will be provided during review, in line with
-  \emph{Nature Computational Science} policy on code sharing for review;
-  capsule executability has been verified in our reproducibility rerun
-  (all scripts run end-to-end; REPRODUCIBILITY\_REPORT.md), and the
-  pipeline is additionally available as a reviewer-accessible private
-  archive, with a tagged GitHub release and Zenodo DOI planned upon
-  acceptance.
+  main figures) will be provided during review, in line with the
+  journal's code-sharing expectations; capsule executability has been
+  verified in our reproducibility rerun (all scripts run end-to-end;
+  REPRODUCIBILITY\_REPORT.md), and the pipeline is additionally
+  available as a reviewer-accessible private archive, with a tagged
+  GitHub release and Zenodo DOI planned upon acceptance.
 \item
   \textbf{Reproducibility evidence}: a full-rerun verification report
   (REPRODUCIBILITY\_REPORT.md) accompanies the package --- every number
@@ -269,10 +269,9 @@ office)}\label{manuscript-information-for-the-editorial-office}
   with 24 key results reproduced exactly and 18 legacy draft values
   corrected and traced to their analysis outputs.
 \item
-  \textbf{Supporting documents}: we will provide the Nature Portfolio
-  life-sciences reporting summary and an inventory of supporting
-  information (display items, supplementary notes/figures/tables/data
-  files with legends and checksums; see
+  \textbf{Supporting documents}: we will provide a reporting summary and
+  an inventory of supporting information (display items, supplementary
+  notes/figures/tables/data files with legends and checksums; see
   INVENTORY\_OF\_SUPPORTING\_INFORMATION.md) with the submission.
 \item
   \textbf{Data version note}: all data were downloaded on 2026-07-27

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.28)  24 AUG 2026 03:16
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.28)  9 SEP 2026 03:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -323,107 +323,159 @@ LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 )
 
 Package fontspec Info: 
-(fontspec)             STIXGeneral scale = 0.9577739875827788.
+(fontspec)             STIX Two Text scale = 0.9112024414005794.
 
 
 Package fontspec Info: 
-(fontspec)             STIXGeneral scale = 1.
+(fontspec)             STIX Two Text scale = 1.
 
 
 Package fontspec Info: 
-(fontspec)             STIXGeneral scale = 0.9577739875827788.
+(fontspec)             Could not resolve font "STIX Two Text/B" (it probably
+(fontspec)             doesn't exist).
 
 
 Package fontspec Info: 
-(fontspec)             STIXGeneral scale = 1.
+(fontspec)             STIX Two Text scale = 0.9112024414005794.
 
 
 Package fontspec Info: 
-(fontspec)             STIXGeneral/B scale = 0.9349203301977347.
+(fontspec)             STIX Two Text scale = 1.
 
 
 Package fontspec Info: 
-(fontspec)             STIXGeneral/B scale = 1.
+(fontspec)             STIX Two Text scale = 0.9112024414005794.
 
 
 Package fontspec Info: 
-(fontspec)             STIXGeneral/I scale = 1.007005472468315.
+(fontspec)             STIX Two Text scale = 1.
 
 
 Package fontspec Info: 
-(fontspec)             STIXGeneral/I scale = 1.
+(fontspec)             STIX Two Text/I scale = 0.9229090291255791.
 
 
 Package fontspec Info: 
-(fontspec)             STIXGeneral/BI scale = 0.9599059328888255.
+(fontspec)             STIX Two Text/I scale = 1.
 
 
 Package fontspec Info: 
-(fontspec)             STIXGeneral/BI scale = 1.
+(fontspec)             STIX Two Text/I scale = 0.9229090291255791.
 
 
 Package fontspec Info: 
-(fontspec)             Font family 'STIXGeneral(0)' created for font
-(fontspec)             'STIXGeneral' with options
+(fontspec)             STIX Two Text/I scale = 1.
+
+
+Package fontspec Info: 
+(fontspec)             STIX Two Text/BI scale = 0.9229090291255791.
+
+
+Package fontspec Info: 
+(fontspec)             STIX Two Text/BI scale = 1.
+
+
+Package fontspec Info: 
+(fontspec)             STIX Two Text/BI scale = 0.9229090291255791.
+
+
+Package fontspec Info: 
+(fontspec)             STIX Two Text/BI scale = 1.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'STIXTwoText(0)' created for font 'STIX Two
+(fontspec)             Text' with options
 (fontspec)             [Scale=MatchLowercase,Ligatures=TeX,Scale=1].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
 (fontspec)              
-(fontspec)             - 'normal' (m/n) with NFSS spec.:
-(fontspec)             <->s*[1]"STIXGeneral/OT:script=latn;language=dflt;mapping=tex-text;"
-(fontspec)             - 'bold' (b/n) with NFSS spec.:
-(fontspec)             <->s*[1]"STIXGeneral/B/OT:script=latn;language=dflt;mapping=tex-text;"
-(fontspec)             - 'italic' (m/it) with NFSS spec.:
-(fontspec)             <->s*[1]"STIXGeneral/I/OT:script=latn;language=dflt;mapping=tex-text;"
-(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
-(fontspec)             <->s*[1]"STIXGeneral/BI/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             - 'normal' (m/n) with NFSS spec.: <->s*[1]"STIX Two
+(fontspec)             Text/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.: <->s*[1]"STIX
+(fontspec)             Two
+(fontspec)             Text/OT:script=latn;language=dflt;+smcp;mapping=tex-text;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.: <->s*[1]"STIX Two
+(fontspec)             Text/I/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.:
+(fontspec)             <->s*[1]"STIX Two
+(fontspec)             Text/I/OT:script=latn;language=dflt;+smcp;mapping=tex-text;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->s*[1]"STIX
+(fontspec)             Two
+(fontspec)             Text/BI/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.:
+(fontspec)             <->s*[1]"STIX Two
+(fontspec)             Text/BI/OT:script=latn;language=dflt;+smcp;mapping=tex-text;"
 
-LaTeX Font Info:    Font shape `TU/STIXGeneral(0)/m/n' will be
+LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/m/n' will be
 (Font)              scaled to size 10.0pt on input line 24.
 
 Package fontspec Info: 
-(fontspec)             STIXGeneral scale = 0.999996609169484.
+(fontspec)             STIX Two Text scale = 0.9999967740478601.
 
 
 Package fontspec Info: 
-(fontspec)             STIXGeneral scale = 0.999996609169484.
+(fontspec)             Could not resolve font "STIX Two Text/B" (it probably
+(fontspec)             doesn't exist).
 
 
 Package fontspec Info: 
-(fontspec)             STIXGeneral/B scale = 0.9761354684531414.
+(fontspec)             STIX Two Text scale = 0.9999967740478601.
 
 
 Package fontspec Info: 
-(fontspec)             STIXGeneral/I scale = 1.051398420649209.
+(fontspec)             STIX Two Text scale = 0.9999967740478601.
 
 
 Package fontspec Info: 
-(fontspec)             STIXGeneral/BI scale = 1.002222539404196.
+(fontspec)             STIX Two Text/I scale = 1.012844138616061.
 
 
 Package fontspec Info: 
-(fontspec)             Font family 'STIXGeneral(1)' created for font
-(fontspec)             'STIXGeneral' with options [Scale=MatchLowercase].
+(fontspec)             STIX Two Text/I scale = 1.012844138616061.
+
+
+Package fontspec Info: 
+(fontspec)             STIX Two Text/BI scale = 1.012844138616061.
+
+
+Package fontspec Info: 
+(fontspec)             STIX Two Text/BI scale = 1.012844138616061.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'STIXTwoText(1)' created for font 'STIX Two
+(fontspec)             Text' with options [Scale=MatchLowercase].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
-(fontspec)             <->s*[0.999996609169484]"STIXGeneral/OT:script=latn;language=dflt;"
-(fontspec)             - 'bold' (b/n) with NFSS spec.:
-(fontspec)             <->s*[0.9761354684531414]"STIXGeneral/B/OT:script=latn;language=dflt;"
+(fontspec)             <->s*[0.9999967740478601]"STIX Two
+(fontspec)             Text/OT:script=latn;language=dflt;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.:
+(fontspec)             <->s*[0.9999967740478601]"STIX Two
+(fontspec)             Text/OT:script=latn;language=dflt;+smcp;"
 (fontspec)             - 'italic' (m/it) with NFSS spec.:
-(fontspec)             <->s*[1.051398420649209]"STIXGeneral/I/OT:script=latn;language=dflt;"
+(fontspec)             <->s*[1.012844138616061]"STIX Two
+(fontspec)             Text/I/OT:script=latn;language=dflt;"
+(fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.:
+(fontspec)             <->s*[1.012844138616061]"STIX Two
+(fontspec)             Text/I/OT:script=latn;language=dflt;+smcp;"
 (fontspec)             - 'bold italic' (b/it) with NFSS spec.:
-(fontspec)             <->s*[1.002222539404196]"STIXGeneral/BI/OT:script=latn;language=dflt;"
+(fontspec)             <->s*[1.012844138616061]"STIX Two
+(fontspec)             Text/BI/OT:script=latn;language=dflt;"
+(fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.:
+(fontspec)             <->s*[1.012844138616061]"STIX Two
+(fontspec)             Text/BI/OT:script=latn;language=dflt;+smcp;"
 
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/lmr/m/n --> TU/STIXGeneral(1)/m/n on input line 24.
+(Font)                  OT1/lmr/m/n --> TU/STIXTwoText(1)/m/n on input line 24.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/lmr/m/it --> TU/STIXGeneral(1)/m/it on input line 24.
+(Font)                  OT1/lmr/m/it --> TU/STIXTwoText(1)/m/it on input line 24.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/lmr/bx/n --> TU/STIXGeneral(1)/b/n on input line 24.
+(Font)                  OT1/lmr/bx/n --> TU/STIXTwoText(1)/b/n on input line 24.
  (/Users/taozhu/Library/TinyTeX/texmf-dist/tex/xelatex/xecjk/xeCJK.sty
 
 LaTeX Warning: You have requested release `2026/06/01' of LaTeX,
@@ -513,7 +565,7 @@ Package fontspec Info:
 
 
 Package fontspec Info: 
-(fontspec)             STSong scale = 1.008967091015461.
+(fontspec)             STSong scale = 1.060535562162365.
 
 
 Package fontspec Info: 
@@ -532,7 +584,7 @@ Package fontspec Info:
 
 
 Package fontspec Info: 
-(fontspec)             STSong scale = 1.008967091015461.
+(fontspec)             STSong scale = 1.060535562162365.
 
 
 Package fontspec Info: 
@@ -543,7 +595,7 @@ Package fontspec Info:
 (fontspec)             series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
-(fontspec)             <->s*[1.008967091015461]"STSong/OT:script=hani;language=dflt;"
+(fontspec)             <->s*[1.060535562162365]"STSong/OT:script=hani;language=dflt;"
 
  (/Users/taozhu/Library/TinyTeX/texmf-dist/tex/latex/upquote/upquote.sty
 Package: upquote 2012/04/19 v1.3 upright-quote and grave-accent glyphs in verbatim
@@ -832,15 +884,15 @@ LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 (Font)                  OT1/lmtt/m/n --> TU/lmtt/b/n on input line 122.
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044080421721937.
+(fontspec)             latinmodern-math scale = 1.09744354087821.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044080421721937.
+(fontspec)             latinmodern-math scale = 1.09744354087821.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044080421721937.
+(fontspec)             latinmodern-math scale = 1.09744354087821.
 
 
 Package fontspec Info: 
@@ -852,31 +904,31 @@ Package fontspec Info:
 (fontspec)             series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
-(fontspec)             <->s*[1.044080421721937]"[latinmodern-math.otf]/OT:script=math;language=dflt;"
+(fontspec)             <->s*[1.09744354087821]"[latinmodern-math.otf]/OT:script=math;language=dflt;"
 (fontspec)             - 'bold' (b/n) with NFSS spec.:
-(fontspec)             <->s*[1.044080421721937]"[latinmodern-math.otf]/OT:script=math;language=dflt;"
+(fontspec)             <->s*[1.09744354087821]"[latinmodern-math.otf]/OT:script=math;language=dflt;"
 
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(0)/m/n' will be
-(Font)              scaled to size 10.44083pt on input line 122.
+(Font)              scaled to size 10.97443pt on input line 122.
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044080421721937.
-
-
-Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044080421721937.
+(fontspec)             latinmodern-math scale = 1.09744354087821.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044080421721937.
+(fontspec)             latinmodern-math scale = 1.09744354087821.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044080421721937.
+(fontspec)             latinmodern-math scale = 1.09744354087821.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044080421721937.
+(fontspec)             latinmodern-math scale = 1.09744354087821.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.09744354087821.
 
 
 Package fontspec Info: 
@@ -888,12 +940,12 @@ Package fontspec Info:
 (fontspec)             series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
-(fontspec)             <8.5->s*[1.044080421721937]"[latinmodern-math.otf]/OT:script=math;language=dflt;"<6-8.5>s*[1.044080421721937]"[latinmodern-math.otf]/OT:script=math;language=dflt;+ssty=0;"<-6>s*[1.044080421721937]"[latinmodern-math.otf]/OT:script=math;language=dflt;+ssty=1;"
+(fontspec)             <8.5->s*[1.09744354087821]"[latinmodern-math.otf]/OT:script=math;language=dflt;"<6-8.5>s*[1.09744354087821]"[latinmodern-math.otf]/OT:script=math;language=dflt;+ssty=0;"<-6>s*[1.09744354087821]"[latinmodern-math.otf]/OT:script=math;language=dflt;+ssty=1;"
 (fontspec)             - 'bold' (b/n) with NFSS spec.:
-(fontspec)             <->s*[1.044080421721937]"[latinmodern-math.otf]/OT:script=math;language=dflt;"
+(fontspec)             <->s*[1.09744354087821]"[latinmodern-math.otf]/OT:script=math;language=dflt;"
 
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 10.44083pt on input line 122.
+(Font)              scaled to size 10.97443pt on input line 122.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
 (Font)              `operators' in the math version `normal' on input line 122.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
@@ -904,67 +956,67 @@ LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  OT1/lmr/bx/n --> TU/latinmodern-math.otf(1)/b/n on input line 122.
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044080421721937.
+(fontspec)             latinmodern-math scale = 1.09744354087821.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044184829764109.
+(fontspec)             latinmodern-math scale = 1.097553285232298.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044080421721937.
+(fontspec)             latinmodern-math scale = 1.09744354087821.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044184829764109.
+(fontspec)             latinmodern-math scale = 1.097553285232298.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044080421721937.
+(fontspec)             latinmodern-math scale = 1.09744354087821.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044184829764109.
+(fontspec)             latinmodern-math scale = 1.097553285232298.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044080421721937.
+(fontspec)             latinmodern-math scale = 1.09744354087821.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044184829764109.
+(fontspec)             latinmodern-math scale = 1.097553285232298.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044080421721937.
+(fontspec)             latinmodern-math scale = 1.09744354087821.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044184829764109.
+(fontspec)             latinmodern-math scale = 1.097553285232298.
 
 
 Package fontspec Info: 
 (fontspec)             Font family 'latinmodern-math.otf(2)' created for font
 (fontspec)             'latinmodern-math.otf' with options
 (fontspec)             [Scale=MatchLowercase,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,SizeFeatures={{Size=8.5-},{Size=6-8.5,Font=latinmodern-math.otf,Style=MathScript},{Size=-6,Font=latinmodern-math.otf,Style=MathScriptScript}},BoldFont={latinmodern-math.otf},ScaleAgain=1.0001,FontAdjustment={\fontdimen
-(fontspec)             8\font =7.06844pt\relax \fontdimen 9\font
-(fontspec)             =4.1137pt\relax \fontdimen 10\font =4.63573pt\relax
-(fontspec)             \fontdimen 11\font =7.16241pt\relax \fontdimen 12\font
-(fontspec)             =3.60208pt\relax \fontdimen 13\font =3.79002pt\relax
-(fontspec)             \fontdimen 14\font =3.79002pt\relax \fontdimen 15\font
-(fontspec)             =3.0174pt\relax \fontdimen 16\font =2.57889pt\relax
-(fontspec)             \fontdimen 17\font =2.57889pt\relax \fontdimen 18\font
-(fontspec)             =2.61021pt\relax \fontdimen 19\font =2.08817pt\relax
-(fontspec)             \fontdimen 22\font =2.61021pt\relax \fontdimen 20\font
+(fontspec)             8\font =7.42969pt\relax \fontdimen 9\font
+(fontspec)             =4.32393pt\relax \fontdimen 10\font =4.87265pt\relax
+(fontspec)             \fontdimen 11\font =7.52846pt\relax \fontdimen 12\font
+(fontspec)             =3.78618pt\relax \fontdimen 13\font =3.98372pt\relax
+(fontspec)             \fontdimen 14\font =3.98372pt\relax \fontdimen 15\font
+(fontspec)             =3.17162pt\relax \fontdimen 16\font =2.71068pt\relax
+(fontspec)             \fontdimen 17\font =2.71068pt\relax \fontdimen 18\font
+(fontspec)             =2.7436pt\relax \fontdimen 19\font =2.19489pt\relax
+(fontspec)             \fontdimen 22\font =2.7436pt\relax \fontdimen 20\font
 (fontspec)             =0pt\relax \fontdimen 21\font =0pt\relax }].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
-(fontspec)             <8.5->s*[1.044184829764109]"[latinmodern-math.otf]/OT:script=math;language=dflt;"<6-8.5>s*[1.044184829764109]"[latinmodern-math.otf]/OT:script=math;language=dflt;+ssty=0;"<-6>s*[1.044184829764109]"[latinmodern-math.otf]/OT:script=math;language=dflt;+ssty=1;"
+(fontspec)             <8.5->s*[1.097553285232298]"[latinmodern-math.otf]/OT:script=math;language=dflt;"<6-8.5>s*[1.097553285232298]"[latinmodern-math.otf]/OT:script=math;language=dflt;+ssty=0;"<-6>s*[1.097553285232298]"[latinmodern-math.otf]/OT:script=math;language=dflt;+ssty=1;"
 (fontspec)             - 'bold' (b/n) with NFSS spec.:
-(fontspec)             <->s*[1.044184829764109]"[latinmodern-math.otf]/OT:script=math;language=dflt;"
+(fontspec)             <->s*[1.097553285232298]"[latinmodern-math.otf]/OT:script=math;language=dflt;"
 
 LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
 (Font)              `symbols' in the math version `normal' on input line 122.
@@ -976,61 +1028,61 @@ LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
 (Font)                  OMS/lmsy/b/n --> TU/latinmodern-math.otf(2)/b/n on input line 122.
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044080421721937.
+(fontspec)             latinmodern-math scale = 1.09744354087821.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.043976013679765.
+(fontspec)             latinmodern-math scale = 1.097333796524122.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044080421721937.
+(fontspec)             latinmodern-math scale = 1.09744354087821.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.043976013679765.
+(fontspec)             latinmodern-math scale = 1.097333796524122.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044080421721937.
+(fontspec)             latinmodern-math scale = 1.09744354087821.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.043976013679765.
+(fontspec)             latinmodern-math scale = 1.097333796524122.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044080421721937.
+(fontspec)             latinmodern-math scale = 1.09744354087821.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.043976013679765.
+(fontspec)             latinmodern-math scale = 1.097333796524122.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.044080421721937.
+(fontspec)             latinmodern-math scale = 1.09744354087821.
 
 
 Package fontspec Info: 
-(fontspec)             latinmodern-math scale = 1.043976013679765.
+(fontspec)             latinmodern-math scale = 1.097333796524122.
 
 
 Package fontspec Info: 
 (fontspec)             Font family 'latinmodern-math.otf(3)' created for font
 (fontspec)             'latinmodern-math.otf' with options
 (fontspec)             [Scale=MatchLowercase,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,SizeFeatures={{Size=8.5-},{Size=6-8.5,Font=latinmodern-math.otf,Style=MathScript},{Size=-6,Font=latinmodern-math.otf,Style=MathScriptScript}},BoldFont={latinmodern-math.otf},ScaleAgain=0.9999,FontAdjustment={\fontdimen
-(fontspec)             8\font =0.41763pt\relax \fontdimen 9\font
-(fontspec)             =2.08817pt\relax \fontdimen 10\font =1.74362pt\relax
-(fontspec)             \fontdimen 11\font =1.15894pt\relax \fontdimen 12\font
-(fontspec)             =6.2645pt\relax \fontdimen 13\font =0pt\relax }].
+(fontspec)             8\font =0.43898pt\relax \fontdimen 9\font
+(fontspec)             =2.19489pt\relax \fontdimen 10\font =1.83273pt\relax
+(fontspec)             \fontdimen 11\font =1.21815pt\relax \fontdimen 12\font
+(fontspec)             =6.58466pt\relax \fontdimen 13\font =0pt\relax }].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
-(fontspec)             <8.5->s*[1.043976013679765]"[latinmodern-math.otf]/OT:script=math;language=dflt;"<6-8.5>s*[1.043976013679765]"[latinmodern-math.otf]/OT:script=math;language=dflt;+ssty=0;"<-6>s*[1.043976013679765]"[latinmodern-math.otf]/OT:script=math;language=dflt;+ssty=1;"
+(fontspec)             <8.5->s*[1.097333796524122]"[latinmodern-math.otf]/OT:script=math;language=dflt;"<6-8.5>s*[1.097333796524122]"[latinmodern-math.otf]/OT:script=math;language=dflt;+ssty=0;"<-6>s*[1.097333796524122]"[latinmodern-math.otf]/OT:script=math;language=dflt;+ssty=1;"
 (fontspec)             - 'bold' (b/n) with NFSS spec.:
-(fontspec)             <->s*[1.043976013679765]"[latinmodern-math.otf]/OT:script=math;language=dflt;"
+(fontspec)             <->s*[1.097333796524122]"[latinmodern-math.otf]/OT:script=math;language=dflt;"
 
 LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
 (Font)              `largesymbols' in the math version `normal' on input line 122.
@@ -1053,7 +1105,7 @@ Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of spacing.
 Package microtype Info: No adjustment of kerning.
 Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `STIXGeneral' (encoding: TU).
+(microtype)             `STIXTwoText' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
@@ -1092,11 +1144,13 @@ Package microtype Info: Loading generic protrusion settings for font family
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 Package hyperref Info: Link coloring OFF on input line 122.
-LaTeX Font Info:    Font shape `TU/STIXGeneral(0)/m/n' will be
+LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/m/n' will be
 (Font)              scaled to size 14.4pt on input line 126.
-LaTeX Font Info:    Font shape `TU/STIXGeneral(0)/b/n' will be
-(Font)              scaled to size 14.4pt on input line 126.
-LaTeX Font Info:    Font shape `TU/STIXGeneral(0)/m/n' will be
+
+LaTeX Font Warning: Font shape `TU/STIXTwoText(0)/b/n' undefined
+(Font)              using `TU/STIXTwoText(0)/m/n' instead on input line 126.
+
+LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/m/n' will be
 (Font)              scaled to size 5.0pt on input line 126.
 
 Package xeCJK Warning: Unknown CJK family `\CJKsfdefault' is being ignored.
@@ -1104,34 +1158,34 @@ Package xeCJK Warning: Unknown CJK family `\CJKsfdefault' is being ignored.
 (xeCJK)                Try to use `\setCJKsansfont[<...>]{<...>}' to define
 (xeCJK)                it.
 
-LaTeX Font Info:    Font shape `TU/STIXGeneral(0)/b/n' will be
+LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/b/n' will be
 (Font)              scaled to size 10.0pt on input line 130.
-LaTeX Font Info:    Font shape `TU/STIXGeneral(0)/m/n' will be
+LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/m/n' will be
 (Font)              scaled to size 12.0pt on input line 146.
-LaTeX Font Info:    Font shape `TU/STIXGeneral(0)/b/n' will be
+LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/b/n' will be
 (Font)              scaled to size 12.0pt on input line 146.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 12.52899pt on input line 167.
+(Font)              scaled to size 13.16931pt on input line 167.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 8.35266pt on input line 167.
+(Font)              scaled to size 8.77954pt on input line 167.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 6.2645pt on input line 167.
+(Font)              scaled to size 6.58466pt on input line 167.
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 167.
 (/Users/taozhu/Library/TinyTeX/texmf-dist/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 12.53027pt on input line 167.
+(Font)              scaled to size 13.1706pt on input line 167.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 8.35352pt on input line 167.
+(Font)              scaled to size 8.7804pt on input line 167.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 6.26514pt on input line 167.
+(Font)              scaled to size 6.5853pt on input line 167.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 12.52771pt on input line 167.
+(Font)              scaled to size 13.16803pt on input line 167.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 8.3518pt on input line 167.
+(Font)              scaled to size 8.77869pt on input line 167.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.26385pt on input line 167.
+(Font)              scaled to size 6.58401pt on input line 167.
 LaTeX Font Info:    Trying to load font information for U+msa on input line 167.
  (/Users/taozhu/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
@@ -1144,30 +1198,30 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (/Users/taozhu/Library/TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-LaTeX Font Info:    Font shape `TU/STIXGeneral(0)/b/it' will be
+LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/b/it' will be
 (Font)              scaled to size 12.0pt on input line 167.
  [1
 
 ]
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 7.30858pt on input line 248.
+(Font)              scaled to size 7.6821pt on input line 248.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 5.22041pt on input line 248.
+(Font)              scaled to size 5.48721pt on input line 248.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.4419pt on input line 248.
+(Font)              scaled to size 10.9755pt on input line 248.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 7.30933pt on input line 248.
+(Font)              scaled to size 7.68285pt on input line 248.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 5.22095pt on input line 248.
+(Font)              scaled to size 5.48775pt on input line 248.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 10.43976pt on input line 248.
+(Font)              scaled to size 10.97336pt on input line 248.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 7.30783pt on input line 248.
+(Font)              scaled to size 7.68135pt on input line 248.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 5.21988pt on input line 248.
+(Font)              scaled to size 5.48668pt on input line 248.
 LaTeX Font Info:    Font shape `TU/STSong(0)/m/n' will be
-(Font)              scaled to size 10.08972pt on input line 249.
-LaTeX Font Info:    Font shape `TU/STIXGeneral(0)/m/n' will be
+(Font)              scaled to size 10.60532pt on input line 249.
+LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/m/n' will be
 (Font)              scaled to size 7.0pt on input line 281.
  [2]
 
@@ -1177,61 +1231,80 @@ Package xeCJK Warning: Unknown CJK family `\CJKttdefault' is being ignored.
 (xeCJK)                it.
 
 [3] [4]
-LaTeX Font Info:    Font shape `TU/STIXGeneral(0)/m/it' will be
-(Font)              scaled to size 10.0pt on input line 447.
- [5] [6] [7] [8] [9]
-Overfull \hbox (3.32611pt too wide) in paragraph at lines 827--828
-[]\TU/STIXGeneral(0)/m/n/10 Construction  
+LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/m/it' will be
+(Font)              scaled to size 10.0pt on input line 466.
+ [5] [6] [7] [8] [9] [10]
+Overfull \hbox (7.0561pt too wide) in paragraph at lines 859--860
+[]\TU/STIXTwoText(0)/b/n/10 Construction  
  []
 
 
-Overfull \hbox (5.1661pt too wide) in paragraph at lines 847--847
-[]|\TU/STIXGeneral(0)/m/n/10 NetITH_bulk|  
+Overfull \hbox (0.90611pt too wide) in paragraph at lines 869--870
+[]\TU/STIXTwoText(0)/b/n/10 Symmetric?  
  []
 
 
-Overfull \hbox (14.38611pt too wide) in paragraph at lines 851--851
-[]|\TU/STIXGeneral(0)/m/n/10 NetITH_coexpr|  
+Overfull \hbox (3.1661pt too wide) in paragraph at lines 873--874
+[]\TU/STIXTwoText(0)/b/n/10 Comparable 
  []
 
 
-Overfull \hbox (7.02611pt too wide) in paragraph at lines 851--851
-\TU/STIXGeneral(0)/m/n/10 neighborhood 
+Overfull \hbox (8.26611pt too wide) in paragraph at lines 879--879
+[]|\TU/STIXTwoText(0)/b/n/10 NetITH_bulk|  
  []
 
 
-Overfull \hbox (3.37592pt too wide) in paragraph at lines 852--852
-[]|\TU/STIXGeneral(0)/m/n/10 |ρ(TF,target)| 
+Overfull \hbox (17.1961pt too wide) in paragraph at lines 883--883
+[]|\TU/STIXTwoText(0)/b/n/10 NetITH_coexpr|  
  []
 
 
-Overfull \hbox (1.82611pt too wide) in paragraph at lines 854--854
-[]|\TU/STIXGeneral(0)/m/n/10 NetITH_cell|  
+Overfull \hbox (10.95612pt too wide) in paragraph at lines 883--883
+\TU/STIXTwoText(0)/b/n/10 neighborhood 
  []
 
 
-Overfull \hbox (1.82611pt too wide) in paragraph at lines 857--857
-\TU/STIXGeneral(0)/m/n/10 NetITH_cell 
+Overfull \hbox (6.98592pt too wide) in paragraph at lines 884--884
+[]|\TU/STIXTwoText(0)/b/n/10 |ρ(TF,target)| 
  []
 
 
-Overfull \hbox (5.1661pt too wide) in paragraph at lines 859--860
-\TU/STIXGeneral(0)/m/n/10 NetITH_bulk|  
+Overfull \hbox (3.85611pt too wide) in paragraph at lines 886--886
+[]|\TU/STIXTwoText(0)/b/n/10 NetITH_cell|  
  []
 
-[10] [11] [12] [13] [14] [15] [16] [17] [18] [19] [20] (./MANUSCRIPT_DRAFT.aux)
+
+Overfull \hbox (3.85611pt too wide) in paragraph at lines 889--889
+\TU/STIXTwoText(0)/b/n/10 NetITH_cell 
+ []
+
+
+Overfull \hbox (2.54611pt too wide) in paragraph at lines 891--891
+[]|\TU/STIXTwoText(0)/b/n/10 phosphosite 
+ []
+
+
+Overfull \hbox (8.26611pt too wide) in paragraph at lines 891--892
+\TU/STIXTwoText(0)/b/n/10 NetITH_bulk|  
+ []
+
+[11] [12] [13] [14] [15] [16] [17] [18] [19] [20] [21] (./MANUSCRIPT_DRAFT.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026/07/01>
  ***********
+
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
  ) 
 Here is how much of TeX's memory you used:
- 20819 strings out of 470148
- 403744 string characters out of 5476707
- 999616 words of memory out of 5000000
- 49133 multiletter control sequences out of 15000+600000
- 634850 words of font info for 110 fonts, out of 8000000 for 9000
+ 20818 strings out of 470148
+ 403797 string characters out of 5476707
+ 997684 words of memory out of 5000000
+ 49139 multiletter control sequences out of 15000+600000
+ 634794 words of font info for 103 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 90i,9n,116p,5047b,553s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,9n,116p,5047b,543s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on MANUSCRIPT_DRAFT.pdf (20 pages).
+Output written on MANUSCRIPT_DRAFT.pdf (21 pages).
