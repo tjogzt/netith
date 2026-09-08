@@ -2,7 +2,7 @@
 
 **Repository**: `github.com/tjogzt/netith`
 
-**Manuscript**: *NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations* (Tao Zhu; target: *Nature Computational Science*).
+**Manuscript**: *NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations* (Tao Zhu; target: *Bioinformatics* (Oxford); submission in preparation).
 
 NetITH is the von Neumann entropy of a sample-specific Laplacian built on a curated, signed CollecTRI TF→target graph with cohort-level expression weights. This repository contains the complete analysis pipeline: from public transcriptomic data to the manuscript's figures, tables, and every reported statistic.
 
@@ -10,8 +10,8 @@ NetITH is the von Neumann entropy of a sample-specific Laplacian built on a cura
 
 - NetITH is mathematically well defined, computable per sample, and orthogonal to genomic ITH (mutation burden, CNV entropy, methylation entropy).
 - Its drug-sensitivity association (286/286 GDSC compounds directionally positive; 276 FDR<0.05) is robust to a degree-preserving network null model, an expression-dispersion (MAD) baseline, and purity/depth confounders — but the increment over simple baselines is modest (ΔR²=0.003).
-- The association is **context-dependent**: protective trends in TCGA survival and a neoadjuvant cohort, resistance-consistent in cell lines, null in PRISM and DrugComb validation (reported as negative results).
-- Regulatory determinants learned in cell lines **do not transfer** to tumours (*JUN*-only R² 0.28→0.007 across 32 TCGA cancer types).
+- The association is **context-dependent**: inconclusive protective trends in TCGA survival, no neoadjuvant association under the fixed network, resistance-consistent in cell lines, null in PRISM and DrugComb validation (reported as negative results).
+- Regulatory determinants learned in cell lines **attenuate in tumours** under the fixed network (*JUN*-only R² 0.28→0.126; median 0.173 across 33 TCGA cancer types).
 - The paper distills a four-test reporting protocol (null model, scalar baseline, confounding check, fixed-network cross-platform recomputation) for network-state descriptors.
 
 ## Repository layout
@@ -32,7 +32,7 @@ scripts/
 ```
 
 `scripts/07_figures/generate_manuscript_figures_v2.py` regenerates all main figures;
-`scripts/08_tests/verify_consistency.py` runs 22 automated data-integrity checks.
+`scripts/08_tests/verify_consistency.py` runs 23 automated data-integrity checks.
 
 Pipeline scripts: 59 (each script = one manuscript analysis); exploratory/legacy scripts are kept in `scripts/archive/` and are not part of the published pipeline.
 
@@ -70,7 +70,7 @@ Large raw matrices are **not** redistributed in this repository; `data/README.md
 4. `scripts/03_drugs_ner/` — drug/CRISPR/NER analyses
 5. `scripts/04_singlecell/`, `scripts/05_spatial/`, `scripts/06_clinical/` — platform extensions
 6. `scripts/07_figures/generate_manuscript_figures_v2.py` — all manuscript figures
-7. `python3 scripts/08_tests/verify_consistency.py` — 22 automated checks (must pass)
+7. `python3 scripts/08_tests/verify_consistency.py` — 23 automated checks (must pass)
 
 ## Reproducibility
 
@@ -82,4 +82,4 @@ MIT — see [LICENSE](LICENSE).
 
 ## Citation
 
-Tao Zhu. NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations. *Nature Computational Science* (under review). DOI to be added upon acceptance.
+Tao Zhu. NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations. *Bioinformatics* (Oxford; submission in preparation). DOI to be added upon acceptance.
