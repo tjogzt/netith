@@ -19,7 +19,7 @@
 
 ## Verification
 
-- `scripts/verify_consistency.py`: 22 automated checks (master_results reproducibility, manuscript/SI/cover cross-numbers, figure-legend n vs source rows, manifest file existence) — all PASS on 2026-08-16.
+- `scripts/verify_consistency.py`: 23 automated checks (master_results reproducibility, manuscript/SI/cover cross-numbers, figure-legend n vs source rows, manifest file existence) — all PASS on 2026-09-09 (round-4 gatekeeper batch).
 - `results/master_results.yaml`: 33 result ids with sources.
 - `results/submission/SHA256_MANIFEST.txt`: checksums for 106 submission outputs.
 - Every figure has source data in `results/submission/source_data/` (31 files).

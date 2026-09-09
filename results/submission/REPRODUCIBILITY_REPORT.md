@@ -72,3 +72,35 @@ results: `results_backup_rerun_20260817/`.
 - Tables replaced with rerun outputs: S4 (CRISPR differential), S14 (Teschendorff), S15 (EMT),
   S7 (rewiring), S21 (IMvigor; description), S25 (co-expression description)
 - Full audit trail: this file + REVISION_CHECKLIST D-40 + .paper/usage.md
+
+## Round-4 gatekeeper analyses (2026-09-09; branch gatekeeper-2026-09)
+
+New analyses added after the round-4 four-team review; each ran end-to-end in the
+same locked environment and its key numbers were verified against its own outputs
+and re-checked against the manuscript/SI text after integration.
+
+- **PRISM three-factor attribution** (`code/R/22_prism_root_cause.R`; seed 49; inputs:
+  archived `prism_validation_drugs.csv`, `GDSC2_IC50_all.csv`,
+  `netith_r_cell_lines.csv`). Reproduces the GDSC reference (median ρ=0.2318 for
+  ln(IC50); 0.0222 for AUC) and the archived PRISM summary (0.0022, 0/1,482 FDR);
+  paired shared-drug comparison (97 drugs) and the 487-line subsample null (100 draws)
+  as reported in SI-N19.
+- **Amplitude-matched null (E2)** (`code/R/21_amplitude_equalized_null.R`; seed 49;
+  100 configuration-model rewirings, RNG advancing across draws). Full construction
+  reproduces the manuscript reference (0.2318, 286/286); equalized construction
+  0.1576 (285/286); rewired null 0.1021±0.0290 — as reported in Construct Controls
+  and SI-N14(e).
+- **Single-cell cross-cohort forest (Supplementary Fig. 5)**
+  (`code/R/figures/figS5_sc_cohort_forest.R`): every effect size and CI is read from
+  the replication JSONs (single source), with the discovery values from the number
+  truth table (SC_D=0.687); the GSE72056 analytic CI is computed in-script from
+  n and d (reproducible).
+- Seeding fix: `code/R/07_signed_permutation_null.R` previously reset the RNG inside
+  the permutation loop (degenerate null, sd=0 if re-run); the seed now precedes the
+  loop. The published signed-permutation numbers were produced by a correctly seeded
+  run and are unchanged (`signed_permutation_null.json` verified non-degenerate:
+  null mean 0.0157, sd 0.0545).
+- Verification after integration: verify_consistency 23/23 PASS; three documents
+  recompiled (MANUSCRIPT_DRAFT 21 pp / SI 23 pp / Cover_Letter 3 pp, 0 missing
+  characters); figure checker 19/19 PASS (FigS4 re-rendered with panel D;
+  FigS5 new).

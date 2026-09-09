@@ -297,7 +297,7 @@ To be completed with grant information.
 
 ## SUPPLEMENTARY INFORMATION
 
-Supplementary Figures S1–S4 (embedded with full legends), Supplementary Tables S1–S26, Supplementary Notes (SI-N1–SI-N19), Supplementary Methods (SI-M1–SI-M2), Supplementary Discussion (SI-D1–SI-D3), and the code map are provided in the self-contained Supplementary Information file. Large data matrices are additionally provided as Supplementary Data (CSV) with checksums in DATA_PACKAGE_MANIFEST.md.
+Supplementary Figures S1–S5 (embedded with full legends), Supplementary Tables S1–S26, Supplementary Notes (SI-N1–SI-N19), Supplementary Methods (SI-M1–SI-M2), Supplementary Discussion (SI-D1–SI-D3), and the code map are provided in the self-contained Supplementary Information file. Large data matrices are additionally provided as Supplementary Data (CSV) with checksums in DATA_PACKAGE_MANIFEST.md.
 
 ## REFERENCES
 
