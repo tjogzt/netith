@@ -99,6 +99,7 @@
 \newunicodechar{ᵀ}{\textsuperscript{T}}
 \newunicodechar{↑}{$\uparrow$}
 \newunicodechar{∝}{$\propto$}
+\newunicodechar{√}{$\sqrt{\phantom{x}}$}
 % --- super/subscript glyphs (missing in STIXGeneral fallback) ---
 \newunicodechar{⁰}{$^{0}$}
 \newunicodechar{¹}{$^{1}$}
@@ -193,6 +194,31 @@ Laplacian (W = AAᵀ; L = D − W) served as the patient-level score. All
 primary pipeline applied additional edge filtering; see Data Provenance
 in Online Methods). Analysis script:
 \texttt{scripts/04\_singlecell/run\_coexpr\_formulation\_validation.py}.
+
+\subsubsection{SI-M3 · Signaling entropy benchmark
+computation}\label{si-m3-signaling-entropy-benchmark-computation}
+
+\textbf{Signaling entropy (Teschendorff \& Enver).} The benchmark
+signaling entropy was computed on the 800 most variable GDSC genes with
+a correlation-derived adjacency matrix: entries are the absolute Pearson
+correlations across the 1,013 GDSC cell lines, thresholded at the 97th
+percentile of \textbar r\textbar{} (top 3\%; diagonal zero; edge weights
+= \textbar r\textbar). For each cell line, expression is min-max
+normalized per sample, the edge weights are re-weighted by √(xᵢ·xⱼ)
+(sqrt of the normalized-expression outer product), the resulting matrix
+is row-normalized into a stochastic matrix P, the stationary
+distribution π is obtained from the eigenvector of Pᵀ with eigenvalue
+≈1, and signaling entropy = −Σᵢ πᵢ Σⱼ Pᵢⱼ log Pᵢⱼ
+(\texttt{scripts/02\_controls/benchmark\_teschendorff\_entropy.py};
+cached per-line values
+\texttt{results/gdsc/teschendorff/signaling\_entropy\_gdsc.csv}, n=507
+cell lines). The implementation reproduces the cached benchmark values
+to max \textbar Δ\textbar{} = 1×10⁻¹² across all 507 shared lines. Note
+that the original script's STRING v12 download could not be mapped to
+gene symbols and fell back to this correlation scaffold; the benchmark
+therefore reflects a correlation-derived PPI, not the STRING v12
+high-confidence scaffold (the earlier manuscript description has been
+corrected accordingly).
 
 \subsection{SI Results / Notes}\label{si-results-notes}
 
@@ -965,9 +991,9 @@ an arbitrary modelling choice
 a sign-agnostic scalar baseline on the same genes (focused-gene MAD)
 gives median ρ=0.274
 (\texttt{results/control/focused\_mad\_baseline.md}); the head-to-head
-with Teschendorff STRING signaling entropy on 507 shared cell lines
-gives SR median drug ρ=0.158 (versus 0.232 for NetITH on the same lines)
-with NetITH--SR construct correlation ρ=0.193
+with Teschendorff signaling entropy on 507 shared cell lines gives SR
+median drug ρ=0.158 (versus 0.232 for NetITH on the same lines) with
+NetITH--SR construct correlation ρ=0.193
 (\texttt{results/control/signed\_permutation\_null.json}).
 
 \textbf{AUC-readout sensitivity (PRISM root-cause substitute).} The
@@ -1097,6 +1123,78 @@ design; without the raw matrix this residual cannot be further
 decomposed and is reported as an honesty bound. The attribution is a
 methodological diagnosis, not a claim that NetITH is assay-robust.
 
+\subsubsection{SI-N20 · Four-test descriptor census (protocol
+calibration
+panel)}\label{si-n20-four-test-descriptor-census-protocol-calibration-panel}
+
+\textbf{Design.} To calibrate the four-test protocol's discriminative
+power, all four tests were applied uniformly to a six-descriptor panel
+--- signaling entropy (SI-M3), differential network entropy (West et
+al.~2012, same 800-gene correlation scaffold; pᵢⱼ ∝
+xⱼ\textbar rᵢⱼ\textbar{} over neighbours, Sᵢ = −(1/log kᵢ)Σ pᵢⱼ log pᵢⱼ,
+sample score = Σᵢ Sᵢ), a TF-activity aggregate (per-sample variance of
+CollecTRI-regulon activity, ±3-clipped z-scores), expression Shannon
+entropy, expression MAD, and a bulk CytoTRACE proxy (mean of the top-200
+expressed genes) --- on the same 286-drug GDSC ln(IC50)/AUC
+associations, the TCGA Aran-2015 purity annotations (n=8,396 matched
+samples), and the GSE25066 neoadjuvant pCR cohort (n=306; logistic OR
+per SD) (\texttt{scripts/02\_controls/run\_descriptor\_census.py};
+\texttt{results/control/census/descriptor\_census.\{json,md\}}).
+
+\textbf{Test 1 (topology versus null).} Signaling entropy and
+differential network entropy were recomputed under 50 degree-preserving
+rewirings (undirected double-edge swaps; edge weights shuffled onto the
+rewired topology; seed 42 --- the same design applied to NetITH's
+574-edge focused topology). Signaling entropy's real median drug ρ=0.180
+lies inside its rewired null (range −0.193 to 0.290; empirical p≈1.0):
+its association is carried by the per-sample expression weights, not by
+the specific correlation topology. Differential network entropy (real
+−0.224) likewise fails (null range −0.312 to 0.170; empirical p=0.67).
+NetITH passes the identical design: real 0.232 versus a 50-draw null
+with mean 0.141 and range 0.055--0.193 (empirical p=1/51;
+\texttt{scripts/02\_controls/run\_control\_netith\_census\_rewire\_null.py};
+\texttt{results/control/census/null\_netith\_census\_rewire.json}) ---
+consistent with the manuscript's directed configuration-model null
+(median 0.130).
+
+\textbf{Test 2 (scalar baseline).} Scalar descriptors reach the
+strongest raw associations (CytoTRACE proxy 0.384, MAD 0.381, Shannon
+0.357; median ρ across 286 drugs) --- exceeding NetITH (0.232),
+signaling entropy (0.180), and the negatively associated DNE (−0.224)
+and TF-activity aggregate (−0.238). NetITH's differentiators are not raw
+strength but directional uniformity (286/286 positive versus
+274--275/286) and the construct-level tests below.
+
+\textbf{Test 3 (purity confounding).} NetITH carries the lowest purity
+dependence of the panel (max \textbar ρ\textbar=0.093 across
+ESTIMATE/ABSOLUTE/LUMP/IHC/CPE, n=8,396), versus signaling entropy 0.26,
+Shannon 0.19, DNE 0.47, MAD 0.50, and CytoTRACE proxy 0.62 --- the
+scalar baselines are the most purity-confounded descriptors evaluated.
+
+\textbf{Test 4 (fixed-network transfer).} On GSE25066 neoadjuvant pCR,
+only expression Shannon entropy transfers (OR=1.67 per SD
+{[}1.15--2.42{]}, p=0.007); signaling entropy 1.19 {[}0.92--1.54{]}
+p=0.19; NetITH 0.86 {[}0.64--1.14{]} p=0.29; DNE 0.89 p=0.41; MAD 1.07
+p=0.64; CytoTRACE proxy 1.07 p=0.63. The transfer test therefore does
+not favour NetITH on this cohort --- its fixed-network construction
+stays the null association reported in the main text.
+
+\textbf{Readout axis.} The ln(IC50)-versus-AUC contrast is shared across
+the panel: every expression-based descriptor collapses on the AUC
+readout (median ρ 0.008--0.031 versus 0.180--0.384 on ln(IC50)),
+establishing the readout specificity as a property of expression-derived
+descriptors in GDSC2 rather than a NetITH-specific mechanism.
+
+\textbf{Dynamic-range axis.} Median ln(IC50) associations by per-drug
+IC50 dynamic-range tertiles are flat for all descriptors (e.g., NetITH
+0.242/0.223/0.227; MAD 0.403/0.374/0.365), so differential dynamic range
+does not drive the ranking.
+
+The census is reported as Supplementary Fig. 6 and in
+\texttt{results/control/census/DESCRIPTOR\_CENSUS\_REPORT.md};
+per-descriptor per-drug tables are provided as
+\texttt{results/control/census/drug\_assoc\_*.csv}.
+
 \subsection{SI Discussion}\label{si-discussion}
 
 \subsubsection{SI-D1 · Waddington landscape and mechanistic discussion
@@ -1155,35 +1253,36 @@ stability (I²=0\% vs.~70.2\%) and its drug-response association rather
 than in natural-history prognosis. (2) \textbf{Network database bias.}
 CollecTRI is literature-curated and may overrepresent well-studied TFs
 (e.g., AP-1, STAT) while underrepresenting cancer-specific regulatory
-relationships. We compared NetITH with STRING PPI-based signaling
-entropy {[}7{]} computed via a correlation-weighted PPI adjacency matrix
-(800 most variable genes, n=507 GDSC cell lines; STRING v12
-high-confidence interactions; details in Online Methods). The two
-metrics were only weakly correlated (Spearman ρ=0.193, p=1.2×10⁻⁵;
+relationships. We compared NetITH with signaling entropy {[}7{]}
+computed on a correlation-derived adjacency matrix (the 800 most
+variable GDSC genes; \textbar Pearson r\textbar{} thresholded at the
+97th percentile of \textbar r\textbar; correlation-weighted; n=507 GDSC
+cell lines; details in SI-M3 and the Extended Data Fig. 6 legend). The
+two metrics were only weakly correlated (Spearman ρ=0.193, p=1.2×10⁻⁵;
 Extended Data Fig. 6), indicating that they capture largely distinct
 network properties. NetITH also showed 100\% directional consistency
 with drug sensitivity (all 286 drugs ρ≥0), a property shared with
 expression MAD among traditional metrics (Supplementary Table 11). This
 orthogonality suggests that CollecTRI-based TF-target co-expression and
-STRING-based protein interaction networks encode complementary
-information, and that von Neumann entropy applied to each captures
-different dimensions of network organization --- reinforcing our finding
-that NetITH is not reducible to any single molecular determinant. (3)
-\textbf{Observational nature of NER predictions.} The NER perturbation
-predictions are derived from observational LASSO coefficients, and the
-GRN ablation experiment demonstrates that causal TF-NetITH relationships
-can differ from observational associations. DrugComb covers only 7.1\%
-(11/154) of predicted combinations; all NER-generated hypotheses require
-prospective experimental validation. (4) \textbf{Proliferation
-confounding.} Drug sensitivity associations are partially confounded by
-proliferation rate (median mediated proportion 14.8\%, bootstrap;
-Extended Data Fig. 3). While this attenuates rather than eliminates the
-association (261/286 drugs remain FDR\textless0.05 after rank-partial
-MAD adjustment), proliferation-independent validation in non-dividing
-models (e.g., drug-tolerant persister assays) would strengthen causal
-attribution. (5) \textbf{Sample size and replication (numbers underlying
-the main-text third limitation).} Single-cell outcome validation spans 7
-cancer types with n=13--36 patients per type (113 total); each spatial
+expression-correlation networks encode complementary information, and
+that von Neumann entropy applied to each captures different dimensions
+of network organization --- reinforcing our finding that NetITH is not
+reducible to any single molecular determinant. (3) \textbf{Observational
+nature of NER predictions.} The NER perturbation predictions are derived
+from observational LASSO coefficients, and the GRN ablation experiment
+demonstrates that causal TF-NetITH relationships can differ from
+observational associations. DrugComb covers only 7.1\% (11/154) of
+predicted combinations; all NER-generated hypotheses require prospective
+experimental validation. (4) \textbf{Proliferation confounding.} Drug
+sensitivity associations are partially confounded by proliferation rate
+(median mediated proportion 14.8\%, bootstrap; Extended Data Fig. 3).
+While this attenuates rather than eliminates the association (261/286
+drugs remain FDR\textless0.05 after rank-partial MAD adjustment),
+proliferation-independent validation in non-dividing models (e.g.,
+drug-tolerant persister assays) would strengthen causal attribution. (5)
+\textbf{Sample size and replication (numbers underlying the main-text
+third limitation).} Single-cell outcome validation spans 7 cancer types
+with n=13--36 patients per type (113 total); each spatial
 transcriptomics platform rests on one tissue section (Visium BRCA 3,377
 spots; Visium ovarian 4,205 spots; Xenium breast IDC 30,000-cell
 sample). The resolution-dependent Visium-Xenium gradient inversion has
@@ -1270,13 +1369,13 @@ DATA\_PACKAGE\_MANIFEST.md for checksums).
 \item
   Cover (this page)
 \item
-  Supplementary Notes (SI-N1--SI-N19)
+  Supplementary Notes (SI-N1--SI-N20)
 \item
-  Supplementary Methods (SI-M1--SI-M2)
+  Supplementary Methods (SI-M1--SI-M3)
 \item
   Supplementary Discussion (SI-D1--SI-D3)
 \item
-  Supplementary Figures S1--S5 (embedded)
+  Supplementary Figures S1--S6 (embedded)
 \item
   Supplementary Tables S1--S26
 \item
@@ -1405,6 +1504,24 @@ constructions: p=0.086). Source:
 \centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 5}]{figures/FigS5_sc_cohort_forest.png}}
 \caption{Supplementary Figure 5}
+\end{figure}
+
+\textbf{Supplementary Figure 6: Four-test descriptor census (protocol
+calibration).} (A) Median Spearman ρ of each descriptor with GDSC
+ln(IC50) (filled) and AUC (open) across 286 compounds (NetITH included
+as reference). (B) Median ρ by per-drug ln(IC50) dynamic-range tertile.
+(C) Test 1: real versus 50 rewired/shuffled nulls (signaling entropy,
+differential network entropy; regulon-shuffle null for the TF-activity
+aggregate; NetITH's amplitude-matched null from Fig. 1d). (D) Test 4:
+GSE25066 neoadjuvant pCR odds ratios per SD (log scale). All descriptor
+values computed on the shared 800-gene correlation scaffold (SI-M3);
+NetITH uses the fixed 239-gene CollecTRI construction throughout. See
+SI-N20 and \texttt{results/control/census/}.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 6}]{figures/FigS6_descriptor_census.png}}
+\caption{Supplementary Figure 6}
 \end{figure}
 
 \subsection{Supplementary Tables}\label{supplementary-tables}

@@ -50,3 +50,28 @@
 - verify_consistency 23/23 PASS; SHA256_MANIFEST regenerated (2026-09-09).
 - Journal target: Bioinformatics (Oxford University Press) — submission-type
   wording in the cover letter now reflects the methods-oriented framing.
+
+## 2026-09-10 · round-5 rebuild (four-test descriptor census + follow-up A)
+
+- Sources updated: MANUSCRIPT_DRAFT.md (ED Fig 6 caption and all "STRING v12 /
+  STRING-based" scaffold claims corrected to the correlation-derived 800-gene
+  scaffold; four-test protocol paragraph extended with the census calibration
+  results, the readout-universality finding, and the GSE25066 Shannon disclosure;
+  "why not Shannon" defence added to Limitations; SI lists updated to S1–S6 /
+  SI-N20 / SI-M3); Supplementary_Information.md (SI-D2 and SI-N16 STRING wording
+  corrected; SI-M3 signalling-entropy computation note; SI-N20 descriptor census
+  note; FigS6 embedded with legend; contents updated).
+- New analyses: descriptor census (results/control/census/*, 7 descriptors ×
+  4 tests; FigS6) and follow-up A (results/control/census/
+  null_netith_census_rewire.json — NetITH under the census-style rewired null,
+  real 0.232 vs null mean 0.141, range [0.055, 0.193], empirical p=1/51).
+- Rebuilt with the same pipeline (pandoc → xelatex ×2, STIX Two Text +
+  latex_header.tex; latex_header gained a √ mapping): MANUSCRIPT_DRAFT 22 pp /
+  Supplementary_Information 27 pp, both 0 missing characters. DOCX regenerated
+  for both. FigS6 (85 mm single column, 300 dpi) added to submission/figures.
+- verify_consistency 23/23 PASS; SHA256_MANIFEST.txt regenerated (142 entries);
+  INVENTORY_OF_SUPPORTING_INFORMATION updated (6 supplementary figures, 26
+  notes/methods/discussion entries).
+- Journal decision recorded in reviews/four-way-team/round5_journal_verdict.md
+  (Bioinformatics first choice; BiB upgrade gated on follow-up A, which passed —
+  author risk-consultation pending).

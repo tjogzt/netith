@@ -1,0 +1,259 @@
+{
+  "descriptors": [
+    {
+      "descriptor": "netith",
+      "label": "NetITH (CollecTRI Laplacian entropy)",
+      "median_rho_ic50": 0.232,
+      "n_pos": 286,
+      "n_fdr05": 276,
+      "median_rho_auc": 0.022,
+      "strata_ic50": {
+        "low": 0.242,
+        "mid": 0.223,
+        "high": 0.227
+      },
+      "test1_topology": "real 0.232 vs amplitude-matched null 0.130 (z=3.45, p=5.7e-4; manuscript cached)",
+      "test2_baseline": "median rho 0.232 (baseline MAD 0.381)",
+      "test3_purity": "ESTIMATE=-0.09, ABSOLUTE=-0.08, LUMP=-0.05, IHC=0.07, CPE=-0.07",
+      "test4_transfer": "OR=0.86 [0.64,1.14], p=0.29"
+    },
+    {
+      "descriptor": "sr",
+      "label": "Signaling entropy (Teschendorff; 800-gene correlation scaffold)",
+      "median_rho_ic50": 0.18,
+      "n_pos": 284,
+      "n_fdr05": 272,
+      "median_rho_auc": 0.018,
+      "strata_ic50": {
+        "low": 0.183,
+        "mid": 0.171,
+        "high": 0.182
+      },
+      "test1_topology": "real 0.180 vs rewired null mean 0.022 (range [-0.193, 0.290], n=50); emp p=1.000",
+      "test2_baseline": "median rho 0.180 (baseline MAD 0.381)",
+      "test3_purity": "ESTIMATE=0.03, ABSOLUTE=-0.26, LUMP=0.05, IHC=0.04, CPE=0.01",
+      "test4_transfer": "OR=1.19 [0.92,1.54], p=0.19"
+    },
+    {
+      "descriptor": "dne",
+      "label": "Differential network entropy (West 2012; same scaffold)",
+      "median_rho_ic50": -0.224,
+      "n_pos": 6,
+      "n_fdr05": 262,
+      "median_rho_auc": -0.025,
+      "strata_ic50": {
+        "low": -0.236,
+        "mid": -0.222,
+        "high": -0.219
+      },
+      "test1_topology": "real -0.224 vs rewired null mean -0.106 (range [-0.312, 0.170], n=50); emp p=0.667",
+      "test2_baseline": "median rho -0.224 (baseline MAD 0.381)",
+      "test3_purity": "ESTIMATE=-0.46, ABSOLUTE=-0.07, LUMP=-0.33, IHC=-0.26, CPE=-0.32",
+      "test4_transfer": "OR=0.89 [0.67,1.17], p=0.41"
+    },
+    {
+      "descriptor": "activity",
+      "label": "TF-activity aggregate (decoupleR-style; CollecTRI)",
+      "median_rho_ic50": -0.238,
+      "n_pos": 13,
+      "n_fdr05": 260,
+      "median_rho_auc": -0.016,
+      "strata_ic50": {
+        "low": -0.254,
+        "mid": -0.227,
+        "high": -0.237
+      },
+      "test1_topology": "real -0.238 vs regulon-shuffle null mean -0.201 (range [-0.234, -0.166], n=50); emp p=0.333",
+      "test2_baseline": "median rho -0.238 (baseline MAD 0.381)",
+      "test3_purity": "n/a",
+      "test4_transfer": "n/a"
+    },
+    {
+      "descriptor": "shannon",
+      "label": "Expression Shannon entropy",
+      "median_rho_ic50": 0.357,
+      "n_pos": 274,
+      "n_fdr05": 274,
+      "median_rho_auc": 0.015,
+      "strata_ic50": {
+        "low": 0.377,
+        "mid": 0.346,
+        "high": 0.333
+      },
+      "test1_topology": "N/A (no graph topology)",
+      "test2_baseline": "median rho 0.357 (baseline MAD 0.381)",
+      "test3_purity": "ESTIMATE=0.03, ABSOLUTE=-0.19, LUMP=0.10, IHC=-0.15, CPE=-0.01",
+      "test4_transfer": "OR=1.67 [1.15,2.42], p=0.01"
+    },
+    {
+      "descriptor": "mad800",
+      "label": "Expression MAD",
+      "median_rho_ic50": 0.381,
+      "n_pos": 274,
+      "n_fdr05": 277,
+      "median_rho_auc": 0.031,
+      "strata_ic50": {
+        "low": 0.403,
+        "mid": 0.374,
+        "high": 0.365
+      },
+      "test1_topology": "N/A (no graph topology)",
+      "test2_baseline": "self (baseline row; 0.381)",
+      "test3_purity": "ESTIMATE=0.50, ABSOLUTE=0.43, LUMP=0.33, IHC=0.36, CPE=0.46",
+      "test4_transfer": "OR=1.07 [0.80,1.42], p=0.64"
+    },
+    {
+      "descriptor": "cytotrace",
+      "label": "CytoTRACE bulk proxy",
+      "median_rho_ic50": 0.384,
+      "n_pos": 275,
+      "n_fdr05": 276,
+      "median_rho_auc": 0.008,
+      "strata_ic50": {
+        "low": 0.411,
+        "mid": 0.375,
+        "high": 0.36
+      },
+      "test1_topology": "N/A (no graph topology)",
+      "test2_baseline": "median rho 0.384 (baseline MAD 0.381)",
+      "test3_purity": "ESTIMATE=-0.60, ABSOLUTE=-0.53, LUMP=-0.60, IHC=-0.22, CPE=-0.62",
+      "test4_transfer": "OR=1.07 [0.80,1.43], p=0.63"
+    }
+  ],
+  "null": {
+    "sr": {
+      "mean": 0.02201646552182888,
+      "sd": 0.12023982778336248,
+      "range": [
+        -0.192749749370919,
+        0.28997764170415974
+      ],
+      "n": 50
+    },
+    "dne": {
+      "mean": -0.10645851316956305,
+      "sd": 0.13485355965779755,
+      "range": [
+        -0.31215005139355834,
+        0.16969032947449328
+      ],
+      "n": 50
+    },
+    "activity": {
+      "mean": -0.20113276094416896,
+      "sd": 0.014857528392510777,
+      "range": [
+        -0.23415189947229745,
+        -0.16633621888584477
+      ],
+      "n": 50
+    }
+  },
+  "purity": {
+    "sr": {
+      "ESTIMATE": 0.03365677665108899,
+      "ABSOLUTE": -0.26014132381162797,
+      "LUMP": 0.049355140580293826,
+      "IHC": 0.04017203342779375,
+      "CPE": 0.0059176088461144055,
+      "n": 8396
+    },
+    "dne": {
+      "ESTIMATE": -0.46487553948789595,
+      "ABSOLUTE": -0.06658939602446146,
+      "LUMP": -0.3334777823591282,
+      "IHC": -0.25626573506935607,
+      "CPE": -0.32257202035395527,
+      "n": 8396
+    },
+    "shannon": {
+      "ESTIMATE": 0.02907937065961595,
+      "ABSOLUTE": -0.19292418066570227,
+      "LUMP": 0.10445427619631781,
+      "IHC": -0.14808559654197667,
+      "CPE": -0.009525380999782033,
+      "n": 8396
+    },
+    "mad800": {
+      "ESTIMATE": 0.5039576470301403,
+      "ABSOLUTE": 0.4285069175332228,
+      "LUMP": 0.33231614513605257,
+      "IHC": 0.35854329363866805,
+      "CPE": 0.4619595221025008,
+      "n": 8396
+    },
+    "cytotrace": {
+      "ESTIMATE": -0.5968574888405925,
+      "ABSOLUTE": -0.5332753178902903,
+      "LUMP": -0.5991995432009752,
+      "IHC": -0.21814564749395426,
+      "CPE": -0.621394312477291,
+      "n": 8396
+    },
+    "netith": {
+      "ESTIMATE": -0.092938739165175,
+      "ABSOLUTE": -0.08186979130566668,
+      "LUMP": -0.04724106510301531,
+      "IHC": 0.06967669801125992,
+      "CPE": -0.06940452977672593,
+      "n": 8396
+    }
+  },
+  "transfer": {
+    "sr": {
+      "or": 1.1890559614675116,
+      "ci": [
+        0.9202317928329996,
+        1.5364108157454297
+      ],
+      "p": 0.18542581139213354,
+      "n": 306
+    },
+    "dne": {
+      "or": 0.8886422465628488,
+      "ci": [
+        0.672557043320168,
+        1.1741532561727122
+      ],
+      "p": 0.4062345640045357,
+      "n": 306
+    },
+    "shannon": {
+      "or": 1.671901223494583,
+      "ci": [
+        1.1539948184702002,
+        2.4222411196163147
+      ],
+      "p": 0.006584026030512417,
+      "n": 306
+    },
+    "mad800": {
+      "or": 1.0698527577618568,
+      "ci": [
+        0.8038786151396589,
+        1.4238280528109333
+      ],
+      "p": 0.6433633402495513,
+      "n": 306
+    },
+    "cytotrace": {
+      "or": 1.0727818148957866,
+      "ci": [
+        0.8040262413113368,
+        1.4313722155312825
+      ],
+      "p": 0.6330141489565405,
+      "n": 306
+    },
+    "netith": {
+      "or": 0.86,
+      "ci": [
+        0.64,
+        1.14
+      ],
+      "p": 0.29,
+      "n": 306,
+      "source": "manuscript cached (fixed 239-gene network)"
+    }
+  }
+}

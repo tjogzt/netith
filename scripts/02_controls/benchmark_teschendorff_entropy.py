@@ -3,7 +3,19 @@
 Teschendorff Signaling Entropy Benchmark
 =========================================
 Compares CollecTRI-based NetITH (von Neumann entropy of TF-target co-expression
-Laplacian) with STRING PPI-based signaling entropy (Teschendorff & Enver, 2017).
+Laplacian) with signaling entropy (Teschendorff & Enver, 2017).
+
+Implementation note (2026-09-10, descriptor-census audit): the script first
+attempts a STRING v12 high-confidence PPI scaffold, but the STRING
+protein->gene-symbol alias mapping did not yield a usable gene universe, so
+the benchmark falls back to a correlation-derived adjacency matrix: the 800
+most variable GDSC genes, |Pearson r| across the 1,013 GDSC cell lines
+thresholded at the 97th percentile of |r| (top 3%), diagonal zero,
+correlation-weighted. All cached benchmark values (results/gdsc/teschendorff/
+signaling_entropy_gdsc.csv, n=507 lines) were produced by this fallback path
+and are reproduced to max |diff| = 1e-12 by the census implementation
+(scripts/02_controls/run_descriptor_census.py). The manuscript and SI describe
+the correlation scaffold (SI-M3), not the STRING scaffold.
 
 Benchmark axes:
   1. Correlation between NetITH and Signaling Entropy (SR)

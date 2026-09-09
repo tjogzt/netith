@@ -34,17 +34,22 @@ This inventory lists every display item and supporting item in the submission, i
 |------|----------------------|
 | Extended Data Table 2 | Multivariable logistic regression for anti-PD-L1 response in IMvigor210 (n=205 complete cases). |
 
-## Supplementary figures (2)
+## Supplementary figures (6)
 
 - **Supplementary Figure 1**: Spatial transcriptomics (BRCA Visium, Xenium single-cell, ovarian Visium negative control); full legend in SI.
 - **Supplementary Figure 2**: Sample-flow diagrams (GDSC, TCGA, GSE25066, IMvigor210, single-cell compendium); full legend in SI.
+- **Supplementary Figure 3**: Random 50% TF-subset robustness (GDSC, n=50 subsets); full legend in SI.
+- **Supplementary Figure 4**: Spectral comparison of the signed vs. unsigned constructions; full legend in SI.
+- **Supplementary Figure 5**: Cross-cohort forest plot of the single-cell outcome signal; full legend in SI.
+- **Supplementary Figure 6**: Four-test descriptor census (protocol calibration; six descriptors × four tests); full legend in SI.
 
-## Supplementary notes/methods/discussion (24)
+## Supplementary notes/methods/discussion (26)
 
 | Item | Title |
 |------|-------|
 | SI-M1 | Robustness of NetITH computation (details) |
 | SI-M2 | Co-expression formulation sensitivity analysis (corresponds to Supplementary Table 25) |
+| SI-M3 | Signaling entropy benchmark computation (correlation-derived 800-gene scaffold; implementation validation to 1e-12) |
 | SI-N1 | Phospho-NetITH signaling-layer extension (details) |
 | SI-N2 | Exploratory directional analyses (DirectLiNGAM and instrumental variables, details) |
 | SI-N3 | Proliferation mediation analysis (Sobel, details) |
@@ -64,6 +69,7 @@ This inventory lists every display item and supporting item in the submission, i
 | SI-N17 | DepMap 26Q1 version audit |
 | SI-N18 | Laplacian normalization comparison |
 | SI-N19 | PRISM Repurposing secondary validation |
+| SI-N20 | Four-test descriptor census (protocol calibration panel; six descriptors × four tests; Supplementary Fig. 6) |
 | SI-D1 | Waddington landscape and mechanistic discussion (extended) |
 | SI-D2 | Limitations (extended) |
 | SI-D3 | Future directions (extended) |
