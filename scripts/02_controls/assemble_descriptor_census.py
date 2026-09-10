@@ -64,11 +64,24 @@ def main():
             t1_txt = ("real 0.232 vs amplitude-matched null 0.130 (z=3.45, p=5.7e-4; "
                       "manuscript cached)")
         elif t1 is not None:
-            emp = np.asarray(t1["range"], dtype=float)
-            t1_p = float((1 + int((np.abs(emp) >= abs(med_ic50)).sum())) / (len(emp) + 1))
+            draws = t1.get("draws")
+            if draws and len(draws) > 2:
+                arr = np.asarray(draws, dtype=float)
+                emp = arr
+                t1_p = float((1 + int((np.abs(arr) >= abs(med_ic50)).sum())) / (len(arr) + 1))
+            else:
+                emp = np.asarray(t1["range"], dtype=float)
+                t1_p = float((1 + int((np.abs(emp) >= abs(med_ic50)).sum())) / (len(emp) + 1))
             t1_txt = (f"real {med_ic50:.3f} vs {NULL_TYPE[nm]} null mean {t1['mean']:.3f} "
                       f"(range [{min(emp):.3f}, {max(emp):.3f}], n={t1['n']}); "
                       f"emp p={t1_p:.3f}" if t1_p is not None else "n/a")
+            if nm == "activity":
+                try:
+                    a500 = json.load(open(C / "null_activity_500draws.json"))
+                    t1_txt += (f"; stabilized 500-draw emp p={a500['emp_p']:.3f} "
+                               f"(50-draw pass is a realization artifact)")
+                except FileNotFoundError:
+                    pass
         # Test 2 baseline: mad800 is the common scalar baseline; report descriptor vs mad800
         mad_da = load_drug("mad800")
         mad_med = mad_da["rho_ic50"].median() if mad_da is not None else np.nan

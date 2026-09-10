@@ -31,7 +31,7 @@ Sincerely,
 
 - **Submission type**: Original Paper (methods-oriented; Methods and Applications Reports candidate)
 - **Main text**: Introduction through Discussion (abstract: 143 words; excludes Online Methods, references, and figure legends)
-- **Display items**: Main: 4 figures. Extended Data: 10 figures + 2 tables. Supplementary: 5 figures, 26 tables, Supplementary Data files (CSV).
+- **Display items**: Main: 4 figures. Extended Data: 10 figures + 2 tables. Supplementary: 6 figures, 26 tables, Supplementary Data files (CSV).
 - **Suggested reviewers** (names/affiliations to be verified by the corresponding author in the submission system). These recommended reviewers include authors of methods we cite (references [9], [11], [12], [15]); we have no ongoing collaborations or shared funding with any of them, and to our knowledge there are no conflicts of interest:
   1. *Network entropy / spectral graph theory*: M. De Domenico (Associate Professor, Department of Physics and Astronomy "Galileo Galilei", University of Padua, Italy; author of the spectral-entropy framework we build on, reference [15]) — method-level evaluation of the entropy construction.
   2. *GRN inference / TF activity (CollecTRI–decoupleR ecosystem)*: a developer of the CollecTRI/decoupleR tooling (e.g., P. Badia-i-Mompel, Universitat Pompeu Fabra) — evaluation of the curated-prior choice and its limits.

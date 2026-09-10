@@ -247,6 +247,36 @@ def drug_assoc(desc_series, ic50_mat, auc_mat):
     return df
 
 
+def rewire_preserving(A, rng, n_attempts=8000):
+    """Verified degree-preserving double-edge swap with an edge-count invariant
+    (all four endpoints distinct, both cross-edges absent, edge list updated in
+    lockstep). Supersedes rewire_weighted, which was found to leak edges on
+    sparse graphs (573 -> 549-561 in synthetic tests; documented in
+    run_control_netith_census_rewire_null.py)."""
+    edges = np.argwhere(np.triu(A > 0, 1))
+    m = len(edges)
+    swaps_done = 0
+    for _ in range(n_attempts):
+        i, j = rng.integers(0, m, 2)
+        if i == j:
+            continue
+        a0, a1 = edges[i]
+        b0, b1 = edges[j]
+        if len({a0, a1, b0, b1}) < 4:
+            continue
+        if A[a0, b1] or A[a1, b0]:
+            continue
+        A[a0, a1] = A[a1, a0] = 0
+        A[b0, b1] = A[b1, b0] = 0
+        A[a0, b1] = A[b1, a0] = 1
+        A[a1, b0] = A[b0, a1] = 1
+        edges[i] = [a0, b1]
+        edges[j] = [a1, b0]
+        swaps_done += 1
+    assert int((A > 0).sum() / 2) == m, "edge count not preserved"
+    return A, swaps_done
+
+
 def rewire_weighted(A, rng, swaps=4000):
     """Degree-preserving double-edge swap on the undirected weighted graph;
     edge weights are shuffled onto the rewired topology (weight-gene
@@ -329,7 +359,7 @@ def stage_null():
     N = 50
     results = {"sr": [], "dne": [], "activity": []}
     for k in range(N):
-        Aw = rewire_weighted(A_sub.copy(), RNG)
+        Aw, _ = rewire_preserving(A_sub.copy(), RNG)
         Aw_sp = sparse.csr_matrix(Aw)
         desc = {}
         for j, cl in enumerate(cells):
@@ -348,7 +378,8 @@ def stage_null():
         print(f"  null {k+1}/{N}: " + " ".join(f"{nm}={results[nm][-1]:.4f}"
                                               for nm in results))
     out = {nm: {"mean": float(np.mean(v)), "sd": float(np.std(v)),
-                "range": [float(min(v)), float(max(v))], "n": N} for nm, v in results.items()}
+                "range": [float(min(v)), float(max(v))], "n": N,
+                "draws": [float(x) for x in v]} for nm, v in results.items()}
     json.dump(out, open(CENSUS_DIR / "null_sr_dne_activity.json", "w"), indent=2)
     print("[null] done")
 

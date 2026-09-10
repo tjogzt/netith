@@ -75,3 +75,28 @@
 - Journal decision recorded in reviews/four-way-team/round5_journal_verdict.md
   (Bioinformatics first choice; BiB upgrade gated on follow-up A, which passed —
   author risk-consultation pending).
+
+## 2026-09-10 · ARS 5-seat panel execution (Minor Revision items)
+
+- Sources updated: MANUSCRIPT_DRAFT.md (R1 Fig. 3g benchmark-claim qualifier;
+  R2 calibration wording → stringency scope + acceptance-direction caveat;
+  S1 canonical Test-1 null definition + multiplicity pre-specification clause +
+  heterogeneous-null caveat; four-test paragraph split into protocol + census
+  calibration; S2 Shannon biology (Shannon–proliferation ρ=0.124 p=0.005 vs
+  NetITH ρ=0.048 p=0.40, GSE25066; gse25066_prolif_power.json); S3 abstract
+  NetITH_E qualifier; S4 activity number unification + census row rename; S7
+  GSE25066 power statement (80% power OR≥1.5/SD); frozen-reference scoring
+  clause; main-text activity "robust pass" qualifier).
+- Supplementary_Information.md (S8 SI-M3 meta-sentence removed; SI-N20
+  activity rename + proliferation numbers + single-indication scoping + power;
+  SI-N20 Test 1 rewritten with verified-rewire numbers; SI-D3 concrete designs;
+  SI_MAPPING_TABLE 26 items + SI-M3/SI-N20 rows); COVER_LETTER 6 supplementary
+  figures; GITHUB_README FigS6 row; MAPPING_TABLE fixes.
+- New analysis: S9 — SR/DNE rewired nulls recomputed with the verified
+  edge-count-preserving swap (SR emp p=0.137; DNE 0.059 marginal); activity
+  regulon-shuffle null stabilized at 500 draws (emp p=0.114, not passing —
+  the 50-draw stream flip documented as a realization artifact).
+- Rebuilt with the same pipeline: MANUSCRIPT_DRAFT 22 pp / Supplementary
+  Information 27 pp / Cover Letter 3 pp, all 0 missing characters; DOCX
+  regenerated for all three.
+- verify_consistency 23/23 PASS; SHA256_MANIFEST.txt regenerated (147 entries).

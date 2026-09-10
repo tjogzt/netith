@@ -34,6 +34,7 @@ This repository contains the analysis code for the manuscript. Data inputs are p
 | PRISM root-cause attribution (round-4) | `code/R/22_prism_root_cause.R` | `results/control/prism_root_cause.{json,md}`, `prism_root_cause_drugs.csv` |
 | Amplitude-matched null / E2 (round-4) | `code/R/21_amplitude_equalized_null.R` | `results/control/amplitude_equalized_null.{json,md}`, `amplitude_equalized_null_drugs.csv` |
 | Single-cell cross-cohort forest (FigS5) | `code/R/figures/figS5_sc_cohort_forest.R` | `results/figures/r/FigS5_sc_cohort_forest.{pdf,png}` |
+| Four-test descriptor census (FigS6) | `code/R/figures/figS6_descriptor_census.R` | `results/figures/r/FigS6_descriptor_census.{pdf,png}` |
 | R reimplementation (core + figures) | `code/R/02_netith_core.R` … `code/R/figures/fig*.R` | `results/figures/r/*` |
 | Proliferation mediation / nomogram bootstrap | `scripts/02_controls/run_mediation_bootstrap.py`, `run_nomogram_bootstrap.py` | `results/control/mediation_bootstrap_*.csv`, `nomogram_bootstrap_summary.csv` |
 | DepMap 26Q1 version audit | `scripts/02_controls/run_depmap_26q1_differential.py` | `results/control/depmap_26q1_differential.csv` |

@@ -11,9 +11,9 @@ reproduced by `scripts/02_controls/run_descriptor_census.py` +
 | Descriptor | med ρ IC50 | ρ>0 | FDR<0.05 | med ρ AUC | strata lo/mid/hi | Test 1 (topology vs null) | Test 3 (purity, max|ρ|) | Test 4 (GSE25066 OR) |
 |---|---|---|---|---|---|---|---|---|---|
 | NetITH | 0.232 | 286/286 | 276 | 0.022 | 0.242/0.223/0.227 | real 0.232 vs amplitude-matched null 0.130 (p=5.7e-4, manuscript) | 0.093 | 0.86 [0.64,1.14] p=0.29 |
-| Signaling entropy (SR) | 0.180 | 284/286 | 272 | 0.018 | 0.183/0.171/0.182 | real 0.180 vs rewired null (range −0.193..0.290, n=50) emp p≈1.00 | 0.26 | 1.19 [0.92,1.54] p=0.19 |
-| Diff. network entropy (DNE) | −0.224 | 6/286 | 262 | −0.025 | −0.236/−0.222/−0.219 | real −0.224 vs rewired (range −0.312..0.170) emp p=0.67 | 0.47 | 0.89 [0.67,1.17] p=0.41 |
-| TF-activity aggregate | −0.238 | 13/286 | 260 | −0.016 | −0.254/−0.227/−0.237 | real −0.238 vs regulon-shuffle (range −0.234..−0.166) emp p=0.33 | n/a* | n/a* |
+| Signaling entropy (SR) | 0.180 | 284/286 | 272 | 0.018 | 0.183/0.171/0.182 | real 0.180 vs rewired null (range −0.293..0.275, n=50) emp p=0.14 | 0.26 | 1.19 [0.92,1.54] p=0.19 |
+| Diff. network entropy (DNE) | −0.224 | 6/286 | 262 | −0.025 | −0.236/−0.222/−0.219 | real −0.224 vs rewired (range −0.300..0.254) emp p=0.059 (marginal) | 0.47 | 0.89 [0.67,1.17] p=0.41 |
+| TF-activity variance aggregate | −0.238 | 13/286 | 260 | −0.016 | −0.254/−0.227/−0.237 | real −0.238 vs regulon-shuffle (50-draw streams p=0.333/0.020; stabilized 500-draw p=0.114, not passing) | n/a* | n/a* |
 | Expression Shannon | 0.357 | 274/286 | 274 | 0.015 | 0.377/0.346/0.333 | N/A (scalar) | 0.19 | **1.67 [1.15,2.42] p=0.007** |
 | Expression MAD (800) | 0.381 | 274/286 | 277 | 0.031 | 0.403/0.374/0.365 | N/A (scalar) | 0.50 | 1.07 [0.80,1.42] p=0.64 |
 | CytoTRACE proxy | 0.384 | 275/286 | 276 | 0.008 | 0.411/0.375/0.360 | N/A (scalar) | 0.62 | 1.07 [0.80,1.43] p=0.63 |

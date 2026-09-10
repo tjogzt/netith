@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.28)  10 SEP 2026 02:01
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.28)  10 SEP 2026 23:50
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1216,19 +1216,19 @@ LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/m/n' will be
 
 ] [2]
 LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/m/it' will be
-(Font)              scaled to size 10.0pt on input line 365.
+(Font)              scaled to size 10.0pt on input line 364.
  [3]
 
 LaTeX Font Warning: Font shape `TU/STSong(0)/m/it' undefined
-(Font)              using `TU/STSong(0)/m/n' instead on input line 418.
+(Font)              using `TU/STSong(0)/m/n' instead on input line 417.
 
 [4] [5] [6] [7] [8] [9] [10] [11] [12]
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 1099.
- [13] [14] [15] [16]
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 1098.
+ [13] [14] [15] [16] [17]
 LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/b/n' will be
-(Font)              scaled to size 14.4pt on input line 1352.
- [17] [18]
+(Font)              scaled to size 14.4pt on input line 1382.
+ [18]
 File: figures/FigS1_spatial_transcriptomics.png Graphic file (type bmp)
 <figures/FigS1_spatial_transcriptomics.png>
 File: figures/FigS2_sample_flow.png Graphic file (type bmp)
@@ -1248,12 +1248,12 @@ File: figures/FigS5_sc_cohort_forest.png Graphic file (type bmp)
 <figures/FigS5_sc_cohort_forest.png>
 
 
-LaTeX Warning: Float too large for page by 24.36996pt on input line 1507.
+LaTeX Warning: Float too large for page by 24.36996pt on input line 1537.
 
 File: figures/FigS6_descriptor_census.png Graphic file (type bmp)
 <figures/FigS6_descriptor_census.png>
 
-LaTeX Warning: Float too large for page by 24.3456pt on input line 1525.
+LaTeX Warning: Float too large for page by 24.3456pt on input line 1555.
 
 [23
 
@@ -1274,6 +1274,6 @@ Here is how much of TeX's memory you used:
  49201 multiletter control sequences out of 15000+600000
  631912 words of font info for 86 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 90i,7n,116p,1022b,487s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,7n,116p,1022b,483s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on Supplementary_Information.pdf (27 pages).

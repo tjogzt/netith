@@ -213,12 +213,11 @@ distribution π is obtained from the eigenvector of Pᵀ with eigenvalue
 cached per-line values
 \texttt{results/gdsc/teschendorff/signaling\_entropy\_gdsc.csv}, n=507
 cell lines). The implementation reproduces the cached benchmark values
-to max \textbar Δ\textbar{} = 1×10⁻¹² across all 507 shared lines. Note
-that the original script's STRING v12 download could not be mapped to
-gene symbols and fell back to this correlation scaffold; the benchmark
-therefore reflects a correlation-derived PPI, not the STRING v12
-high-confidence scaffold (the earlier manuscript description has been
-corrected accordingly).
+to max \textbar Δ\textbar{} = 1×10⁻¹² across all 507 shared lines. The
+benchmark therefore reflects a correlation-derived PPI scaffold: a
+STRING v12 high-confidence scaffold was originally intended, but its
+protein-to-gene-symbol mapping did not yield a usable gene universe and
+the correlation scaffold was used instead.
 
 \subsection{SI Results / Notes}\label{si-results-notes}
 
@@ -1132,10 +1131,10 @@ power, all four tests were applied uniformly to a six-descriptor panel
 --- signaling entropy (SI-M3), differential network entropy (West et
 al.~2012, same 800-gene correlation scaffold; pᵢⱼ ∝
 xⱼ\textbar rᵢⱼ\textbar{} over neighbours, Sᵢ = −(1/log kᵢ)Σ pᵢⱼ log pᵢⱼ,
-sample score = Σᵢ Sᵢ), a TF-activity aggregate (per-sample variance of
-CollecTRI-regulon activity, ±3-clipped z-scores), expression Shannon
-entropy, expression MAD, and a bulk CytoTRACE proxy (mean of the top-200
-expressed genes) --- on the same 286-drug GDSC ln(IC50)/AUC
+sample score = Σᵢ Sᵢ), a TF-activity variance aggregate (per-sample
+variance of CollecTRI-regulon activity, ±3-clipped z-scores), expression
+Shannon entropy, expression MAD, and a bulk CytoTRACE proxy (mean of the
+top-200 expressed genes) --- on the same 286-drug GDSC ln(IC50)/AUC
 associations, the TCGA Aran-2015 purity annotations (n=8,396 matched
 samples), and the GSE25066 neoadjuvant pCR cohort (n=306; logistic OR
 per SD) (\texttt{scripts/02\_controls/run\_descriptor\_census.py};
@@ -1143,15 +1142,26 @@ per SD) (\texttt{scripts/02\_controls/run\_descriptor\_census.py};
 
 \textbf{Test 1 (topology versus null).} Signaling entropy and
 differential network entropy were recomputed under 50 degree-preserving
-rewirings (undirected double-edge swaps; edge weights shuffled onto the
-rewired topology; seed 42 --- the same design applied to NetITH's
-574-edge focused topology). Signaling entropy's real median drug ρ=0.180
-lies inside its rewired null (range −0.193 to 0.290; empirical p≈1.0):
-its association is carried by the per-sample expression weights, not by
-the specific correlation topology. Differential network entropy (real
-−0.224) likewise fails (null range −0.312 to 0.170; empirical p=0.67).
-NetITH passes the identical design: real 0.232 versus a 50-draw null
-with mean 0.141 and range 0.055--0.193 (empirical p=1/51;
+rewirings (verified edge-count-preserving double-edge swaps; edge
+weights shuffled onto the rewired topology; seed 42 --- the same design
+applied to NetITH's 574-edge focused topology;
+\texttt{results/control/census/null\_sr\_dne\_activity.json} records the
+per-draw values). Signaling entropy's real median drug ρ=0.180 lies
+inside its rewired null (range −0.293 to 0.275; empirical p=0.14): its
+association is carried by the per-sample expression weights, not by the
+specific correlation topology. Differential network entropy (real
+−0.224) sits at the null's edge (range −0.300 to 0.254; empirical
+p=0.059, the smallest resolvable being 1/51) and is reported as not
+passing. The TF-activity variance aggregate (real −0.238) abuts its
+regulon-shuffle null band: two seed-consistent 50-draw realizations of
+the identical design give empirical p 0.333 and 0.020, and a stabilized
+500-draw estimate gives p=0.114
+(\texttt{scripts/02\_controls/run\_null\_activity\_500.py};
+\texttt{results/control/census/null\_activity\_500draws.json}) --- the
+50-draw pass was a realization artifact of the narrow null band, and the
+aggregate is reported as not passing. NetITH passes the identical
+rewiring design robustly: real 0.232 versus a 50-draw null with mean
+0.141 and range 0.055--0.193 (empirical p=1/51;
 \texttt{scripts/02\_controls/run\_control\_netith\_census\_rewire\_null.py};
 \texttt{results/control/census/null\_netith\_census\_rewire.json}) ---
 consistent with the manuscript's directed configuration-model null
@@ -1161,8 +1171,8 @@ consistent with the manuscript's directed configuration-model null
 strongest raw associations (CytoTRACE proxy 0.384, MAD 0.381, Shannon
 0.357; median ρ across 286 drugs) --- exceeding NetITH (0.232),
 signaling entropy (0.180), and the negatively associated DNE (−0.224)
-and TF-activity aggregate (−0.238). NetITH's differentiators are not raw
-strength but directional uniformity (286/286 positive versus
+and TF-activity variance aggregate (−0.238). NetITH's differentiators
+are not raw strength but directional uniformity (286/286 positive versus
 274--275/286) and the construct-level tests below.
 
 \textbf{Test 3 (purity confounding).} NetITH carries the lowest purity
@@ -1171,12 +1181,23 @@ ESTIMATE/ABSOLUTE/LUMP/IHC/CPE, n=8,396), versus signaling entropy 0.26,
 Shannon 0.19, DNE 0.47, MAD 0.50, and CytoTRACE proxy 0.62 --- the
 scalar baselines are the most purity-confounded descriptors evaluated.
 
-\textbf{Test 4 (fixed-network transfer).} On GSE25066 neoadjuvant pCR,
-only expression Shannon entropy transfers (OR=1.67 per SD
+\textbf{Test 4 (fixed-network transfer).} On GSE25066 neoadjuvant pCR (a
+single-indication breast cohort; multi-indication transfer testing is
+future work), only expression Shannon entropy transfers (OR=1.67 per SD
 {[}1.15--2.42{]}, p=0.007); signaling entropy 1.19 {[}0.92--1.54{]}
 p=0.19; NetITH 0.86 {[}0.64--1.14{]} p=0.29; DNE 0.89 p=0.41; MAD 1.07
-p=0.64; CytoTRACE proxy 1.07 p=0.63. The transfer test therefore does
-not favour NetITH on this cohort --- its fixed-network construction
+p=0.64; CytoTRACE proxy 1.07 p=0.63. With n=306 and an 18.6\% pCR rate,
+this analysis has ≈80\% power to detect OR≥1.5 per SD, so the null is
+informative for moderate associations but underpowered for subtle ones.
+The divergence is construct-consistent: expression Shannon entropy
+correlates with a proliferation signature (mean MKI67/PCNA/MCM2/TOP2A
+expression; ρ=0.124, p=0.005, n=508) whereas NetITH\_239 is essentially
+uncorrelated with the same signature (ρ=0.048, p=0.40, n=306;
+\texttt{results/control/census/gse25066\_prolif\_power.json}),
+consistent with Shannon's dispersion signal carrying proliferative and
+compositional axes that associate with chemo-sensitivity while NetITH's
+graph-entropy signal de-emphasizes them. The transfer test therefore
+does not favour NetITH on this cohort --- its fixed-network construction
 stays the null association reported in the main text.
 
 \textbf{Readout axis.} The ln(IC50)-versus-AUC contrast is shared across
@@ -1341,7 +1362,16 @@ scRNA-seq validation (7 cancer types, 113 patients) already presented;
 (7) Integration of spatial NetITH with multiplexed imaging (CODEX, MIBI)
 for protein-level validation of network entropy gradients; (8)
 Prospective specimen-collection studies comparing NetITH in core-needle
-vs.~margin-directed biopsies.
+vs.~margin-directed biopsies. Concrete first designs: (i) a
+uniform-treatment neoadjuvant cohort (e.g., I-SPY2 biospecimens or an
+equivalent trial biobank) with a pre-specified pCR endpoint, a
+pre-registered analysis plan, and the primary construction fixed to the
+239-gene network before unblinding; (ii) a frozen-reference scoring rule
+using the deposited GDSC/TCGA quantiles (SI-N4), making NetITH
+computable one sample at a time; (iii) a targeted capture design
+covering the hub TFs of the 239-gene set to test panel-compatible
+surrogacy (current infeasibility: stable estimation requires ≥5,000
+genes).
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
