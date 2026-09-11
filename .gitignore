@@ -18,3 +18,9 @@ __pycache__/
 
 # Pipeline runtime artifacts
 results/pipeline_run_log.csv
+
+# Large / re-downloadable inputs (live on data disk, see README data section)
+data/gdsc/
+data/external/
+results/*.h5ad
+results/intermediate/*.h5ad

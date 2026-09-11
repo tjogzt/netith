@@ -39,6 +39,20 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 COLLECTRI_PKL = Path(os.environ.get("NETITH_COLLECTRI_PKL", "/tmp/collectri_net.pkl"))
 
+def load_collectri():
+    """Return the CollecTRI network DataFrame, building the pickle from the
+    shipped data/collectri_network.csv when NETITH_COLLECTRI_PKL is absent."""
+    if not Path(COLLECTRI_PKL).exists():
+        Path(COLLECTRI_PKL).parent.mkdir(parents=True, exist_ok=True)
+        net = pd.read_csv(Path(ROOT) / "data" / "collectri_network.csv")
+        with open(COLLECTRI_PKL, "wb") as fh:
+            pickle.dump(net, fh)
+    with open(COLLECTRI_PKL, "rb") as fh:
+        return pickle.load(fh)
+
+
+
+
 DATA_DIR = DATA_ROOT / "gdsc"
 GDSC_OUTPUT = Path(f"{ROOT}/results/gdsc")
 OUTPUT_DIR = Path(f"{ROOT}/results/depmap")

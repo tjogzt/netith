@@ -63,7 +63,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 
 # ─── Paths ────────────────────────────────────────────────
-DATA_DIR = f"{ROOT}/data/gdsc"
+DATA_DIR = Path(os.environ.get("NETITH_GDSC_DIR", f"{ROOT}/data/gdsc"))  # GDSC expression cache dir (overridable)
 GDSC_DIR = f"{DATA_ROOT}/gdsc_download"
 OUTPUT_DIR = Path(f"{ROOT}/results/gdsc")
 os.makedirs(OUTPUT_DIR / "figures", exist_ok=True)

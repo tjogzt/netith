@@ -59,7 +59,9 @@ Rscript code/R/run_all.R
 # 4. Independent Python pipeline (numeric cross-validation of the R chain):
 #    run each stage in order — see docs/PIPELINE.md
 
-# 5. Tests:
+# 5. Census (descriptor panel): run benchmark_teschendorff_entropy.py before run_descriptor_census.py --stage gdsc
+
+# 6. Tests:
 python3 -m pytest tests/ -q
 python3 scripts/08_tests/test_index_invariance.py
 ```
@@ -71,7 +73,11 @@ python3 scripts/08_tests/test_index_invariance.py
 | `NETITH_DATA_ROOT` | Python pipeline data directory | `<repo>/data` |
 | `NETITH_DATA_DISK` | External data-disk mount root (R side) | `/Volumes/tjogzt4T` |
 | `NETITH_PYTHON` | Python interpreter used by `run_all.R` | `/opt/anaconda3/bin/python` |
-| `NETITH_COLLECTRI_PKL` | CollecTRI pickle cache location | `/tmp/collectri_net.pkl` |
+| `NETITH_COLLECTRI_PKL` | CollecTRI pickle cache location | `/tmp/collectri_net.pkl` (auto-built from `data/collectri_network.csv` when absent) |
+| `NETITH_GDSC_EXPR` / `_MAP` / `_ANNOT` | GDSC expression cache overrides (rna_expr.csv / ensg_symbol_map.csv / cell_annot.csv) | `<repo>/data/gdsc/*` |
+| `NETITH_GDSC_DIR` | GDSC cache directory (Teschendorff benchmark) | `<repo>/data/gdsc` |
+| `NETITH_GSE25066_MATRIX` / `NETITH_GPL96_PLATFORM` | GSE25066 series matrix / GPL96 platform (census stage) | `<repo>/data/external/gse25066/*` |
+| `NETITH_COLLECTRI_CSV` | CollecTRI network CSV (census stage) | `<repo>/data/collectri_network.csv` |
 
 ## Numerical consistency
 

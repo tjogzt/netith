@@ -45,6 +45,20 @@ SEED = 42
 MIN_DRUG_CELLS = 30  # minimum cell lines per drug to test NetITH x IC50 correlation
 COLLECTRI_PKL = Path(os.environ.get("NETITH_COLLECTRI_PKL", "/tmp/collectri_net.pkl"))
 
+def load_collectri():
+    """Return the CollecTRI network DataFrame, building the pickle from the
+    shipped data/collectri_network.csv when NETITH_COLLECTRI_PKL is absent."""
+    if not Path(COLLECTRI_PKL).exists():
+        Path(COLLECTRI_PKL).parent.mkdir(parents=True, exist_ok=True)
+        net = pd.read_csv(Path(ROOT) / "data" / "collectri_network.csv")
+        with open(COLLECTRI_PKL, "wb") as fh:
+            pickle.dump(net, fh)
+    with open(COLLECTRI_PKL, "rb") as fh:
+        return pickle.load(fh)
+
+
+
+
 
 # ─── 1. Load & Map Expression ──────────────────────────────
 def load_expression():
@@ -136,8 +150,7 @@ def compute_netith(expr_sym):
     print(f"  Matrix: {n_genes} genes × {n_cells} cell lines")
     
     # CollecTRI edges
-    with open(COLLECTRI_PKL, 'rb') as f:
-        net = pickle.load(f)
+    net = load_collectri()
     
     edges = []
     for _, row in net.iterrows():

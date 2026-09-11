@@ -19,3 +19,7 @@ __pycache__/
 # Pipeline runtime artifacts
 results/pipeline_run_log.csv
 /tmp/
+
+# External licensed/re-downloadable data and intermediate figure panels
+data/external/
+results/figures/panels/

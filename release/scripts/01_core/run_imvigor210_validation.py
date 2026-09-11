@@ -45,6 +45,20 @@ SEED = 42
 MIN_FOCUSED_GENES = 30  # below this, fall back to the top CollecTRI genes
 COLLECTRI_PKL = Path(os.environ.get("NETITH_COLLECTRI_PKL", "/tmp/collectri_net.pkl"))
 
+def load_collectri():
+    """Return the CollecTRI network DataFrame, building the pickle from the
+    shipped data/collectri_network.csv when NETITH_COLLECTRI_PKL is absent."""
+    if not Path(COLLECTRI_PKL).exists():
+        Path(COLLECTRI_PKL).parent.mkdir(parents=True, exist_ok=True)
+        net = pd.read_csv(Path(ROOT) / "data" / "collectri_network.csv")
+        with open(COLLECTRI_PKL, "wb") as fh:
+            pickle.dump(net, fh)
+    with open(COLLECTRI_PKL, "rb") as fh:
+        return pickle.load(fh)
+
+
+
+
 
 # ─── 1. Load & Preprocess ──────────────────────────────────
 def load_data():

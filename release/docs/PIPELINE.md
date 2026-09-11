@@ -63,6 +63,21 @@
 [10] scripts/08_tests/                        consistency + regression tests
 ```
 
+## Dependency notes
+
+- `results/focused_genes_collectri.txt` (the focused 239-gene CollecTRI set, SI-M1) is a
+  small version-stable input shipped with this repository.
+- `scripts/01_core/run_gdsc_drug_sensitivity.py` must run before
+  `scripts/02_controls/run_descriptor_census.py --stage gdsc` (it writes
+  `results/gdsc/gdsc_netith_cell_lines.csv`), and
+  `scripts/02_controls/benchmark_teschendorff_entropy.py` must run before the same
+  census stage (it writes `results/gdsc/teschendorff/signaling_entropy_gdsc.csv`).
+- The CollecTRI pickle (`NETITH_COLLECTRI_PKL`) is auto-built from the shipped
+  `data/collectri_network.csv` when absent.
+- GDSC expression caches default to `<repo>/data/gdsc/` and can be redirected via
+  `NETITH_GDSC_EXPR` / `NETITH_GDSC_MAP` / `NETITH_GDSC_ANNOT` / `NETITH_GDSC_DIR`
+  (use this to reuse caches kept on an external disk).
+
 ## Runtime and resources
 
 - Full chain: ~3 h on a standard workstation (external data disk recommended; tens of GB of public data).
