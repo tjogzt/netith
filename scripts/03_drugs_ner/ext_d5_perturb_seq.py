@@ -43,7 +43,7 @@ DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 warnings.filterwarnings("ignore")
 
 GDSC_DIR = f"{DATA_ROOT}/gdsc_download"
-DATA_DIR = f"{ROOT}/data/gdsc"
+DATA_DIR = f"{DATA_ROOT}/gdsc"
 DEPMAP_CRISPR = f"{DATA_ROOT}/CRISPRGeneEffect.csv"
 RESULTS_DIR = Path(f"{ROOT}/results/depmap")
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -105,7 +105,7 @@ crispr_raw.columns = [c.split(' (')[0] for c in crispr_raw.columns]
 crispr_raw.index = crispr_raw.index.str.strip()
 
 # Map DepMap → GDSC (reusing proven mapping logic)
-meta = pd.read_csv(f"{ROOT}/data/external/depmap_metadata.csv")
+meta = pd.read_csv(f"{DATA_ROOT}/external/depmap_metadata.csv")
 ach_to_stripped = {}
 for _, row in meta.iterrows():
     aid = str(row.get('depmap_id', ''))

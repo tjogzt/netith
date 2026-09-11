@@ -1,15 +1,19 @@
-# ============================================================================
-# Purpose : Verify all R-generated figures: PDF width ~180mm (<=183), min font
-#           >=8pt, PNG >=300dpi. Prints a pass/fail table.
-# Inputs  : results/figures/r/** (PDF/PNG outputs of the figure scripts)
-# Outputs : (none; console pass/fail table)
-# Usage   : /opt/anaconda3/bin/python code/R/verify_r_figures.py
-# ============================================================================
+"""
+verify_r_figures.py — verify all R-generated figures (width, font size, DPI).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-09-06
+Inputs  : results/figures/r/** (PDF/PNG outputs of the figure scripts)
+Outputs : (none — console pass/fail table; exit 0 iff every figure passes)
+Pipeline: replication stage — see repository README
+"""
 import fitz, os, sys
 from collections import Counter
 from PIL import Image
 
-figdir = "results/figures/r"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+figdir = os.path.join(ROOT, "results", "figures", "r")
 panels = os.path.join(figdir, "panels")
 ok = total = 0
 print(f"{'figure':52s} {'width':>7} {'min_font':>8} {'dpi':>5}")

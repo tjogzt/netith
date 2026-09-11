@@ -1,5 +1,10 @@
 """verify_consistency.py — automated data-integrity checks (review-driven, 2026-08-16).
 
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-23
+Pipeline: control / test stage — see repository README
+
 Checks:
   1. master_results.yaml values are reproducible from source files (re-extract + compare)
   2. key numbers appearing in the manuscript/SI/cover letter match master values

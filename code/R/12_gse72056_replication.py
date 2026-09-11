@@ -1,29 +1,28 @@
-import replication_common as rc
-# ============================================================================
-# Purpose : Second replication attempt on GSE72056 (Tirosh 2016, metastatic
-#           melanoma, 4,646 whole-tumour cells, 19 patients). Survival table
-#           (Table S1 of the paper) is not programmatically accessible (Science
-#           Cloudflare), so the replication tests instead the tumour-vs-immune
-#           NetITH contrast and whole-tumour construction consistency against
-#           the primary compendium: per-cell vN entropy (signed w*|z|*|z'|,
-#           focused 239 genes), patient NetITH_E (Shannon histogram), malignant
-#           vs non-malignant per-cell comparison, and patient-level NetITH_E
-#           versus malignant fraction.
-# Inputs  : data/external/gse72056/matrix.txt.gz (annotations + gene x cell)
-# Outputs : results/scrnaseq_validation/gse72056_replication.{json,md}
-# Usage   : /opt/anaconda3/bin/python code/R/12_gse72056_replication.py
-# ============================================================================
-import gzip, json
+"""
+12_gse72056_replication.py — GSE72056 replication (tumour-vs-immune contrast, construction consistency).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-09-05
+Inputs  : {DATA_ROOT}/external/gse72056/matrix.txt.gz (annotations + gene x cell)
+          (DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data)
+Outputs : results/scrnaseq_validation/gse72056_replication.json
+Pipeline: replication stage — see repository README
+"""
+import gzip, json, os
 import numpy as np
 import pandas as pd
 from scipy import stats, linalg
 from collections import Counter
 
+import replication_common as rc
+
 ROOT = rc.ROOT
+DATA_ROOT = rc.DATA_ROOT
 RNG = np.random.RandomState(49)
 
 print("[1/5] loading GSE72056...", flush=True)
-with gzip.open(f"{ROOT}/data/external/gse72056/matrix.txt.gz", "rt", errors="replace") as f:
+with gzip.open(os.path.join(DATA_ROOT, "external", "gse72056", "matrix.txt.gz"), "rt", errors="replace") as f:
     lines = f.read().split("\n")
 cells = lines[0].rstrip("\t").split("\t")[1:]
 tumor_row = lines[1].rstrip("\t").split("\t")[1:]
@@ -31,6 +30,7 @@ mal_row = lines[2].rstrip("\t").split("\t")[1:]     # 1=no,2=yes,0=unresolved
 ct_row = lines[3].rstrip("\t").split("\t")[1:]      # non-malignant type
 print(f"  cells: {len(cells)}, patients: {len(set(tumor_row))}", flush=True)
 
+# keep only the focused 239 genes, one value per cell
 focused = rc.focused_gene_set()
 rows = {}
 for ln in lines[4:]:
@@ -46,6 +46,7 @@ common = list(df.index)
 e_tf, e_tg, e_w, n_genes = rc.build_edges(common)
 print(f"  edges: {len(e_tf)}", flush=True)
 
+# per-cell cohort z-score + vN entropy
 vals = df.T.values.astype(np.float32)
 z = rc.cohort_zscore(vals)
 
@@ -53,7 +54,7 @@ n_cells = vals.shape[0]
 ent = rc.vn_entropy_per_cell(z, e_tf, e_tg, e_w, n_genes)
 print(f"[2/5] per-cell entropy done [{ent.min():.3f},{ent.max():.3f}]", flush=True)
 
-# annotations
+# annotations: malignant (2) vs immune (1); unresolved (0) excluded from the contrast
 mal = np.array([1 if x == "2" else 0 for x in mal_row])
 unres = np.array([x == "0" for x in mal_row])
 ct = np.array(ct_row)
@@ -62,6 +63,7 @@ d_ti = (mal_ent.mean() - imm_ent.mean()) / np.sqrt(((len(mal_ent)-1)*mal_ent.var
 p_ti = stats.mannwhitneyu(mal_ent, imm_ent, alternative="two-sided").pvalue
 print(f"[3/5] tumour vs immune: d={d_ti:.3f} p={p_ti:.2e} (n={len(mal_ent)}/{len(imm_ent)})", flush=True)
 
+# patient-level NetITH_E + malignant fraction
 pat = {}
 for pid in sorted(set(tumor_row)):
     m = np.array([p == pid for p in tumor_row])
@@ -82,6 +84,7 @@ out = {"dataset": "GSE72056", "n_cells": int(n_cells), "n_patients": int(len(pat
        "patient_netith_e_vs_malignant_frac": {"spearman_rho": float(r_frac[0]), "p": float(r_frac[1])},
        "per_patient": pats.reset_index().rename(columns={"index": "patient"}).to_dict("records"),
        "note": "survival table (Tirosh 2016 Table S1) not programmatically accessible (Science Cloudflare); outcome replication deferred; tumour-vs-immune contrast and construction consistency tested instead"}
-with open(f"{ROOT}/results/scrnaseq_validation/gse72056_replication.json", "w") as f:
+out_json = os.path.join(ROOT, "results", "scrnaseq_validation", "gse72056_replication.json")
+with open(out_json, "w") as f:
     json.dump(out, f, indent=2, default=str)
-print("[5/5] written:", f"{ROOT}/results/scrnaseq_validation/gse72056_replication.json")
+print("[5/5] written:", out_json)

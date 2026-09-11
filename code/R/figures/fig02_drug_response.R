@@ -1,14 +1,16 @@
 # ============================================================================
-# Purpose : Figure 2 (R/ggplot2): drug-response and clinical associations.
-#           (A) TCGA pan-cancer survival meta-analysis forest (RE diamond);
-#           (B) GDSC pan-drug resistance (286 drugs, pathway-grouped bars);
-#           (C) GSE25066 neoadjuvant pCR by NetITH tertile;
-#           (D) IMvigor210 immunotherapy response by NetITH tertile.
+# fig02_drug_response.R — Figure 2: drug-response and clinical associations. Panels A-D: (A) TCGA pan-cancer survival meta-analysis forest, (B) GDSC pan-drug resistance (286 drugs), (C) GSE25066 neoadjuvant pCR by NetITH tertile, (D) IMvigor210 immunotherapy response by tertile.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-07
 # Inputs  : results/tcga/{tcga_survival_results,multicancer_meta_analysis}.csv,
 #           results/gdsc/gdsc_drug_netith_correlations.csv,
 #           results/neoadjuvant/gse25066_netith_pcr.csv,
+#           results/neoadjuvant/gse25066_fixed_network_netith.csv,
+#           results/neoadjuvant/gse25066_fixed_network_summary.json,
 #           results/imvigor210/imvigor210_netith_results.csv
-# Outputs : results/figures/r/Fig2_drug_response_clinical.{pdf,png} + panels
+# Outputs : results/figures/r/Fig2_drug_response_clinical.{pdf,png}
+#           + per-panel exports in results/figures/r/panels/
 # Usage   : Rscript code/R/figures/fig02_drug_response.R
 # ============================================================================
 

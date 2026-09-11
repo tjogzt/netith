@@ -1,4 +1,8 @@
-"""Control 3 (depth) — sequencing-depth confounding check (TCGA pan-cancer)
+"""run_control_depth.py — sequencing-depth confounding check (Control 3, TCGA pan-cancer).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
 
 Pipeline: scripts/02_controls/ (see repository README for pipeline order)
 
@@ -25,7 +29,7 @@ import numpy as np, pandas as pd, gzip, time, json, os
 from scipy.stats import spearmanr
 ROOT = Path(__file__).resolve().parent.parent.parent
 DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
-OUT = 'results/control'
+OUT = f"{ROOT}/results/control"
 os.makedirs(OUT, exist_ok=True)
 
 # Load Xena TCGA pan-cancer expected counts as the sequencing-depth proxy
@@ -41,7 +45,7 @@ total = total[~total.index.duplicated(keep='first')]
 total = total[total > 0]
 
 # Load precomputed pan-cancer NetITH and normalize barcodes the same way
-nt = pd.read_csv('results/tcga/tcga_netith.csv', index_col=0)['netith_bulk']
+nt = pd.read_csv(f'{ROOT}/results/tcga/tcga_netith.csv', index_col=0)['netith_bulk']
 nt.index = nt.index.astype(str).str[:15]
 nt = nt[~nt.index.duplicated(keep='first')]
 

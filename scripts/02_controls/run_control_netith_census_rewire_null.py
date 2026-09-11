@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Follow-up A (round-5 verdict, gatekeeper for the journal tier decision):
+"""run_control_netith_census_rewire_null.py — NetITH under the census-style rewired null (round-5 verdict).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-09-10
+Pipeline: control / test stage — see repository README
+
+Follow-up A (round-5 verdict, gatekeeper for the journal tier decision):
 
 NetITH (239-gene focused CollecTRI signed Laplacian entropy) evaluated under
 the SAME rewired-null design used for the signaling-entropy / DNE rows of the
@@ -26,7 +33,7 @@ Outputs:
     results/control/census/null_netith_census_rewire_per_draw.csv
 
 Usage:
-    NETITH_DATA_ROOT=/Volumes/tjogzt4T/data python3 scripts/02_controls/run_control_netith_census_rewire_null.py
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_control_netith_census_rewire_null.py
 """
 import os, sys, json, time
 import numpy as np
@@ -190,6 +197,8 @@ def main():
               f"pos {(rho > 0).sum()} (swaps={n_swaps}, {time.time()-t0:.0f}s)")
 
     meds = np.array([d["median_rho"] for d in draws])
+    # Empirical two-sided p: fraction of null draws with |median rho| >= |real|,
+    # using the finite-null (+1)/(n+1) convention so p is never exactly 0.
     emp_p = (1 + int((np.abs(meds) >= abs(real_rho.median())).sum())) / (N_REWIRE + 1)
     out = {
         "real": {"median_rho": float(real_rho.median()),

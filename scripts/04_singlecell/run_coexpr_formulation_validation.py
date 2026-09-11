@@ -34,9 +34,9 @@ from pathlib import Path
 from scipy.stats import rankdata, mannwhitneyu, spearmanr
 from scipy.stats import entropy as scipy_entropy
 import time
-DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 DATA_PATH = f"{DATA_ROOT}/scrnaseq_reference/134d34af-cbcd-4837-9310-3d1f83ec6f18.h5ad"
 OUT = ROOT / "results/scrnaseq_validation"
 MIN_CELLS_PER_PATIENT = 10
@@ -118,7 +118,7 @@ def main():
     focused = [g for g in open(OUT / "focused_genes.txt").read().split() if g in adata.var_names]
     print(f"  focused genes in data: {len(focused)}")
     # Restrict CollecTRI to the focused gene set; edge weight = |strength|
-    net = pd.read_csv(ROOT / "data" / "collectri_network.csv")
+    net = pd.read_csv(DATA_ROOT / "collectri_network.csv")
     net_f = net[net['source'].isin(focused) & net['target'].isin(focused)].copy()
     tfs = sorted(net_f['source'].unique())
     tgts = sorted(set(net_f['target'].unique()) - set(tfs))

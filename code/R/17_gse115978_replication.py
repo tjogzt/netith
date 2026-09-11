@@ -1,30 +1,32 @@
-import replication_common as rc
-# ============================================================================
-# Purpose : Independent replication on GSE115978 (Jerby-Arnon et al. Cell 2018,
-#           melanoma whole-tumour scRNA-seq, 7,186 cells / 32 samples, 10 cell
-#           types incl. malignant). Contrast: Post-ICI resistant vs Untreated
-#           (Table S1A; only 1 OR sample). Homomorphic pipeline: cohort
-#           z-clip [-3,3], focused 239-gene signed CollecTRI vN entropy,
-#           sample/patient NetITH_E = Shannon (n_bins=20). Also malignant vs
-#           non-malignant stratification (tumour-cell hypothesis).
-# Inputs  : data/external/gse115978/GSE115978_counts.csv.gz + cell.annotations,
-#           sample_response.tsv (Table S1A)
-# Outputs : results/scrnaseq_validation/gse115978_replication.{json,md}
-# Usage   : /opt/anaconda3/bin/python code/R/17_gse115978_replication.py
-# ============================================================================
-import gzip, json, io
+"""
+17_gse115978_replication.py — GSE115978 replication (Post-ICI resistant vs untreated, malignant stratification).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-09-05
+Inputs  : {DATA_ROOT}/external/gse115978/GSE115978_counts.csv.gz (gene x cell counts),
+          {DATA_ROOT}/external/gse115978/GSE115978_cell.annotations.csv.gz (cell annotations),
+          {DATA_ROOT}/external/gse115978/sample_response.tsv (Table S1A response groups)
+          (DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data)
+Outputs : results/scrnaseq_validation/gse115978_replication.json
+Pipeline: replication stage — see repository README
+"""
+import gzip, json, io, os
 import numpy as np
 import pandas as pd
 from scipy import stats, linalg
 from collections import Counter
 
+import replication_common as rc
+
 ROOT = rc.ROOT
+DATA_ROOT = rc.DATA_ROOT
 
 print("[1/5] loading GSE115978...", flush=True)
-ann = pd.read_csv(f"{ROOT}/data/external/gse115978/GSE115978_cell.annotations.csv.gz")
+ann = pd.read_csv(os.path.join(DATA_ROOT, "external", "gse115978", "GSE115978_cell.annotations.csv.gz"))
 ann["samples"] = ann["samples"].str.strip('"')
-# counts: CSV with quoted headers
-with gzip.open(f"{ROOT}/data/external/gse115978/GSE115978_counts.csv.gz", "rt") as f:
+# counts: CSV with quoted headers; stream and keep only the focused 239 genes
+with gzip.open(os.path.join(DATA_ROOT, "external", "gse115978", "GSE115978_counts.csv.gz"), "rt") as f:
     hdr = f.readline().strip().split(",")
     cells = [c.strip('"') for c in hdr[1:]]
     focused0 = sorted(rc.focused_gene_set())
@@ -58,7 +60,7 @@ print(f"  entropy range [{ent.min():.3f}, {ent.max():.3f}]", flush=True)
 
 # ---- sample/patient response ----
 print("[3/5] response mapping...", flush=True)
-resp = pd.read_csv(f"{ROOT}/data/external/gse115978/sample_response.tsv", sep="\t")
+resp = pd.read_csv(os.path.join(DATA_ROOT, "external", "gse115978", "sample_response.tsv"), sep="\t")
 s2g = dict(zip(resp.Sample, resp["Treatment group"]))
 # map each cell's sample -> group; patient = sample base (Mel75.1 -> Mel75)
 def patient_of(s):
@@ -135,6 +137,7 @@ out = {"dataset": "GSE115978", "n_cells": int(n_cells), "n_genes": len(common), 
        "per_sample": sdf.reset_index().rename(columns={"index": "key"}).to_dict("records"),
        "per_patient": pdf.reset_index().rename(columns={"index": "key"}).to_dict("records"),
        "note": "Whole-tumour cohort; Post-ICI resistant vs Untreated (only 1 OR sample excluded); construction identical to main compendium."}
-with open(f"{ROOT}/results/scrnaseq_validation/gse115978_replication.json", "w") as f:
+out_json = os.path.join(ROOT, "results", "scrnaseq_validation", "gse115978_replication.json")
+with open(out_json, "w") as f:
     json.dump(out, f, indent=2)
-print("written:", f"{ROOT}/results/scrnaseq_validation/gse115978_replication.json")
+print("written:", out_json)

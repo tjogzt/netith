@@ -1,4 +1,8 @@
 # ============================================================================
+# 03_gdsc_drug_sensitivity.R — GDSC2 drug sensitivity: NetITH vs ln(IC50) Spearman correlations with BH FDR.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-05
 # Purpose : GDSC2 drug-sensitivity analysis: NetITH vs. drug response (IC50)
 #           Spearman correlations across cell lines, with BH/FDR control.
 #           Reproduces scripts/01_core/run_gdsc_drug_sensitivity.py in R and
@@ -70,6 +74,7 @@ main <- function() {
                p_mannwhitney = mw)
   })
   res <- rbindlist(res)
+  # Benjamini-Hochberg FDR control across the per-drug Spearman p-values
   res[, fdr := p.adjust(p_spearman, method = "BH")]
   res[, neg_log10_p := -log10(p_spearman)]
   setorder(res, p_spearman)

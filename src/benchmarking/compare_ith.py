@@ -1,11 +1,12 @@
 """
-Comprehensive comparison of NetITH with traditional ITH metrics.
+compare_ith.py — Compare NetITH against traditional ITH metrics.
 
-Metrics compared:
-- MATH (Mutant-Allele Tumor Heterogeneity)
-- Shannon diversity index (clonal composition)
-- DEPTH (expression-based ITH)
-- ESTIMATE (immune/stromal scores)
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : NetITH results CSV; traditional ITH metrics (MAF, expression, clinical)
+Outputs : correlation tables; incremental-value (likelihood-ratio) statistics
+Module  : src.benchmarking
 """
 
 import numpy as np
@@ -59,6 +60,7 @@ def compare_metrics(
     Returns:
         Correlation matrix DataFrame.
     """
+    # Inner join on sample ID keeps only samples present in both tables
     merged = netith_df.merge(trad_ith_df, on=merge_on, how="inner")
     return merged
 
@@ -85,6 +87,7 @@ def compute_correlations(
     for col in trad_cols:
         if col not in merged_df.columns:
             continue
+        # Drop rows with missing values before correlating
         valid = merged_df[[netith_col, col]].dropna()
         if len(valid) < 10:
             continue
@@ -132,9 +135,11 @@ def incremental_value_test(
 
     data = merged_df[cols_to_use].dropna()
 
+    # Base model: traditional metrics + clinical covariates only
     X_base = data[trad_cols + (clinical_covariates or [])]
     X_base = sm.add_constant(X_base)
 
+    # Full model: base + NetITH
     X_full = data[[netith_col] + trad_cols + (clinical_covariates or [])]
     X_full = sm.add_constant(X_full)
 

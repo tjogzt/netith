@@ -36,7 +36,7 @@ DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-DATA_DIR = f"{ROOT}/data/gdsc"
+DATA_DIR = f"{DATA_ROOT}/gdsc"
 GDSC_DIR = f"{DATA_ROOT}/gdsc_download"
 OUTPUT_DIR = Path(f"{ROOT}/results/gdsc")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

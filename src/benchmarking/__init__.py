@@ -1,6 +1,10 @@
 """
-Benchmarking Module
+__init__.py — Benchmarking subpackage: NetITH vs traditional ITH metrics.
 
-Comparison of Network-ITH (NetITH) with traditional
-ITH metrics (MATH, Shannon, DEPTH, etc.).
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : None
+Outputs : None
+Module  : src.benchmarking
 """

@@ -1,14 +1,14 @@
 # ============================================================================
-# Purpose : Extended Data Figure 4 (R/ggplot2 rewrite of manuscript FigS6):
-#           Perturb-seq landscape (D5). (A) virtual perturbation volcano
-#           (Cohen's d vs FDR, +/-0.5 cutoffs, Bonferroni line); (B) top TF
-#           perturbation mediator (text panel); (C) perturbation-drug signature
-#           rho distribution; (D) combinatorial TF interaction screen.
+# figED4_perturb_seq.R — Extended Data Figure 4: Perturb-seq landscape. Panels A-D: (A) virtual-perturbation volcano (Cohen's d vs FDR), (B) top TF mediator (text), (C) perturbation-drug signature coherence, (D) combinatorial TF interaction screen.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-06
 # Inputs  : results/depmap/perturbation/virtual_perturbation_genome_wide.csv,
 #           results/depmap/ext_d5_tf_perturb_mediation.csv,
 #           results/depmap/ext_d5_perturb_drug_signature.csv,
 #           results/depmap/ext_d5_combinatorial_screen.csv
-# Outputs : results/figures/r/EDFig4_perturb_seq.{pdf,png} + panels
+# Outputs : results/figures/r/EDFig4_perturb_seq.{pdf,png}
+#           + per-panel exports in results/figures/r/panels/
 # Usage   : Rscript code/R/figures/figED4_perturb_seq.R
 # ============================================================================
 

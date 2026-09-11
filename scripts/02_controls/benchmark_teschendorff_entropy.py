@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
 """
+benchmark_teschendorff_entropy.py — Teschendorff signaling-entropy benchmark vs NetITH.
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-09-10
+Pipeline: control / test stage — see repository README
+
 Teschendorff Signaling Entropy Benchmark
 =========================================
 Compares CollecTRI-based NetITH (von Neumann entropy of TF-target co-expression
@@ -72,6 +79,11 @@ SEED = 42
 STRING_SPECIES = 9606  # human
 STRING_MIN_SCORE = 900  # high confidence only
 
+# Temporary gzip caches for the raw STRING downloads (kept under /tmp; named so
+# they can be relocated by editing these two constants).
+STRING_LINKS_TMP = "/tmp/string_protein_links.txt.gz"
+STRING_ALIASES_TMP = "/tmp/string_aliases.txt.gz"
+
 
 # ═══════════════════════════════════════════════════════════
 #  1. Download / Load STRING PPI
@@ -98,7 +110,7 @@ def download_string_ppi():
     import io
     
     # Download with progress reporting
-    tmpfile = "/tmp/string_protein_links.txt.gz"
+    tmpfile = STRING_LINKS_TMP
     if not os.path.exists(tmpfile):
         try:
             urllib.request.urlretrieve(url, tmpfile)
@@ -153,7 +165,7 @@ def load_string_mapping():
     
     url = f"https://stringdb-downloads.org/download/protein.aliases.v12.0/{STRING_SPECIES}.protein.aliases.v12.0.txt.gz"
     
-    tmpfile = "/tmp/string_aliases.txt.gz"
+    tmpfile = STRING_ALIASES_TMP
     
     try:
         import urllib.request
@@ -298,8 +310,8 @@ def compute_signaling_entropy(A, sample_expr, genes_ppi, eps=1e-10):
         # Fall back to uniform or degree-based stationary distribution
         pi_vec = row_sums / row_sums.sum()
     
-    # Compute entropy rate
-    # SR = -sum_i pi_i * sum_j P_ij * log(P_ij)
+    # Compute entropy rate SR = -sum_i pi_i * sum_j P_ij * log(P_ij), where pi is
+    # the stationary distribution (leading left eigenvector of the stochastic P).
     with np.errstate(divide='ignore', invalid='ignore'):
         logP = np.log(P, where=(P > eps))
         logP = np.nan_to_num(logP, nan=0.0, posinf=0.0, neginf=0.0)

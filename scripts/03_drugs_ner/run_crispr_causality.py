@@ -50,9 +50,9 @@ DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 # ============================================================
 # CONFIG
 # ============================================================
-GDSC_DATA = 'data/gdsc'
-GDSC_OUTPUT = 'results/gdsc'
-DEPMAP_OUTPUT = 'results/depmap'
+GDSC_DATA = f"{DATA_ROOT}/gdsc"
+GDSC_OUTPUT = f"{ROOT}/results/gdsc"
+DEPMAP_OUTPUT = f"{ROOT}/results/depmap"
 N_CELLS_FULL = None  # None = all; set to 200 for testing
 N_TFS_FULL = 57      # All LASSO TFs for ablation
 N_TOP_TFS_FULL = 10  # Top TFs for full-cell ablation

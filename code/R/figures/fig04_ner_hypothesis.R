@@ -1,10 +1,8 @@
 # ============================================================================
-# Purpose : Figure 4 (R/ggplot2): NER hypothesis generation, 4 panels A-D
-#           (replaces matplotlib fig4()).
-#           (A) NER five-module workflow (schematic);
-#           (B) NER-2: TF combination perturbation search (6,175 combinations);
-#           (C) NER-3: drug sensitization ranking, top 20 of 286 drugs;
-#           (D) NER-5: DrugComb v1.4 database concordance (threshold-dependent).
+# fig04_ner_hypothesis.R — Figure 4: NER hypothesis generation. Panels A-D: (A) NER five-module workflow schematic, (B) NER-2 TF-combination perturbation search (6,175 combos), (C) NER-3 drug-sensitization ranking (top 20 of 286), (D) NER-5 DrugComb v1.4 concordance.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-06
 # Inputs  : results/depmap/ner/ner2_tf_perturbation_search.csv,
 #           results/depmap/ner/ner3_drug_sensitization.csv
 #           (Panel D numbers come from results/NUMBER_TRUTH_TABLE.csv:
@@ -12,7 +10,7 @@
 #            DC_STRICT=1/11 (9.1%, global 13.1%)).
 # Outputs : results/figures/r/Fig4_ner_hypothesis_generation.{pdf,png}
 #           results/figures/r/panels/Fig4_ner_hypothesis_generation_panel{A..D}.{pdf,png}
-# Usage   : Rscript code/R/figures/fig04_ner_hypothesis.R  (run from repo root)
+# Usage   : Rscript code/R/figures/fig04_ner_hypothesis.R
 # Note    : All in-figure text English; numbers come from the cached CSVs only.
 # ============================================================================
 

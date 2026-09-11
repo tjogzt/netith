@@ -1,4 +1,8 @@
 # ============================================================================
+# 10_zclip_sensitivity.R — z-clip threshold sensitivity of the GDSC drug association (2/3/4/none).
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-06
 # Purpose : z-clip sensitivity of the GDSC drug association (review-batch-A
 #           item 12): recompute NetITH with z-clip thresholds +/-2, +/-3
 #           (reference), +/-4 and no clipping, then recompute the 286-drug
@@ -10,7 +14,7 @@
 #           GDSC2_IC50_all.csv (data disk $NETITH_DATA_DISK/data/gdsc_download)
 # Outputs : results/control/zclip_sensitivity.json
 #           results/control/zclip_sensitivity_median_rho.csv
-# Usage   : Rscript code/R/20_zclip_sensitivity.R
+# Usage   : Rscript code/R/10_zclip_sensitivity.R
 # ============================================================================
 
 .d <- getwd()

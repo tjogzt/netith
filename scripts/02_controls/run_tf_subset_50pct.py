@@ -1,4 +1,8 @@
-"""SI-M1 — random 50% TF-subset robustness of NetITH and drug associations
+"""run_tf_subset_50pct.py — random 50% TF-subset robustness of NetITH and drug associations (SI-M1).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
 
 Pipeline: scripts/02_controls/ (see repository README for pipeline order)
 
@@ -30,6 +34,8 @@ from scipy.linalg import eigvalsh
 from scipy.stats import spearmanr
 ROOT = Path(__file__).resolve().parent.parent.parent
 DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
+# Pickled CollecTRI network (source/target/weight; prepared upstream — see README).
+COLLECTRI_PKL = "/tmp/collectri_net.pkl"
 
 SEED = 42
 B = 50
@@ -64,7 +70,7 @@ expr_sym = expr_named.rename(index=id2sym)
 # Step 2: focused TF list from results/, CollecTRI network from pickle
 # 2. Focused genes + CollecTRI net
 focused = set(l.strip() for l in open(f"{ROOT}/results/focused_genes_collectri.txt") if l.strip())
-with open('/tmp/collectri_net.pkl', 'rb') as f:
+with open(COLLECTRI_PKL, 'rb') as f:
     net = pickle.load(f)
 tfs = sorted({r['source'] for _, r in net.iterrows() if r['source'] in focused})
 print(f"Focused TFs: {len(tfs)}")

@@ -1,16 +1,8 @@
 # ============================================================================
-# Purpose : Figure 3 (R/ggplot2): robustness / construct validity / cross-
-#           platform drivers, 8 panels A-H (replaces matplotlib fig3()).
-#           (A) Genomic ITH correlations with NetITH (orthogonal);
-#           (B) CRISPR essentiality, DepMap 26Q1 differential dependency;
-#           (C) virtual perturbation landscape (17,201 genes);
-#           (D) CRISPR-expression convergence (text panel);
-#           (E) predictive insufficiency: 4-TF model R2 (in-sample vs nested-CV)
-#               and top-1,000-gene Lasso (corrected values per
-#               results/NUMBER_TRUTH_TABLE.csv: 0.71 / 0.041 / 0.34);
-#           (F) GRN ablation, top-10 TFs by |dNetITH|; JUN highlighted;
-#           (G) benchmark vs. 5 ITH metrics (286 drugs);
-#           (H) JUN regulon explanatory power (GDSC vs. TCGA).
+# fig03_robustness.R — Figure 3: robustness / construct validity / cross-platform drivers. Panels A-H: (A) genomic-ITH correlations with NetITH, (B) CRISPR essentiality, (C) virtual-perturbation landscape, (D) CRISPR-expression convergence, (E) predictive insufficiency, (F) GRN ablation, (G) benchmark vs 5 ITH metrics, (H) JUN regulon explanatory power.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-07
 # Inputs  : results/depmap/ith_benchmark/genomic_ith_correlations.csv,
 #           results/depmap/depmap_differential_dependency.csv,
 #           results/depmap/perturbation/virtual_perturbation_genome_wide.csv,
@@ -22,7 +14,7 @@
 #           results/depmap/p1_robustness/summary.json (nested-CV R2 = 0.041)
 # Outputs : results/figures/r/Fig3_robustness_construct_validity.{pdf,png}
 #           results/figures/r/panels/Fig3_robustness_construct_validity_panel{A..H}.{pdf,png}
-# Usage   : Rscript code/R/figures/fig03_robustness.R   (run from repo root)
+# Usage   : Rscript code/R/figures/fig03_robustness.R
 # Note    : All in-figure text English; numbers come from the cached CSVs only.
 # ============================================================================
 

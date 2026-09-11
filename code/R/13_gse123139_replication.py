@@ -1,38 +1,40 @@
-import replication_common as rc
-# ============================================================================
-# Purpose : Independent replication on GSE123139 (Li et al. 2019 Nat Med, MGH
-#           melanoma, immune cells sorted from tumors, 204 MARS-seq plates).
-#           No R/NR response labels exist on GEO; treatment-status groups are
-#           parsed from patient IDs (suffix IT = immunotherapy-treated,
-#           N = naive/untreated, T = treated-other). Primary contrast: IT vs N
-#           at patient level, exactly homomorphic to 11_gse120575_replication:
-#           cohort z-clip [-3,3], focused 239-gene signed CollecTRI vN entropy,
-#           patient NetITH_E = Shannon (n_bins=20, base 2). Then merges with
-#           GSE120575 (recomputed from cache) to characterise the immune-cell
-#           boundary across two independent immune-cell cohorts.
-# Inputs  : data/external/gse123139/raw/GSM*.txt.gz (gene x cell matrices),
-#           data/external/gse123139/sample_patients.tsv (GSM->patient/source),
-#           data/external/gse120575/focused_expr.npz (GSE120575 cache)
-# Outputs : results/scrnaseq_validation/gse123139_replication.{json,md}
-# Usage   : /opt/anaconda3/bin/python code/R/13_gse123139_replication.py
-# ============================================================================
-import gzip, io, json, os, re, csv
+"""
+13_gse123139_replication.py — GSE123139 replication (IT vs N; `--sensitivity` adds the dropout variants).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-09-05
+Inputs  : {DATA_ROOT}/external/gse123139/raw/GSM*.txt.gz (gene x cell matrices),
+          {DATA_ROOT}/external/gse123139/sample_patients.tsv (GSM -> patient/source),
+          {DATA_ROOT}/external/gse123139/focused_expr.npz (239-gene cache),
+          {DATA_ROOT}/external/gse120575/focused_expr.npz (GSE120575 cache)
+          (DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data)
+Outputs : results/scrnaseq_validation/gse123139_replication.json (default),
+          results/scrnaseq_validation/gse123139_sensitivity.json (--sensitivity)
+Pipeline: replication stage — see repository README
+"""
+import gzip, io, json, os, re, csv, sys
 import numpy as np
 import pandas as pd
 from scipy import stats, linalg
 from collections import Counter
 from multiprocessing import Pool
 
+import replication_common as rc
+
 ROOT = rc.ROOT
+DATA_ROOT = rc.DATA_ROOT
 RNG = np.random.RandomState(49)
-RAW = f"{ROOT}/data/external/gse123139/raw"
-MAP = f"{ROOT}/data/external/gse123139/sample_patients.tsv"
-CACHE = f"{ROOT}/data/external/gse123139/focused_expr.npz"
+RAW = os.path.join(DATA_ROOT, "external", "gse123139", "raw")
+MAP = os.path.join(DATA_ROOT, "external", "gse123139", "sample_patients.tsv")
+CACHE = os.path.join(DATA_ROOT, "external", "gse123139", "focused_expr.npz")
 
 focused = sorted(rc.focused_gene_set())
 focused_set = set(focused)
 
+
 def parse_one(path):
+    """Parse one gzipped GSM matrix, keeping only the focused genes."""
     out = {}
     with gzip.open(path, "rt", errors="replace") as f:
         hdr = f.readline().rstrip("\t").split("\t")
@@ -46,7 +48,9 @@ def parse_one(path):
                 out[g] = [float(x) for x in p[1:1 + len(cells)]]
     return out, cells
 
+
 def load_all():
+    """Load the focused expression matrix from cache, or parse the raw GSM files once."""
     if os.path.exists(CACHE):
         arr = np.load(CACHE, allow_pickle=True)
         print(f"  cache: {arr['expr'].shape}", flush=True)
@@ -80,16 +84,52 @@ def load_all():
     return df, pids, srcs
 
 
+def status_of(pid):
+    """Parse the treatment-status group from the patient-ID suffix (IT/N/T)."""
+    m = re.search(r"([A-Za-z0-9]+)$", pid)
+    if not m:
+        return "?"
+    last = m.group(1)
+    if "IT" in last:
+        return "IT"
+    if last.startswith("N"):
+        return "N"
+    if last.startswith("T"):
+        return "T"
+    return "?"
+
+
+def patient_table(ent, cols, cell_pid, cell_src, mask):
+    """Build a patient-level NetITH_E table (Tumor source only) for a given cell mask."""
+    pid_arr = np.array([cell_pid.get(c, "") for c in cols])
+    src_arr = np.array([cell_src.get(c, "") for c in cols])
+    pat = {}
+    for pid in sorted(set(p for p in pid_arr if p)):
+        m = (pid_arr == pid) & mask
+        if m.sum() < 10:
+            continue
+        for src in ["Tumor"]:
+            mm = m & (src_arr == src)
+            if mm.sum() < 10:
+                continue
+            pat[f"{pid}|{src}"] = {"patient": pid, "source": src, "status": status_of(pid),
+                                   "n_cells": int(mm.sum()), "netith_e": rc.shannon_hist(ent[mm])}
+    return pd.DataFrame(pat).T
+
+
 def main():
+    """Replication stage: per-cell vN entropy -> patient NetITH_E -> IT vs N + GSE120575 merge."""
     print("[1/5] loading GSE123139 matrices...", flush=True)
     df, cell_pid, cell_src = load_all()
     common = sorted(focused_set & set(df.index))
     print(f"  focused genes: {len(common)}/239; cells: {df.shape[1]}", flush=True)
     expr = df.loc[common].T.astype(np.float32)
 
+    # CollecTRI edges within the focused set.
     e_tf, e_tg, e_w, n_genes = rc.build_edges(common)
     print(f"  edges: {len(e_tf)}", flush=True)
 
+    # per-cell cohort z-score + vN entropy.
     vals = expr.values
     n_cells = vals.shape[0]
     z = rc.cohort_zscore(vals)
@@ -102,19 +142,7 @@ def main():
     pid_arr = np.array([cell_pid.get(c, "") for c in cols])
     src_arr = np.array([cell_src.get(c, "") for c in cols])
 
-    def status_of(pid):
-        m = re.search(r"([A-Za-z0-9]+)$", pid)
-        if not m:
-            return "?"
-        last = m.group(1)
-        if "IT" in last:
-            return "IT"
-        if last.startswith("N"):
-            return "N"
-        if last.startswith("T"):
-            return "T"
-        return "?"
-
+    # per patient x source, keep groups with >= 10 cells.
     pat = {}
     for pid in sorted(set(p for p in pid_arr if p)):
         m = pid_arr == pid
@@ -140,13 +168,14 @@ def main():
 
     print("[5/5] merge with GSE120575...", flush=True)
     g = {}
-    gse120575_cache = f"{ROOT}/data/external/gse120575/focused_expr.npz"
+    gse120575_cache = os.path.join(DATA_ROOT, "external", "gse120575", "focused_expr.npz")
     if os.path.exists(gse120575_cache):
+        # recompute GSE120575 per-cell entropy from its cache, then patient-level R/NR.
         arr = np.load(gse120575_cache, allow_pickle=True)
         expr2 = pd.DataFrame(arr["expr"], index=arr["genes"], columns=arr["cells"]).T.astype(np.float32)
         common2 = sorted(focused_set & set(expr2.columns))
         expr2 = expr2[common2]
-        net2 = pd.read_csv(f"{ROOT}/data/collectri_network.csv")
+        net2 = pd.read_csv(os.path.join(ROOT, "data", "collectri_network.csv"))
         g2i2 = {g: i for i, g in enumerate(common2)}
         edges2 = [(g2i2[r["source"]], g2i2[r["target"]], float(r["weight"]))
                   for _, r in net2.iterrows() if r["source"] in g2i2 and r["target"] in g2i2]
@@ -174,7 +203,7 @@ def main():
             rho = np.clip(np.clip(eigs, 0, None) / (tr + 1e-10), 1e-12, 1.0)
             ent2[i] = -np.sum(rho * np.log2(rho))
         pids2 = np.array([str(p) for p in arr["pids"]])
-        j2 = json.load(open(f"{ROOT}/results/scrnaseq_validation/gse120575_replication.json"))
+        j2 = json.load(open(os.path.join(ROOT, "results", "scrnaseq_validation", "gse120575_replication.json")))
         resp_of = {p["patient"]: p["response"] for p in j2["per_patient"]}
         pat2 = {}
         for pid in sorted(set(p for p in pids2 if p)):
@@ -209,11 +238,63 @@ def main():
            "per_patient": pats.reset_index().rename(columns={"index": "key"}).to_dict("records"),
            "merged": g,
            "note": "Reproduced 2026-09 with replication_common (shared module); deterministic fields match the original run to ~1e-3 (input-state drift in the 2026-08 baseline; statistical conclusions unchanged: IT vs N p=0.778)."}
-    with open(f"{ROOT}/results/scrnaseq_validation/gse123139_replication.json", "w") as f:
+    out_json = os.path.join(ROOT, "results", "scrnaseq_validation", "gse123139_replication.json")
+    with open(out_json, "w") as f:
         json.dump(out, f, indent=2)
-    print("written:", f"{ROOT}/results/scrnaseq_validation/gse123139_replication.json")
+    print("written:", out_json)
 
+
+def run_sensitivity():
+    """Sensitivity stage (folded from 14_gse123139_sensitivity.py): dropout robustness variants."""
+    focused_set = rc.focused_gene_set()
+    arr = np.load(CACHE, allow_pickle=True)
+    df = pd.DataFrame(arr["expr"], index=arr["genes"], columns=arr["cells"])
+    cell_pid = {c: p for c, p in zip(arr["cells"], arr["pids"]) if p}
+    cell_src = {c: s for c, s in zip(arr["cells"], arr["srcs"]) if s}
+    print(f"loaded cache {df.shape}", flush=True)
+
+    # per-cell entropy recomputed from cache (same construction as the replication stage).
+    common = sorted(focused_set & set(df.index))
+    z = rc.cohort_zscore(df.loc[common].T.astype(np.float32).values)
+    e_tf, e_tg, e_w, n_genes = rc.build_edges(common)
+    ent = rc.vn_entropy_per_cell(z, e_tf, e_tg, e_w, n_genes)
+    cols = df.columns  # cell barcodes
+    # per-cell count of non-zero focused genes (MARS-seq dropout indicator).
+    nz = (df.loc[list(focused_set & set(df.index))].values > 0).sum(axis=0)
+    nz = pd.Series(nz, index=df.columns)
+
+    results = {}
+    # variant A: clip entropy at theoretical max
+    entA = np.minimum(ent, 7.9)
+    # variant B: drop cells with <5 non-zero focused genes
+    maskB = (nz.values >= 5)
+    print(f"  cells kept by B: {maskB.sum()}/{len(maskB)}", flush=True)
+
+    # main construction + the two robustness variants, each with IT vs N contrast.
+    for label, e, mask in [("main", ent, np.ones(len(ent), bool)),
+                           ("clip79", entA, np.ones(len(ent), bool)),
+                           ("nz>=5", ent, maskB)]:
+        pats = patient_table(e, cols, cell_pid, cell_src, mask)
+        tum = pats[pats.source == "Tumor"].dropna(subset=["netith_e"])
+        itv = tum.loc[tum.status == "IT", "netith_e"]
+        nv = tum.loc[tum.status == "N", "netith_e"]
+        c = rc.contrast(itv, nv)
+        results[label] = {"n_IT": c["n_a"], "n_N": c["n_b"], "cohen_d": c["cohen_d"],
+                          "ci95": c["ci95"], "mw_p": c["mw_p"],
+                          "entropy_range": [round(float(e.min()), 3), round(float(e.max()), 3)]}
+        print(f"  [{label}] IT vs N: n={c['n_a']}/{c['n_b']} d={c['cohen_d']:.3f} p={c['mw_p']:.4f}", flush=True)
+
+    out = {"dataset": "GSE123139", "variants": results,
+           "n_cells_total": int(len(ent)), "n_cells_kept_nz5": int(maskB.sum()),
+           "note": "MARS-seq dropout extreme (median 11/239 non-zero genes); entropy outliers above log2(236)=7.88 arise from pseudo-weights on unexpressed genes; variants test robustness."}
+    out_json = os.path.join(ROOT, "results", "scrnaseq_validation", "gse123139_sensitivity.json")
+    with open(out_json, "w") as f:
+        json.dump(out, f, indent=2)
+    print("written sensitivity json", flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    if "--sensitivity" in sys.argv:
+        run_sensitivity()
+    else:
+        main()

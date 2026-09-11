@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Stabilized activity-aggregate regulon-shuffle null (500 draws, seed 42).
+"""run_null_activity_500.py — stabilized activity-aggregate regulon-shuffle null (500 draws, seed 42).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-09-10
+Pipeline: control / test stage — see repository README
 
 The 50-draw censuses under two seed-consistent RNG streams gave empirical
 p = 0.333 and 0.020 for the TF-activity variance aggregate's Test-1 null —
@@ -9,7 +14,7 @@ regulon-membership shuffles (identical design and pipeline) to stabilize the
 empirical p.
 
 Outputs: results/control/census/null_activity_500draws.json
-Usage: NETITH_DATA_ROOT=/Volumes/tjogzt4T/data python3 scripts/02_controls/run_null_activity_500.py
+Usage: NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_null_activity_500.py
 """
 import os, sys, json, time
 import numpy as np
@@ -56,6 +61,8 @@ for k in range(N):
         print(f"  {k+1}/{N} ({time.time()-t0:.0f}s)")
 
 draws = np.array(draws)
+# Empirical two-sided p from the 500-draw null via the finite-null (+1)/(N+1)
+# convention, so p is never exactly 0 when the real value falls outside the band.
 emp = (1 + int((np.abs(draws) >= abs(real_rho)).sum())) / (N + 1)
 out = {
     "design": "regulon-membership shuffle (gene labels permuted, regulon sizes kept), 500 draws, seed 42",

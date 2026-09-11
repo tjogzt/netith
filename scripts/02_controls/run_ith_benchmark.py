@@ -1,4 +1,11 @@
 """
+run_ith_benchmark.py — traditional ITH benchmark: NetITH vs expression Shannon entropy / variance.
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Pipeline: control / test stage — see repository README
+
 Traditional ITH Benchmark: NetITH vs Expression Shannon Entropy vs Expression Variance
 
 Part A (GDSC): Drug sensitivity prediction comparison (286 drugs × 1013 cell lines)
@@ -33,6 +40,9 @@ import seaborn as sns
 
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 
 DATA_DIR = Path(f"{ROOT}/data/gdsc")
 GDSC_DIR = Path(f"{DATA_ROOT}/gdsc_download")
@@ -592,8 +602,6 @@ tcga_results.to_csv(BENCH_DIR / "tcga_ith_benchmark_samples.csv", index=False)
 print("[B5] TCGA per-cancer survival benchmark...")
 
 from lifelines import CoxPHFitter
-ROOT = Path(__file__).resolve().parent.parent.parent
-DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 
 cancer_stats = tcga_results['cancer'].value_counts()
 valid_cancers = cancer_stats[cancer_stats >= 30].index.tolist()

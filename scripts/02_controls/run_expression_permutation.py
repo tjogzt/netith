@@ -1,4 +1,8 @@
-"""B-2.3 — expression permutation: fix topology, shuffle z (gene-wise and sample-wise)
+"""run_expression_permutation.py — expression permutation: fix topology, shuffle z (B-2.3).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-23
 
 Pipeline: scripts/02_controls/ (see repository README for pipeline order)
 
@@ -30,6 +34,7 @@ from scipy.stats import spearmanr
 import pickle
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 # Load GDSC expression; map ENSG -> symbols and rename columns to cell-line names
 expr = pd.read_csv(f'{ROOT}/data/gdsc/rna_expr.csv', index_col=0)
 ensg = pd.read_csv(f'{ROOT}/data/gdsc/ensg_symbol_map.csv'); ensg.columns=['ensg','symbol']
@@ -114,8 +119,6 @@ p_samp = p_samp / (B + 1)
 print(f"empirical p (finite-null, +1/(B+1)): gene-wise {p_gene:.4f}, sample-wise {p_samp:.4f}")
 
 import json, os
-ROOT = Path(__file__).resolve().parent.parent.parent
-DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 os.makedirs(f'{ROOT}/results/control', exist_ok=True)
 # Save real-vs-null summary to results/control/
 json.dump({'real_rho': float(r_real), 'gene_shuffle_mean': float(rs_gene.mean()),

@@ -1,34 +1,22 @@
 #!/usr/bin/env python3
-"""Cross-Platform NetITH Calibration — develops and validates algorithms that map NetITH between GDSC/DepMap and TCGA scales
+"""
+run_crossplatform_calibration.py — Develop and validate algorithms that map NetITH between GDSC/DepMap and TCGA scales.
 
-Pipeline: scripts/01_core/ (see repository README for pipeline order)
-
-Summary:
-    Loads NetITH for GDSC, DepMap, and TCGA; maps the cell-line distributions
-    onto the TCGA reference scale via quantile normalization (empirical-CDF
-    quantile-quantile interpolation) and location-scale adjustment
-    (mean/variance shift), and computes within-cancer-type z-scores. Each
-    method is evaluated with Wasserstein distance and the two-sample
-    Kolmogorov-Smirnov test before vs after calibration, plus cancer-type
-    ranking concordance (Spearman/Pearson). Saves calibrated values and a
-    method-comparison table under results/depmap/.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  :
     - results/gdsc/gdsc_netith_cell_lines.csv: precomputed GDSC NetITH per cell line
     - results/depmap/depmap_cell_level.csv: precomputed DepMap/CCLE NetITH per cell line
     - results/tcga/tcga_netith.csv: precomputed TCGA NetITH (calibration reference)
     - data/gdsc/cell_annot.csv: cell-line tissue annotation (cancer-type mapping)
     - <DATA_ROOT>/depmap/Model.csv: DepMap OncotreeLineage mapping, optional
-
-Outputs:
-    - results/depmap/crossplatform_calibrated_netith.csv: per-sample raw + quantile-norm + location-scale NetITH
-    - results/depmap/crossplatform_calibration_stats.csv: per-method evaluation (Wasserstein, KS, ranking concordance)
-    - results/depmap/figures/calibration_before_after.png: 6-panel densities / Q-Q plots / Wasserstein bar chart
-    - results/depmap/figures/calibration_concordance.png: cancer-type ranking before vs after quantile normalization
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_crossplatform_calibration.py
+Outputs :
+    - results/depmap/crossplatform_calibrated_netith.csv, crossplatform_calibration_stats.csv
+    - results/depmap/figures/calibration_{before_after,concordance}.png
+Pipeline: stage 2 — see repository README for the full pipeline order
 """
+
 from pathlib import Path
 
 import pandas as pd
@@ -84,7 +72,7 @@ def load_all_platforms():
         lambda x: x.split('-')[1] if isinstance(x, str) and len(x.split('-')) > 1 else 'Unknown')
     
     # Cancer type for GDSC
-    cell_annot_path = 'data/gdsc/cell_annot.csv'
+    cell_annot_path = DATA_ROOT / "gdsc" / "cell_annot.csv"
     try:
         cell_annot = pd.read_csv(cell_annot_path, index_col=0)
         if 'Characteristics.cell.line.' in cell_annot.columns:

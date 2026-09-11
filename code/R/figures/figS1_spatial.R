@@ -1,12 +1,8 @@
 # ============================================================================
-# Purpose : Supplementary Figure S1 (R/ggplot2): spatial transcriptomics.
-#           (A) BRCA Visium radial gradient (1 section, 3,377 spots);
-#           (B) Xenium single-cell tumor vs non-tumor NetITH (30,000-cell
-#               stratified sample: 15,000 tumor + 15,000 non-tumor cells);
-#           (C) Ovarian Visium negative control (scatter, no gradient).
-#           Replaces the matplotlib version; statistics are recomputed from
-#           the cached CSVs and match the manuscript (rho=+0.152, p=8.6e-19;
-#           tumor > non-tumor, p=2e-95; OV rho=-0.017, p=0.28).
+# figS1_spatial.R — Supplementary Figure S1: spatial transcriptomics. Panels A-C: (A) BRCA Visium radial gradient, (B) Xenium tumor vs non-tumor NetITH, (C) ovarian Visium negative control.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-07
 # Inputs  : results/depmap/spatial_visium_radial_profile.csv,
 #           results/depmap/spatial_visium_netith.csv,
 #           results/depmap/spatial_xenium_netith.csv,

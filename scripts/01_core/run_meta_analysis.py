@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
 """
-Meta-Analysis Forest Plot: NetITH Prognostic Value Across Cohorts
-=================================================================
-Combines TCGA pan-cancer, TCGA BRCA, METABRIC (OS+RFS), IMvigor210
-into a unified forest plot with random-effects meta-analytic summary.
+run_meta_analysis.py — Pool NetITH prognostic hazard ratios across cohorts via random-effects meta-analysis.
 
-Outputs:
-  results/meta_analysis/
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-Outputs:
-    - cross_cohort_results.csv
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_meta_analysis.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  :
+    - results/tcga/tcga_survival_results.csv: per-cancer TCGA Cox HRs
+    - results/metabric_validation/metabric_cox.csv: METABRIC OS Cox results
+    - results/metabric_validation/extensions/rfs_cox.csv: METABRIC RFS Cox results
+    - results/imvigor210/imvigor210_netith_results.csv: IMvigor210 NetITH + survival
+Outputs :
+    - results/meta_analysis/cross_cohort_results.csv
+    - results/meta_analysis/figures/meta_analysis_forest.pdf
+Pipeline: stage 2 — see repository README for the full pipeline order
 """
+
 
 import os, sys, warnings
 import numpy as np

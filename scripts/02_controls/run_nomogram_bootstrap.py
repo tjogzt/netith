@@ -1,4 +1,8 @@
-"""D-06 — bootstrap optimism-corrected C-index for TCGA nomograms (B=1000)
+"""run_nomogram_bootstrap.py — bootstrap optimism-corrected C-index for TCGA nomograms (D-06, B=1000).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
 
 Pipeline: scripts/02_controls/ (see repository README for pipeline order)
 
@@ -29,7 +33,6 @@ from lifelines import CoxPHFitter
 ROOT = Path(__file__).resolve().parent.parent.parent
 DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 
-ROOT = Path(__file__).resolve().parent.parent.parent
 CLINICAL_DIR = f'{DATA_ROOT}/GraphHMM/clinical_real_tcga'
 TRI_MODAL = f'{ROOT}/results/tcga/tcga_tri_modal_merged.csv'
 CANCERS = ['BLCA','BRCA','CRC','HNSC','KIRC','LIHC','LUAD']

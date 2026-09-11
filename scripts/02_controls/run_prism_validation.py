@@ -1,4 +1,8 @@
-"""B-L11 — PRISM Repurposing secondary validation of the NetITH-drug association
+"""run_prism_validation.py — PRISM Repurposing secondary validation of the NetITH-drug association (B-L11).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
 
 Pipeline: scripts/02_controls/ (see repository README for pipeline order)
 
@@ -30,6 +34,7 @@ from scipy.stats import spearmanr
 from statsmodels.stats.multitest import multipletests
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 # PRISM 19Q4 log2AUC matrix (not redistributed; place under $NETITH_DATA_ROOT/prism/
 # or set PRISM_PATH explicitly). Original source: DepMap PRISM Repurposing dataset.
 PRISM = os.environ.get("PRISM_PATH", str(DATA_ROOT / "prism" / "PRISM_log2AUC.csv"))
@@ -108,8 +113,6 @@ print(f"\ndrugs tested: {len(df)}; median rho = {df['rho'].median():.3f}; "
 print("direction: positive rho = NetITH↑ -> AUC↑ = more resistant (consistent with GDSC)")
 
 import json, os
-ROOT = Path(__file__).resolve().parent.parent.parent
-DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 os.makedirs(f'{ROOT}/results/control', exist_ok=True)
 # Save per-drug results (CSV) and summary statistics (JSON)
 df.to_csv(f'{ROOT}/results/control/prism_validation_drugs.csv', index=False)

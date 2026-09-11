@@ -1,13 +1,12 @@
 """
-NetITH: Network-based Intratumor Heterogeneity Score
+netith.py — NetITH aggregation: entropy-based and distance-based heterogeneity.
 
-Two complementary approaches:
-  1. Entropy-based: Per-cell network entropy → distribution entropy (NetITH_E)
-  2. Distance-based: Pairwise GRN distances → distribution spread (NetITH_D)
-
-The distance-based approach (NetITH_D) is the primary metric because it
-directly measures how different cell GRNs are from each other, which is
-the essence of functional intratumor heterogeneity.
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : per-cell entropy values or per-cell GRN adjacency matrices
+Outputs : NetITH_E / NetITH_D / NetITH_P scores per sample or cancer type
+Module  : src.network_entropy
 """
 
 import numpy as np
@@ -38,6 +37,7 @@ def compute_netith(
         Dict with netith, netith_normalized, mean_entropy, var_entropy,
         skewness, n_cells_used.
     """
+    # Keep only finite, non-NaN entropy values
     valid = cell_entropies[
         np.isfinite(cell_entropies) & ~np.isnan(cell_entropies)
     ]
@@ -62,6 +62,7 @@ def compute_netith(
             netith = 0.0
         else:
             counts, _ = np.histogram(valid, bins=n_bins, range=bin_range)
+            # Pseudocount avoids log2(0) for empty bins
             counts = counts + 1e-10
             probs = counts / np.sum(counts)
             netith = float(scipy_entropy(probs, base=2))
@@ -162,6 +163,7 @@ def compute_netith_distance(
     # Also compute distribution entropy of distances
     if std_d > 1e-10:
         counts, _ = np.histogram(distances, bins=20)
+        # Pseudocount avoids log2(0) for empty bins
         counts = counts + 1e-10
         probs = counts / np.sum(counts)
         netith_d_entropy = float(scipy_entropy(probs, base=2))
@@ -244,6 +246,7 @@ def compute_pairwise_netith(
     # Distribution entropy of pairwise distances
     if std_pw > 1e-10:
         counts, _ = np.histogram(pairwise_dists, bins=20)
+        # Pseudocount avoids log2(0) for empty bins
         counts = counts + 1e-10
         probs = counts / np.sum(counts)
         pw_entropy = float(scipy_entropy(probs, base=2))

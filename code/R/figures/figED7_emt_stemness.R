@@ -1,20 +1,17 @@
 # ============================================================================
-# Purpose : Extended Data Fig. 7 (R/ggplot2): NetITH biological anchoring —
-#           EMT, stemness (mRNAsi/EREG) and drug-tolerant-persister (DTP)
-#           connections. Panels:
-#             A - GDSC 76-gene EMT score vs NetITH (Spearman);
-#             B - TCGA mRNAsi (Malta 2018) vs bulk NetITH;
-#             C - DTP gene enrichment volcano (per-gene NetITH correlations);
-#             D - biological anchoring summary bars.
-#           (Former placeholder panel B, TCGA Hallmark EMT ssGSEA, removed:
-#           ssGSEA scores were unavailable; the EMT GDSC panel A suffices.)
+# figED7_emt_stemness.R — Extended Data Figure 7: NetITH biological anchoring (EMT, stemness mRNAsi/EREG, DTP). Panels A-D: (A) GDSC 76-gene EMT score vs NetITH, (B) TCGA mRNAsi vs bulk NetITH, (C) DTP gene-enrichment volcano, (D) summary bars.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-07
 # Inputs  : data/gdsc/{rna_expr,cell_annot,ensg_symbol_map}.csv,
-#           results/gdsc/gdsc_netith_cell_lines.csv,
-#           results/tcga/tcga_netith.csv,
-#           $NETITH_DATA_ROOT/xena/tcgapancan/StemnessScores_RNAexp_20170127.2.tsv.gz,
-#           results/depmap/emt_stemness_results.csv (cached headline stats)
-# Outputs : results/figures/r/EDFig7_emt_stemness_dtp.{pdf,png} + panels
+#           results/gdsc/gdsc_netith_cell_lines.csv, results/tcga/tcga_netith.csv,
+#           results/depmap/emt_stemness_results.csv (cached headline stats),
+#           $NETITH_DATA_ROOT/xena/tcgapancan/StemnessScores_RNAexp_20170127.2.tsv.gz
+#           (data disk via NETITH_DATA_DISK env; see Usage)
+# Outputs : results/figures/r/EDFig7_emt_stemness_dtp.{pdf,png}
+#           + per-panel exports in results/figures/r/panels/
 # Usage   : NETITH_DATA_ROOT=$NETITH_DATA_DISK/data Rscript code/R/figures/figED7_emt_stemness.R
+# Note    : Former placeholder panel B (TCGA Hallmark EMT ssGSEA) removed: ssGSEA scores unavailable; GDSC EMT panel A suffices.
 # ============================================================================
 
 .d <- getwd()

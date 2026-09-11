@@ -1,11 +1,8 @@
 # ============================================================================
-# Purpose : Supplementary Figure S3 (R/ggplot2): random 50% TF-subset
-#           robustness of NetITH (GDSC). 50 random 50% TF subsets x 286 GDSC
-#           drugs. (A) boxplot of per-subset median Spearman rho vs the full
-#           set (dashed line); (B) histogram of per-subset count of drugs with
-#           rho > 0 (dashed line at 286); (C) histogram of Spearman correlation
-#           between subset and full-set NetITH. Numbers identical to the
-#           cached CSV/JSON (full_median_rho=0.2352, median n_pos=283/286).
+# figS3_tf_subset.R — Supplementary Figure S3: random 50% TF-subset robustness (GDSC). Panels A-C: (A) association strength (per-subset median rho), (B) directionality (drugs with rho>0), (C) construct consistency (subset vs full-set rho).
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-07
 # Inputs  : results/control/tf_subset_50pct_per_subset.csv,
 #           results/control/tf_subset_50pct_summary.json
 # Outputs : results/figures/r/FigS3_tf_subset_50pct.{pdf,png}

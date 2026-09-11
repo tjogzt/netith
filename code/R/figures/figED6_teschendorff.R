@@ -1,15 +1,14 @@
 # ============================================================================
-# Purpose : Extended Data Fig. 6 (R/ggplot2): NetITH vs Teschendorff signaling
-#           entropy benchmark (STRING PPI). Panels:
-#             A - SR vs NetITH scatter (Spearman rho, p, n);
-#             B - distribution comparison (overlaid density histograms);
-#             C - directional consistency of drug-NetITH correlations (286 drugs);
-#             D - benchmark summary (text box).
+# figED6_teschendorff.R — Extended Data Figure 6: NetITH vs Teschendorff signaling-entropy benchmark (STRING PPI). Panels A-D: (A) SR-NetITH scatter, (B) distribution comparison, (C) directional consistency (286 drugs), (D) benchmark summary text.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-06
 # Inputs  : results/gdsc/teschendorff/signaling_entropy_gdsc.csv,
 #           results/gdsc/gdsc_netith_cell_lines.csv,
 #           results/gdsc/gdsc_drug_netith_correlations.csv,
 #           results/gdsc/teschendorff_benchmark_results.csv
-# Outputs : results/figures/r/EDFig6_teschendorff_benchmark.{pdf,png} + panels
+# Outputs : results/figures/r/EDFig6_teschendorff_benchmark.{pdf,png}
+#           + per-panel exports in results/figures/r/panels/
 # Usage   : Rscript code/R/figures/figED6_teschendorff.R
 # ============================================================================
 

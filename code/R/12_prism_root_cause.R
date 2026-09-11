@@ -1,4 +1,8 @@
 # ============================================================================
+# 12_prism_root_cause.R — PRISM null root-cause: readout/drug-coverage/cell-line three-factor attribution.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-09
 # Purpose : PRISM root-cause three-factor attribution (four-team round-4
 #           gatekeeper). Decompose the PRISM null (median rho=0.002, 0/1,482
 #           FDR<0.05) into three factors using only data in hand:
@@ -21,7 +25,7 @@
 #           results/gdsc/netith_r_cell_lines.csv, GDSC2_IC50_all.csv
 # Outputs : results/control/prism_root_cause.{json,md},
 #           results/control/prism_root_cause_drugs.csv
-# Usage   : Rscript code/R/22_prism_root_cause.R
+# Usage   : Rscript code/R/12_prism_root_cause.R
 # ============================================================================
 .d <- getwd()
 while (!file.exists(file.path(.d, "data", "collectri_network.csv")) && nchar(.d) > 1) .d <- dirname(.d)

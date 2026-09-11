@@ -1,22 +1,21 @@
 """
-GDSC Driver Mutation Analysis: Do COSMIC mutations drive NetITH?
-— Is functional entropy merely a proxy for mutation burden?
+run_gdsc_mutations.py — Test whether COSMIC driver mutations drive NetITH (burden, per-gene, mediation).
 
-Three-tier analysis:
-1. Mutation burden (total mutated genes) vs NetITH
-2. Per-gene: NetITH(mut) vs NetITH(wt) for 278 COSMIC drivers
-3. Mediation: NetITH × IC50, controlling for mutation status
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - {OUTPUT_DIR}/gdsc_netith_cell_lines.csv
-    - {GDSC_DIR}/GDSC2_IC50_all.csv
-    - {OUTPUT_DIR}/gdsc_drug_netith_correlations.csv
-Outputs:
-    - {OUTPUT_DIR}/gdsc_mutation_netith.csv
-    - {OUTPUT_DIR}/gdsc_mutation_mediation.csv
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_gdsc_mutations.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  :
+    - data/gdsc/mutation_matrix.csv: binarized mutation matrix (extracted via R if absent)
+    - results/gdsc/gdsc_netith_cell_lines.csv: precomputed NetITH per cell line
+    - results/gdsc/gdsc_drug_netith_correlations.csv: NetITH x IC50 correlations
+    - <DATA_ROOT>/gdsc_download/GDSC2_molecularProfiles.rds: GDSC2 molecular profiles (R)
+    - <DATA_ROOT>/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug sensitivity (LN_IC50)
+Outputs :
+    - results/gdsc/gdsc_mutation_netith.csv, gdsc_mutation_mediation.csv
+    - results/gdsc/figures/gdsc_mutation_analysis.png
+Pipeline: stage 2 — see repository README for the full pipeline order
 """
+
 
 import numpy as np
 import pandas as pd
@@ -33,12 +32,13 @@ DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-DATA_DIR = f"{ROOT}/data/gdsc"
+DATA_DIR = DATA_ROOT / "gdsc"
 OUTPUT_DIR = Path(f"{ROOT}/results/gdsc")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 (OUTPUT_DIR / "figures").mkdir(exist_ok=True)
 
 SEED = 42
+MIN_DRUG_CELLS = 30  # minimum cell lines for the NetITH x IC50 mediation test
 
 
 # ─── 1. Extract Mutation Data via R ────────────────────────
@@ -258,7 +258,7 @@ def mediation_analysis(netith, mut_sub, ic50_mat, mut_genes_sig):
             ic50_c = ic50_mat.loc[common, drug].dropna()
             common_drug = sorted(set(netith_c.index) & set(ic50_c.index))
             
-            if len(common_drug) < 30:
+            if len(common_drug) < MIN_DRUG_CELLS:
                 continue
             
             n_mut = mut_c[common_drug].sum()

@@ -1,20 +1,14 @@
 # ============================================================================
-# Purpose : SI Figure S4 (round-2 audit bonus): spectral comparison of the
-#           signed vs unsigned (|w|) constructions.
-#           (A) Normalised Laplacian eigenvalue spectra for three representative
-#               GDSC cell lines (10th/50th/90th NetITH percentile), signed vs
-#               unsigned; (B) information-gain decomposition of the 286-drug
-#               median Spearman rho (sign-null / unsigned / signed); (C) NetITH
-#               distributions across 1,013 cell lines for both constructions;
-#           (D) channel decomposition of the 286-drug median rho: amplitude-only
-#               (focused-MAD) / full (NetITH) / wiring+sign-only
-#               (amplitude-equalized, E2 null) / rewired-equalized null
-#               (results/control/amplitude_equalized_null.json).
-# Inputs  : data/collectri_network.csv, data/gdsc/rna_expr.csv, focused genes,
+# figS4_signed_vs_unsigned.R — Supplementary Figure S4: signed vs unsigned (|w|) construction comparison. Panels A-D: (A) Laplacian eigenvalue spectra, (B) information-gain decomposition, (C) NetITH distributions, (D) channel decomposition (E2 amplitude-matched null).
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-09
+# Inputs  : data/collectri_network.csv, data/gdsc/rna_expr.csv (via 01_data_import.R),
 #           results/gdsc/gdsc_drug_netith_correlations{,_abs_weight}.csv,
 #           results/control/amplitude_equalized_null.json,
 #           results/control/focused_mad_baseline.json
-# Outputs : results/figures/r/FigS4_signed_vs_unsigned.{pdf,png} + panels
+# Outputs : results/figures/r/FigS4_signed_vs_unsigned.{pdf,png}
+#           + per-panel exports in results/figures/r/panels/
 # Usage   : Rscript code/R/figures/figS4_signed_vs_unsigned.R
 # ============================================================================
 .d <- getwd()

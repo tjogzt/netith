@@ -1,10 +1,12 @@
 """
-Von Neumann Entropy for Gene Regulatory Networks
+von_neumann.py — Von Neumann entropy of a graph from its Laplacian.
 
-S_VN(G) = -Tr(ρ log2 ρ), where ρ = L / Tr(L)
-L is the graph Laplacian matrix.
-
-Reference: Braunstein et al. (2006), "von Neumann entropy of networks"
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : adjacency matrix (N×N) or NetworkX graph
+Outputs : von Neumann entropy in bits
+Module  : src.network_entropy
 """
 
 import numpy as np
@@ -27,10 +29,12 @@ def laplacian_matrix(
         Laplacian matrix (N×N).
     """
     n = adj_matrix.shape[0]
+    # Degree vector = row-sum of absolute edge weights
     degrees = np.sum(np.abs(adj_matrix), axis=1)
     D = np.diag(degrees)
 
     if normalize:
+        # D^{-1/2}: zero degrees stay zero (avoid divide-by-zero)
         D_inv_sqrt = np.diag(
             np.where(degrees > 0, 1.0 / np.sqrt(degrees), 0.0)
         )
@@ -73,6 +77,7 @@ def von_neumann_entropy(
         if n_isolated == L.shape[0]:
             return 0.0
 
+    # Density matrix: trace-normalized Laplacian (unit trace)
     rho = L / trace_L
 
     # Compute eigenvalues (real symmetric matrix)

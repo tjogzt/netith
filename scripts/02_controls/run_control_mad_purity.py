@@ -1,4 +1,8 @@
-"""Controls 2 & 3 — expression-MAD increment and tumour-purity confounding
+"""run_control_mad_purity.py — expression-MAD increment and tumour-purity confounding (Controls 2 & 3).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
 
 Pipeline: scripts/02_controls/ (see repository README for pipeline order)
 
@@ -26,12 +30,17 @@ Usage:
     NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_control_mad_purity.py
 """
 from pathlib import Path
+import os
 import numpy as np, pandas as pd, gzip, time
 from scipy.stats import spearmanr, rankdata
 from scipy.stats import pearsonr
 
-OUT = 'results/control'
-import os; os.makedirs(OUT, exist_ok=True)
+ROOT = Path(__file__).resolve().parent.parent.parent
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
+OUT = f"{ROOT}/results/control"
+# Aran 2015 purity estimates (exported separately from TCGAbiolinks::Tumor.purity).
+PURITY_CSV = "/tmp/tcga_purity_aran2015.csv"
+os.makedirs(OUT, exist_ok=True)
 
 # Rank-based partial Spearman: correlate OLS residuals of rank(x)/rank(y) on rank(z)
 def partial_spearman(x, y, z):
@@ -48,10 +57,10 @@ def partial_spearman(x, y, z):
 # ───────── Control 2: GDSC ─────────
 # Control 2 (GDSC): load expression, map ENSG -> symbols, rename to cell-line names
 print("[GDSC] loading...")
-expr = pd.read_csv('data/gdsc/rna_expr.csv', index_col=0)
-ensg_map = pd.read_csv('data/gdsc/ensg_symbol_map.csv'); ensg_map.columns=['ensg','symbol']
+expr = pd.read_csv(f'{ROOT}/data/gdsc/rna_expr.csv', index_col=0)
+ensg_map = pd.read_csv(f'{ROOT}/data/gdsc/ensg_symbol_map.csv'); ensg_map.columns=['ensg','symbol']
 sym = dict(zip(ensg_map['ensg'], ensg_map['symbol']))
-annot = pd.read_csv('data/gdsc/cell_annot.csv', index_col=0)
+annot = pd.read_csv(f'{ROOT}/data/gdsc/cell_annot.csv', index_col=0)
 cl_map = {cel: str(row.get('Characteristics.cell.line.','')) for cel,row in annot.iterrows()}
 common_cels = [c for c in expr.columns if c in cl_map]
 en = expr[common_cels].copy(); en.columns = [cl_map[c] for c in common_cels]
@@ -61,7 +70,7 @@ en_sym = en.loc[matched].copy(); en_sym.index = [sym[g] for g in en_sym.index]
 en_sym = en_sym[~en_sym.index.duplicated(keep='first')]
 
 # Load GDSC NetITH (the measure tested against expression dispersion)
-netith = pd.read_csv('results/gdsc/gdsc_netith_cell_lines.csv', index_col=0)['NetITH']
+netith = pd.read_csv(f'{ROOT}/results/gdsc/gdsc_netith_cell_lines.csv', index_col=0)['NetITH']
 def col_mad(df, axis):
     arr = df.values
     med = np.median(arr, axis=axis, keepdims=True)
@@ -103,7 +112,7 @@ print(f"  TCGA expr {expr_tcga.shape} ({time.time()-t0:.0f}s)")
 # Per-sample MAD across genes (rows of the transposed expression matrix)
 mad_tcga = col_mad(expr_tcga, 1)
 mad_tcga.name = 'expr_MAD'
-nt_tcga = pd.read_csv('results/tcga/tcga_netith.csv', index_col=0)['netith_bulk']
+nt_tcga = pd.read_csv(f'{ROOT}/results/tcga/tcga_netith.csv', index_col=0)['netith_bulk']
 # Normalize both NetITH and MAD indices to 15-char TCGA barcodes and deduplicate
 # barcode normalize to 15 chars
 def b15(x):
@@ -120,7 +129,7 @@ print(f"TCGA NetITH vs expr MAD: rho={r_mad_t:.3f} (p={p_mad_t:.2g}), n={len(c)}
 
 # ───────── Control 3: TCGA purity ─────────
 # Control 3: Aran 2015 purity estimates; parse ',' decimals, normalize barcodes
-purity = pd.read_csv('/tmp/tcga_purity_aran2015.csv')
+purity = pd.read_csv(PURITY_CSV)
 for col in ['ESTIMATE','ABSOLUTE','LUMP','IHC','CPE']:
     purity[col] = purity[col].astype(str).str.replace(',', '.').astype(float)
 purity['Sample.ID'] = purity['Sample.ID'].map(b15)
@@ -149,8 +158,6 @@ summary = {
     'purity': pur_res,
 }
 import json
-ROOT = Path(__file__).resolve().parent.parent.parent
-DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 # Save per-drug raw vs partial rho, TCGA MAD, and the summary JSON
 df_drug.to_csv(f'{OUT}/gdsc_drug_rho_raw_vs_partialMAD.csv', index=False)
 mad_tcga.to_csv(f'{OUT}/tcga_expr_mad.csv')

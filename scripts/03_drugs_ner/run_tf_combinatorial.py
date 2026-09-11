@@ -33,7 +33,9 @@ import seaborn as sns
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-DATA_DIR = f"{ROOT}/data/gdsc"
+ROOT = Path(__file__).resolve().parent.parent.parent
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
+DATA_DIR = f"{DATA_ROOT}/gdsc"
 GDSC_OUTPUT = Path(f"{ROOT}/results/gdsc")
 OUTPUT_DIR = Path(f"{ROOT}/results/depmap")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -281,8 +283,6 @@ results = {
 
 # Null model (mean prediction)
 from sklearn.dummy import DummyRegressor
-ROOT = Path(__file__).resolve().parent.parent.parent
-DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 dummy = DummyRegressor(strategy='mean')
 dummy_cv = cross_val_score(dummy, X_scaled, y, cv=5, scoring='r2')
 results['Model'].append('Mean (null)')

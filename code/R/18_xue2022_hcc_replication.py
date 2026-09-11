@@ -1,26 +1,29 @@
-import replication_common as rc
-# ============================================================================
-# Purpose : HCC outcome replication on Xue et al. 2022 Nature atlas subset
-#           (SexTumorDB LIHC_Xue2022, 26 patients, 13M/13F) with OS/FPS from
-#           the original Nature Table S1a (121/124 patients with OS).
-#           Pipeline homomorphic to main compendium: focused 239-gene signed
-#           CollecTRI vN entropy per cell, patient NetITH_E = Shannon, Cox
-#           regression + median-split log-rank on OS.
-# Inputs  : data/external/xue2022_hcc/expr.tsv.gz + meta.tsv (from 16_convert.R),
-#           data/external/xue2022_hcc_survival.csv (Nature Table S1a)
-# Outputs : results/scrnaseq_validation/xue2022_hcc_replication.{json,md}
-# Usage   : Rscript code/R/16_xue2022_hcc_convert.R  (once, after RDS ready)
-#           /opt/anaconda3/bin/python code/R/18_xue2022_hcc_replication.py
-# ============================================================================
+"""
+18_xue2022_hcc_replication.py — Xue et al. 2022 HCC outcome replication (Cox + log-rank on OS).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-09-05
+Inputs  : {DATA_ROOT}/external/xue2022_hcc/expr.tsv.gz + meta.tsv (from 16_convert.R),
+          {DATA_ROOT}/external/xue2022_hcc_survival.csv (Nature Table S1a),
+          {DATA_ROOT}/external/xue2022_hcc/hrr2sample.json (patient-key mapping)
+          (DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data)
+Outputs : results/scrnaseq_validation/xue2022_hcc_replication.json,
+          {DATA_ROOT}/external/xue2022_hcc/patient_netith_os.csv
+Pipeline: replication stage — see repository README
+"""
 import gzip, json, os, re
 import numpy as np
 import pandas as pd
 from scipy import stats, linalg
 
+import replication_common as rc
+
 ROOT = rc.ROOT
-EXPR = f"{ROOT}/data/external/xue2022_hcc/expr.tsv.gz"
-META = f"{ROOT}/data/external/xue2022_hcc/meta.tsv"
-SURV = f"{ROOT}/data/external/xue2022_hcc_survival.csv"
+DATA_ROOT = rc.DATA_ROOT
+EXPR = os.path.join(DATA_ROOT, "external", "xue2022_hcc", "expr.tsv.gz")
+META = os.path.join(DATA_ROOT, "external", "xue2022_hcc", "meta.tsv")
+SURV = os.path.join(DATA_ROOT, "external", "xue2022_hcc_survival.csv")
 
 if not os.path.exists(EXPR):
     print("expr.tsv.gz missing - run code/R/16_xue2022_hcc_convert.R first")
@@ -42,6 +45,7 @@ expr = df.loc[common].T.astype(np.float32)  # cells x genes
 e_tf, e_tg, e_w, n_genes = rc.build_edges(common)
 print(f"  edges: {len(e_tf)}", flush=True)
 
+# per-cell cohort z-score + vN entropy
 print("[2/5] per-cell vN entropy...", flush=True)
 vals = expr.values
 z = rc.cohort_zscore(vals)
@@ -60,6 +64,7 @@ if len(keys) != n_cells:
     keys = meta_al[key_col].astype(str).values
 print(f"  unique {key_col}: {len(set(keys))}", flush=True)
 
+# patient-level NetITH_E (>= 10 cells per patient)
 pat = {}
 for k in sorted(set(keys)):
     m = np.array([str(x) == k for x in keys])
@@ -81,7 +86,7 @@ for _, r in surv.iterrows():
     smap[r["Patient"]] = {"os_days": r.get("OS_time"), "os_event": r.get("OS_state (Yes=0)"),
                           "fps_days": r.get("FPS_time"), "fps_event": r.get("Relapse_state (Yes=0)"),
                           "cancer": r.get("Cancer_type_short")}
-hrr2s = json.load(open(f"{ROOT}/data/external/xue2022_hcc/hrr2sample.json"))
+hrr2s = json.load(open(os.path.join(DATA_ROOT, "external", "xue2022_hcc", "hrr2sample.json")))
 def sample_of(k):
     s = hrr2s.get(k, "")
     m = re.match(r"([A-Za-z]+\d+)", s)
@@ -121,7 +126,7 @@ if len(matched) >= 10:
                                "high_median_os": float(np.median(hi_t)), "low_median_os": float(np.median(lo_t))}
     print(f"  spearman rho={rho_s:.3f} p={p_s:.4f}; high {int(g.sum())} vs low {int((~g).sum())}", flush=True)
     # exact Cox delegated to R script 18b
-    matched.to_csv(f"{ROOT}/data/external/xue2022_hcc/patient_netith_os.csv", index=True)
+    matched.to_csv(os.path.join(DATA_ROOT, "external", "xue2022_hcc", "patient_netith_os.csv"), index=True)
 
 out = {"dataset": "Xue2022_HCC_SexTumorDB", "n_cells": int(n_cells), "n_genes": len(common),
        "n_edges": int(len(e_tf)), "n_patients_total": int(len(pats)),
@@ -129,6 +134,7 @@ out = {"dataset": "Xue2022_HCC_SexTumorDB", "n_cells": int(n_cells), "n_genes": 
        "stats": results,
        "per_patient": pats.reset_index().rename(columns={"index": "patient"}).to_dict("records"),
        "note": "OS from Nature Table S1a; Cox computed in R (18b)."}
-with open(f"{ROOT}/results/scrnaseq_validation/xue2022_hcc_replication.json", "w") as f:
+out_json = os.path.join(ROOT, "results", "scrnaseq_validation", "xue2022_hcc_replication.json")
+with open(out_json, "w") as f:
     json.dump(out, f, indent=2, default=str)
-print("written:", f"{ROOT}/results/scrnaseq_validation/xue2022_hcc_replication.json")
+print("written:", out_json)

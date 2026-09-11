@@ -1,4 +1,9 @@
-"""Regression test for the eigvalsh audit fix (2026-08-16).
+"""test_index_invariance.py — regression test for the eigvalsh audit fix (2026-08-16).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Pipeline: control / test stage — see repository README
 
 Verifies that NetITH-style von Neumann entropy computed with
 `A = A + A.T; L = diag(deg) - A; eigvalsh(L)` is:

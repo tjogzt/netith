@@ -1,22 +1,18 @@
 """
-TCGA Pan-Cancer Validation: NetITH Survival Analysis
+run_tcga_validation.py — Compute TCGA pan-cancer NetITH and test its association with survival.
 
-Uses TCGA Pan-Cancer gene expression (Xena) + survival data to validate
-whether NetITH (network entropy-based heterogeneity) predicts patient
-survival across cancer types.
-
-Adaptation from scRNA-seq to bulk RNA-seq:
-  - One GRN per patient, weighted by patient's gene expression
-  - Edge weight = |CollecTRI weight| × zscore(TF) × zscore(target)
-  - von Neumann entropy of patient-level GRN = NetITH proxy
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-Outputs:
-    - tcga_forest_plot.png
-    - tcga_pancan_km.png
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_tcga_validation.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  :
+    - <DATA_ROOT>/xena/tcgapancan/EB++AdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena.gz: TCGA expression
+    - <DATA_ROOT>/xena/tcgapancan/Survival_SupplementalTable_S1_20171025_xena_sp: TCGA survival
+Outputs :
+    - results/tcga/tcga_netith.csv, tcga_survival_results.csv
+    - results/tcga/figures/tcga_{forest_plot,pancan_km}.png
+Pipeline: stage 2 — see repository README for the full pipeline order
 """
+
 
 import numpy as np
 import pandas as pd

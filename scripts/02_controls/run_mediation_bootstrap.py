@@ -1,4 +1,8 @@
-"""P1 — proliferation-mediation bootstrap (percentile CI) for GDSC drug response
+"""run_mediation_bootstrap.py — proliferation-mediation bootstrap with percentile CIs (P1, GDSC).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
 
 Pipeline: scripts/02_controls/ (see repository README for pipeline order)
 
@@ -28,6 +32,7 @@ from scipy.stats import spearmanr
 from sklearn.linear_model import LinearRegression
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 expr = pd.read_csv(f'{ROOT}/data/gdsc/rna_expr.csv', index_col=0)
 ensg = pd.read_csv(f'{ROOT}/data/gdsc/ensg_symbol_map.csv'); ensg.columns=['ensg','symbol']
 sym = dict(zip(ensg['ensg'], ensg['symbol']))
@@ -86,7 +91,8 @@ for d in ic50_mat.columns:
         else:
             props[b] = np.nan
             inds[b] = np.nan
-    # Percentile CI (2.5-97.5%) of mediated proportion and indirect effect
+    # Percentile CI (2.5-97.5%) of the mediated proportion and the indirect effect
+    # ab; a drug is flagged as significant mediation when the ab CI excludes 0.
     props = props[~np.isnan(props)]
     inds = inds[~np.isnan(inds)]
     if len(props) < 100: continue
@@ -103,8 +109,6 @@ print(f"IQR of medians: {df['prop_median'].quantile(0.25):.4f}-{df['prop_median'
 print(f"indirect CI excludes 0: {df['ind_ci_excludes_0'].sum()}/{len(df)}")
 print(f"prop_median > 0: {(df['prop_median']>0).sum()}/{len(df)}")
 import json, os
-ROOT = Path(__file__).resolve().parent.parent.parent
-DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 os.makedirs(f'{ROOT}/results/control', exist_ok=True)
 # Save per-drug bootstrap CIs (CSV) and summary statistics (JSON)
 df.to_csv(f'{ROOT}/results/control/mediation_bootstrap.csv', index=False)

@@ -1,36 +1,24 @@
 #!/usr/bin/env python3
-"""Cross-Platform NetITH Determinants — compares NetITH architecture and its determinants across GDSC, DepMap/CCLE, and TCGA
-
-Pipeline: scripts/01_core/ (see repository README for pipeline order)
-
-Summary:
-    Loads precomputed NetITH values for GDSC cell lines, DepMap/CCLE cell
-    lines, and TCGA tumors; compares NetITH distributions across platforms
-    (Mann-Whitney U test), tests TF-importance concordance between GDSC LASSO
-    coefficients and TCGA module-conservation coefficients (Spearman/Pearson),
-    and correlates cancer-type NetITH means between GDSC and TCGA. Writes three
-    summary tables and three figures under results/depmap/.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - results/gdsc/gdsc_netith_cell_lines.csv: precomputed GDSC NetITH per cell line
-    - data/gdsc/cell_annot.csv: cell-line tissue annotation (cancer-type mapping)
-    - results/depmap/depmap_cell_level.csv: precomputed DepMap/CCLE NetITH per cell line
-    - <DATA_ROOT>/depmap/Model.csv: DepMap model info (OncotreeLineage), optional
-    - results/tcga/tcga_netith.csv: precomputed TCGA NetITH per tumor sample
-    - results/depmap/tf_lasso_coefficients.csv: GDSC LASSO TF-importance coefficients
-    - results/tcga/module_conservation_tf_coefs.csv: TCGA module-conservation TF coefficients
-
-Outputs:
-    - results/depmap/crossplatform_distribution.csv: per-platform NetITH distribution stats (W1)
-    - results/depmap/crossplatform_tf_concordance.csv: shared-TF importance table, GDSC vs TCGA (W2)
-    - results/depmap/crossplatform_cancer_profile.csv: cancer-type NetITH means per platform (W3)
-    - results/depmap/figures/crossplatform_density.png: NetITH density + boxplot by platform
-    - results/depmap/figures/crossplatform_tf_scatter.png: GDSC vs TCGA TF-importance scatter
-    - results/depmap/figures/crossplatform_cancer_heatmap.png: Z-scored cancer-type NetITH heatmap
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_crossplatform.py
 """
+run_crossplatform.py — Compare NetITH and its determinants across GDSC, DepMap/CCLE, and TCGA platforms.
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  :
+    - data/gdsc/cell_annot.csv: cell-line tissue annotation (cancer-type mapping)
+    - results/gdsc/gdsc_netith_cell_lines.csv: precomputed GDSC NetITH per cell line
+    - results/depmap/depmap_cell_level.csv: precomputed DepMap/CCLE NetITH per cell line
+    - results/depmap/tf_lasso_coefficients.csv: GDSC LASSO TF-importance coefficients
+    - results/tcga/tcga_netith.csv: precomputed TCGA NetITH per tumor sample
+    - results/tcga/module_conservation_tf_coefs.csv: TCGA module-conservation TF coefficients
+    - <DATA_ROOT>/depmap/Model.csv: DepMap OncotreeLineage mapping, optional
+Outputs :
+    - results/depmap/crossplatform_distribution.csv, crossplatform_tf_concordance.csv, crossplatform_cancer_profile.csv
+    - results/depmap/figures/crossplatform_{density,tf_scatter,cancer_heatmap}.png
+Pipeline: stage 2 — see repository README for the full pipeline order
+"""
+
 from pathlib import Path
 
 import pandas as pd
@@ -45,7 +33,7 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parent.parent.parent
 DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 
-GDSC_DATA = 'data/gdsc'
+GDSC_DATA = DATA_ROOT / "gdsc"
 DEPMAP_OUTPUT = 'results/depmap'
 TCGA_OUTPUT = 'results/tcga'
 

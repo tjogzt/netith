@@ -1,16 +1,19 @@
 """
-GDSC Multi-omics: NetITH (functional entropy) vs CNV entropy (genomic entropy)
-— independent contributions to drug sensitivity.
+run_gdsc_multiomics.py — Compare functional (NetITH) vs genomic (CNV) entropy contributions to GDSC drug sensitivity.
 
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - {DATA_DIR}/cnv_expr.csv
-    - {OUTPUT_DIR}/gdsc_netith_cell_lines.csv
-    - {GDSC_DIR}/GDSC2_IC50_all.csv
-Outputs:
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  :
+    - data/gdsc/cnv_expr.csv: GDSC copy-number matrix
+    - results/gdsc/gdsc_netith_cell_lines.csv: precomputed NetITH per cell line
+    - <DATA_ROOT>/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug sensitivity (LN_IC50)
+Outputs :
     - results/gdsc/gdsc_multiomics_results.csv
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_gdsc_multiomics.py
+    - results/gdsc/figures/gdsc_multiomics.png
+Pipeline: stage 2 — see repository README for the full pipeline order
 """
+
 
 import numpy as np
 import pandas as pd
@@ -28,12 +31,13 @@ DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-DATA_DIR = f"{ROOT}/data/gdsc"
+DATA_DIR = DATA_ROOT / "gdsc"
 OUTPUT_DIR = Path(f"{ROOT}/results/gdsc")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 (OUTPUT_DIR / "figures").mkdir(exist_ok=True)
 
 SEED = 42
+MIN_DRUG_CELLS = 30  # minimum cell lines per drug to test correlation
 
 
 # ─── 1. Load CNV & Compute Genomic Entropy ─────────────────
@@ -124,7 +128,7 @@ def combined_drug_analysis(netith, cnv_ent, fga):
             'LN_IC50': ic50_sub[drug]
         }).dropna()
         
-        if len(drug_data) < 30:
+        if len(drug_data) < MIN_DRUG_CELLS:
             continue
         
         # NetITH alone

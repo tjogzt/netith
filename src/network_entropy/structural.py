@@ -1,8 +1,12 @@
 """
-Structural Entropy for Gene Regulatory Networks
+structural.py — Structural entropy from GRN community structure.
 
-S_struct(G) = -Σ (|C_k|/|V|) log2(|C_k|/|V|)
-where {C_k} are functional modules/communities in the GRN.
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : adjacency matrix (N×N); optional community-detection kwargs
+Outputs : structural entropy in bits
+Module  : src.network_entropy
 """
 
 import numpy as np
@@ -58,6 +62,7 @@ def structural_entropy_from_communities(
 
     entropy = 0.0
     for community in communities:
+        # Community size fraction acts as the probability weight
         p = len(community) / n_nodes
         if p > 0:
             entropy -= p * np.log2(p)
@@ -90,6 +95,7 @@ def structural_entropy(
     for i in range(n):
         for j in range(i + 1, n):
             w = adj_matrix[i, j]
+            # Keep only edges above the (absolute) weight threshold
             if abs(w) > weight_threshold:
                 G.add_edge(i, j, weight=abs(w))
 

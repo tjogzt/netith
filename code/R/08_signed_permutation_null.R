@@ -1,4 +1,8 @@
 # ============================================================================
+# 08_signed_permutation_null.R — Signed-permutation null: sign-shuffle CollecTRI weights, recompute 286-drug associations.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-09
 # Purpose : Review-mandated analysis 1: signed-permutation null benchmark.
 #           Randomly permute the SIGNS of CollecTRI edge weights (topology,
 #           |w| and degrees preserved) and recompute NetITH + 286-drug
@@ -9,7 +13,7 @@
 #           GDSC2_IC50_all.csv, results/gdsc/teschendorff/signaling_entropy_gdsc.csv
 # Outputs : results/control/signed_permutation_null.{json,md},
 #           results/control/sr_head_to_head.json
-# Usage   : Rscript code/R/07_signed_permutation_null.R
+# Usage   : Rscript code/R/08_signed_permutation_null.R
 # ============================================================================
 .d <- getwd()
 while (!file.exists(file.path(.d, "data", "collectri_network.csv")) && nchar(.d) > 1) .d <- dirname(.d)
@@ -93,7 +97,9 @@ for (k in seq_len(n_perm)) {
   null_med[k] <- median(drug_assoc(nt_k))
   cat(sprintf("  perm %d/%d: median rho=%.4f\n", k, n_perm, null_med[k]))
 }
+# empirical one-sided p (observed >= null), with +1/+1 correction to avoid 0
 emp_p <- (sum(null_med >= real_rho) + 1) / (n_perm + 1)
+# standardised distance of the observed median rho from the null mean (z-score)
 z <- (real_rho - mean(null_med)) / (sd(null_med) + 1e-12)
 
 cat("[SR head-to-head] ...\n")

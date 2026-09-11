@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Four-test reporting protocol — systematic descriptor census (round-4 extension #1).
+"""run_descriptor_census.py — systematic descriptor census (four-test reporting protocol, round-4 extension #1).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-09-10
+Pipeline: control / test stage — see repository README
 
 Applies the manuscript's four-test protocol (Test 1 topology-vs-null; Test 2 scalar
 baseline; Test 3 purity confounding; Test 4 fixed-network transfer) uniformly to a
@@ -49,7 +54,7 @@ descriptors_gse25066.csv, drug_assoc_<desc>.csv, null_sr_dne_activity.json,
 purity_corr.json, gse25066_transfer.json.
 
 Usage:
-  NETITH_DATA_ROOT=/Volumes/tjogzt4T python3 scripts/02_controls/run_descriptor_census.py --stage all
+  NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_descriptor_census.py --stage all
   (stages: gdsc | null | tcga | gse)
 """
 import argparse, json, os, time
@@ -243,6 +248,8 @@ def drug_assoc(desc_series, ic50_mat, auc_mat):
         r_auc = spearmanr(desc_series.loc[common][oka], ya[oka])[0] if oka.sum() >= 10 else np.nan
         rows.append({"drug": d, "rho_ic50": r_ic50, "p_ic50": p_ic50, "rho_auc": r_auc})
     df = pd.DataFrame(rows)
+    # Benjamini-Hochberg FDR across the per-drug Spearman p-values; the FDR<0.05
+    # gate is the downstream significance / directional-consistency criterion.
     df["fdr_ic50"] = multipletests(df["p_ic50"], method="fdr_bh")[1]
     return df
 
@@ -256,6 +263,9 @@ def rewire_preserving(A, rng, n_attempts=8000):
     edges = np.argwhere(np.triu(A > 0, 1))
     m = len(edges)
     swaps_done = 0
+    # Double-edge swap: pick two distinct edges (a0-a1, b0-b1), require all four
+    # endpoints distinct and both cross-edges absent, then swap to (a0-b1, a1-b0).
+    # This preserves every node's degree exactly (no self-loops, no parallel edges).
     for _ in range(n_attempts):
         i, j = rng.integers(0, m, 2)
         if i == j:

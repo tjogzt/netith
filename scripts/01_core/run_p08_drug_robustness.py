@@ -1,38 +1,27 @@
-"""P0-8 Pan-Drug Association Robustness — robustness analyses for the pan-drug NetITH-IC50 association on GDSC2
+"""
+run_p08_drug_robustness.py — Robustness analyses of the pan-drug NetITH-IC50 association on GDSC2.
 
-Pipeline: scripts/01_core/ (see repository README for pipeline order)
-
-Summary:
-    Runs five sensitivity analyses on the pan-drug NetITH-IC50 association:
-    (1) lineage-stratified Spearman correlations, (2) lineage-adjusted partial
-    correlations via rank + OLS residualization, (3) incremental R2 of NetITH
-    over lineage + MAD + PC1 + proliferation covariates (30-drug sample),
-    (4) IC50 missingness vs NetITH (Mann-Whitney U test), and (5) drug
-    inter-correlation and the Cheverud-Nyholt effective number of tests.
-    Writes one CSV per analysis plus a consolidated summary table.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  :
     - results/gdsc/gdsc_netith_cell_lines.csv: per-cell-line NetITH
     - <DATA_ROOT>/gdsc_download/GDSC2_IC50_all.csv: GDSC2 LN_IC50 with CANCER_TYPE metadata
-    - data/gdsc/rna_expr.csv: GDSC expression (for MAD, PC1, and proliferation covariates)
+    - data/gdsc/rna_expr.csv: GDSC expression (for MAD, PC1, proliferation covariates)
     - data/gdsc/cell_annot.csv: cell-line annotation (array-ID to cell-line-name mapping)
     - data/gdsc/ensg_symbol_map.csv: ENSG -> symbol mapping
-
-Outputs:
-    - results/depmap/p08_drug_robustness/lineage_stratified.csv: per-lineage median rho / % positive correlations
-    - results/depmap/p08_drug_robustness/lineage_adjusted_partial.csv: raw vs lineage-adjusted rho per drug
-    - results/depmap/p08_drug_robustness/incremental_prediction.csv: base vs +NetITH OLS R2 per drug
-    - results/depmap/p08_drug_robustness/summary.csv: one summary row per robustness analysis
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_p08_drug_robustness.py
+Outputs :
+    - results/depmap/p08_drug_robustness/{lineage_stratified,lineage_adjusted_partial,incremental_prediction,summary}.csv
+Pipeline: stage 2 — see repository README for the full pipeline order
 """
+
 import os
 import pandas as pd, numpy as np, os, sys
 from scipy.stats import spearmanr, mannwhitneyu
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 GDSC_DIR = f"{DATA_ROOT}/gdsc_download"
 OUT = ROOT / "results/depmap/p08_drug_robustness"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -131,8 +120,8 @@ summary.append(dict(analysis="lineage_adjusted_partial", n_drugs=len(part_df),
 
 # ── 3) Incremental prediction (30-drug sample) ────────────────────────
 # 3) Build covariates (expression MAD, PC1, proliferation score) to test the incremental R2 of NetITH
-expr_raw = pd.read_csv(ROOT / "data/gdsc/rna_expr.csv", index_col=0)
-annot = pd.read_csv(ROOT / "data/gdsc/cell_annot.csv", index_col=0)
+expr_raw = pd.read_csv(DATA_ROOT / "gdsc/rna_expr.csv", index_col=0)
+annot = pd.read_csv(DATA_ROOT / "gdsc/cell_annot.csv", index_col=0)
 cell_line_map = {}
 for cel, row in annot.iterrows():
     cl = str(row.get("Characteristics.cell.line.", ""))
@@ -142,7 +131,7 @@ common_cels = [c for c in expr_raw.columns if c in cell_line_map]
 expr_named = expr_raw[common_cels].copy()
 expr_named.columns = [cell_line_map[c] for c in common_cels]
 expr_named = expr_named.loc[:, ~expr_named.columns.duplicated()]
-ensg_map = pd.read_csv(ROOT / "data/gdsc/ensg_symbol_map.csv")
+ensg_map = pd.read_csv(DATA_ROOT / "gdsc/ensg_symbol_map.csv")
 sym_map = dict(zip(ensg_map.iloc[:, 0], ensg_map.iloc[:, 1])) if ensg_map.shape[1] >= 2 else {}
 expr_named.index = [sym_map.get(g, g) for g in expr_named.index]
 expr_t = expr_named.T  # cell lines x genes (symbols)
@@ -151,7 +140,6 @@ top_genes = expr_t.var().sort_values(ascending=False).index[:5000]
 base_expr = expr_t[top_genes]
 line_mad = base_expr.sub(base_expr.median(axis=1), axis=0).abs().median(axis=1)
 from numpy.linalg import svd
-DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 Xc = base_expr.sub(base_expr.mean(axis=0)).div(base_expr.std(axis=0) + 1e-10).fillna(0)
 U, S, Vt = svd(Xc, full_matrices=False)
 pc1_series = pd.Series(U[:, 0], index=base_expr.index)

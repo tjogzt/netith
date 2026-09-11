@@ -1,29 +1,22 @@
-"""run_p1_robustness.py — P1 robustness analyses (review-driven, 2026-08-16).
-
-1. Proportional-hazards assumption checks (lifelines check_assumptions) on the
-   26-cancer TCGA Cox models.
-2. 4-TF model (JUN, ATF4, FOS, STAT1) nested cross-validation within GDSC
-   (outer 5-fold performance estimate, inner alpha selection) and external
-   validation on GSE25066 (GDSC-trained coefficients applied to GSE25066
-   expression, correlation with observed NetITH).
-
-DrugComb degree-matched permutation is NOT run: the raw DrugComb v1.4 database
-is not available in this project; stated honestly, to be executed after download.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - results/tcga/tcga_survival_results.csv
-    - results/tcga/tcga_netith.csv
-    - results/tcga/tcga_tri_modal_merged.csv
-    - data/gdsc/rna_expr.csv
-    - data/gdsc/cell_annot.csv
-    - data/gdsc/ensg_symbol_map.csv
-    - results/gdsc/gdsc_netith_cell_lines.csv
-    - results/neoadjuvant/gse25066_netith_pcr.csv
-Outputs:
-    - ph_assumption.csv
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_p1_robustness.py
 """
+run_p1_robustness.py — P1 robustness: PH-assumption checks and 4-TF nested-CV/external validation.
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  :
+    - results/tcga/tcga_survival_results.csv: per-cancer TCGA Cox summaries
+    - results/tcga/tcga_netith.csv: TCGA NetITH per sample
+    - results/tcga/tcga_tri_modal_merged.csv: tri-modal table (OS/OS.time)
+    - data/gdsc/rna_expr.csv, data/gdsc/cell_annot.csv, data/gdsc/ensg_symbol_map.csv: GDSC expression
+    - results/gdsc/gdsc_netith_cell_lines.csv: GDSC NetITH per cell line
+    - data/external/gse25066/GSE25066_series_matrix.txt.gz + GPL96_full.txt: GSE25066 expression
+    - results/neoadjuvant/gse25066_summary.json + gse25066_netith_pcr.csv: GSE25066 NetITH
+Outputs :
+    - results/depmap/p1_robustness/ph_assumption.csv, summary.json
+Pipeline: stage 2 — see repository README for the full pipeline order
+"""
+
 import pandas as pd, numpy as np, json, os, re, sys
 from pathlib import Path
 from scipy.stats import spearmanr
@@ -31,6 +24,7 @@ from sklearn.linear_model import LassoCV, Lasso
 from sklearn.model_selection import KFold
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 OUT = ROOT / "results/depmap/p1_robustness"
 OUT.mkdir(parents=True, exist_ok=True)
 report = {}
@@ -91,8 +85,8 @@ report["ph"] = dict(n_tested=len(ph_df), n_violated=n_ph, n_not_estimable=n_ph_n
 # ── 2) 4-TF nested CV + GSE25066 external ─────────────────────────────
 print("\n== 2) 4-TF model: nested CV (GDSC) + external validation (GSE25066) ==")
 # GDSC expression (4 TFs)
-expr_raw = pd.read_csv(ROOT / "data/gdsc/rna_expr.csv", index_col=0)
-annot = pd.read_csv(ROOT / "data/gdsc/cell_annot.csv", index_col=0)
+expr_raw = pd.read_csv(DATA_ROOT / "gdsc/rna_expr.csv", index_col=0)
+annot = pd.read_csv(DATA_ROOT / "gdsc/cell_annot.csv", index_col=0)
 cmap = {}
 for cel, row in annot.iterrows():
     cl = str(row.get("Characteristics.cell.line.", ""))
@@ -101,7 +95,7 @@ for cel, row in annot.iterrows():
 expr_named = expr_raw[[c for c in expr_raw.columns if c in cmap]].copy()
 expr_named.columns = [cmap[c] for c in expr_named.columns]
 expr_named = expr_named.loc[:, ~expr_named.columns.duplicated()]
-ensg_map = pd.read_csv(ROOT / "data/gdsc/ensg_symbol_map.csv")
+ensg_map = pd.read_csv(DATA_ROOT / "gdsc/ensg_symbol_map.csv")
 sym = dict(zip(ensg_map.iloc[:, 0], ensg_map.iloc[:, 1]))
 expr_named.index = [sym.get(g, g) for g in expr_named.index]
 netith_g = pd.read_csv(ROOT / "results/gdsc/gdsc_netith_cell_lines.csv", index_col=0)["NetITH"]
@@ -142,10 +136,10 @@ def parse_gse25066_expr(path):
     df.columns = [str(c).strip('"') for c in df.columns]
     return df
 
-gex = parse_gse25066_expr(ROOT / "data/external/gse25066/GSE25066_series_matrix.txt.gz")
+gex = parse_gse25066_expr(DATA_ROOT / "external/gse25066/GSE25066_series_matrix.txt.gz")
 # probe -> gene (GPL96 annotation)
 # GPL96 SOFT annotation: skip ^ metadata lines, find header with ID/Gene Symbol
-soft_lines = open(ROOT / "data/external/gse25066/GPL96_full.txt", errors="replace").readlines()
+soft_lines = open(DATA_ROOT / "external/gse25066/GPL96_full.txt", errors="replace").readlines()
 start = next(i for i, l in enumerate(soft_lines) if l.startswith("ID\t") or l.startswith('"ID"\t') or l.startswith("ID,"))
 header_parts = soft_lines[start].strip().split("\t")
 header_parts = [h.strip('"') for h in header_parts]

@@ -44,7 +44,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 
 # ─── Paths ────────────────────────────────────────────────
-DATA_DIR = f"{ROOT}/data/gdsc"
+DATA_DIR = f"{DATA_ROOT}/gdsc"
 TCGA_XENA = f"{DATA_ROOT}/xena/tcgapancan"
 OUTPUT_DIR = f"{ROOT}/results/depmap"
 os.makedirs(f"{OUTPUT_DIR}/figures", exist_ok=True)

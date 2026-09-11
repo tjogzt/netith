@@ -1,15 +1,13 @@
 # ============================================================================
-# Purpose : Supplementary Figure S6 (R/ggplot2): four-test protocol descriptor
-#           census (round-4 extension #1). (A) median Spearman rho of each
-#           descriptor with GDSC ln(IC50) (filled) and AUC (open) across 286
-#           drugs; (B) per-drug dynamic-range strata (IC50 IQR tertiles);
-#           (C) Test-1 null: real vs 50 degree-preserving rewirings for
-#           sr/dne and 50 regulon shuffles for activity (NetITH null is the
-#           manuscript's cached 0.130); (D) Test-4 transfer: GSE25066
-#           neoadjuvant pCR OR per SD (log scale).
+# figS6_descriptor_census.R — Supplementary Figure S6: four-test protocol descriptor census. Panels A-D: (A) drug association (IC50/AUC), (B) dynamic-range strata, (C) Test-1 topology null, (D) Test-4 GSE25066 transfer.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-10
 # Inputs  : results/control/census/drug_assoc_*.csv, null_sr_dne_activity.json,
-#           gse25066_transfer.json, purity_corr.json
-# Outputs : results/figures/r/FigS6_descriptor_census.{pdf,png} + panels
+#           results/control/census/gse25066_transfer.json, purity_corr.json;
+#           GDSC2_IC50_all.csv via NETITH_DATA_DISK env (DATA_DISK)
+# Outputs : results/figures/r/FigS6_descriptor_census.{pdf,png}
+#           + per-panel exports in results/figures/r/panels/
 # Usage   : Rscript code/R/figures/figS6_descriptor_census.R
 # ============================================================================
 .d <- getwd()

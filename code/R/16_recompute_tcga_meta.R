@@ -1,4 +1,8 @@
 # ============================================================================
+# 16_recompute_tcga_meta.R — TCGA random-effects meta-analysis under |w| and signed-w constructions.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-05
 # Purpose : R1 recomputation: TCGA pan-cancer survival + random-effects
 #           meta-analysis under BOTH the |w| and signed-w NetITH constructions.
 #           The cached Python TCGA pipeline used abs(weight) (|w|), so the
@@ -10,7 +14,7 @@
 #           results/tcga/tcga_survival_results.csv (cancer-type grouping),
 #           data disk Xena survival file (OS/time + cancer type)
 # Outputs : results/tcga/tcga_meta_abs_vs_signed.csv
-# Usage   : Rscript code/R/recompute_tcga_meta.R
+# Usage   : Rscript code/R/16_recompute_tcga_meta.R
 # Note    : ONE-OFF audit script (R1 recomputation for the abs-vs-signed review). Kept for
 #           audit traceability; not part of the run_all chain. Prefer 02/03/04 for
 #           reproducible analysis.

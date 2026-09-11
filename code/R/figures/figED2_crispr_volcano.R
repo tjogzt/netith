@@ -1,9 +1,11 @@
 # ============================================================================
-# Purpose : Extended Data Figure 2 (R/ggplot2 rewrite of manuscript FigS4):
-#           genome-wide CRISPR-CERES vs NetITH volcano (D1.2). Significance
-#           by Bonferroni threshold 0.05/n; counts printed and annotated.
+# figED2_crispr_volcano.R — Extended Data Figure 2: genome-wide CRISPR-CERES vs NetITH volcano (single panel). Significance by Bonferroni threshold 0.05/n.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-06
 # Inputs  : results/depmap/ext_d1_crispr_netith_correlations.csv
-# Outputs : results/figures/r/EDFig2_crispr_volcano.{pdf,png} + panels
+# Outputs : results/figures/r/EDFig2_crispr_volcano.{pdf,png}
+#           + per-panel exports in results/figures/r/panels/
 # Usage   : Rscript code/R/figures/figED2_crispr_volcano.R
 # ============================================================================
 

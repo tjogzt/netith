@@ -1,4 +1,8 @@
 # ============================================================================
+# 01_data_import.R — Import core NetITH datasets: CollecTRI network, GDSC expression, focused genes, cached results.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-08-19
 # Purpose : Import all core datasets for the NetITH R re-analysis:
 #           (1) CollecTRI TF-target network; (2) GDSC expression + annotation;
 #           (3) GDSC drug response (IC50/AUC); (4) cached NetITH scores and

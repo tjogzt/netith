@@ -1,4 +1,8 @@
 # ============================================================================
+# 09_auc_sensitivity.R — GDSC readout sensitivity: NetITH drug associations using AUC vs ln(IC50).
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-05
 # Purpose : Review-mandated analysis 2 (PRISM root-cause substitute): GDSC
 #           readout sensitivity — recompute the 286-drug NetITH associations
 #           using AUC instead of ln(IC50). If the association persists with AUC,
@@ -8,7 +12,7 @@
 #           plus the published PRISM summary.
 # Inputs  : results/gdsc/netith_r_cell_lines.csv, GDSC2_IC50_all.csv (has AUC)
 # Outputs : results/control/auc_sensitivity.json
-# Usage   : Rscript code/R/08_auc_sensitivity.R
+# Usage   : Rscript code/R/09_auc_sensitivity.R
 # ============================================================================
 .d <- getwd()
 while (!file.exists(file.path(.d, "data", "collectri_network.csv")) && nchar(.d) > 1) .d <- dirname(.d)

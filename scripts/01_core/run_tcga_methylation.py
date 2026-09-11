@@ -1,32 +1,20 @@
-"""TCGA 450K Methylation Integration — orthogonality checks of NetITH against methylation and CNV entropy in a tri-modal model
-
-Pipeline: scripts/01_core/ (see repository README for pipeline order)
-
-Summary:
-    Streams the ~14 GB TCGA 450K beta-value matrix to compute per-sample
-    methylation Shannon entropy, loads NetITH and CNV entropy, and merges all
-    three modalities with TCGA survival. Runs pairwise Spearman correlations,
-    pan-cancer univariate/trivariate Cox proportional-hazards models (with
-    per-cancer Benjamini-Hochberg FDR correction), and a logistic drop-one-AUC
-    modality-contribution analysis. Writes entropy / merged / survival tables
-    and a six-panel figure under results/tcga/.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - <DATA_ROOT>/xena/tcgapancan/jhu-usc.edu_PANCAN_HumanMethylation450.betaValue_whitelisted...xena.gz: 450K beta values (streamed)
-    - <DATA_ROOT>/xena/tcgapancan/Survival_SupplementalTable_S1_20171025_xena_sp: TCGA survival table (R-export format)
-    - results/tcga/tcga_netith.csv: per-tumor NetITH
-    - results/tcga/tcga_cnv_entropy.csv: precomputed CNV entropy (else computed from Xena GISTIC2 file)
-
-Outputs:
-    - results/tcga/tcga_methylation_entropy.csv: per-sample methylation beta-value entropy
-    - results/tcga/tcga_tri_modal_merged.csv: NetITH x CNV entropy x methylation entropy x survival merged table
-    - results/tcga/tcga_tri_modal_survival.csv: per-cancer trivariate Cox HR / p / FDR
-    - results/tcga/tcga_cnv_entropy.csv: CNV entropy (only if computed from GISTIC2)
-    - results/tcga/figures/tcga_tri_modal.png: six-panel tri-modal heterogeneity figure
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_tcga_methylation.py
 """
+run_tcga_methylation.py — Integrate NetITH with methylation and CNV entropy in a TCGA tri-modal survival model.
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  :
+    - <DATA_ROOT>/xena/tcgapancan/jhu-usc.edu_PANCAN_HumanMethylation450.betaValue_whitelisted...xena.gz: 450K beta values (streamed)
+    - <DATA_ROOT>/xena/tcgapancan/Survival_SupplementalTable_S1_20171025_xena_sp: TCGA survival
+    - <DATA_ROOT>/xena/tcgapancan/Gistic2_CopyNumber_Gistic2_all_thresholded.by_genes.gz: CNV (if needed)
+    - results/tcga/tcga_netith.csv: per-tumor NetITH
+Outputs :
+    - results/tcga/tcga_methylation_entropy.csv, tcga_tri_modal_merged.csv, tcga_tri_modal_survival.csv, tcga_cnv_entropy.csv
+    - results/tcga/figures/tcga_tri_modal.png
+Pipeline: stage 2 — see repository README for the full pipeline order
+"""
+
 import os
 
 import numpy as np
@@ -54,6 +42,8 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 (OUTPUT_DIR / "figures").mkdir(exist_ok=True)
 
 SEED = 42
+MIN_CANCER_SAMPLES = 30  # minimum samples per cancer for the trivariate Cox model
+MIN_CANCER_EVENTS = 3    # minimum events per cancer for the trivariate Cox model
 
 
 # ═══════════════════════════════════════════════════════════════
@@ -339,10 +329,10 @@ def tri_modal_survival(merged):
     per_cancer = []
     for cancer in merged['cancer'].value_counts().head(20).index:
         sub = merged[merged['cancer'] == cancer]
-        if len(sub) < 30:
+        if len(sub) < MIN_CANCER_SAMPLES:
             continue
         df = sub[['OS.time', 'OS'] + modalities].dropna()
-        if len(df) < 30 or df['OS'].sum() < 3:
+        if len(df) < MIN_CANCER_SAMPLES or df['OS'].sum() < MIN_CANCER_EVENTS:
             continue
         
         try:

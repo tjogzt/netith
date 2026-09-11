@@ -41,7 +41,7 @@ DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 warnings.filterwarnings("ignore")
 
 GDSC_DIR = f"{DATA_ROOT}/gdsc_download"
-DATA_DIR = f"{ROOT}/data/gdsc"
+DATA_DIR = f"{DATA_ROOT}/gdsc"
 DEPMAP_CRISPR = f"{DATA_ROOT}/CRISPRGeneEffect.csv"
 RESULTS_DIR = Path(f"{ROOT}/results/depmap")
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)

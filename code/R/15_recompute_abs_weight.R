@@ -1,4 +1,8 @@
 # ============================================================================
+# 15_recompute_abs_weight.R — |w| vs signed-w NetITH recomputation (GDSC) with 286-drug correlations.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-05
 # Purpose : R1 recomputation: NetITH with |w| (absolute CollecTRI weight)
 #           construction vs the signed-w construction used by the validated
 #           pipeline. Computes (1) GDSC |w| NetITH for all cell lines,
@@ -11,7 +15,7 @@
 #           results/gdsc/gdsc_drug_netith_correlations.csv (cached Python signed)
 # Outputs : results/gdsc/netith_r_abs_weight.csv,
 #           results/gdsc/gdsc_drug_netith_correlations_abs_weight.csv
-# Usage   : Rscript code/R/recompute_abs_weight.R
+# Usage   : Rscript code/R/15_recompute_abs_weight.R
 # Note    : Single deliberate deviation from 02_netith_core.R: edge weights
 #           take absolute value (vals <- abs(w) * za instead of w * za).
 # Note    : ONE-OFF audit script (R1 recomputation for the abs-vs-signed review). Kept for
@@ -54,8 +58,11 @@ netith_one <- function(z, edges, n_genes, wfun) {
   trace <- sum(deg)
   if (trace < 1e-10) return(0)
   eigs <- eigen(L, symmetric = TRUE, only.values = TRUE)$values
+  # Laplacian eigenvalues are >= 0; clip tiny negative round-off to 0
   eigs <- pmax(eigs, 0)
+  # normalize by trace (= sum of eigenvalues) so rho is a probability vector
   rho <- eigs / (trace + 1e-10)
+  # clip to [1e-12, 1] so log2 is finite; -sum(rho*log2(rho)) is vN entropy
   rho <- pmin(pmax(rho, 1e-12), 1.0)
   -sum(rho * log2(rho))
 }

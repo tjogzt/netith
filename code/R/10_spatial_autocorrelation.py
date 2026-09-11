@@ -1,25 +1,25 @@
-# ============================================================================
-# Purpose : Spatial orthogonal validation (four-way verdict step 3):
-#           (1) Moran's I spatial autocorrelation of Visium BRCA spot-level
-#           NetITH and of the radial gradient; (2) block-permutation test of the
-#           core-to-margin gradient (10x10 spatial blocks, 999 draws) giving a
-#           space-aware empirical p; (3) same gradient check on the ovarian
-#           negative control. Spot-level NetITH is strongly spatially
-#           autocorrelated, so nominal p-values overstate significance; the
-#           block permutation provides the corrected evidence.
-# Inputs  : results/depmap/spatial_visium_netith.csv,
-#           results/depmap/spatial_visium_OV_netith.csv
-# Outputs : results/depmap/spatial_autocorrelation.json
-# Usage   : /opt/anaconda3/bin/python code/R/10_spatial_autocorrelation.py
-# ============================================================================
-import json
+"""
+10_spatial_autocorrelation.py — spatial orthogonal validation (four-way verdict step 3).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-09-05
+Inputs  : results/depmap/spatial_visium_netith.csv (BRCA Visium spot-level NetITH),
+          results/depmap/spatial_visium_OV_netith.csv (ovarian negative control)
+Outputs : results/depmap/spatial_autocorrelation.json
+Pipeline: replication stage — see repository README
+"""
+import json, os
 import numpy as np
 import pandas as pd
 from scipy import stats
 
-OUT = "results/depmap/spatial_autocorrelation.json"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = os.path.join(ROOT, "results", "depmap", "spatial_autocorrelation.json")
+
 
 def morans_i(x, coords, k=8):
+    """Moran's I over the k nearest spatial neighbours (cKDTree)."""
     from scipy.spatial import cKDTree
     tree = cKDTree(coords)
     _, idx = tree.query(coords, k=min(k + 1, len(x)))
@@ -36,7 +36,13 @@ def morans_i(x, coords, k=8):
     denom = np.sum(z ** 2)
     return (n / w_sum) * (num / denom) if denom > 0 else np.nan
 
+
 def block_perm_rho(df, n_block=10, n_perm=999, seed=49):
+    """Block permutation of the core-to-margin gradient (10x10 blocks, fixed seed).
+
+    Shuffles NetITH within spatial blocks (not globally) to give a space-aware
+    empirical p for the Spearman correlation of NetITH vs dist_norm.
+    """
     rng = np.random.RandomState(seed)
     x = df["x"].values; y = df["y"].values
     d = df["dist_norm"].values; nt = df["NetITH"].values
@@ -55,10 +61,12 @@ def block_perm_rho(df, n_block=10, n_perm=999, seed=49):
     emp_p = (np.sum(np.abs(nulls) >= abs(obs)) + 1) / (n_perm + 1)
     return obs, emp_p, nulls, block
 
+
 res = {}
-for label, path in [("BRCA", "results/depmap/spatial_visium_netith.csv"),
-                    ("OV", "results/depmap/spatial_visium_OV_netith.csv")]:
+for label, path in [("BRCA", os.path.join(ROOT, "results", "depmap", "spatial_visium_netith.csv")),
+                    ("OV", os.path.join(ROOT, "results", "depmap", "spatial_visium_OV_netith.csv"))]:
     df = pd.read_csv(path)
+    # align alternative column names (spatial_x/spatial_y -> x/y)
     if "spatial_x" in df.columns:
         df = df.rename(columns={"spatial_x": "x", "spatial_y": "y"})
     x = df["x"].values; y = df["y"].values

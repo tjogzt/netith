@@ -1,14 +1,10 @@
 # ============================================================================
-# Purpose : Supplementary Figure S5 (R/ggplot2): cross-cohort forest plot of
-#           the single-cell outcome signal. Panel A: Cohen's d (95% CI) for
-#           the discovery compendium (primary, pooled-SD definition) and four
-#           replication/localisation cohorts; Panel B: OS hazard ratios
-#           (95% CI) for the two outcome-annotated replication cohorts.
-#           Values are read from the replication JSONs (single source);
-#           the discovery values follow the number truth table (SC_D).
-#           The GSE72056 cell-type contrast has no cached CI; its analytic
-#           95% CI is computed in-script from n and d (reproducible).
-# Inputs  : results/scrnaseq_validation/*.json
+# figS5_sc_cohort_forest.R — Supplementary Figure S5: cross-cohort single-cell outcome forest. Panels A-B: (A) Cohen's d (95% CI) per cohort, (B) OS hazard ratios (95% CI) for the two outcome-annotated cohorts.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-09
+# Inputs  : results/scrnaseq_validation/*.json (single source for replication/OS values;
+#           discovery values follow NUMBER_TRUTH_TABLE SC_D; GSE72056 CI computed in-script)
 # Outputs : results/figures/r/FigS5_sc_cohort_forest.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
 # Usage   : Rscript code/R/figures/figS5_sc_cohort_forest.R

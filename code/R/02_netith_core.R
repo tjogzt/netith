@@ -1,4 +1,8 @@
 # ============================================================================
+# 02_netith_core.R — Core NetITH computation: von Neumann entropy of the graph Laplacian from CollecTRI.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-08-19
 # Purpose : Core NetITH computation in R: von Neumann entropy of the
 #           non-normalised graph Laplacian L = D - A built from the CollecTRI
 #           TF-target network weighted by per-sample expression z-scores.
@@ -42,8 +46,11 @@ netith_one <- function(z, edges, n_genes) {
   trace <- sum(deg)
   if (trace < 1e-10) return(0)
   eigs <- eigen(L, symmetric = TRUE, only.values = TRUE)$values
+  # Laplacian eigenvalues are >= 0; clip tiny negative round-off to 0
   eigs <- pmax(eigs, 0)
+  # normalize by trace (= sum of eigenvalues) so rho is a probability vector
   rho <- eigs / (trace + 1e-10)
+  # clip to [1e-12, 1] so log2 is finite; -sum(rho*log2(rho)) is vN entropy
   rho <- pmin(pmax(rho, 1e-12), 1.0)
   -sum(rho * log2(rho))
 }

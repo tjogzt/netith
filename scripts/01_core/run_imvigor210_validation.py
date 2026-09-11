@@ -1,17 +1,21 @@
 """
-IMvigor210 Immunotherapy Validation: NetITH predicts anti-PD-L1 response
+run_imvigor210_validation.py — Validate NetITH against anti-PD-L1 immunotherapy response in IMvigor210 bladder cancer.
 
-Bladder cancer (metastatic urothelial carcinoma), n=348, atezolizumab (anti-PD-L1).
-Tests: NetITH → immunotherapy response (CR/PR vs SD/PD), immune phenotype, survival.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - {DATA_DIR}/counts.csv
-    - {DATA_DIR}/pheno.csv
-Outputs:
-    - results/imvigor210/imvigor210_netith_results.csv (OR/HR models, Extended Data Table 2 data)
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_imvigor210_validation.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  :
+    - data/imvigor210/counts.csv: bulk RNA-seq counts
+    - data/imvigor210/pheno.csv: clinical phenotype (response, immune phenotype, survival)
+    - data/imvigor210/entrez_symbol_map.csv: Entrez -> symbol mapping (optional)
+    - results/focused_genes_collectri.txt: focused CollecTRI gene set
+    - <NETITH_COLLECTRI_PKL, default /tmp/collectri_net.pkl>: pickled CollecTRI network (fallback)
+Outputs :
+    - results/imvigor210/imvigor210_netith_results.csv
+    - results/imvigor210/figures/imvigor210_{survival,comprehensive}.png
+Pipeline: stage 2 — see repository README for the full pipeline order
 """
+
 
 import numpy as np
 import pandas as pd
@@ -32,12 +36,14 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 # ─── Config ───
-DATA_DIR = f"{ROOT}/data/imvigor210"
+DATA_DIR = DATA_ROOT / "imvigor210"
 OUTPUT_DIR = Path(f"{ROOT}/results/imvigor210")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 (OUTPUT_DIR / "figures").mkdir(exist_ok=True)
 
 SEED = 42
+MIN_FOCUSED_GENES = 30  # below this, fall back to the top CollecTRI genes
+COLLECTRI_PKL = Path(os.environ.get("NETITH_COLLECTRI_PKL", "/tmp/collectri_net.pkl"))
 
 
 # ─── 1. Load & Preprocess ──────────────────────────────────
@@ -115,7 +121,7 @@ def fallback_gene_map(entrez_ids):
     # Try to load from existing mapping
     map_paths = [
         f"{DATA_ROOT}/metadata/gene_map.csv",
-        f"{ROOT}/data/gene_map.csv",
+        f"{DATA_ROOT}/gene_map.csv",
     ]
     for mp in map_paths:
         if os.path.exists(mp):
@@ -142,7 +148,7 @@ def compute_netith(expr_log2, pheno):
             net = net[~net['sign_decision'].str.startswith('default')]
     except:
         import pickle
-        with open('/tmp/collectri_net.pkl', 'rb') as f:
+        with open(COLLECTRI_PKL, 'rb') as f:
             net = pickle.load(f)
     
     collectri_genes = set(net['source']) | set(net['target'])
@@ -156,7 +162,7 @@ def compute_netith(expr_log2, pheno):
     common_genes = sorted(focused_genes & set(expr_log2.index))
     print(f"  Focused genes in data: {len(common_genes)}/{len(focused_genes)}")
     
-    if len(common_genes) < 30:
+    if len(common_genes) < MIN_FOCUSED_GENES:
         # Fallback: use top CollecTRI genes
         common_genes = sorted(list(collectri_genes & set(expr_log2.index)))[:239]
         print(f"  Fallback: {len(common_genes)} CollecTRI genes")

@@ -1,4 +1,8 @@
 # ============================================================================
+# run_all.R — Master runner: R analysis chain + Python replication + figures, logged to CSV.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-05
 # Purpose : Master runner for the full NetITH analysis chain. Executes the R
 #           analysis scripts (core + validation + controls), the Python
 #           scRNA-seq/spatial/replication scripts, and all figure scripts in
@@ -71,10 +75,10 @@ run_r("02_netith_core.R")
 run_r("03_gdsc_drug_sensitivity.R")
 run_r("04_tcga_validation.R")
 run_r("05_focused_mad_baseline.R")
-run_r("05_gse25066_fixed_network.R")
-run_r("06_tcga_jun_fixed_network.R")
-run_r("07_signed_permutation_null.R")
-run_r("08_auc_sensitivity.R")
+run_r("06_gse25066_fixed_network.R")
+run_r("07_tcga_jun_fixed_network.R")
+run_r("08_signed_permutation_null.R")
+run_r("09_auc_sensitivity.R")
 
 # ---- 2) Python scRNA-seq / spatial / replication chain ---------------------
 run_py("09_scrnaseq_hardening.py")
@@ -82,11 +86,11 @@ run_py("10_spatial_autocorrelation.py")
 run_py("11_gse120575_replication.py")
 run_py("12_gse72056_replication.py")
 run_py("13_gse123139_replication.py")
-run_py("14_gse123139_sensitivity.py")
-run_py("15_gse120575_os_replication.py")
+# (14_gse123139_sensitivity.py superseded: merged into 13_gse123139_replication.py --sensitivity stage)
+# (15_gse120575_os_replication.py superseded: merged into 11_gse120575_replication.py --os stage)
 # 16 (Seurat RDS conversion) runs only when the source RDS is present
 if (file.exists(file.path(PROJECT_ROOT, "data", "external", "xue2022_hcc", "SexTumorDB_LIHC_Xue2022.rds"))) {
-  run_r("16_xue2022_hcc_convert.R")
+  run_r("14_xue2022_hcc_convert.R")
 }
 run_py("17_gse115978_replication.py")
 if (file.exists(file.path(PROJECT_ROOT, "data", "external", "xue2022_hcc", "expr.tsv.gz"))) {

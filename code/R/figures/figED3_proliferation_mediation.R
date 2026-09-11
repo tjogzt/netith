@@ -1,12 +1,13 @@
 # ============================================================================
-# Purpose : Extended Data Figure 3 (R/ggplot2 rewrite of manuscript FigS5):
-#           proliferation mediation (D3). (A) bootstrap median mediated
-#           proportion by drug pathway; (B) per-drug bootstrap indirect-effect
-#           estimates (percentile CI excludes zero for 274/286); (C) NetITH-IC50
-#           Spearman rho distribution.
+# figED3_proliferation_mediation.R — Extended Data Figure 3: proliferation mediation. Panels A-C: (A) bootstrap median mediated proportion by pathway, (B) per-drug bootstrap indirect-effect waterfall, (C) NetITH-IC50 Spearman rho distribution.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-07
 # Inputs  : results/depmap/ext_d3_proliferation_mediation.csv,
+#           results/control/mediation_bootstrap.csv,
 #           results/gdsc/gdsc_drug_netith_correlations.csv
-# Outputs : results/figures/r/EDFig3_proliferation_mediation.{pdf,png} + panels
+# Outputs : results/figures/r/EDFig3_proliferation_mediation.{pdf,png}
+#           + per-panel exports in results/figures/r/panels/
 # Usage   : Rscript code/R/figures/figED3_proliferation_mediation.R
 # ============================================================================
 

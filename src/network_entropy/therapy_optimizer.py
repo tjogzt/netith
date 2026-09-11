@@ -1,9 +1,12 @@
 """
-Therapy Optimization via Network Entropy Minimization
+therapy_optimizer.py — Target genes whose knockdown minimizes NetITH.
 
-Identifies target genes whose perturbation maximally reduces NetITH,
-guiding combination therapy strategies that "functionally homogenize"
-the tumor cell population.
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : baseline per-cell GRNs; baseline entropies; gene list
+Outputs : gene-level entropy sensitivities; greedy combination search
+Module  : src.network_entropy
 """
 
 import numpy as np
@@ -39,7 +42,7 @@ def entropy_sensitivity(
     """
     n_cells, n_nodes, _ = baseline_grns.shape
 
-    # Only test genes that actually appear in GRNs
+    # Only test genes that actually appear in GRNs (total in/out degree)
     gene_degrees = np.sum(np.abs(baseline_grns), axis=(0, 2)) + np.sum(
         np.abs(baseline_grns), axis=(0, 1)
     )

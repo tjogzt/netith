@@ -1,4 +1,8 @@
 # ============================================================================
+# 04_tcga_validation.R — TCGA pan-cancer survival validation: median-split log-rank and Cox PH.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-08-19
 # Purpose : TCGA Pan-Cancer survival validation: per-cancer-type NetITH
 #           (median split) Kaplan-Meier log-rank and univariate Cox PH,
 #           cross-checked against the cached Python results.

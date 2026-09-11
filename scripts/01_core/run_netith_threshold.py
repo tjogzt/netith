@@ -1,15 +1,19 @@
 """
-G: NetITH Nonlinear Drug Sensitivity — Threshold Effects
-— Piecewise regression + GAM to find NetITH "resistance thresholds"
-— Beyond linear correlation: at what NetITH does drug resistance sharply increase?
+run_netith_threshold.py — Find nonlinear NetITH drug-resistance thresholds via piecewise regression and GAM.
 
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - {GDSC_DIR_IC50}/GDSC2_IC50_all.csv
-Outputs:
-    - results/depmap/netith_drug_thresholds.csv (piecewise breakpoints)
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_netith_threshold.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  :
+    - results/gdsc/gdsc_netith_cell_lines.csv: precomputed NetITH per cell line
+    - results/gdsc/gdsc_drug_netith_correlations.csv: NetITH x IC50 correlations
+    - <DATA_ROOT>/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug sensitivity (LN_IC50)
+Outputs :
+    - results/depmap/netith_drug_thresholds.csv, netith_drug_nonlinearity.csv
+    - results/depmap/figures/netith_nonlinear_threshold.png
+Pipeline: stage 2 — see repository README for the full pipeline order
 """
+
 
 import numpy as np
 import pandas as pd
@@ -25,12 +29,18 @@ import seaborn as sns
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
+ROOT = Path(__file__).resolve().parent.parent.parent
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
+
 GDSC_OUTPUT = Path(f"{ROOT}/results/gdsc")
 OUTPUT_DIR = Path(f"{ROOT}/results/depmap")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 (OUTPUT_DIR / "figures").mkdir(exist_ok=True)
 
 SEED = 42
+N_TOP_DRUGS = 30   # number of top drugs (by |rho|) tested for a resistance threshold
+N_GAM_DRUGS = 20   # number of top drugs smoothed with the spline (GAM) nonlinearity check
+MIN_CELLS = 50     # minimum cell lines per drug to fit the piecewise regression
 np.random.seed(SEED)
 
 # ═══════════════════════════════════════════════════════════
@@ -65,12 +75,10 @@ ic50_aligned = ic50_mat.loc[common_cells]
 print("\n[2/4] Piecewise regression: finding NetITH resistance thresholds...")
 
 from sklearn.linear_model import LinearRegression
-ROOT = Path(__file__).resolve().parent.parent.parent
-DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 
 # Focus on top drugs (strongest NetITH association)
 drug_corr['abs_rho'] = drug_corr['rho'].abs()
-top_drugs = drug_corr.nlargest(30, 'abs_rho')['drug'].values
+top_drugs = drug_corr.nlargest(N_TOP_DRUGS, 'abs_rho')['drug'].values
 print(f"  Testing {len(top_drugs)} top drugs")
 
 threshold_results = []
@@ -81,7 +89,7 @@ for drug in top_drugs:
     
     ic50_vals = ic50_aligned[drug].dropna()
     common_idx = ic50_vals.index.intersection(common_cells)
-    if len(common_idx) < 50:
+    if len(common_idx) < MIN_CELLS:
         continue
     
     x = netith_aligned.loc[common_idx].values
@@ -171,13 +179,13 @@ print("\n[3/4] GAM smoothing for nonlinearity detection...")
 # For top drugs, compute smoothed curves
 gam_results = []
 
-for drug in top_drugs[:20]:
+for drug in top_drugs[:N_GAM_DRUGS]:
     if drug not in ic50_aligned.columns:
         continue
     
     ic50_vals = ic50_aligned[drug].dropna()
     common_idx = ic50_vals.index.intersection(common_cells)
-    if len(common_idx) < 50:
+    if len(common_idx) < MIN_CELLS:
         continue
     
     x = netith_aligned.loc[common_idx].values

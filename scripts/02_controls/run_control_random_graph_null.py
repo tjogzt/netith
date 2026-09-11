@@ -1,4 +1,9 @@
-"""Control 1: degree-preserving random-network null model (GDSC).
+"""run_control_random_graph_null.py — degree-preserving random-network null model (Control 1, GDSC).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Pipeline: control / test stage — see repository README
 
 Question: is the NetITH-drug-association signal (286/286 rho>0, median 0.232)
 attributable to the curated CollecTRI topology, or would any network with the
@@ -23,14 +28,24 @@ Usage:
     NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_control_random_graph_null.py
 """
 import numpy as np, pandas as pd, json, os
+from pathlib import Path
 from scipy.linalg import eigvalsh
 from scipy.stats import spearmanr
 import time
 
-edges = np.load('/tmp/nullmodel_focused_edges_signed.npy')  # (E,3) tf,target,SIGNED weight
-exprz = np.load('/tmp/nullmodel_exprz.npy')                 # cells × genes (per-gene z, clip3)
-cells = list(np.load('/tmp/nullmodel_cells.npy'))
-ic50 = pd.read_csv('/tmp/nullmodel_ic50.csv', index_col=0)
+ROOT = Path(__file__).resolve().parent.parent.parent
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
+OUT = f"{ROOT}/results/control"
+# Intermediate null-model artifacts prepared upstream (see README; staged under /tmp).
+EDGES_NPY = '/tmp/nullmodel_focused_edges_signed.npy'  # (E,3) tf,target,SIGNED weight
+EXPRZ_NPY = '/tmp/nullmodel_exprz.npy'                 # cells × genes (per-gene z, clip3)
+CELLS_NPY = '/tmp/nullmodel_cells.npy'
+IC50_CSV = '/tmp/nullmodel_ic50.csv'
+
+edges = np.load(EDGES_NPY)
+exprz = np.load(EXPRZ_NPY)
+cells = list(np.load(CELLS_NPY))
+ic50 = pd.read_csv(IC50_CSV, index_col=0)
 N_REWIRE = 50
 RNG = np.random.default_rng(42)
 
@@ -132,6 +147,8 @@ for k in range(N_REWIRE):
 
 df = pd.DataFrame(rows)
 null_pos = df['n_pos'].values
+# Empirical one-sided p: fraction of null rewirings with n_pos >= the real
+# network's n_pos (a real network is extreme if no null reaches its count).
 p_pos = float((np.array([n_pos_real]) <= null_pos).mean())  # empirical p
 summary = {
     'real_median_rho': med_real,
@@ -148,8 +165,8 @@ summary = {
     'real_netith_std': float(real_netith.std()),
     'n_rewire': int(N_REWIRE),
 }
-os.makedirs('results/control', exist_ok=True)
-df.to_csv('results/control/random_graph_null_per_rewire.csv', index=False)
-with open('results/control/random_graph_null_summary.json','w') as f:
+os.makedirs(OUT, exist_ok=True)
+df.to_csv(f'{OUT}/random_graph_null_per_rewire.csv', index=False)
+with open(f'{OUT}/random_graph_null_summary.json','w') as f:
     json.dump(summary, f, indent=2)
 print("\nSUMMARY:", json.dumps(summary, indent=2))

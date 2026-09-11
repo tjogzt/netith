@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Assemble the descriptor-census table from stage outputs.
+"""assemble_descriptor_census.py — assemble the descriptor-census table from stage outputs.
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-09-10
+Pipeline: control / test stage — see repository README
 
 Reads results/control/census/* and writes descriptor_census.json + .md:
 one row per descriptor, one column per protocol test plus the readout and
@@ -8,11 +13,13 @@ dynamic-range axes.
 Usage: python3 scripts/02_controls/assemble_descriptor_census.py
 """
 import json
+import os
 import numpy as np
 import pandas as pd
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 C = ROOT / "results" / "control" / "census"
 
 DESC_LABELS = {
@@ -51,7 +58,7 @@ def main():
         n_fdr = int((da["fdr_ic50"] < 0.05).sum())
         med_auc = da["rho_auc"].median()
         # dynamic-range strata (per-drug IQR of IC50 across lines)
-        ic50_all = pd.read_csv("/Volumes/tjogzt4T/data/gdsc_download/GDSC2_IC50_all.csv")
+        ic50_all = pd.read_csv(DATA_ROOT / "gdsc_download" / "GDSC2_IC50_all.csv")
         iqr = ic50_all.groupby("DRUG_NAME")["LN_IC50"].agg(lambda s: s.quantile(.75) - s.quantile(.25))
         da2 = da.merge(iqr.rename("iqr"), left_on="drug", right_index=True, how="left")
         da2["stratum"] = pd.qcut(da2["iqr"].rank(method="first"), 3, labels=["low", "mid", "high"])

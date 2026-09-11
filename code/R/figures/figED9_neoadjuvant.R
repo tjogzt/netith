@@ -1,12 +1,12 @@
 # ============================================================================
-# Purpose : Extended Data Fig. 9 (R/ggplot2): GSE25066 neoadjuvant pCR
-#           validation of NetITH. Panels:
-#             A - forest plot: OR per SD of NetITH -> pCR (Pooled / MDACC / ISPY);
-#             B - pCR rate by NetITH tertile (Low / Mid / High);
-#             C - NetITH distribution by response (pCR vs RD; Mann-Whitney).
-# Inputs  : results/neoadjuvant/gse25066_netith_pcr.csv,
-#           results/neoadjuvant/gse25066_summary.json (cached stats)
-# Outputs : results/figures/r/EDFig9_neoadjuvant_pcr.{pdf,png} + panels
+# figED9_neoadjuvant.R — Extended Data Figure 9: GSE25066 neoadjuvant pCR validation. Panels A-C: (A) OR-per-SD forest (Pooled/MDACC/ISPY), (B) pCR rate by NetITH tertile, (C) NetITH distribution by response (Mann-Whitney).
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-06
+# Inputs  : results/neoadjuvant/gse25066_fixed_network_netith.csv,
+#           results/neoadjuvant/gse25066_fixed_network_summary.json (cached stats)
+# Outputs : results/figures/r/EDFig9_neoadjuvant_pcr.{pdf,png}
+#           + per-panel exports in results/figures/r/panels/
 # Usage   : Rscript code/R/figures/figED9_neoadjuvant.R
 # ============================================================================
 

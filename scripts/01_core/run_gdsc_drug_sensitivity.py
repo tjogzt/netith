@@ -1,21 +1,22 @@
 """
-GDSC Drug Sensitivity: NetITH predicts drug response in cancer cell lines.
+run_gdsc_drug_sensitivity.py — Compute NetITH in GDSC cell lines and correlate it with drug IC50 across ~300 drugs.
 
-Tests: NetITH × IC50 correlation across ~300 drugs, ~1000 cell lines.
-Identifies drugs that selectively target high-entropy vs low-entropy cells.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - {DATA_DIR}/rna_expr.csv
-    - {DATA_DIR}/cell_annot.csv
-    - {DATA_DIR}/ensg_symbol_map.csv
-    - {GDSC_DIR}/GDSC2_IC50_all.csv
-Outputs:
-    - results/gdsc/gdsc_netith_cell_lines.csv
-    - results/gdsc/gdsc_drug_netith_correlations.csv
-    - results/figures/* (GDSC drug-sensitivity panels)
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_gdsc_drug_sensitivity.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-23
+Inputs  :
+    - data/gdsc/rna_expr.csv: GDSC expression (ENSG rows x cell-line columns)
+    - data/gdsc/cell_annot.csv: cell-line annotation (array-ID to cell-line-name mapping)
+    - data/gdsc/ensg_symbol_map.csv: ENSG -> gene-symbol mapping
+    - <DATA_ROOT>/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug sensitivity (LN_IC50)
+    - results/focused_genes_collectri.txt: focused 239-gene CollecTRI set
+    - <NETITH_COLLECTRI_PKL, default /tmp/collectri_net.pkl>: pickled CollecTRI network
+Outputs :
+    - results/gdsc/gdsc_netith_cell_lines.csv, gdsc_drug_netith_correlations.csv
+    - results/gdsc/figures/gdsc_netith_drug.png
+Pipeline: stage 2 — see repository README for the full pipeline order
 """
+
 
 import numpy as np
 import pandas as pd
@@ -34,13 +35,15 @@ DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-DATA_DIR = f"{ROOT}/data/gdsc"
+DATA_DIR = DATA_ROOT / "gdsc"
 GDSC_DIR = f"{DATA_ROOT}/gdsc_download"
 OUTPUT_DIR = Path(f"{ROOT}/results/gdsc")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 (OUTPUT_DIR / "figures").mkdir(exist_ok=True)
 
 SEED = 42
+MIN_DRUG_CELLS = 30  # minimum cell lines per drug to test NetITH x IC50 correlation
+COLLECTRI_PKL = Path(os.environ.get("NETITH_COLLECTRI_PKL", "/tmp/collectri_net.pkl"))
 
 
 # ─── 1. Load & Map Expression ──────────────────────────────
@@ -133,7 +136,7 @@ def compute_netith(expr_sym):
     print(f"  Matrix: {n_genes} genes × {n_cells} cell lines")
     
     # CollecTRI edges
-    with open('/tmp/collectri_net.pkl', 'rb') as f:
+    with open(COLLECTRI_PKL, 'rb') as f:
         net = pickle.load(f)
     
     edges = []
@@ -213,7 +216,7 @@ def correlate_drugs(netith, ic50_mat, ic50_raw):
             'LN_IC50': ic50_sub[drug]
         }).dropna()
         
-        if len(drug_data) < 30:
+        if len(drug_data) < MIN_DRUG_CELLS:
             continue
         
         rho, p = spearmanr(drug_data['NetITH'], drug_data['LN_IC50'])

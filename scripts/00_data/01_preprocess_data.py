@@ -1,20 +1,13 @@
 #!/usr/bin/env python3
 """
-scRNA-seq Data Preprocessing Pipeline
+01_preprocess_data.py — scRNA-seq data preprocessing pipeline.
 
-Handles diverse input formats and produces standardized AnnData objects
-ready for GRN inference and entropy computation.
-
-Supported inputs:
-  - .h5ad (AnnData) from TISCH2, GEO, or custom processing
-  - .h5 (10x Genomics) with raw count matrices
-  - .mtx/.mtx.gz (Market Matrix format, e.g. from GEO)
-  - .loom (loom format)
-
-Usage:
-  python scripts/01_preprocess_data.py --input data/raw/luad.h5ad --cancer LUAD
-  python scripts/01_preprocess_data.py --input data/raw/GSE123456/ --cancer LUAD --format 10x
-  python scripts/01_preprocess_data.py --all --data_dir {DATA_ROOT}/
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : raw scRNA-seq (h5ad / 10x h5 / mtx / loom) from NETITH_DATA_ROOT
+Outputs : processed AnnData (normalized, HVG, PCA, UMAP, Leiden)
+Module  : scripts/00_data (data stage)
 """
 
 import argparse
@@ -28,6 +21,7 @@ import pandas as pd
 import scanpy as sc
 import anndata as ad
 ROOT = Path(__file__).resolve().parent.parent.parent
+# Data root resolves from NETITH_DATA_ROOT or defaults to <repo>/data
 DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 
 warnings.filterwarnings("ignore")

@@ -1,16 +1,15 @@
-# ============================================================================
-# Purpose : Shared utilities for scRNA-seq cohort replication scripts (11-18)
-#           and the single-cell hardening analysis (09): project-root
-#           resolution, focused-239-gene set, signed CollecTRI network edges,
-#           cohort-level z-scoring (clip [-3,3]), per-cell von-Neumann entropy
-#           (signed w*|z|*|z'|, L = D - A, trace normalisation), patient-level
-#           NetITH_E (Shannon histogram, n_bins=20, base 2), bootstrap contrast
-#           (pooled-SD Cohen d, 95% CI, Mann-Whitney p) and cached expression
-#           matrix IO (np.savez). Every random step reseeds RNG with SEED.
-# Usage   : import replication_common as rc
-# Inputs  : results/focused_genes_collectri.txt, data/collectri_network.csv
-# Outputs : (none; import-time side effects only)
-# ============================================================================
+"""
+replication_common.py — shared utilities for the scRNA-seq replication scripts (09, 11–18).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-09-05
+Inputs  : results/focused_genes_collectri.txt (239-gene CollecTRI focused set),
+          data/collectri_network.csv (signed CollecTRI TF→target edges)
+          (DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data)
+Outputs : (none — imported as `replication_common` by the sibling scripts)
+Pipeline: replication stage — see repository README
+"""
 import gzip, os, json
 import numpy as np
 import pandas as pd
@@ -18,20 +17,25 @@ from scipy import stats, linalg
 
 SEED = 49
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA_ROOT = os.environ.get("NETITH_DATA_ROOT", os.path.join(ROOT, "data"))
+
 
 def new_rng():
     """Fresh RandomState seeded with the project seed (49)."""
     return np.random.RandomState(SEED)
+
 
 def focused_gene_set():
     """239-gene CollecTRI focused set from results/focused_genes_collectri.txt."""
     with open(os.path.join(ROOT, "results", "focused_genes_collectri.txt")) as f:
         return {l.strip() for l in f if l.strip()}
 
+
 def load_expression_matrix(gz_path):
     """Load a gzipped gene x cell TSV/CSV as a pandas DataFrame (genes x cells)."""
     with gzip.open(gz_path, "rt", errors="replace") as f:
         return pd.read_csv(f, sep="\t", index_col=0)
+
 
 def save_focused_cache(cache_path, expr_df, cell_meta=None, **extra_arrays):
     """Persist a focused expression matrix plus optional per-cell arrays."""
@@ -40,6 +44,7 @@ def save_focused_cache(cache_path, expr_df, cell_meta=None, **extra_arrays):
              genes=np.array(expr_df.index, dtype=object),
              cells=np.array(expr_df.columns, dtype=object),
              **{k: np.array(v, dtype=object) for k, v in (extra_arrays or {}).items()})
+
 
 def load_focused_cache(cache_path):
     """Load a focused cache written by save_focused_cache.
@@ -50,6 +55,7 @@ def load_focused_cache(cache_path):
     df = pd.DataFrame(arr["expr"], index=arr["genes"], columns=arr["cells"])
     extra = {k: arr[k] for k in arr.files if k not in ("expr", "genes", "cells")}
     return df, extra
+
 
 def build_edges(common_genes):
     """Signed CollecTRI edges restricted to common genes.
@@ -64,6 +70,7 @@ def build_edges(common_genes):
     e_tg = np.array([e[1] for e in edges])
     e_w = np.array([e[2] for e in edges])
     return e_tf, e_tg, e_w, len(common_genes)
+
 
 def vn_entropy_per_cell(z, e_tf, e_tg, e_w, n_genes):
     """Per-cell von-Neumann entropy of the signed weighted Laplacian.
@@ -93,11 +100,13 @@ def vn_entropy_per_cell(z, e_tf, e_tg, e_w, n_genes):
         ent[i] = -np.sum(rho * np.log2(rho))
     return ent
 
+
 def cohort_zscore(expr_values, clip=3.0):
     """Cohort-level z-scores (mean/std over cells per gene), clipped."""
     mu = expr_values.mean(axis=0)
     sd = expr_values.std(axis=0) + 1e-10
     return np.clip((expr_values - mu) / sd, -clip, clip).astype(np.float32)
+
 
 def shannon_hist(x, n_bins=20):
     """Shannon entropy (base 2) of a histogram of x with n_bins."""
@@ -110,6 +119,7 @@ def shannon_hist(x, n_bins=20):
     counts, _ = np.histogram(x, bins=n_bins, range=(lo, hi))
     p = (counts + 1e-10) / counts.sum()
     return float(-np.sum(p * np.log2(p)))
+
 
 def contrast(a, b, label_a="A", label_b="B", n_boot=2000, seed=SEED):
     """Two-group contrast: pooled-SD Cohen d, 95% bootstrap CI, Mann-Whitney p.

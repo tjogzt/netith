@@ -1,19 +1,14 @@
 # ============================================================================
-# Purpose : Supplementary Figure S2 (R/ggplot2): sample-flow diagram per
-#           dataset (initial -> expression -> NetITH -> clinical/drug
-#           annotation -> analysis). Five columns: GDSC cell lines, TCGA
-#           tumours, GSE25066, IMvigor210, single-cell compendium. Boxes and
-#           arrows drawn with ggplot2 annotate(); all sample counts verified
-#           against results/ CSVs and the manuscript (e.g. GDSC 1,013 lines,
-#           TCGA 11,069 samples, GSE25066 57 pCR (18.6%), IMvigor210 205
-#           complete cases, compendium 24,943 cells / 113 patients post-QC).
-# Inputs  : none required for the diagram itself (numbers are the published
-#           cohort counts; row counts cross-checked at runtime against
-#           results/gdsc/gdsc_netith_cell_lines.csv, results/tcga/tcga_netith.csv,
-#           results/tcga/multicancer_meta_analysis.csv,
+# figS2_sample_flow.R — Supplementary Figure S2: sample-flow diagram per dataset (initial -> expression -> NetITH -> annotation -> analysis). Five columns: GDSC, TCGA, GSE25066, IMvigor210, single-cell compendium.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-06
+# Inputs  : none required for the diagram (published cohort counts); row counts
+#           cross-checked at runtime against results/gdsc/gdsc_netith_cell_lines.csv,
+#           results/tcga/tcga_netith.csv, results/tcga/multicancer_meta_analysis.csv,
 #           results/neoadjuvant/gse25066_netith_pcr.csv,
 #           results/imvigor210/imvigor210_netith_results.csv,
-#           results/scrnaseq_validation/patient_netith.csv)
+#           results/scrnaseq_validation/patient_netith.csv
 # Outputs : results/figures/r/FigS2_sample_flow.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
 # Usage   : Rscript code/R/figures/figS2_sample_flow.R

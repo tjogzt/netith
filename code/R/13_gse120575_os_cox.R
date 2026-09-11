@@ -1,4 +1,8 @@
 # ============================================================================
+# 13_gse120575_os_cox.R — GSE120575 OS: Cox PH and median-split log-rank for patient/timepoint NetITH_E.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-05
 # Purpose : R survival companion for 15_gse120575_os_replication.py: reads the
 #           per-patient / per-timepoint NetITH_E + OS table and writes exact
 #           Cox PH (per-SD HR, 95% CI, Wald p) and median-split log-rank
@@ -6,7 +10,7 @@
 #           unstable Cox estimates; R survival is authoritative here.
 # Inputs  : data/external/gse120575/os_netith_levels.csv (written by the .py)
 # Outputs : data/external/gse120575/os_cox_results.json
-# Usage   : Rscript code/R/15_gse120575_os_cox.R
+# Usage   : Rscript code/R/13_gse120575_os_cox.R
 # ============================================================================
 suppressMessages({library(survival); library(jsonlite)})
 d <- read.csv("data/external/gse120575/os_netith_levels.csv", row.names = 1)

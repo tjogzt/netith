@@ -1,11 +1,15 @@
-# ============================================================================
-# Purpose : Cross-check every statistics number cited in the manuscript draft
-#           (results/MANUSCRIPT_DRAFT.md) against the authoritative output
-#           files (results/**/*.json, *_r.csv, NUMBER_TRUTH_TABLE.csv).
-#           Numbers that cannot be mapped to a source are flagged, not edited.
-# Usage   : /opt/anaconda3/bin/python code/R/compare_manuscript_numbers.py
-# Outputs : results/data_verification_report.md
-# ============================================================================
+"""
+compare_manuscript_numbers.py — cross-check manuscript statistics against authoritative output files.
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-09-05
+Inputs  : results/MANUSCRIPT_DRAFT.md (manuscript draft),
+          results/**/*.json (authoritative analysis outputs),
+          results/NUMBER_TRUTH_TABLE.csv
+Outputs : results/data_verification_report.md
+Pipeline: replication stage — see repository README
+"""
 import json, re, glob, os
 import pandas as pd
 
@@ -13,10 +17,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 MD = os.path.join(ROOT, "results", "MANUSCRIPT_DRAFT.md")
 OUT = os.path.join(ROOT, "results", "data_verification_report.md")
 
+
 def num(text):
+    """Extract the first numeric literal from a string (comma/minus normalised)."""
     t = text.replace(",", "").replace("−", "-")
     m = re.search(r"-?\d*\.?\d+(?:[eE][-+]?\d+)?", t)
     return float(m.group(0)) if m else None
+
 
 # 1) collect authoritative numbers from json/csv outputs
 sources = {}
@@ -24,6 +31,7 @@ for p in glob.glob(os.path.join(ROOT, "results", "**", "*.json"), recursive=True
     try:
         raw = open(p).read()
         base = os.path.relpath(p, ROOT)
+        # harvest numeric values under statistical key names (cohen_d, mw_p, hr, ...)
         for m in re.finditer(r'("(?:cohen_d|mw_p|hr|wald_p|or|p|p_value|rho|median_rho|fdr|ci95|logrank_p|d|r2|auc)[^"]*"\s*:\s*)(-?\d+\.?\d*(?:[eE][-+]?\d+)?)', raw):
             key = f"{m.group(2).rstrip('.')}"
             sources.setdefault(key[:10], []).append(base)

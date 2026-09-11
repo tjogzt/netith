@@ -31,11 +31,12 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 # ─── Paths ───
-DATA_DIR = Path(f"{ROOT}/data")
-GDSC_DIR = Path(f"{ROOT}/results/gdsc")
-DEPMAP_CSV = Path(f"{DATA_ROOT}/CRISPRGeneEffect.csv")
-META_CSV = DATA_DIR / "external" / "depmap_metadata.csv"
-OUTPUT_DIR = Path(f"{ROOT}/results/depmap")
+ROOT = Path(__file__).resolve().parent.parent.parent
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
+GDSC_DIR = ROOT / "results" / "gdsc"
+DEPMAP_CSV = DATA_ROOT / "CRISPRGeneEffect.csv"
+META_CSV = DATA_ROOT / "external" / "depmap_metadata.csv"
+OUTPUT_DIR = ROOT / "results" / "depmap"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 (OUTPUT_DIR / "figures").mkdir(exist_ok=True)
 
@@ -66,7 +67,7 @@ netith_df = pd.read_csv(GDSC_DIR / "gdsc_netith_cell_lines.csv", index_col=0)
 print(f"  GDSC cell lines: {len(netith_df)}")
 
 # Also load cell annotations for tissue info
-cell_annot = pd.read_csv(DATA_DIR / "gdsc" / "cell_annot.csv")
+cell_annot = pd.read_csv(DATA_ROOT / "gdsc" / "cell_annot.csv")
 # Extract cell line name from GDSC annotations
 cell_annot['cell_line_name'] = cell_annot['Characteristics.cell.line.']
 gdsc_names = set(cell_annot['cell_line_name'].dropna().unique())
@@ -417,8 +418,6 @@ ax.axhline(y=0, color='gray', linestyle='--', alpha=0.5)
 
 # Kruskal-Wallis test
 from scipy.stats import kruskal
-ROOT = Path(__file__).resolve().parent.parent.parent
-DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 h_stat, p_kw = kruskal(*tertile_data)
 ax.text(0.5, 0.95, f'Kruskal H={h_stat:.2f}, p={p_kw:.2g}',
         transform=ax.transAxes, ha='center', fontsize=9,

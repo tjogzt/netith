@@ -1,13 +1,13 @@
 # ============================================================================
-# Purpose : Extended Data Figure 1 (R/ggplot2 rewrite of manuscript FigS3):
-#           DirectLiNGAM causal graph (D1.1). Directed edges drawn with the
-#           LiNGAM-inferred causal directions, edge width proportional to
-#           |Pearson r|, AP-1-family edges highlighted in green.
+# figED1_causal_graph.R — Extended Data Figure 1: DirectLiNGAM causal graph (single panel). Directed edges weighted by |Pearson r|, AP-1-family (JUN/FOS/ATF) edges highlighted.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-07
 # Inputs  : results/depmap/ext_d1_causal_discovery.csv
-# Outputs : results/figures/r/EDFig1_causal_graph.{pdf,png} + panels
+# Outputs : results/figures/r/EDFig1_causal_graph.{pdf,png}
+#           + per-panel exports in results/figures/r/panels/
 # Usage   : Rscript code/R/figures/figED1_causal_graph.R
-# Note    : Node positions come from a Fruchterman-Reingold layout (seed 49);
-#           all numbers (edge count, AP-1 count, weights) are read from cache.
+# Note    : Node positions come from a Fruchterman-Reingold layout (seed 49); all numbers (edge count, AP-1 count, weights) are read from cache.
 # ============================================================================
 
 .d <- getwd()

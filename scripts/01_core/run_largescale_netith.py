@@ -1,35 +1,23 @@
-"""Large-Scale NetITH (800-gene CollecTRI set) vs Focused 239-Gene Set — validates that the focused approximation preserves NetITH ranking
+"""
+run_largescale_netith.py — Validate the focused 239-gene NetITH against an ~800-gene CollecTRI NetITH.
 
-Pipeline: scripts/01_core/ (see repository README for pipeline order)
-
-Summary:
-    Builds an ~800-gene CollecTRI TF-target GRN (top genes by expression
-    variance x mean) from GDSC expression and computes per-cell-line von
-    Neumann entropy over the normalized graph Laplacian. Compares this
-    large-scale NetITH with the focused 239-gene NetITH via Spearman/Pearson
-    concordance, top/bottom-quartile overlap, and per-drug IC50 correlations,
-    and benchmarks a randomized-SVD low-rank entropy approximation. Writes four
-    tables and a six-panel figure under results/depmap/.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - data/gdsc/rna_expr.csv: GDSC expression matrix (ENSG rows x cell-line columns)
-    - data/gdsc/cell_annot.csv: cell-line annotation (maps array IDs to cell-line names)
-    - data/gdsc/ensg_symbol_map.csv: ENSG -> gene symbol mapping
-    - /tmp/collectri_net.pkl: pickled CollecTRI TF-target network (source/target/weight)
-    - results/focused_genes_collectri.txt: focused 239-gene set used by the main pipeline
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  :
+    - data/gdsc/rna_expr.csv: GDSC expression (ENSG rows x cell-line columns)
+    - data/gdsc/cell_annot.csv: cell-line annotation (array-ID to cell-line-name mapping)
+    - data/gdsc/ensg_symbol_map.csv: ENSG -> gene-symbol mapping
+    - results/focused_genes_collectri.txt: focused 239-gene CollecTRI set
     - results/gdsc/gdsc_netith_cell_lines.csv: focused-set NetITH per cell line
     - <DATA_ROOT>/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug sensitivity (LN_IC50)
-
-Outputs:
-    - results/depmap/netith_large_800.csv: per-cell-line NetITH from the 800-gene GRN
-    - results/depmap/netith_focused_vs_large.csv: aligned focused vs large NetITH per cell line
-    - results/depmap/drug_large_vs_focused_netith.csv: per-drug IC50 correlation comparison (large vs focused)
-    - results/depmap/randomized_svd_entropy_validation.csv: k-rank SVD entropy approximation errors
-    - results/depmap/figures/largescale_netith_comparison.png: six-panel focused-vs-large comparison figure
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_largescale_netith.py
+    - <NETITH_COLLECTRI_PKL, default /tmp/collectri_net.pkl>: pickled CollecTRI network
+Outputs :
+    - results/depmap/netith_large_800.csv, netith_focused_vs_large.csv, drug_large_vs_focused_netith.csv, randomized_svd_entropy_validation.csv
+    - results/depmap/figures/largescale_netith_comparison.png
+Pipeline: stage 2 — see repository README for the full pipeline order
 """
+
 import os
 
 import numpy as np
@@ -47,13 +35,19 @@ import seaborn as sns
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-DATA_DIR = f"{ROOT}/data/gdsc"
+ROOT = Path(__file__).resolve().parent.parent.parent
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
+COLLECTRI_PKL = Path(os.environ.get("NETITH_COLLECTRI_PKL", "/tmp/collectri_net.pkl"))
+
+DATA_DIR = DATA_ROOT / "gdsc"
 GDSC_OUTPUT = Path(f"{ROOT}/results/gdsc")
 OUTPUT_DIR = Path(f"{ROOT}/results/depmap")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 (OUTPUT_DIR / "figures").mkdir(exist_ok=True)
 
 SEED = 42
+MIN_DRUG_CELLS = 30  # minimum cell lines per drug for the large-vs-focused comparison
+N_SVD_CELLS = 30        # number of cells used to benchmark the randomized-SVD approximation
 np.random.seed(SEED)
 
 # ═══════════════════════════════════════════════════════════
@@ -89,7 +83,7 @@ expr_sym = expr_sym[~expr_sym.index.duplicated(keep='first')]
 
 # Load the CollecTRI TF-target network (pickled DataFrame of source/target/weight edges)
 # Load CollecTRI
-with open('/tmp/collectri_net.pkl', 'rb') as f:
+with open(COLLECTRI_PKL, 'rb') as f:
     net = pickle.load(f)
 
 all_collectri_genes = set(net['source']) | set(net['target'])
@@ -258,7 +252,7 @@ drug_comparison = []
 for drug in ic50_drug.columns:
     ic50_vals = ic50_drug[drug].dropna()
     common_idx = ic50_vals.index.intersection(drug_cells)
-    if len(common_idx) < 30:
+    if len(common_idx) < MIN_DRUG_CELLS:
         continue
     
     r_large, p_large = spearmanr(large_drug.loc[common_idx], ic50_vals.loc[common_idx])
@@ -298,12 +292,10 @@ if len(better_large) > 0:
 print("\n[5/5] Validating randomized SVD entropy approximation...")
 
 from sklearn.utils.extmath import randomized_svd
-ROOT = Path(__file__).resolve().parent.parent.parent
-DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 
 # Test on a subset of cells: how well does k-rank approximation preserve entropy?
 # Benchmark k-rank randomized-SVD entropy against exact eigenvalues on a random subset of 30 cells
-test_cells = np.random.choice(n_cells, min(30, n_cells), replace=False)
+test_cells = np.random.choice(n_cells, min(N_SVD_CELLS, n_cells), replace=False)
 approx_results = []
 
 for cell_i in test_cells:

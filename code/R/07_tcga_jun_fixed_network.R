@@ -1,4 +1,8 @@
 # ============================================================================
+# 07_tcga_jun_fixed_network.R — JUN edge-weight contribution to NetITH (GDSC + TCGA) on the fixed construction.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-05
 # Purpose : R2 recomputation (reviewer-requested, fixed-network): JUN transfer
 #           analysis.
 #           (1) GDSC side: reproduce the cached JUN-only R2 = 0.28 (Pearson^2
@@ -24,7 +28,7 @@
 #           results/tcga/tcga_jun_activity_fixed_network.csv,
 #           results/tcga/jun_transfer_fixed_network_summary.json,
 #           results/tcga/jun_transfer_fixed_network_recomputation.md
-# Usage   : Rscript code/R/06_tcga_jun_fixed_network.R   (run from repo root)
+# Usage   : Rscript code/R/07_tcga_jun_fixed_network.R   (run from repo root)
 # ============================================================================
 suppressPackageStartupMessages({ library(data.table); library(Matrix) })
 

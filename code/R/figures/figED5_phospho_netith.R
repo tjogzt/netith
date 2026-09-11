@@ -1,15 +1,13 @@
 # ============================================================================
-# Purpose : Extended Data Figure 5 (R/ggplot2 rewrite of manuscript FigS7):
-#           Phospho-NetITH (D6). (A) phospho vs expression NetITH scatter
-#           (Spearman rho); (B) top-12 drugs by |rho| improvement with
-#           Phospho-NetITH vs IC50; (C) pathway-level phosphosite decomposition
-#           (kinase counts per pathway; cached CSV carries no variance_explained
-#           column, so the only varying quantity n_kinases is shown - the
-#           manuscript's "Variance explained" axis label is a fallback artifact).
+# figED5_phospho_netith.R — Extended Data Figure 5: Phospho-NetITH. Panels A-C: (A) phospho vs expression NetITH scatter, (B) top-12 drugs by |rho| improvement, (C) pathway-level phosphosite (kinase-count) decomposition.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-06
 # Inputs  : results/depmap/ext_d6_phospho_netith.csv,
 #           results/depmap/ext_d6_drug_comparison.csv,
 #           results/depmap/ext_d6_kinase_pathway_netith.csv
-# Outputs : results/figures/r/EDFig5_phospho_netith.{pdf,png} + panels
+# Outputs : results/figures/r/EDFig5_phospho_netith.{pdf,png}
+#           + per-panel exports in results/figures/r/panels/
 # Usage   : Rscript code/R/figures/figED5_phospho_netith.R
 # ============================================================================
 

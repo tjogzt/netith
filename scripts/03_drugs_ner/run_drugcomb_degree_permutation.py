@@ -18,7 +18,8 @@ import pandas as pd, numpy as np, json, os, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-DC = ROOT / "data/external/drugcomb/summary_table_v1.4.csv"
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
+DC = DATA_ROOT / "external" / "drugcomb" / "summary_table_v1.4.csv"
 OUT = ROOT / "results/depmap/drugcomb_degree_permutation"
 OUT.mkdir(parents=True, exist_ok=True)
 SYN_THRESH = 10.0

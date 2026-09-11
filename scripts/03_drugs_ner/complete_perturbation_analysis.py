@@ -39,10 +39,11 @@ from sklearn.model_selection import cross_val_score
 from scipy.stats import spearmanr
 
 SEED = 42
-DATA_DIR = Path(f"{ROOT}")
-GDSC_DIR = DATA_DIR / "data/gdsc"
-RESULTS_GDSC = DATA_DIR / "results/gdsc"
-OUT_DIR = DATA_DIR / "results/depmap/perturbation"
+ROOT = Path(__file__).resolve().parent.parent.parent
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
+GDSC_DIR = DATA_ROOT / "gdsc"
+RESULTS_GDSC = ROOT / "results" / "gdsc"
+OUT_DIR = ROOT / "results" / "depmap" / "perturbation"
 
 # ─── Load GDSC expression + NetITH ─────────────────────────
 # Load GDSC expression (ENSG rows), rename CEL columns to cell line names, and map ENSG to symbols
@@ -94,8 +95,6 @@ X_c, y_c = Xbig[validB], y[validB]
 
 # Use Lasso (L1 only, faster) + Ridge for comparison
 from sklearn.linear_model import LassoCV, RidgeCV
-ROOT = Path(__file__).resolve().parent.parent.parent
-DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 s_big = StandardScaler()
 X_s = s_big.fit_transform(X_c)
 

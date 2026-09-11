@@ -1,25 +1,19 @@
 """
-TCGA Pan-Cancer Survival Analysis: NetITH vs TMB Head-to-Head
+run_tcga_survival_netith_vs_tmb.py — Head-to-head comparison of NetITH vs TMB for TCGA pan-cancer survival prediction.
 
-Compares NetITH (functional ITH) vs TMB (genomic ITH) for survival prediction
-across 29 TCGA cancer types. Produces per-cancer Cox models, multivariate
-comparisons, random-effects meta-analysis, and publication-ready figures.
-
-Inputs:
-  - TCGA MC3 mutation matrix → per-sample TMB
-  - Existing NetITH values (results/tcga/tcga_netith.csv)
-  - TCGA survival data (Xena)
-  - TCGA clinical phenotype (for multivariate models)
-
-Outputs:
-  - results/tcga/tmb_vs_netith/tmb_netith_merged.csv
-  - results/tcga/tmb_vs_netith/per_cancer_cox.csv
-  - results/tcga/tmb_vs_netith/multivariate_results.csv
-  - results/tcga/tmb_vs_netith/meta_analysis.csv
-  - results/tcga/tmb_vs_netith/figures/
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_tcga_survival_netith_vs_tmb.py.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  :
+    - <DATA_ROOT>/xena/tcgapancan/mc3.v0.2.8.PUBLIC.nonsilentGene.xena.gz: TCGA MC3 mutation matrix (TMB)
+    - <DATA_ROOT>/xena/tcgapancan/Survival_SupplementalTable_S1_20171025_xena_sp: TCGA survival
+    - results/tcga/tcga_netith.csv: per-tumor NetITH
+Outputs :
+    - results/tcga/tmb_vs_netith/{tmb_netith_merged,per_cancer_cox,multivariate_results,meta_analysis}.csv
+    - results/tcga/tmb_vs_netith/figures/
+Pipeline: stage 2 — see repository README for the full pipeline order
 """
+
 
 import numpy as np
 import pandas as pd

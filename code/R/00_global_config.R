@@ -1,4 +1,8 @@
 # ============================================================================
+# 00_global_config.R — Global configuration: project paths, NPG palette, theme, figure helpers, seed.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-07
 # Purpose : Global configuration for the NetITH R re-analysis: project paths,
 #           unified NPG colour palette, journal figure canvas constants,
 #           ggplot2 theme, and random seed. Loaded by every analysis/plot script.

@@ -1,7 +1,12 @@
 """
-Unit tests for NetITH aggregation.
+test_netith.py — Unit tests for NetITH aggregation.
 
-Run: python -m pytest tests/test_netith.py -v
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : None (synthetic test data)
+Outputs : pytest assertions
+Module  : tests
 """
 
 import numpy as np

@@ -1,33 +1,23 @@
 #!/usr/bin/env python3
-"""Cross-Cancer GRN Module Conservation — validates the GDSC TF modules (AP-1/Stress, Epigenetic/Developmental, Differentiation) across TCGA cancer types
+"""
+run_module_conservation.py — Test conservation of GDSC TF modules across TCGA cancer types via per-cancer regression.
 
-Pipeline: scripts/01_core/ (see repository README for pipeline order)
-
-Summary:
-    Streams the TCGA pancan TPM matrix to extract expression of the 41 module
-    TFs, then per cancer type regresses tri-modal NetITH on TF expression with
-    ordinary least squares (full model, per-module model, JUN-only model, and
-    5-fold cross-validated R2). TCGA coefficients are compared with GDSC LASSO
-    coefficients to quantify module conservation. Writes per-cancer R2 and
-    TF x cancer coefficient tables plus three figures under results/tcga/.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  :
     - data/gdsc/ensg_symbol_map.csv: ENSG -> symbol mapping (reverse-mapped for the 41 module TFs)
     - <DATA_ROOT>/GraphHMM/tcga_pancan/tcga_pancan_toil_rsem_tpm.gz: TCGA pancan expression (streamed)
-    - results/tcga/tcga_tri_modal_merged.csv: tri-modal NetITH per TCGA sample (cancer, netith_bulk)
-    - results/depmap/tf_lasso_coefficients.csv: GDSC LASSO TF coefficients (reference for conservation)
-
-Outputs:
-    - results/tcga/module_conservation_summary.csv: per-cancer R2 (full / CV / JUN / per-module) and sample counts
-    - results/tcga/module_conservation_tf_coefs.csv: TF x cancer regression coefficients with module labels
-    - results/tcga/figures/module_conservation_heatmap.png: Z-scored TF x cancer coefficient heatmap
-    - results/tcga/figures/module_conservation_r2.png: per-cancer R2 (full / JUN / CV) + module decomposition
-    - results/tcga/figures/module_conservation_gdsc_vs_tcga.png: GDSC vs per-cancer TCGA coefficient scatter
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/01_core/run_module_conservation.py
+    - results/tcga/tcga_tri_modal_merged.csv: tri-modal NetITH per TCGA sample
+    - results/depmap/tf_lasso_coefficients.csv: GDSC LASSO TF coefficients (reference)
+Outputs :
+    - results/tcga/module_conservation_summary.csv, module_conservation_tf_coefs.csv
+    - results/tcga/figures/module_conservation_{heatmap,r2,gdsc_vs_tcga}.png
+Pipeline: stage 2 — see repository README for the full pipeline order
 """
+
 from pathlib import Path
+import os
 
 import pandas as pd
 import numpy as np
@@ -487,7 +477,7 @@ def main():
 
     # Paths
     tri_modal_path = 'results/tcga/tcga_tri_modal_merged.csv'
-    ensg_map_path = 'data/gdsc/ensg_symbol_map.csv'
+    ensg_map_path = DATA_ROOT / "gdsc" / "ensg_symbol_map.csv"
     pancan_path = f'{DATA_ROOT}/GraphHMM/tcga_pancan/tcga_pancan_toil_rsem_tpm.gz'
 
     print("=" * 60)

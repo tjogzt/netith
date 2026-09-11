@@ -1,4 +1,8 @@
 # ============================================================================
+# 11_amplitude_equalized_null.R — Amplitude-equalized null: rank-equalize |z| amplitudes, configuration-model rewire.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-09
 # Purpose : E2 amplitude-matched null (four-team round-4 gatekeeper).
 #           Quantify how much of NetITH's drug association is carried by the
 #           node-amplitude channel (per-sample gene magnitudes) versus the
@@ -15,7 +19,7 @@
 #           GDSC2_IC50_all.csv
 # Outputs : results/control/amplitude_equalized_null.{json,md},
 #           results/control/amplitude_equalized_null_drugs.csv
-# Usage   : Rscript code/R/21_amplitude_equalized_null.R
+# Usage   : Rscript code/R/11_amplitude_equalized_null.R
 # ============================================================================
 .d <- getwd()
 while (!file.exists(file.path(.d, "data", "collectri_network.csv")) && nchar(.d) > 1) .d <- dirname(.d)
@@ -153,6 +157,8 @@ for (k in seq_len(N_REWIRE)) {
   null_med[k] <- median(drug_assoc(nt_k))
   if (k %% 10 == 0) cat(sprintf("  rewire %d/%d: median rho=%.4f\n", k, N_REWIRE, null_med[k]))
 }
+# empirical one-sided p: how often a rewired null median equals/exceeds the
+# equalized construction's median (observed), +1/+1 correction to avoid 0
 emp_p <- (sum(null_med >= median(eq_rho)) + 1) / (N_REWIRE + 1)
 
 out <- list(

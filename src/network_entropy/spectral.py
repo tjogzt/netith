@@ -1,8 +1,12 @@
 """
-Spectral Entropy for Gene Regulatory Networks
+spectral.py — Spectral entropy of the graph Laplacian spectrum.
 
-S_spec(G) = -Σ λ̃_i log2(λ̃_i)
-where λ̃_i are normalized eigenvalues of the graph Laplacian.
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : adjacency matrix (N×N)
+Outputs : spectral entropy in bits
+Module  : src.network_entropy
 """
 
 import numpy as np
@@ -29,13 +33,16 @@ def spectral_entropy(
         Spectral entropy (float, in bits).
     """
     L = laplacian_matrix(adj_matrix, normalize=normalize_laplacian)
+    # Diagonalize the symmetric Laplacian (real eigenvalues)
     eigenvalues = eigvalsh(L)
+    # Clip tiny eigenvalues to eps so log2 stays finite
     eigenvalues = np.clip(np.abs(eigenvalues), eps, None)
     total = np.sum(eigenvalues)
 
     if total < eps:
         return 0.0
 
+    # Trace-normalize the spectrum into a probability vector
     probs = eigenvalues / total
     entropy = -np.sum(probs * np.log2(probs))
     return float(entropy)

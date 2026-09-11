@@ -1,18 +1,12 @@
 """
-Simulated Data Generator for NetEntropy Method Validation
+simulate.py — Simulated GRN populations with controlled heterogeneity.
 
-Generates synthetic GRN populations with controlled heterogeneity.
-
-Strategy:
-  - Each "archetype" is a structurally distinct GRN (different TFs,
-    different target gene sets, different edge densities).
-  - Heterogeneity level controls how many archetypes are mixed and
-    how evenly cells distribute among them.
-  - H=0.0: single archetype → all cells identical GRN
-  - H=1.0: many archetypes → cells spread uniformly across them
-
-This ensures per-cell von Neumann entropy (unnormalized Laplacian)
-varies meaningfully, and NetITH tracks ground-truth heterogeneity.
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : simulation hyperparameters (n_cells, n_genes, heterogeneity level)
+Outputs : per-cell GRN adjacency matrices; ground-truth heterogeneity scores
+Module  : src.network_entropy
 """
 
 import numpy as np

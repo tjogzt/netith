@@ -1,4 +1,8 @@
 # ============================================================================
+# 06_gse25066_fixed_network.R — GSE25066 neoadjuvant pCR on the fixed 239-gene signed CollecTRI construction.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-08-23
 # Purpose : R2 recomputation (reviewer-requested, fixed-network test):
 #           GSE25066 neoadjuvant pCR analysis on the SAME construction as the
 #           GDSC primary analysis -- fixed focused 239-gene set, CollecTRI
@@ -16,7 +20,7 @@
 # Outputs : results/neoadjuvant/gse25066_fixed_network_netith.csv,
 #           results/neoadjuvant/gse25066_fixed_network_summary.json,
 #           results/neoadjuvant/gse25066_fixed_network_recomputation.md
-# Usage   : Rscript code/R/05_gse25066_fixed_network.R   (run from repo root)
+# Usage   : Rscript code/R/06_gse25066_fixed_network.R   (run from repo root)
 # ============================================================================
 suppressPackageStartupMessages({ library(data.table); library(Matrix) })
 

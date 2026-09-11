@@ -1,14 +1,13 @@
 # ============================================================================
-# Purpose : Extended Data Fig. 10 (R/ggplot2): calibration / DCA / nomogram.
-#           Panels:
-#             A - cross-platform calibration (Wasserstein distance, raw vs
-#                 quantile-normalized, GDSC->TCGA);
-#             B - decision curve analysis (delta net benefit vs treat-all, tau=0.20);
-#             C - nomogram discrimination (univariate vs multivariable C-index).
+# figED10_calibration.R — Extended Data Figure 10: calibration / DCA / nomogram. Panels A-C: (A) cross-platform calibration (Wasserstein), (B) decision curve analysis, (C) nomogram discrimination (C-index).
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-07
 # Inputs  : results/depmap/crossplatform_calibration_stats.csv,
 #           results/tcga/dca_summary.csv,
 #           results/tcga/nomogram_cox_results.csv
-# Outputs : results/figures/r/EDFig10_calibration_dca_nomogram.{pdf,png} + panels
+# Outputs : results/figures/r/EDFig10_calibration_dca_nomogram.{pdf,png}
+#           + per-panel exports in results/figures/r/panels/
 # Usage   : Rscript code/R/figures/figED10_calibration.R
 # ============================================================================
 

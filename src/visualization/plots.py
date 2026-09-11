@@ -1,7 +1,12 @@
 """
-Publication-ready plotting functions for NetEntropy.
+plots.py — Publication-ready plotting functions for NetITH.
 
-Generates the key figures described in docs/04_论文框架与投稿策略.md.
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : NetITH result DataFrames; traditional ITH metrics; survival tables
+Outputs : matplotlib figures (optional: saved PNG/PDF)
+Module  : src.visualization
 """
 
 import numpy as np
@@ -17,6 +22,7 @@ from typing import Dict, List, Optional, Tuple
 
 def set_netentropy_style():
     """Set consistent publication style."""
+    # Global matplotlib RC defaults for consistent publication figures
     plt.rcParams.update({
         "font.family": "sans-serif",
         "font.sans-serif": ["Arial", "Helvetica"],

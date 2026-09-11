@@ -1,16 +1,13 @@
 # ============================================================================
-# Purpose : Extended Data Fig. 8 (R/ggplot2): TCGA chemotherapy-stratified
-#           NetITH survival analysis (within-system paradox validation). Panels:
-#             A - forest: NetITH HR (All / Treated / Untreated);
-#             B - 3-year survival by NetITH median split x treatment;
-#             C - per-cancer treated vs untreated NetITH HR scatter;
-#             D - NetITH distribution by treatment (density histograms);
-#             E - NetITH HR in treated patients by cancer (log2 HR bars);
-#             F - summary text (HRs, interaction p, interpretation).
+# figED8_chemo_subset.R — Extended Data Figure 8: TCGA chemotherapy-stratified NetITH survival (within-system paradox). Panels A-F: (A) HR forest, (B) 3-year survival by median split, (C) per-cancer HR scatter, (D) distribution by treatment, (E) treated-HR bars, (F) summary text.
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Created : 2026-09-07
 # Inputs  : results/chemo_subset/chemo_results.json,
 #           results/chemo_subset/chemo_per_cancer_results.csv,
 #           results/chemo_subset/tcga_treatment_classified.csv
-# Outputs : results/figures/r/EDFig8_treatment_stratified.{pdf,png} + panels
+# Outputs : results/figures/r/EDFig8_treatment_stratified.{pdf,png}
+#           + per-panel exports in results/figures/r/panels/
 # Usage   : Rscript code/R/figures/figED8_chemo_subset.R
 # ============================================================================
 

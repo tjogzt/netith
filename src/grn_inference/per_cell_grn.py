@@ -1,10 +1,12 @@
 """
-Per-Cell Gene Regulatory Network Construction
+per_cell_grn.py — Build personalized per-cell gene regulatory networks.
 
-Builds a personalized GRN for each cell using:
-1. A global regulon template from pySCENIC (TF→target genes)
-2. Cell-specific expression values to weight each edge
-3. Local kNN-based correlation estimation for sparse scRNA-seq data
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : pySCENIC regulon template; cell × gene expression matrix
+Outputs : per-cell TF→target adjacency matrices
+Module  : src.grn_inference
 """
 
 import numpy as np
@@ -139,6 +141,7 @@ def _compute_edge_weight(
         tf_std = np.std(tf_vals)
         target_std = np.std(target_vals)
 
+        # Guard against zero variance (constant expression across neighbors)
         if tf_std < 1e-10 or target_std < 1e-10:
             return 0.0
 

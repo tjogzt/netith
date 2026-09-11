@@ -15,15 +15,16 @@ Outputs:
 Usage:
     NETITH_DATA_ROOT=/path/to/data python3 scripts/06_clinical/run_neoadjuvant_validation.py
 """
-import gzip, io, re, json, time
+import gzip, io, re, json, time, os
 import numpy as np
 import pandas as pd
 from pathlib import Path
 from scipy.stats import mannwhitneyu, spearmanr, rankdata
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-DATA = ROOT / "data/external/gse25066"
-OUT = ROOT / "results/neoadjuvant"
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
+DATA = DATA_ROOT / "external" / "gse25066"
+OUT = ROOT / "results" / "neoadjuvant"
 OUT.mkdir(parents=True, exist_ok=True)
 
 
@@ -128,7 +129,7 @@ def main():
     gexpr = expr_float.groupby('symbol').mean()
     print(f"  genes: {gexpr.shape[0]}, samples: {gexpr.shape[1]}", flush=True)
 
-    net = pd.read_csv(ROOT / "data" / "collectri_network.csv")
+    net = pd.read_csv(DATA_ROOT / "collectri_network.csv")
     genes_in = set(gexpr.index)
     assert len(genes_in) > 100, f"gene mapping failed: {len(genes_in)}"
     net_f = net[net['source'].isin(genes_in) & net['target'].isin(genes_in)]
