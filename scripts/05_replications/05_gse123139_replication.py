@@ -1,5 +1,5 @@
 """
-13_gse123139_replication.py — GSE123139 replication (IT vs N; `--sensitivity` adds the dropout variants).
+05_gse123139_replication.py — GSE123139 replication (IT vs N; `--sensitivity` adds the dropout variants).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
 Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
@@ -20,6 +20,7 @@ from scipy import stats, linalg
 from collections import Counter
 from multiprocessing import Pool
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # shared replication_common module
 import replication_common as rc
 
 ROOT = rc.ROOT

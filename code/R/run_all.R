@@ -52,7 +52,7 @@ run_r <- function(script) {
 }
 run_py <- function(script, optional = FALSE) {
   st <- format(Sys.time(), "%Y-%m-%d %H:%M:%S")
-  full <- file.path(CODE_DIR, script)
+  full <- file.path(PROJECT_ROOT, script)
   if (optional && !file.exists(full)) {
     log_row(script, st, format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "skipped", "input missing")
     return(invisible(FALSE))
@@ -81,20 +81,20 @@ run_r("08_signed_permutation_null.R")
 run_r("09_auc_sensitivity.R")
 
 # ---- 2) Python scRNA-seq / spatial / replication chain ---------------------
-run_py("09_scrnaseq_hardening.py")
-run_py("10_spatial_autocorrelation.py")
-run_py("11_gse120575_replication.py")
-run_py("12_gse72056_replication.py")
-run_py("13_gse123139_replication.py")
-# (14_gse123139_sensitivity.py superseded: merged into 13_gse123139_replication.py --sensitivity stage)
-# (15_gse120575_os_replication.py superseded: merged into 11_gse120575_replication.py --os stage)
+run_py("scripts/05_replications/01_scrnaseq_hardening.py")
+run_py("scripts/05_replications/02_spatial_autocorrelation.py")
+run_py("scripts/05_replications/03_gse120575_replication.py")
+run_py("scripts/05_replications/04_gse72056_replication.py")
+run_py("scripts/05_replications/05_gse123139_replication.py")
+# (former 14_gse123139_sensitivity.py superseded: --sensitivity stage of 05_gse123139_replication.py)
+# (former 15_gse120575_os_replication.py superseded: --os stage of 03_gse120575_replication.py)
 # 16 (Seurat RDS conversion) runs only when the source RDS is present
 if (file.exists(file.path(PROJECT_ROOT, "data", "external", "xue2022_hcc", "SexTumorDB_LIHC_Xue2022.rds"))) {
   run_r("14_xue2022_hcc_convert.R")
 }
-run_py("17_gse115978_replication.py")
+run_py("scripts/05_replications/06_gse115978_replication.py")
 if (file.exists(file.path(PROJECT_ROOT, "data", "external", "xue2022_hcc", "expr.tsv.gz"))) {
-  run_py("18_xue2022_hcc_replication.py")
+  run_py("scripts/05_replications/07_xue2022_hcc_replication.py")
 }
 
 # ---- 3) figures (each also exports per-panel files) ------------------------

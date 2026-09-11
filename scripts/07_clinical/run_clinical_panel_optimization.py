@@ -1,25 +1,12 @@
 #!/usr/bin/env python3
-"""
-Analysis 5/6: Clinical NetITH Panel Optimization for Translational Deployability
-================================================================================
-Goal: Identify a minimal TF panel that captures ≥80% of NetITH variance,
-enabling clinical deployment with a targeted gene expression panel (e.g., Nanostring).
+"""run_clinical_panel_optimization.py — clinical NetITH TF panel optimization for translational deployability.
 
-Approach:
-  1. Rank TFs by contribution to NetITH (from gdsc_tf_contribution.csv)
-  2. Select top-N TFs that explain most variance
-  3. Validate: TF expression → simplified NetITH → compare with full NetITH
-  4. Assess per-cancer panel stability
-
-Outputs:
-  results/clinical_panel/panel_optimization.csv
-  results/clinical_panel/figures/clinical_panel_analysis.pdf
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-Outputs:
-    - tf_contributions_ranked.csv
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/06_clinical/run_clinical_panel_optimization.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : results/gdsc/gdsc_tf_contribution.csv; results/tcga/tcga_netith.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/clinical_panel/{tf_contributions_ranked.csv, panel_optimization.json}; results/clinical_panel/figures/clinical_panel_analysis.pdf
+Pipeline: clinical stage — see repository README
 """
 
 import os, sys, warnings, json

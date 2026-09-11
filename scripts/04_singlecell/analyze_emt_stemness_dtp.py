@@ -1,31 +1,12 @@
 #!/usr/bin/env python3
-"""NetITH biological anchoring — EMT, mRNAsi stemness and drug-tolerant-persister correlations
+"""analyze_emt_stemness_dtp.py — NetITH biological anchoring: EMT, mRNAsi stemness and drug-tolerant-persister correlations.
 
-Pipeline: scripts/04_singlecell/ (see repository README for pipeline order)
-
-Summary:
-    Correlates bulk NetITH with three biological anchors: a 76-gene EMT score
-    (mean mesenchymal - mean epithelial expression) in GDSC cell lines, the Malta
-    et al. 2018 mRNAsi stemness index and Hallmark EMT ssGSEA scores in TCGA, and
-    enrichment of drug-tolerant-persister (DTP) up-regulated markers among
-    NetITH-correlated genes in GDSC. Reports Spearman correlations, BH-corrected
-    per-gene NetITH correlations and a Fisher's exact enrichment test, saving a
-    results CSV and a multi-panel anchoring figure.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - data/gdsc/rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv: GDSC expression, cell-line names, ENSG->symbol map
-    - results/gdsc/gdsc_netith_cell_lines.csv: per-cell-line NetITH
-    - results/tcga/tcga_netith.csv: per-sample bulk NetITH (netith_bulk)
-    - results/gdsc/gdsc_drug_netith_correlations.csv: drug-NetITH correlation table (loaded for context)
-    - DATA_ROOT/xena/tcgapancan/StemnessScores_RNAexp_20170127.2.tsv.gz: Malta mRNAsi/EREG stemness scores
-    - DATA_ROOT/xena/tcgapancan/PanCan33_ssGSEA_1387GeneSets_NonZero_sample_level.txt.gz: Hallmark EMT ssGSEA scores
-
-Outputs:
-    - results/depmap/emt_stemness_results.csv: one-row summary of every anchoring statistic
-    - results/depmap/figures/emt_stemness_dtp_anchoring.png/.pdf: 5-panel anchoring figure (Discussion)
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/04_singlecell/analyze_emt_stemness_dtp.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv}; results/gdsc/gdsc_netith_cell_lines.csv; results/tcga/tcga_netith.csv; results/gdsc/gdsc_drug_netith_correlations.csv; data/xena/tcgapancan/{StemnessScores_RNAexp_20170127.2.tsv.gz, PanCan33_ssGSEA_1387GeneSets_NonZero_sample_level.txt.gz} (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/depmap/emt_stemness_results.csv; results/depmap/figures/emt_stemness_dtp_anchoring.png/.pdf
+Pipeline: single-cell stage — see repository README
 """
 from pathlib import Path
 

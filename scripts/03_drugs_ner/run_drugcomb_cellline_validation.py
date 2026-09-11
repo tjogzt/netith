@@ -1,25 +1,11 @@
-"""DrugComb cell-line-level validation — NER-5 database concordance.
+"""run_drugcomb_cellline_validation.py — DrugComb cell-line-level validation of predicted drug combinations.
 
-Pipeline: scripts/03_drugs_ner/ (see repository README for pipeline order)
-
-Summary:
-    Validates the 154 GDSC-predicted drug combinations against DrugComb v1.4 at
-    the cell-line level: matched pairs are restricted to the 48 cell lines shared
-    with the GDSC panel, and ZIP synergy >10 units (permissive) and median ZIP >10
-    (strict) are tested against a degree-matched permutation null (1,000 draws,
-    drug-degree tolerance +/-5 partners) and a global shared-cell baseline.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - data/external/drugcomb/summary_table_v1.4.csv: DrugComb v1.4 raw records
-    - results/gdsc/gdsc_netith_cell_lines.csv: NetITH per cell line
-    - results/depmap/drug_combination_predictions.csv: the 154 predicted pairs
-
-Outputs:
-    - results/depmap/drugcomb_cellline_validation/summary.json
-    - results/depmap/drugcomb_cellline_validation/detailed.csv
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/run_drugcomb_cellline_validation.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/external/drugcomb/summary_table_v1.4.csv; results/gdsc/gdsc_netith_cell_lines.csv; results/depmap/drug_combination_predictions.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/depmap/drugcomb_cellline_validation/{summary.json, detailed.csv}
+Pipeline: drug-ner stage — see repository README
 """
 import pandas as pd, numpy as np, json, os
 from pathlib import Path

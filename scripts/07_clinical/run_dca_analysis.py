@@ -1,33 +1,12 @@
 #!/usr/bin/env python3
-"""Decision Curve Analysis for NetITH Clinical Nomogram — net benefit of NetITH-containing Cox models
+"""run_dca_analysis.py — decision curve analysis of NetITH nomogram net benefit.
 
-Pipeline: scripts/06_clinical/ (see repository README for pipeline order)
-
-Summary:
-    Loads per-patient nomogram risk scores (written by run_nomogram.py) and the
-    tri-modal NetITH table, then compares four decision strategies per TCGA
-    cancer type: treat all, treat none, NetITH-only (univariate Cox on the
-    nomogram risk score), clinical-only (age, AJCC stage, gender) and the full
-    NetITH + Clinical nomogram. Net benefit NB(tau) = (TP - w*FP) / N with
-    w = tau/(1-tau) is computed on the 5-year (1825-day) survival endpoint across
-    decision thresholds tau in [0.01, 0.50]; the threshold range where the full
-    model beats the best reference defines its clinical utility. Writes the
-    long-format net-benefit table, the tau = 0.10/0.20/0.30 summary, and
-    per-cancer plus pan-cancer DCA figures (Supplementary Table 20; SI-N5).
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - results/tcga/nomogram_patient_scores.csv: per-patient risk_score, OS, OS.time, cancer (from run_nomogram.py)
-    - results/tcga/tcga_tri_modal_merged.csv: tri-modal NetITH table (sample, cancer) used for patient-ID derivation and clinical merging
-    - {DATA_ROOT}/GraphHMM/clinical_real_tcga/{cancer}_tcga_clinical_survival.csv: per-cancer clinical survival (age, AJCC stage, gender) for the clinical-only model
-
-Outputs:
-    - results/tcga/dca_net_benefit.csv: net benefit per model at each threshold, per cancer
-    - results/tcga/dca_summary.csv: net benefit at tau = 0.10/0.20/0.30, deltas vs clinical-only and treat-all, clinical utility range (Supplementary Table 20)
-    - results/tcga/figures/dca_{cancer}.png: per-cancer DCA curves (reference lines, model curves, utility region)
-    - results/tcga/figures/dca_pancancer.png: pan-cancer 2x2 summary (overlaid curves, incremental NB, utility ranges, tau = 0.20 comparison)
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/06_clinical/run_dca_analysis.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : results/tcga/{nomogram_patient_scores.csv, tcga_tri_modal_merged.csv}; data/GraphHMM/clinical_real_tcga/{cancer}_tcga_clinical_survival.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/tcga/{dca_net_benefit.csv, dca_summary.csv}; results/tcga/figures/{dca_{cancer}.png, dca_pancancer.png}
+Pipeline: clinical stage — see repository README
 """
 
 from pathlib import Path

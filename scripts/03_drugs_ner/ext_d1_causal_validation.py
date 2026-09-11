@@ -1,33 +1,11 @@
-"""NetITH causal validation — PC/LiNGAM causal discovery, 2SLS instrumental-variable analysis, CRISPR stratification — supports Extended Data Fig. 1
+"""ext_d1_causal_validation.py — NetITH causal validation via PC/LiNGAM, 2SLS IV and CRISPR stratification (Extended Data Fig. 1).
 
-Pipeline: scripts/03_drugs_ner/ (see repository README for pipeline order)
-
-Summary:
-    Validates NetITH causally with three complementary analyses on GDSC +
-    DepMap: (A) causal discovery (simplified PC skeleton via partial-correlation
-    independence tests plus LiNGAM-style residual-based direction inference)
-    over NetITH, TF expression, proliferation and drug sensitivity; (B) 2SLS
-    instrumental-variable analysis using DepMap CRISPR gene-effect scores as
-    instruments for the causal effect of NetITH on drug sensitivity; (C)
-    CRISPR-dependency-stratified comparison of the NetITH–drug-sensitivity
-    association (Fisher z interaction test).
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - data/gdsc/rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv: GDSC expression, CEL→cell-line map, ENSG→symbol map
-    - results/gdsc/gdsc_netith_cell_lines.csv: per-cell-line NetITH
-    - $DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug IC50 table
-    - $DATA_ROOT/CRISPRGeneEffect.csv: DepMap CRISPR gene-effect scores (instrument genes)
-    - data/external/depmap_metadata.csv: DepMap ACH ID → cell-line-name mapping
-    - results/depmap/tf_rf_importance.csv: optional TF importance ranking for the causal variables
-
-Outputs:
-    - results/depmap/ext_d1_crispr_netith_correlations.csv: Spearman CRISPR→NetITH associations per gene
-    - results/depmap/ext_d1_iv_analysis.csv: 2SLS IV results per drug × instrument gene (F>10 kept)
-    - results/depmap/ext_d1_causal_discovery.csv: PC-skeleton edges with LiNGAM-style direction inference
-    - results/depmap/ext_d1_crispr_stratification.csv: dependency-stratified NetITH–IC50 correlations and interaction p-values
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/ext_d1_causal_validation.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv}; results/gdsc/gdsc_netith_cell_lines.csv; data/gdsc_download/GDSC2_IC50_all.csv; data/CRISPRGeneEffect.csv; data/external/depmap_metadata.csv; results/depmap/tf_rf_importance.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/depmap/ext_d1_{crispr_netith_correlations, iv_analysis, causal_discovery, crispr_stratification}.csv
+Pipeline: drug-ner stage — see repository README
 """
 import os
 

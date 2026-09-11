@@ -1,5 +1,5 @@
 """
-11_gse120575_replication.py — GSE120575 replication (R/NR; `--os` adds the OS outcome stage).
+03_gse120575_replication.py — GSE120575 replication (R/NR; `--os` adds the OS outcome stage).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
 Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
@@ -20,6 +20,7 @@ import pandas as pd
 from scipy import stats, linalg
 from collections import Counter
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # shared replication_common module
 import replication_common as rc
 
 ROOT = rc.ROOT

@@ -1,13 +1,11 @@
-"""
-GSE131907 External Validation: NetITH in Lung Cancer (v3 - shell-assisted streaming)
+"""run_gse131907_validation_v3.py — GSE131907 external validation of per-cell NetITH (shell-assisted streaming).
 
-Uses gunzip -c piped through grep for fast gene-level filtering.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-Outputs:
-    - gse131907_validation.png
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/04_singlecell/run_gse131907_validation_v3.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/geo/GSE131907/{GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz, GSE131907_Lung_Cancer_cell_annotation.txt.gz}; results/focused_genes_collectri.txt; /tmp/collectri_net.pkl (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/gse131907/{cell_entropy_results.csv, patient_netith.csv, cell_entropies.npy}; results/gse131907/figures/gse131907_validation.png
+Pipeline: single-cell stage — see repository README
 """
 import numpy as np
 import pandas as pd

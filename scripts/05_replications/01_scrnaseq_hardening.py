@@ -1,5 +1,5 @@
 """
-09_scrnaseq_hardening.py — single-cell statistical hardening (round-3 verdict, step 1).
+01_scrnaseq_hardening.py — single-cell statistical hardening (round-3 verdict, step 1).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
 Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST

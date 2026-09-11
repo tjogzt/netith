@@ -1,27 +1,12 @@
 #!/usr/bin/env python3
-"""
-Analysis 3/6: TCGA Chemotherapy-Treated Subset — Within-System Paradox Validation
-=================================================================================
-Hypothesis: The therapeutic paradox (high NetITH → better survival despite
-drug resistance) can be disentangled by comparing chemotherapy-treated vs
-untreated TCGA patients. If high NetITH tumors are truly more chemosensitive,
-the survival benefit should be stronger in treated patients.
+"""run_chemo_subset_analysis.py — TCGA chemotherapy-treated subset Cox analysis.
 
-Approach:
-  1. Split TCGA into "treated" (has treatment outcome record) vs "untreated/unknown"
-  2. Run Cox PH: OS ~ NetITH + covariates, stratified by treatment status
-  3. Test interaction: NetITH × treatment_status
-  4. Per-cancer analysis for cancers with sufficient treated patients
-
-Outputs:
-  results/chemo_subset/chemo_netith_results.csv
-  results/chemo_subset/figures/chemo_netith_analysis.pdf
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-Outputs:
-    - tcga_treatment_classified.csv
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/06_clinical/run_chemo_subset_analysis.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : results/tcga/tmb_vs_netith/tmb_netith_merged.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/chemo_subset/{tcga_treatment_classified.csv, chemo_results.json}; results/chemo_subset/figures/chemo_netith_analysis.pdf
+Pipeline: clinical stage — see repository README
 """
 
 import os, sys, warnings, json

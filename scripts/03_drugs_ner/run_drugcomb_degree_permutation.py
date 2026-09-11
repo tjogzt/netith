@@ -1,18 +1,11 @@
-"""run_drugcomb_degree_permutation.py — DrugComb v1.4 degree-matched permutation test
-for NER-5 database concordance (review-driven, 2026-08-16).
+"""run_drugcomb_degree_permutation.py — DrugComb v1.4 degree-matched permutation test for database concordance.
 
-Data: Zenodo DOI 10.5281/zenodo.11102665 (summary_table_v1.4.csv, 1,175,220 records).
-Pre-defined synergy threshold: median ZIP synergy > 10 across cell lines for a pair
-(sensitivity: any cell line ZIP > 10).
-
-Question: is the 8/14 concordance of GDSC-predicted pairs with DrugComb-recorded
-synergy beyond what random pairs of the same drug-degree distribution would give?
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - results/depmap/drug_combination_predictions.csv
-Outputs:
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/run_drugcomb_degree_permutation.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/external/drugcomb/summary_table_v1.4.csv; results/depmap/drug_combination_predictions.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/depmap/drugcomb_degree_permutation/summary.json
+Pipeline: drug-ner stage — see repository README
 """
 import pandas as pd, numpy as np, json, os, re
 from pathlib import Path

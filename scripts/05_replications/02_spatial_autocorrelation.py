@@ -1,5 +1,5 @@
 """
-10_spatial_autocorrelation.py — spatial orthogonal validation (four-way verdict step 3).
+02_spatial_autocorrelation.py — spatial orthogonal validation (four-way verdict step 3).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
 Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST

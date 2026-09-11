@@ -1,5 +1,5 @@
 """
-17_gse115978_replication.py — GSE115978 replication (Post-ICI resistant vs untreated, malignant stratification).
+06_gse115978_replication.py — GSE115978 replication (Post-ICI resistant vs untreated, malignant stratification).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
 Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
@@ -17,6 +17,7 @@ import pandas as pd
 from scipy import stats, linalg
 from collections import Counter
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # shared replication_common module
 import replication_common as rc
 
 ROOT = rc.ROOT

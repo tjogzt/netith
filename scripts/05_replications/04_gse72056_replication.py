@@ -1,5 +1,5 @@
 """
-12_gse72056_replication.py — GSE72056 replication (tumour-vs-immune contrast, construction consistency).
+04_gse72056_replication.py — GSE72056 replication (tumour-vs-immune contrast, construction consistency).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
 Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
@@ -15,6 +15,7 @@ import pandas as pd
 from scipy import stats, linalg
 from collections import Counter
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # shared replication_common module
 import replication_common as rc
 
 ROOT = rc.ROOT

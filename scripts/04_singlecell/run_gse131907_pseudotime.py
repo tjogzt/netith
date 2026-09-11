@@ -1,27 +1,11 @@
-"""GSE131907 diffusion pseudotime — NetITH along the lung differentiation trajectory
+"""run_gse131907_pseudotime.py — GSE131907 diffusion pseudotime: NetITH along the lung differentiation trajectory.
 
-Pipeline: scripts/04_singlecell/ (see repository README for pipeline order)
-
-Summary:
-    Streams focused CollecTRI gene expression for GSE131907 lung adenocarcinoma
-    epithelial cells, runs Scanpy preprocessing (normalise, log1p, 100 HVGs,
-    PCA, neighbours, diffusion map) and diffusion pseudotime (DPT) rooted at the
-    normal lung cell with the lowest NetITH. Tests whether per-cell NetITH
-    correlates with pseudotime (Spearman, overall and per tissue origin) and
-    visualises the NetITH trajectory profile.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - DATA_ROOT/geo/GSE131907/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz: normalized log2-TPM matrix (cells x genes)
-    - results/focused_genes_collectri.txt: focused CollecTRI gene list
-    - results/gse131907/cell_entropy_results.csv: per-cell vn_entropy, Cell_type, Sample, Sample_Origin
-
-Outputs:
-    - results/depmap/figures/gse131907_pseudotime_netith.png: 6-panel pseudotime x NetITH figure
-    - results/depmap/gse131907_pseudotime_origin.csv: per-origin Spearman rho/p/n
-    - results/depmap/gse131907_pseudotime_cells.csv: per-cell pseudotime, NetITH, origin
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/04_singlecell/run_gse131907_pseudotime.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/geo/GSE131907/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz; results/focused_genes_collectri.txt; results/gse131907/cell_entropy_results.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/depmap/figures/gse131907_pseudotime_netith.png; results/depmap/{gse131907_pseudotime_origin.csv, gse131907_pseudotime_cells.csv}
+Pipeline: single-cell stage — see repository README
 """
 import os
 
@@ -155,7 +139,8 @@ print(f"  Root cell: {root_idx} (nLung, NetITH={adata.obs.loc[root_idx, 'netith'
 
 # scanpy 1.11.x API: set iroot in uns, then call dpt
 adata.uns['iroot'] = root_cell
-# Diffusion map + DPT with a single branch (n_branchings = 0)
+# Diffusion pseudotime: diffusion-map distances define cell ordering along the
+# differentiation trajectory, rooted at the normal-lung reference cell (DPT = distance from root).
 sc.tl.diffmap(adata, n_comps=10)
 sc.tl.dpt(adata, n_branchings=0)
 

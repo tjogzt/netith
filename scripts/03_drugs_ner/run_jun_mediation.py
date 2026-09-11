@@ -1,24 +1,11 @@
-"""
-AP-1 Hypothesis Validation: JUN activity vs NetITH — independent contributions to drug sensitivity.
+"""run_jun_mediation.py — AP-1/JUN mediation: NetITH's independent contribution to drug sensitivity.
 
-Three analyses:
-1. JUN expression vs NetITH correlation across cell lines
-2. Per-drug: JUN-alone, NetITH-alone, partial (control for JUN), partial (control for NetITH)
-3. Does NetITH capture information beyond simple JUN expression level?
-
-Key: If NetITH ≈ JUN expression, the AP-1 hypothesis subsumes NetITH.
-If NetITH retains independent signal after controlling for JUN, NetITH adds value.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - {DATA_DIR}/rna_expr.csv
-    - {DATA_DIR}/cell_annot.csv
-    - {DATA_DIR}/ensg_symbol_map.csv
-    - {OUTPUT_DIR}/gdsc_netith_cell_lines.csv
-    - {GDSC_DIR}/GDSC2_IC50_all.csv
-Outputs:
-    - {OUTPUT_DIR}/gdsc_jun_mediation.csv
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/run_jun_mediation.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv}; results/gdsc/gdsc_netith_cell_lines.csv; data/gdsc_download/GDSC2_IC50_all.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/gdsc/gdsc_jun_mediation.csv; results/gdsc/figures/gdsc_jun_mediation.png
+Pipeline: drug-ner stage — see repository README
 """
 
 import numpy as np

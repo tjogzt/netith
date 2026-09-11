@@ -1,19 +1,12 @@
 #!/usr/bin/env python3
-"""
-Within-system chemotherapy validation: GSE25066 (Hatzis 2011, neoadjuvant taxane-anthracycline, 508 patients)
-================================================================================================================
-Tests the therapeutic paradox within a single system: same patients = transcriptome +
-uniform neoadjuvant chemotherapy + pCR outcome.
-Prediction (resistance arm): high NetITH -> lower pCR rate (OR<1 per SD).
-Counter (protective arm): high NetITH -> higher pCR rate (OR>1 per SD).
-Output: results/neoadjuvant/
+"""run_neoadjuvant_validation.py — GSE25066 neoadjuvant chemotherapy validation of NetITH.
 
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - data
-Outputs:
-    - gse25066_netith_pcr.csv
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/06_clinical/run_neoadjuvant_validation.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/external/gse25066/{GSE25066_series_matrix.txt.gz, GPL96_full.txt}; data/collectri_network.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/neoadjuvant/{gse25066_netith_pcr.csv, gse25066_summary.json}
+Pipeline: clinical stage — see repository README
 """
 import gzip, io, re, json, time, os
 import numpy as np
@@ -187,6 +180,8 @@ def main():
     # statistics
     import statsmodels.api as sm
     cdf['netith_z'] = (cdf['NetITH'] - cdf['NetITH'].mean()) / cdf['NetITH'].std()
+    # Logistic regression of pCR on z-scored NetITH: the exponentiated coefficient is the
+    # odds ratio (OR) per 1-SD increase in NetITH — the within-system resistance/protection test.
     m = sm.Logit(cdf['pcr_bin'], sm.add_constant(cdf['netith_z'])).fit(disp=0)
     or_v = np.exp(m.params['netith_z'])
     lo, hi = np.exp(m.conf_int().loc['netith_z'])

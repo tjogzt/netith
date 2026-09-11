@@ -1,31 +1,12 @@
 #!/usr/bin/env python3
-"""Resistance GRN rewiring — edge-level CollecTRI rewiring between resistant and sensitive states (SI-N11)
+"""run_resistance_rewiring.py — resistance GRN rewiring: edge-level CollecTRI rewiring between resistant and sensitive states.
 
-Pipeline: scripts/03_drugs_ner/ (see repository README for pipeline order)
-
-Summary:
-    Drills into which specific TF→target edges are rewired in drug resistance:
-    for each drug, cell lines are split into sensitive (bottom IC50 tertile) and
-    resistant (top tertile) groups, and the mean CollecTRI edge weight
-    (w·|z_TF|·|z_target|) difference is computed per edge; consensus rewiring
-    across drugs is tested with a Wilcoxon signed-rank test per edge; TF regulon
-    summaries and drug clustering by rewiring pattern (ward linkage on the top
-    50 most-variable edges, PCA visualization) identify resistance subtypes.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - data/gdsc/ensg_symbol_map.csv, rna_expr.csv, cell_annot.csv: ENSG→symbol map, expression, CEL→cell-line map
-    - results/focused_genes_collectri.txt: focused CollecTRI gene set
-    - /tmp/collectri_net.pkl: CollecTRI network pickle (source/target/weight)
-    - $DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug IC50 table
-
-Outputs:
-    - results/depmap/rewiring_edge_delta.csv: drug × edge mean weight delta (resistant − sensitive)
-    - results/depmap/rewiring_consensus.csv: per-edge consensus rewiring (mean Δ, Cohen's d, % drugs up, Wilcoxon p)
-    - results/depmap/rewiring_tf_summary.csv: per-TF regulon rewiring summary
-    - results/depmap/figures/rewiring_consensus_heatmap.png, rewiring_drug_clusters.png, rewiring_tf_bubble.png
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/run_resistance_rewiring.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/gdsc/{ensg_symbol_map.csv, rna_expr.csv, cell_annot.csv}; results/focused_genes_collectri.txt; /tmp/collectri_net.pkl; data/gdsc_download/GDSC2_IC50_all.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/depmap/{rewiring_edge_delta.csv, rewiring_consensus.csv, rewiring_tf_summary.csv}; results/depmap/figures/rewiring_{consensus_heatmap,drug_clusters,tf_bubble}.png
+Pipeline: drug-ner stage — see repository README
 """
 from pathlib import Path
 import os

@@ -1,30 +1,12 @@
 #!/usr/bin/env python3
-"""Co-expression NetITH formulation — validation on the final 113-patient atlas
+"""run_coexpr_formulation_validation.py — co-expression NetITH formulation validation on the 113-patient atlas.
 
-Pipeline: scripts/04_singlecell/ (see repository README for pipeline order)
-
-Summary:
-    Recomputes patient-level NetITH on the final single-cell atlas with the
-    co-expression formulation: within-patient cross-cell |Spearman rho| between
-    CollecTRI TF-target pairs, adjacency A, W = A A^T, Laplacian L = D - W and
-    its von Neumann entropy. Merges with the implemented per-cell formulation
-    (patient_netith.csv), correlates the two (Spearman), and compares their
-    Favourable vs Unfavourable outcome discrimination (Mann-Whitney U) and
-    cross-cancer direction consistency.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - DATA_ROOT/scrnaseq_reference/134d34af-cbcd-4837-9310-3d1f83ec6f18.h5ad: final atlas (Combined_outcome, Cancer_type_update, donor_id)
-    - results/scrnaseq_validation/patient_netith.csv: implemented per-cell formulation (netith_e, mean_vn, median_vn, n_cells)
-    - results/scrnaseq_validation/focused_genes.txt: focused CollecTRI gene list
-    - data/collectri_network.csv: CollecTRI TF-target edges with weights
-
-Outputs:
-    - results/scrnaseq_validation/coexpr_formulation_patients.csv: per-patient co-expression NetITH merged with implemented values
-    - results/scrnaseq_validation/coexpr_formulation_per_cancer.csv: per-cancer-type effect direction and MW p-values
-    - results/scrnaseq_validation/coexpr_formulation_summary.json: headline correlations and counts (docs/OPTION_A_DECISION_MEMO.md)
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/04_singlecell/run_coexpr_formulation_validation.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/scrnaseq_reference/134d34af-cbcd-4837-9310-3d1f83ec6f18.h5ad; results/scrnaseq_validation/{patient_netith.csv, focused_genes.txt}; data/collectri_network.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/scrnaseq_validation/{coexpr_formulation_patients.csv, coexpr_formulation_per_cancer.csv, coexpr_formulation_summary.json}
+Pipeline: single-cell stage — see repository README
 """
 import os
 import scanpy as sc

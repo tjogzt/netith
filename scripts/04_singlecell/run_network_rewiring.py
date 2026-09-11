@@ -1,28 +1,11 @@
-"""Single-cell GRN network rewiring — edge strength in high vs low NetITH cells
+"""run_network_rewiring.py — single-cell GRN rewiring: edge strength in high vs low NetITH cells.
 
-Pipeline: scripts/04_singlecell/ (see repository README for pipeline order)
-
-Summary:
-    Streams focused CollecTRI gene expression for GSE131907 cells, splits cells
-    into high (top tertile) vs low (bottom tertile) NetITH groups, and recomputes
-    the Spearman correlation of each CollecTRI TF-target edge within each group.
-    Quantifies edge rewiring as delta|rho| and sign flips, classifies edges
-    (high-only / low-only / both / rewired), and summarises per-TF network change
-    (supports SI-N11: ~98.5% of 656 edge strengths conserved).
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - DATA_ROOT/geo/GSE131907/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz: normalized log2-TPM matrix
-    - results/focused_genes_collectri.txt: focused CollecTRI gene list
-    - results/gse131907/cell_entropy_results.csv: per-cell vn_entropy
-    - /tmp/collectri_net.pkl: pickled CollecTRI network (source/target/weight)
-
-Outputs:
-    - results/depmap/network_rewiring_edges.csv: per-edge rho_high, rho_low, delta_abs_rho, category
-    - results/depmap/network_rewiring_tf_summary.csv: per-TF edge/rewiring summary
-    - results/depmap/figures/network_rewiring_high_vs_low.png: 6-panel rewiring figure
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/04_singlecell/run_network_rewiring.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/geo/GSE131907/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz; results/focused_genes_collectri.txt; results/gse131907/cell_entropy_results.csv; /tmp/collectri_net.pkl (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/depmap/{network_rewiring_edges.csv, network_rewiring_tf_summary.csv}; results/depmap/figures/network_rewiring_high_vs_low.png
+Pipeline: single-cell stage — see repository README
 """
 import os
 

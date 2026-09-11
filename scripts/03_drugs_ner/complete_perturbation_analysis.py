@@ -1,28 +1,11 @@
-"""Complete perturbation analysis — Elastic-Net top-feature NetITH regression and independence tests
+"""complete_perturbation_analysis.py — Elastic-Net top-feature NetITH regression and perturbation independence tests.
 
-Pipeline: scripts/03_drugs_ner/ (see repository README for pipeline order)
-
-Summary:
-    Loads GDSC expression and per-cell-line NetITH, trains Ridge and Lasso
-    models (3-fold CV) on the N_FEAT most-variable genes to predict NetITH, and
-    then runs an independence test asking whether genes with large NetITH
-    perturbation effects (from the virtual-perturbation table) also produce
-    large changes in cell-level expression variance.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - data/gdsc/rna_expr.csv: GDSC expression (ENSG rows × CEL columns)
-    - data/gdsc/cell_annot.csv: CEL ID → cell-line-name mapping
-    - data/gdsc/ensg_symbol_map.csv: ENSG → symbol mapping
-    - results/gdsc/gdsc_netith_cell_lines.csv: per-cell-line NetITH
-    - results/depmap/perturbation/virtual_perturbation_genome_wide.csv: per-gene virtual-perturbation effect sizes (delta_netith, cohens_d)
-
-Outputs:
-    - results/depmap/perturbation/lasso_top1000.csv: non-zero Lasso coefficients for the top-1,000 most-variable genes
-    - results/depmap/perturbation/independence_netith_vs_exprvar.csv: per-gene NetITH effect vs expression-variance effect
-    - results/depmap/perturbation/perturbation_effect_sizes.csv: per-gene delta_netith and cohens_d effect sizes
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/complete_perturbation_analysis.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/gdsc/rna_expr.csv, data/gdsc/cell_annot.csv, data/gdsc/ensg_symbol_map.csv; results/gdsc/gdsc_netith_cell_lines.csv; results/depmap/perturbation/virtual_perturbation_genome_wide.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/depmap/perturbation/{lasso_top1000.csv, independence_netith_vs_exprvar.csv, perturbation_effect_sizes.csv}
+Pipeline: drug-ner stage — see repository README
 """
 import os
 import numpy as np

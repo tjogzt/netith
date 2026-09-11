@@ -1,33 +1,12 @@
 #!/usr/bin/env python3
-"""In-silico CRISPR causality — GRN ablation + expression perturbation of NetITH
+"""run_crispr_causality.py — in-silico CRISPR causality: GRN ablation and expression perturbation of NetITH.
 
-Pipeline: scripts/03_drugs_ner/ (see repository README for pipeline order)
-
-Summary:
-    Tests whether NetITH is causally dependent on specific transcription
-    factors: (Q1) GRN ablation removes each LASSO TF's CollecTRI edges and
-    recomputes NetITH (Wilcoxon signed-rank test on per-cell ΔNetITH); (Q2)
-    expression perturbation simulates a CRISPRi knockdown (50% expression
-    reduction) and recomputes NetITH; (Q3) correlates ΔNetITH from top-TF
-    ablation with drug IC50 across cell lines; plus waterfall/scatter/cascade
-    figures comparing predictive (LASSO) and causal (ablation) importance.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - data/gdsc/ensg_symbol_map.csv, rna_expr.csv, cell_annot.csv: ENSG→symbol map, expression, CEL→cell-line map
-    - results/focused_genes_collectri.txt: focused CollecTRI gene set
-    - /tmp/collectri_net.pkl: CollecTRI network pickle (source/target/weight)
-    - results/gdsc/gdsc_netith_cell_lines.csv: baseline per-cell-line NetITH
-    - results/depmap/tf_lasso_coefficients.csv: LASSO TF list and coefficients
-    - $DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug IC50 table (Q3)
-
-Outputs:
-    - results/depmap/grn_ablation_results.csv: ΔNetITH per TF ablation with Wilcoxon p
-    - results/depmap/expr_perturbation_results.csv: ΔNetITH per simulated TF knockdown
-    - results/depmap/grn_ablation_drug_mediation.csv: Spearman ΔNetITH vs IC50 per TF × drug
-    - results/depmap/figures/grn_ablation_waterfall.png, grn_ablation_vs_lasso.png, grn_ablation_cascade.png
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/run_crispr_causality.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/gdsc/{ensg_symbol_map.csv, rna_expr.csv, cell_annot.csv}; results/focused_genes_collectri.txt; /tmp/collectri_net.pkl; results/gdsc/gdsc_netith_cell_lines.csv; results/depmap/tf_lasso_coefficients.csv; data/gdsc_download/GDSC2_IC50_all.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/depmap/{grn_ablation_results.csv, expr_perturbation_results.csv, grn_ablation_drug_mediation.csv}; results/depmap/figures/grn_ablation_{waterfall,vs_lasso,cascade}.png
+Pipeline: drug-ner stage — see repository README
 """
 from pathlib import Path
 

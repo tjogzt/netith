@@ -1,30 +1,11 @@
-"""Phospho-NetITH — kinase-informed von Neumann entropy of the CollecTRI GRN — supports Extended Data Fig. 5
+"""ext_d6_phospho_netith.py — kinase-informed von Neumann entropy (Phospho-NetITH) of the CollecTRI GRN (Extended Data Fig. 5).
 
-Pipeline: scripts/03_drugs_ner/ (see repository README for pipeline order)
-
-Summary:
-    Extends NetITH with kinase–phosphorylation information: CollecTRI edges are
-    weighted by TF/target expression and additionally boosted by the expression
-    of kinases known to phosphorylate the TF (literature-curated core set), and
-    the von Neumann entropy of the resulting per-cell-line Laplacian is
-    computed. Reports Phospho-NetITH per cell line, a pathway-level
-    decomposition (RTK/MAPK/PI3K/...), a kinase-only variant, and compares all
-    variants against the original NetITH for drug-sensitivity correlation.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - data/gdsc/rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv: GDSC expression, CEL→cell-line map, ENSG→symbol map
-    - results/gdsc/gdsc_netith_cell_lines.csv: original per-cell-line NetITH
-    - $DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug IC50 table
-    - /tmp/collectri_net.pkl: CollecTRI network pickle (source/target/weight edges)
-    - results/focused_genes_collectri.txt: focused gene universe (239 genes)
-
-Outputs:
-    - results/depmap/ext_d6_phospho_netith.csv: per-cell-line Phospho-NetITH vs original NetITH
-    - results/depmap/ext_d6_kinase_pathway_netith.csv: per-pathway entropy and correlation with the original
-    - results/depmap/ext_d6_drug_comparison.csv: drug-wise Spearman correlations (original/phospho/kinase-only/combined) vs IC50
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/ext_d6_phospho_netith.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv}; results/gdsc/gdsc_netith_cell_lines.csv; data/gdsc_download/GDSC2_IC50_all.csv; /tmp/collectri_net.pkl; results/focused_genes_collectri.txt (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/depmap/ext_d6_{phospho_netith, kinase_pathway_netith, drug_comparison}.csv
+Pipeline: drug-ner stage — see repository README
 """
 import os
 

@@ -1,30 +1,11 @@
-"""BRCA Visium spatial NetITH — per-spot k-NN co-expression variant (Direction 10 / section 3.16)
+"""run_spatial_visium_netith.py — BRCA Visium spatial NetITH via per-spot k-NN co-expression.
 
-Pipeline: scripts/05_spatial/ (see repository README for pipeline order)
-
-Summary:
-    Loads the 10x Visium breast-cancer section (3,377 spots x 19,227 genes) and
-    human CollecTRI (non-default sign decisions), and for each spot pools k=50
-    nearest spatial neighbours to estimate a local Spearman TF-target correlation
-    matrix. Builds adjacency A = |rho| (TFs x top-300 targets), W = A A^T,
-    Laplacian L = D - W and the von Neumann entropy of L/tr(L) as per-spot
-    NetITH. Tests the tumour core->margin gradient (Spearman vs distance,
-    Mann-Whitney core vs margin) and immune-score associations.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - DATA_ROOT/GraphHMM/processed/multi_cancer/BRCA_standardized.h5ad: BRCA Visium object with obsm['spatial'], leiden_clusters, predicted_immune_state, immune scores
-    - CollecTRI (downloaded via decoupler dc.op.collectri): human TF-target edges
-
-Outputs:
-    - results/depmap/spatial_visium_netith.csv: per-spot NetITH + coordinates + cluster/immune state
-    - results/depmap/spatial_visium_leiden_stats.csv: per-leiden-cluster NetITH stats
-    - results/depmap/spatial_visium_immune_stats.csv: per-immune-state NetITH stats
-    - results/depmap/spatial_visium_radial_profile.csv: radial NetITH profile vs centroid distance
-    - results/depmap/spatial_visium_immune_corrs.csv: immune score vs NetITH Spearman correlations
-    - results/depmap/figures/spatial_visium_netith_main.png and spatial_visium_krt_overlay.png: spatial NetITH figures
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/05_spatial/run_spatial_visium_netith.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/GraphHMM/processed/multi_cancer/BRCA_standardized.h5ad; CollecTRI (via decoupler dc.op.collectri) (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/depmap/{spatial_visium_netith.csv, spatial_visium_leiden_stats.csv, spatial_visium_immune_stats.csv, spatial_visium_radial_profile.csv, spatial_visium_immune_corrs.csv}; results/depmap/figures/{spatial_visium_netith_main.png, spatial_visium_krt_overlay.png}
+Pipeline: spatial stage — see repository README
 """
 import os
 
@@ -167,7 +148,9 @@ print(f"  Z-scored expression: ready ({X_z.shape})")
 
 # ─── Spatial KDTree ───────────────────────────────────────────
 print("\n[3/5] Building spatial KDTree & computing per-spot NetITH...")
-# KDTree over spot coordinates for spatial neighbour queries
+# KDTree over spot coordinates for spatial neighbour queries.
+# Pooling each spot's k-nearest spatial neighbours estimates a *local* TF-target
+# correlation matrix, i.e. the spatial autocorrelation of the GRN across the tissue.
 tree = KDTree(coords)
 
 # ─── Compute Per-Spot von Neumann Entropy ─────────────────────

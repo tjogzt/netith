@@ -1,33 +1,11 @@
-"""Perturb-seq-equivalent causal perturbation landscape — supports Extended Data Fig. 4
+"""ext_d5_perturb_seq.py — Perturb-seq-equivalent causal perturbation landscape (Extended Data Fig. 4).
 
-Pipeline: scripts/03_drugs_ner/ (see repository README for pipeline order)
-
-Summary:
-    Emulates a Perturb-seq screen computationally with DepMap CRISPR gene-effect
-    scores + GDSC expression/NetITH: (A) ranks every gene by its perturbation
-    effect on NetITH (essential vs non-essential quartile split, Cohen's d,
-    Mann–Whitney U test, BH-FDR); (B) traces a TF perturbation → expression →
-    NetITH mediation chain with bootstrap CIs; (C) screens TF pairs for
-    synergistic interaction effects via a permutation test; (D) builds a
-    weighted Perturb-NetITH drug signature and correlates it with IC50; (E)
-    cross-references top TFs with published Perturb-seq TF lists.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - data/gdsc/rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv: GDSC expression, CEL→cell-line map, ENSG→symbol map
-    - results/gdsc/gdsc_netith_cell_lines.csv: per-cell-line NetITH
-    - $DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug IC50 table
-    - $DATA_ROOT/CRISPRGeneEffect.csv: DepMap CRISPR gene-effect scores
-    - data/external/depmap_metadata.csv: DepMap ACH ID → cell-line-name mapping
-    - results/focused_genes_collectri.txt: CollecTRI TF list (is_tf flag)
-
-Outputs:
-    - results/depmap/ext_d5_perturb_effect_ranking.csv: genome-wide ΔNetITH, Cohen's d, MWU p, FDR per gene
-    - results/depmap/ext_d5_tf_perturb_mediation.csv: TF perturbation mediation chain (paths a/b/c, indirect effect, % mediated, bootstrap CI)
-    - results/depmap/ext_d5_combinatorial_screen.csv: TF-pair interaction betas and permutation p-values
-    - results/depmap/ext_d5_perturb_drug_signature.csv: drug correlations with the Perturb-NetITH signature
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/ext_d5_perturb_seq.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv}; results/gdsc/gdsc_netith_cell_lines.csv; data/gdsc_download/GDSC2_IC50_all.csv; data/CRISPRGeneEffect.csv; data/external/depmap_metadata.csv; results/focused_genes_collectri.txt (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/depmap/ext_d5_{perturb_effect_ranking, tf_perturb_mediation, combinatorial_screen, perturb_drug_signature}.csv
+Pipeline: drug-ner stage — see repository README
 """
 import os
 

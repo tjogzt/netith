@@ -1,29 +1,11 @@
-"""Xenium single-cell spatial NetITH — breast IDC per-cell k-NN variant (C1)
+"""run_xenium_spatial_netith.py — Xenium single-cell spatial NetITH (breast IDC).
 
-Pipeline: scripts/05_spatial/ (see repository README for pipeline order)
-
-Summary:
-    Loads the Xenium V1 FFPE human breast IDC section (574,852 cells x 280 genes)
-    and cell centroids, annotates tumour/immune/stromal cells from panel markers,
-    and computes per-cell NetITH on a stratified 30K-cell sample: for each cell,
-    pool k=100 spatial neighbours, estimate Spearman TF-target correlations, build
-    adjacency A over CollecTRI edges, W = A A^T, L = D - W and take the von
-    Neumann entropy of L/tr(L). Compares tumour vs non-tumour NetITH (Mann-Whitney
-    U), tests the tumour core->margin gradient (Spearman) and builds an 80x80
-    grid heatmap for full-tissue visualisation.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - DATA_ROOT/Xenium_V1_FFPE_Human_Breast_IDC_outs/cell_feature_matrix.h5: per-cell gene counts
-    - DATA_ROOT/Xenium_V1_FFPE_Human_Breast_IDC_outs/cells.csv.gz: per-cell x/y centroids
-    - CollecTRI (downloaded via decoupler dc.op.collectri): human TF-target edges
-
-Outputs:
-    - results/depmap/spatial_xenium_netith.csv: per-sampled-cell NetITH, coords, cell type
-    - results/depmap/spatial_xenium_grid_netith.csv: 80x80 grid NetITH heatmap table
-    - results/depmap/figures/spatial_xenium_netith_main.png and spatial_xenium_tf_overlay.png: spatial NetITH figures
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/05_spatial/run_xenium_spatial_netith.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/Xenium_V1_FFPE_Human_Breast_IDC_outs/{cell_feature_matrix.h5, cells.csv.gz}; CollecTRI (via decoupler dc.op.collectri) (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/depmap/{spatial_xenium_netith.csv, spatial_xenium_grid_netith.csv}; results/depmap/figures/{spatial_xenium_netith_main.png, spatial_xenium_tf_overlay.png}
+Pipeline: spatial stage — see repository README
 """
 import os
 
@@ -184,6 +166,8 @@ print(f"  A matrix: {n_tf_a} TFs × {n_tgt_a} targets, "
 # ─── Spatial KDTree ────────────────────────────────────────────
 print(f"\n[C1/4] Building spatial KDTree (n={adata.n_obs})...")
 tree = KDTree(coords)
+# k-NN pooling over cell centroids yields a local GRN per cell, capturing the
+# spatial autocorrelation of the regulatory network across the tumour section.
 
 # ═══════════════════════════════════════════════════════════════
 # Per-cell NetITH on 30K random sample

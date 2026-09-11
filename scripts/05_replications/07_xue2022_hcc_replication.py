@@ -1,5 +1,5 @@
 """
-18_xue2022_hcc_replication.py — Xue et al. 2022 HCC outcome replication (Cox + log-rank on OS).
+07_xue2022_hcc_replication.py — Xue et al. 2022 HCC outcome replication (Cox + log-rank on OS).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
 Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
@@ -17,6 +17,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats, linalg
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # shared replication_common module
 import replication_common as rc
 
 ROOT = rc.ROOT

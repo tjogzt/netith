@@ -1,30 +1,11 @@
-"""GSE131907 single-cell TF contribution decomposition
+"""run_gse131907_tf_decomp.py — GSE131907 single-cell TF contribution decomposition.
 
-Pipeline: scripts/04_singlecell/ (see repository README for pipeline order)
-
-Summary:
-    Streams focused CollecTRI gene expression for GSE131907 cells, builds the
-    CollecTRI GRN from a pickled network, and computes a per-cell per-TF GRN
-    contribution (sum over the TF's edges of weight x |z_TF| x |z_target|).
-    Correlates each TF's activity with single-cell NetITH (Spearman, per cell
-    type), ranks TFs by squared rho, and checks whether GDSC bulk LASSO TF
-    coefficients keep their sign at single-cell resolution.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - DATA_ROOT/geo/GSE131907/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz: normalized log2-TPM matrix
-    - results/focused_genes_collectri.txt: focused CollecTRI gene list
-    - results/gse131907/cell_entropy_results.csv: per-cell vn_entropy, Cell_type, Sample_Origin
-    - /tmp/collectri_net.pkl: pickled CollecTRI network (source/target/weight)
-    - results/depmap/tf_lasso_coefficients.csv: GDSC bulk LASSO TF coefficients
-
-Outputs:
-    - results/depmap/figures/gse131907_tf_decomposition.png: 6-panel TF decomposition figure
-    - results/depmap/gse131907_tf_celltype_correlation.csv: per cell-type x TF Spearman rho/p
-    - results/depmap/gse131907_gdsc_sc_concordance.csv: GDSC->SC per-TF concordance rows
-    - results/depmap/gse131907_per_cell_tf_activity.csv: per-cell TF activity matrix
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/04_singlecell/run_gse131907_tf_decomp.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/geo/GSE131907/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz; results/focused_genes_collectri.txt; results/gse131907/cell_entropy_results.csv; /tmp/collectri_net.pkl; results/depmap/tf_lasso_coefficients.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/depmap/figures/gse131907_tf_decomposition.png; results/depmap/{gse131907_tf_celltype_correlation.csv, gse131907_gdsc_sc_concordance.csv, gse131907_per_cell_tf_activity.csv}
+Pipeline: single-cell stage — see repository README
 """
 import os
 

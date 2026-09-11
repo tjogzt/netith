@@ -1,30 +1,12 @@
 #!/usr/bin/env python3
-"""Full TF causal mediation analysis — TF → NetITH → drug response beyond JUN (SI-N9)
+"""run_tf_mediation.py — full TF causal mediation TF → NetITH → drug response (bootstrap).
 
-Pipeline: scripts/03_drugs_ner/ (see repository README for pipeline order)
-
-Summary:
-    Extends the JUN-only mediation result to all LASSO TFs: for each of the 57
-    TFs × top-50 drugs (by data availability), fits the product-of-coefficients
-    mediation model TF → NetITH → IC50 on standardized GDSC data, computing ACME
-    (indirect effect through NetITH), ADE (direct effect), total effect and
-    proportion mediated, with 2,000-resample bootstrap percentile CIs and
-    two-sided bootstrap p-values; aggregates per-TF mediation scores and
-    compares them with LASSO coefficients.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - data/gdsc/ensg_symbol_map.csv, rna_expr.csv, cell_annot.csv: ENSG→symbol map, expression, CEL→cell-line map
-    - results/gdsc/gdsc_netith_cell_lines.csv: per-cell-line NetITH (mediator)
-    - $DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug IC50 table (outcome)
-    - results/depmap/tf_lasso_coefficients.csv: LASSO TF list and coefficients
-
-Outputs:
-    - results/depmap/tf_mediation_full.csv: per TF × drug ACME/ADE/total/proportion-mediated with bootstrap CIs and p-values
-    - results/depmap/tf_mediation_summary.csv: per-TF aggregated mediation scores
-    - results/depmap/figures/tf_mediation_heatmap.png: TF × drug ACME heatmap
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/run_tf_mediation.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/gdsc/{ensg_symbol_map.csv, rna_expr.csv, cell_annot.csv}; results/gdsc/gdsc_netith_cell_lines.csv; data/gdsc_download/GDSC2_IC50_all.csv; results/depmap/tf_lasso_coefficients.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/depmap/{tf_mediation_full.csv, tf_mediation_summary.csv}; results/depmap/figures/tf_mediation_heatmap.png
+Pipeline: drug-ner stage — see repository README
 """
 from pathlib import Path
 

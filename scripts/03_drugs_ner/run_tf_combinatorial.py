@@ -1,22 +1,11 @@
-"""
-TF Combinatorial Determinants of NetITH (Direction 10 / §3.14)
-— If no single TF's necessity drives NetITH (§3.13), what TF combinations do?
+"""run_tf_combinatorial.py — TF combinatorial determinants of NetITH (LASSO + Random Forest).
 
-Methods:
-1. Per-cell-line TF GRN contribution matrix (57 TFs × 1013 cell lines)
-2. LASSO regression: sparse feature selection with cross-validation
-3. Random Forest: non-linear interactions, feature importance
-4. TF-TF interaction network
-5. Baseline: JUN-only model comparison
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - {DATA_DIR}/rna_expr.csv
-    - {DATA_DIR}/cell_annot.csv
-    - {DATA_DIR}/ensg_symbol_map.csv
-Outputs:
-    - results/depmap/ner/*.csv (NER-2 TF combination rankings)
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/run_tf_combinatorial.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv}; results/focused_genes_collectri.txt; results/gdsc/gdsc_netith_cell_lines.csv; /tmp/collectri_net.pkl (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/depmap/{tf_lasso_coefficients.csv, tf_rf_importance.csv, tf_combinatorial_model_comparison.csv}; results/depmap/figures/tf_combinatorial_determinants.png
+Pipeline: drug-ner stage — see repository README
 """
 
 import numpy as np

@@ -1,33 +1,12 @@
 #!/usr/bin/env python3
-"""Genomic dependency × NetITH interaction — mutation and CNV proxies for CRISPR dependency
+"""run_crispr_dependency_netith.py — genomic dependency × NetITH interaction via mutation and CNV proxies.
 
-Pipeline: scripts/03_drugs_ner/ (see repository README for pipeline order)
-
-Summary:
-    Uses GDSC mutation calls and CNV values as proxies for gene dependency and
-    tests whether genomic alterations modulate the NetITH–drug-response
-    relationship: Z-2b splits cell lines by driver-gene mutation status and
-    compares the NetITH–IC50 Spearman correlation between groups (Fisher
-    z-transformation interaction test); Z-2c splits by CNV amplification
-    (>1.5) / deletion (<0.5); Z-2d uses low expression (<30th percentile) of
-    essential genes as a dependency proxy; a two-panel figure summarizes the
-    interaction effects.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - data/gdsc/mutation_matrix.csv: binary driver-gene mutation matrix
-    - data/gdsc/cnv_expr.csv: per-gene CNV values
-    - data/gdsc/rna_expr.csv, ensg_symbol_map.csv, cell_annot.csv: expression, ENSG→symbol map, CEL→cell-line map
-    - results/gdsc/gdsc_netith_cell_lines.csv: per-cell-line NetITH
-    - $DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv: GDSC2 drug IC50 table
-
-Outputs:
-    - results/depmap/crispr_dependency_netith.csv: mutation × NetITH–IC50 interaction tests per driver gene × drug
-    - results/depmap/cnv_netith_interaction.csv: CNV amplification × NetITH–IC50 interaction
-    - results/depmap/essentiality_netith_interaction.csv: essential-gene low-expression × NetITH–IC50 interaction
-    - results/depmap/figures/genomic_netith_interaction.png: interaction summary figure
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/03_drugs_ner/run_crispr_dependency_netith.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : data/gdsc/{mutation_matrix.csv, cnv_expr.csv, rna_expr.csv, ensg_symbol_map.csv, cell_annot.csv}; results/gdsc/gdsc_netith_cell_lines.csv; data/gdsc_download/GDSC2_IC50_all.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/depmap/{crispr_dependency_netith.csv, cnv_netith_interaction.csv, essentiality_netith_interaction.csv}; results/depmap/figures/genomic_netith_interaction.png
+Pipeline: drug-ner stage — see repository README
 """
 from pathlib import Path
 

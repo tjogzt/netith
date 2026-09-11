@@ -1,34 +1,12 @@
 #!/usr/bin/env python3
-"""NetITH Clinical Prognostic Nomogram — multivariate Cox nomograms across 7 TCGA cancer types
+"""run_nomogram.py — NetITH clinical prognostic nomogram (multivariate Cox across 7 TCGA cancer types).
 
-Pipeline: scripts/06_clinical/ (see repository README for pipeline order)
-
-Summary:
-    Loads the tri-modal NetITH table and per-cancer TCGA clinical survival data,
-    derives numeric clinical covariates (AJCC stage, T/N stage, grade, age in
-    years, male indicator), and builds univariate (NetITH alone) and multivariate
-    (NetITH + available clinical covariates) Cox proportional-hazards models for
-    BLCA, BRCA, CRC (COAD + READ combined), HNSC, KIRC, LIHC and LUAD. Records
-    hazard ratios, p-values, 95% CIs, C-indices and model fit statistics (partial
-    log-likelihood, AIC), predicts per-patient nomogram risk scores, and draws
-    per-cancer nomogram/calibration plots plus pan-cancer forest and C-index
-    figures. Writes the Cox summary, the C-index comparison (Supplementary
-    Table 9; SI-N13) and the patient risk-score table used by run_dca_analysis.py.
-
-Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
-    - results/tcga/tcga_tri_modal_merged.csv: tri-modal NetITH (netith_bulk) per TCGA sample
-    - {DATA_ROOT}/GraphHMM/clinical_real_tcga/{cancer}_tcga_clinical_survival.csv: per-cancer clinical survival (age_at_diagnosis, AJCC stage/T/N, tumor_grade, gender, OS, OS.time)
-
-Outputs:
-    - results/tcga/nomogram_cox_results.csv: per-cancer univariate/multivariate Cox results (HR, p, 95% CI, C-index)
-    - results/tcga/nomogram_cindex.csv: UV vs MV C-index and NetITH HR summary (Supplementary Table 9; SI-N13)
-    - results/tcga/nomogram_patient_scores.csv: per-patient partial-hazard risk scores (input to run_dca_analysis.py)
-    - results/tcga/figures/nomogram_{cancer}.png: per-cancer nomogram (HR forest panel, risk-score distribution, points table)
-    - results/tcga/figures/nomogram_calibration_{cancer}.png: KM curves by risk tertile and observed-vs-predicted calibration
-    - results/tcga/figures/nomogram_forest.png, nomogram_cindex_bar.png: pan-cancer forest plot and C-index improvement
-
-Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/06_clinical/run_nomogram.py
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Created : 2026-08-18
+Inputs  : results/tcga/tcga_tri_modal_merged.csv; data/GraphHMM/clinical_real_tcga/{cancer}_tcga_clinical_survival.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
+Outputs : results/tcga/{nomogram_cox_results.csv, nomogram_cindex.csv, nomogram_patient_scores.csv}; results/tcga/figures/nomogram_{cancer}.png, nomogram_calibration_{cancer}.png, nomogram_forest.png, nomogram_cindex_bar.png
+Pipeline: clinical stage — see repository README
 """
 
 from pathlib import Path
