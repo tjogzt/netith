@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.28)  10 SEP 2026 23:50
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.28)  11 SEP 2026 08:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1160,69 +1160,69 @@ Package xeCJK Warning: Unknown CJK family `\CJKsfdefault' is being ignored.
 
 LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/b/n' will be
 (Font)              scaled to size 10.0pt on input line 131.
-LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/m/n' will be
-(Font)              scaled to size 12.0pt on input line 147.
-LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/b/n' will be
-(Font)              scaled to size 12.0pt on input line 147.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 13.16931pt on input line 169.
+(Font)              scaled to size 7.6821pt on input line 131.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 8.77954pt on input line 169.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 6.58466pt on input line 169.
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 169.
+(Font)              scaled to size 5.48721pt on input line 131.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 131.
 (/Users/taozhu/Library/TinyTeX/texmf-dist/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 13.1706pt on input line 169.
+(Font)              scaled to size 10.9755pt on input line 131.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 8.7804pt on input line 169.
+(Font)              scaled to size 7.68285pt on input line 131.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 6.5853pt on input line 169.
+(Font)              scaled to size 5.48775pt on input line 131.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 13.16803pt on input line 169.
+(Font)              scaled to size 10.97336pt on input line 131.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 8.77869pt on input line 169.
+(Font)              scaled to size 7.68135pt on input line 131.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.58401pt on input line 169.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 169.
+(Font)              scaled to size 5.48668pt on input line 131.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 131.
  (/Users/taozhu/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (/Users/taozhu/Library/TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 169.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 131.
  (/Users/taozhu/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (/Users/taozhu/Library/TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
+LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/m/n' will be
+(Font)              scaled to size 12.0pt on input line 148.
+LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/b/n' will be
+(Font)              scaled to size 12.0pt on input line 148.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
+(Font)              scaled to size 13.16931pt on input line 170.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
+(Font)              scaled to size 8.77954pt on input line 170.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
+(Font)              scaled to size 6.58466pt on input line 170.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 13.1706pt on input line 170.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 8.7804pt on input line 170.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 6.5853pt on input line 170.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 13.16803pt on input line 170.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 8.77869pt on input line 170.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 6.58401pt on input line 170.
 LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/b/it' will be
-(Font)              scaled to size 12.0pt on input line 169.
+(Font)              scaled to size 12.0pt on input line 170.
  [1
 
 ]
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 7.6821pt on input line 250.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 5.48721pt on input line 250.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.9755pt on input line 250.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 7.68285pt on input line 250.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 5.48775pt on input line 250.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 10.97336pt on input line 250.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 7.68135pt on input line 250.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 5.48668pt on input line 250.
 LaTeX Font Info:    Font shape `TU/STSong(0)/m/n' will be
-(Font)              scaled to size 10.60532pt on input line 251.
+(Font)              scaled to size 10.60532pt on input line 252.
 LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/m/n' will be
-(Font)              scaled to size 7.0pt on input line 283.
+(Font)              scaled to size 7.0pt on input line 284.
  [2]
 
 Package xeCJK Warning: Unknown CJK family `\CJKttdefault' is being ignored.
@@ -1232,59 +1232,59 @@ Package xeCJK Warning: Unknown CJK family `\CJKttdefault' is being ignored.
 
 [3] [4]
 LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/m/it' will be
-(Font)              scaled to size 10.0pt on input line 470.
+(Font)              scaled to size 10.0pt on input line 471.
  [5] [6] [7] [8] [9] [10] [11]
-Overfull \hbox (7.0561pt too wide) in paragraph at lines 914--915
+Overfull \hbox (7.0561pt too wide) in paragraph at lines 915--916
 []\TU/STIXTwoText(0)/b/n/10 Construction  
  []
 
 
-Overfull \hbox (0.90611pt too wide) in paragraph at lines 924--925
+Overfull \hbox (0.90611pt too wide) in paragraph at lines 925--926
 []\TU/STIXTwoText(0)/b/n/10 Symmetric?  
  []
 
 
-Overfull \hbox (3.1661pt too wide) in paragraph at lines 928--929
+Overfull \hbox (3.1661pt too wide) in paragraph at lines 929--930
 []\TU/STIXTwoText(0)/b/n/10 Comparable 
  []
 
 
-Overfull \hbox (8.26611pt too wide) in paragraph at lines 934--934
+Overfull \hbox (8.26611pt too wide) in paragraph at lines 935--935
 []|\TU/STIXTwoText(0)/b/n/10 NetITH_bulk|  
  []
 
 
-Overfull \hbox (17.1961pt too wide) in paragraph at lines 938--938
+Overfull \hbox (17.1961pt too wide) in paragraph at lines 939--939
 []|\TU/STIXTwoText(0)/b/n/10 NetITH_coexpr|  
  []
 
 
-Overfull \hbox (10.95612pt too wide) in paragraph at lines 938--938
+Overfull \hbox (10.95612pt too wide) in paragraph at lines 939--939
 \TU/STIXTwoText(0)/b/n/10 neighborhood 
  []
 
 
-Overfull \hbox (6.98592pt too wide) in paragraph at lines 939--939
+Overfull \hbox (6.98592pt too wide) in paragraph at lines 940--940
 []|\TU/STIXTwoText(0)/b/n/10 |ρ(TF,target)| 
  []
 
 
-Overfull \hbox (3.85611pt too wide) in paragraph at lines 941--941
+Overfull \hbox (3.85611pt too wide) in paragraph at lines 942--942
 []|\TU/STIXTwoText(0)/b/n/10 NetITH_cell|  
  []
 
 
-Overfull \hbox (3.85611pt too wide) in paragraph at lines 944--944
+Overfull \hbox (3.85611pt too wide) in paragraph at lines 945--945
 \TU/STIXTwoText(0)/b/n/10 NetITH_cell 
  []
 
 
-Overfull \hbox (2.54611pt too wide) in paragraph at lines 946--946
+Overfull \hbox (2.54611pt too wide) in paragraph at lines 947--947
 []|\TU/STIXTwoText(0)/b/n/10 phosphosite 
  []
 
 
-Overfull \hbox (8.26611pt too wide) in paragraph at lines 946--947
+Overfull \hbox (8.26611pt too wide) in paragraph at lines 947--948
 \TU/STIXTwoText(0)/b/n/10 NetITH_bulk|  
  []
 
@@ -1301,10 +1301,10 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 Here is how much of TeX's memory you used:
  20818 strings out of 470148
  403871 string characters out of 5476707
- 998792 words of memory out of 5000000
+ 999828 words of memory out of 5000000
  49139 multiletter control sequences out of 15000+600000
  634794 words of font info for 103 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 90i,9n,116p,5351b,549s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,9n,116p,5351b,545s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on MANUSCRIPT_DRAFT.pdf (22 pages).

@@ -2,7 +2,7 @@
 
 **Repository**: `github.com/tjogzt/netith`
 
-**Manuscript**: *NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations* (Tao Zhu; target: *Briefings in Bioinformatics* (Oxford); submission in preparation).
+**Manuscript**: *NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations* (Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T; target: *Briefings in Bioinformatics* (Oxford); submission in preparation).
 
 NetITH is the von Neumann entropy of a sample-specific Laplacian built on a curated, signed CollecTRI TF→target graph with cohort-level expression weights. This repository contains the complete analysis pipeline: from public transcriptomic data to the manuscript's figures, tables, and every reported statistic.
 
@@ -82,4 +82,4 @@ MIT — see [LICENSE](LICENSE).
 
 ## Citation
 
-Tao Zhu. NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations. *Briefings in Bioinformatics* (Oxford; submission in preparation). DOI to be added upon acceptance.
+Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T. NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations. *Briefings in Bioinformatics* (Oxford; submission in preparation). DOI to be added upon acceptance.

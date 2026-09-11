@@ -3,7 +3,7 @@
 
 ---
 
-**Authors**: Tao Zhu
+**Authors**: Ting Hu¹,², Qingqing Mo¹,², Pingbo Chen¹,², Cheng Xu¹,², Ya Wang¹,², Qian Sun¹,², Tao Zhu¹,²,*
 
 **Correspondence**: zhutao@tjh.tjmu.edu.cn
 
@@ -11,7 +11,7 @@
 1. Department of Obstetrics and Gynecology, National Clinical Research Center for Obstetrics and Gynecology, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China
 2. Key Laboratory of Cancer Invasion and Metastasis (Ministry of Education), Hubei Key Laboratory of Tumor Invasion and Metastasis, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China
 
-**ORCID**: 0009-0001-0779-2245
+*Corresponding author. **ORCID** (Tao Zhu): 0009-0001-0779-2245
 
 
 
@@ -229,15 +229,15 @@ All custom analysis code (Python; complete pipeline runs in ~3 h on a standard w
 
 ### Author Contributions
 
-T.Z. conceived and designed the study, performed all analyses, and wrote the manuscript.
+H.T. and T.Z. conceived and designed the study. H.T., Q.M., P.C., C.X., Y.W. and Q.S. contributed to data curation, analysis and validation. T.Z. performed the core analyses and wrote the manuscript; H.T. contributed to writing and revision. T.Z. supervised the work. All authors reviewed and approved the final manuscript. *(Draft — author-by-author roles to be confirmed by the corresponding author.)*
 
 ### Competing Interests
 
-The author declares no competing interests.
+The authors declare no competing interests.
 
 ### Funding
 
-To be completed with grant information.
+This work was supported by the National Natural Science Foundation of China (grant numbers 82403759 to C.X. and 82403616 to Y.W.).
 
 ---
 

@@ -16,19 +16,21 @@ The central result is not a universally prognostic biomarker, but a **context-de
 
 To our knowledge, NetITH is distinct in combining a curated TF–target prior with a sample-specific spectral entropy formulation and in reporting, with the same rigor as the positive results, the boundary results: limited increment over simple baselines, no DrugComb enrichment, and poor cross-system transferability.
 
-**Declarations.** This manuscript has not been published elsewhere, is not under consideration by another journal, and has not been posted as a preprint. All authors have approved the submission. All analyses used publicly available, de-identified data under their respective data-use agreements; no ethics approval was required.
+**Declarations.** This manuscript has not been published elsewhere, is not under consideration by another journal, and has not been posted as a preprint. All authors have approved the submission. All analyses used publicly available, de-identified data under their respective data-use agreements; no ethics approval was required. **Funding.** This work was supported by the National Natural Science Foundation of China (grant numbers 82403759 to C.X. and 82403616 to Y.W.). The authors declare no competing interests.
 
 Sincerely,
 
-[Corresponding Author Name]
-[Affiliation]
-[Email]
-[ORCID]
+Tao Zhu, M.D., Ph.D.
+Department of Obstetrics and Gynecology, National Clinical Research Center for Obstetrics and Gynecology,
+Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China
+zhutao@tjh.tjmu.edu.cn
+ORCID: 0009-0001-0779-2245
 
 ---
 
 ## Manuscript Information (for the editorial office)
 
+- **Authors**: Ting Hu¹,² (first author), Qingqing Mo¹,², Pingbo Chen¹,², Cheng Xu¹,², Ya Wang¹,², Qian Sun¹,², Tao Zhu¹,²,* (corresponding author). All authors share both affiliations: (1) Department of Obstetrics and Gynecology, National Clinical Research Center for Obstetrics and Gynecology, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China; (2) Key Laboratory of Cancer Invasion and Metastasis (Ministry of Education), Hubei Key Laboratory of Tumor Invasion and Metastasis, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China. ORCID (Tao Zhu): 0009-0001-0779-2245.
 - **Submission type**: Original Research (methods and benchmark survey)
 - **Main text**: Introduction through Discussion (abstract: 143 words; excludes Online Methods, references, and figure legends)
 - **Display items**: Main: 4 figures. Extended Data: 10 figures + 2 tables. Supplementary: 6 figures, 26 tables, Supplementary Data files (CSV).

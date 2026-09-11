@@ -1,7 +1,9 @@
 # Reporting Summary (Briefings in Bioinformatics, Oxford University Press)
 
 **Corresponding author**: Tao Zhu (zhutao@tjh.tjmu.edu.cn; ORCID 0009-0001-0779-2245)
-**Date of submission**: August 2026
+**Authors**: Ting Hu, Qingqing Mo, Pingbo Chen, Cheng Xu, Ya Wang, Qian Sun, Tao Zhu — Department of Obstetrics and Gynecology, National Clinical Research Center for Obstetrics and Gynecology, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China; Key Laboratory of Cancer Invasion and Metastasis (Ministry of Education), Hubei Key Laboratory of Tumor Invasion and Metastasis, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China.
+**Funding**: National Natural Science Foundation of China (grant numbers 82403759 to C.X. and 82403616 to Y.W.).
+**Date of submission**: September 2026
 **Manuscript**: NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations
 
 This study analysed only publicly available, de-identified data from their source consortia. No new experimental data, human participants, or animals were involved.
