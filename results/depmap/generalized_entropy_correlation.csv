@@ -1,0 +1,11 @@
+variant_1,variant_2,spearman_rho
+renyi_05,renyi_2,0.2366892965477394
+renyi_05,tsallis_2,0.2366892965477394
+renyi_2,tsallis_05,0.2366892965477394
+tsallis_05,tsallis_2,0.2366892965477394
+renyi_2,vn,0.3609697885532061
+tsallis_2,vn,0.3609697885532061
+renyi_05,vn,0.8951046122734696
+tsallis_05,vn,0.8951046122734696
+renyi_05,tsallis_05,1.0
+renyi_2,tsallis_2,1.0

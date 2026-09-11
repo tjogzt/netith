@@ -1,0 +1,183 @@
+{
+  "dataset": "Xue2022_HCC_SexTumorDB",
+  "n_cells": 223117,
+  "n_genes": 239,
+  "n_edges": 658,
+  "n_patients_total": 26,
+  "n_matched_os": 26,
+  "stats": {
+    "n": 26,
+    "n_events": 22,
+    "spearman_netith_vs_os_time": {
+      "rho": -0.028380920230147787,
+      "p": 0.8905368063778623
+    },
+    "median_split": {
+      "n_high": 13,
+      "n_low": 13,
+      "high_events": 11,
+      "low_events": 11,
+      "high_median_os": 25.233333333333334,
+      "low_median_os": 26.1
+    }
+  },
+  "per_patient": [
+    {
+      "patient": "HRR572954",
+      "n_cells": 8964,
+      "netith_e": 2.9539718957481322,
+      "surv_key": "A016"
+    },
+    {
+      "patient": "HRR572956",
+      "n_cells": 10171,
+      "netith_e": 2.908266660942356,
+      "surv_key": "A018"
+    },
+    {
+      "patient": "HRR572962",
+      "n_cells": 10368,
+      "netith_e": 3.4250395163134053,
+      "surv_key": "A024"
+    },
+    {
+      "patient": "HRR572967",
+      "n_cells": 9406,
+      "netith_e": 2.4106558512943295,
+      "surv_key": "A029"
+    },
+    {
+      "patient": "HRR572968",
+      "n_cells": 8352,
+      "netith_e": 3.089935901294867,
+      "surv_key": "A030"
+    },
+    {
+      "patient": "HRR572972",
+      "n_cells": 7430,
+      "netith_e": 3.662610978674284,
+      "surv_key": "A033"
+    },
+    {
+      "patient": "HRR572984",
+      "n_cells": 11998,
+      "netith_e": 2.9599455518853093,
+      "surv_key": "A043"
+    },
+    {
+      "patient": "HRR572987",
+      "n_cells": 10191,
+      "netith_e": 3.0974474228705837,
+      "surv_key": "A046"
+    },
+    {
+      "patient": "HRR572988",
+      "n_cells": 10861,
+      "netith_e": 3.2523542189864973,
+      "surv_key": "A047"
+    },
+    {
+      "patient": "HRR572995",
+      "n_cells": 7958,
+      "netith_e": 3.3397163444218476,
+      "surv_key": "A050"
+    },
+    {
+      "patient": "HRR572999",
+      "n_cells": 11706,
+      "netith_e": 2.9639354409265457,
+      "surv_key": "A054"
+    },
+    {
+      "patient": "HRR573002",
+      "n_cells": 7918,
+      "netith_e": 3.182227737227394,
+      "surv_key": "A057"
+    },
+    {
+      "patient": "HRR573003",
+      "n_cells": 7450,
+      "netith_e": 3.014613740093355,
+      "surv_key": "A058"
+    },
+    {
+      "patient": "HRR573009",
+      "n_cells": 8411,
+      "netith_e": 2.87637477056323,
+      "surv_key": "A064"
+    },
+    {
+      "patient": "HRR573017",
+      "n_cells": 8653,
+      "netith_e": 3.3138367542555307,
+      "surv_key": "A072"
+    },
+    {
+      "patient": "HRR573020",
+      "n_cells": 7878,
+      "netith_e": 3.0977445190086437,
+      "surv_key": "A074"
+    },
+    {
+      "patient": "HRR573025",
+      "n_cells": 7046,
+      "netith_e": 3.0972447907052234,
+      "surv_key": "A079"
+    },
+    {
+      "patient": "HRR573029",
+      "n_cells": 12302,
+      "netith_e": 3.0427733706346474,
+      "surv_key": "A083"
+    },
+    {
+      "patient": "HRR573042",
+      "n_cells": 7434,
+      "netith_e": 2.9311847493158303,
+      "surv_key": "A096"
+    },
+    {
+      "patient": "HRR573043",
+      "n_cells": 5291,
+      "netith_e": 3.264890150217768,
+      "surv_key": "A097"
+    },
+    {
+      "patient": "HRR573044",
+      "n_cells": 7748,
+      "netith_e": 3.4438955821064785,
+      "surv_key": "A098"
+    },
+    {
+      "patient": "HRR573054",
+      "n_cells": 8774,
+      "netith_e": 2.960819687147243,
+      "surv_key": "A108"
+    },
+    {
+      "patient": "HRR573056",
+      "n_cells": 6704,
+      "netith_e": 3.4834204832743936,
+      "surv_key": "A110"
+    },
+    {
+      "patient": "HRR573059",
+      "n_cells": 7710,
+      "netith_e": 3.041224691843132,
+      "surv_key": "A113"
+    },
+    {
+      "patient": "HRR573085",
+      "n_cells": 5511,
+      "netith_e": 3.368778474797627,
+      "surv_key": "A122"
+    },
+    {
+      "patient": "HRR573091",
+      "n_cells": 6882,
+      "netith_e": 2.9034051364865174,
+      "surv_key": "A124"
+    }
+  ],
+  "note": "OS from Nature Table S1a; Cox computed in R (18b)."
+}

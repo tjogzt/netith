@@ -25,11 +25,11 @@ This repository contains the analysis code for the manuscript. Data inputs are p
 | NER pipeline | `scripts/03_drugs_ner/run_tf_combinatorial.py`, `scripts/03_drugs_ner/run_drugcomb_degree_permutation.py`, `scripts/03_drugs_ner/run_drugcomb_cellline_validation.py` | `results/depmap/drugcomb_degree_permutation/summary.json` |
 | Cross-platform calibration | `scripts/01_core/run_crossplatform_calibration.py` | `results/depmap/crossplatform_calibration_stats.csv` |
 | Single-cell | `scripts/04_singlecell/run_gse131907_validation_v3.py`, `scripts/04_singlecell/run_coexpr_formulation_validation.py` | `results/scrnaseq_validation/patient_netith.csv` |
-| Spatial | `scripts/05_spatial/run_spatial_visium_netith.py`, `scripts/05_spatial/run_xenium_spatial_netith.py` | `results/` (per-platform outputs) |
-| Nomogram/DCA | `scripts/06_clinical/run_dca_analysis.py`, `scripts/06_clinical/run_clinical_panel_optimization.py` | `results/tcga/nomogram_*.csv`, `results/tcga/dca_*.csv` |
+| Spatial | `scripts/06_spatial/run_spatial_visium_netith.py`, `scripts/06_spatial/run_xenium_spatial_netith.py` | `results/` (per-platform outputs) |
+| Nomogram/DCA | `scripts/07_clinical/run_dca_analysis.py`, `scripts/07_clinical/run_clinical_panel_optimization.py` | `results/tcga/nomogram_*.csv`, `results/tcga/dca_*.csv` |
 | Controls (null model, MAD, purity/depth) | `scripts/02_controls/run_control_random_graph_null.py`, `scripts/02_controls/run_control_mad_purity.py`, `scripts/02_controls/run_control_depth.py` | `results/control/random_graph_null_summary.json`, `mad_purity_summary.json`, `depth_summary.json` |
 | Expression permutation / TF-activity baselines | `scripts/02_controls/run_expression_permutation.py`, `run_tf_activity_baseline.py` | `results/control/expression_permutation.json`, `tf_activity_baseline*.json` |
-| 50% TF-subset robustness | `scripts/02_controls/run_tf_subset_50pct.py` (+ `scripts/07_figures/generate_tf_subset_figure.py`) | `results/control/tf_subset_50pct_*` |
+| 50% TF-subset robustness | `scripts/02_controls/run_tf_subset_50pct.py` (+ `code/R/figures/figS3_tf_subset.R`) | `results/control/tf_subset_50pct_*` |
 | PRISM secondary validation | `scripts/02_controls/run_prism_validation.py` | `results/control/prism_validation.json` |
 | PRISM root-cause attribution (round-4) | `code/R/22_prism_root_cause.R` | `results/control/prism_root_cause.{json,md}`, `prism_root_cause_drugs.csv` |
 | Amplitude-matched null / E2 (round-4) | `code/R/21_amplitude_equalized_null.R` | `results/control/amplitude_equalized_null.{json,md}`, `amplitude_equalized_null_drugs.csv` |
@@ -40,9 +40,9 @@ This repository contains the analysis code for the manuscript. Data inputs are p
 | DepMap 26Q1 version audit | `scripts/02_controls/run_depmap_26q1_differential.py` | `results/control/depmap_26q1_differential.csv` |
 | Single-cell pseudotime / GRN rewiring | `scripts/04_singlecell/run_gse131907_pseudotime.py`, `run_network_rewiring.py` | `results/depmap/gse131907_pseudotime_cells.csv`, `network_rewiring_edges.csv` |
 | EMT / stemness / DTP anchoring | `scripts/04_singlecell/analyze_emt_stemness_dtp.py` | `results/depmap/emt_stemness_results.csv` |
-| Neoadjuvant validation (GSE25066) / immunotherapy (IMvigor210) | `scripts/06_clinical/run_neoadjuvant_validation.py`, `scripts/01_core/run_imvigor210_validation.py` | `results/neoadjuvant/gse25066_netith_pcr.csv`, `results/imvigor210/` |
+| Neoadjuvant validation (GSE25066) / immunotherapy (IMvigor210) | `scripts/07_clinical/run_neoadjuvant_validation.py`, `scripts/01_core/run_imvigor210_validation.py` | `results/neoadjuvant/gse25066_netith_pcr.csv`, `results/imvigor210/` |
 | ED figures (causal / perturbation / phospho) | `scripts/03_drugs_ner/ext_d1_causal_validation.py`, `ext_d5_perturb_seq.py`, `ext_d6_phospho_netith.py` | `results/depmap/ext_d*` |
-| Figures | `scripts/07_figures/generate_manuscript_figures_v2.py` | `results/figures/manuscript/*` |
+| Figures | `code/R/figures/*.R` (via `code/R/run_all.R`) | `results/figures/r/*` |
 | Consistency checks | `scripts/08_tests/verify_consistency.py` | 23 automated checks |
 
 ## License

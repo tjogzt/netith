@@ -1,0 +1,41 @@
+{
+  "initialUserPrompt": "请按照上述修改意见逐项进行修改。",
+  "items": [
+    {
+      "name": "P0-1~P0-8 文本修改（表格编号/Supp Fig SX/版本号/摘要收紧/EMT落表/§3.x引用/页脚/9 figures）",
+      "completed": true
+    },
+    {
+      "name": "P0-2 图文件重命名 FigS8/FigS9 到 results/figures/manuscript/",
+      "completed": true
+    },
+    {
+      "name": "P1-3/P1-4 文本修改（Limitations TMB 句、Fig4(D) 降级）",
+      "completed": true
+    },
+    {
+      "name": "Task B-1 TCGA 化疗亚组分析（检查数据可得性并运行）",
+      "completed": true
+    },
+    {
+      "name": "P1-1/P1-2 依据 B-1 结果写入 Discussion/§2",
+      "completed": true
+    },
+    {
+      "name": "P2-1/P2-2 摘要空间句 + 压缩至 ≤200 词",
+      "completed": true
+    },
+    {
+      "name": "P2-3 Fig4 增补面板（如可行）",
+      "completed": true
+    },
+    {
+      "name": "Part C 行政准备（可行部分：数据包/推荐审稿人/cover letter 复核）",
+      "completed": true
+    },
+    {
+      "name": "全稿一致性终检（grep 验证 + 行数/词数核对）",
+      "completed": true
+    }
+  ]
+}

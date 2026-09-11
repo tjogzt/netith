@@ -1,0 +1,565 @@
+{
+  "dataset": "GSE115978",
+  "n_cells": 7186,
+  "n_genes": 237,
+  "n_edges": 644,
+  "n_samples": 32,
+  "n_patients": 31,
+  "entropy_range": [
+    2.718,
+    14.386
+  ],
+  "contrast_sample_res_vs_untreated": {
+    "label": "Resistant vs Untreated",
+    "n_a": 15,
+    "n_b": 14,
+    "cohen_d": -0.5026858474876914,
+    "ci95": [
+      -1.3668343517363757,
+      0.18669506731596627
+    ],
+    "mw_p": 0.1979251021111571
+  },
+  "contrast_patient_res_vs_untreated": {
+    "label": "Resistant vs Untreated",
+    "n_a": 15,
+    "n_b": 14,
+    "cohen_d": -0.5026858474876914,
+    "ci95": [
+      -1.3668343517363757,
+      0.18669506731596627
+    ],
+    "mw_p": 0.1979251021111571
+  },
+  "contrast_sample_malignant": {
+    "label": "Resistant vs Untreated",
+    "n_a": 8,
+    "n_b": 11,
+    "cohen_d": -0.03951108513415503,
+    "ci95": [
+      -1.1360251385729416,
+      0.9183210159943233
+    ],
+    "mw_p": 0.9038924611680029
+  },
+  "contrast_sample_nonmalignant": {
+    "label": "Resistant vs Untreated",
+    "n_a": 14,
+    "n_b": 14,
+    "cohen_d": -0.327892403503955,
+    "ci95": [
+      -1.0424266715078248,
+      0.4705836314356834
+    ],
+    "mw_p": 0.9085487981709219
+  },
+  "per_sample": [
+    {
+      "key": "Mel04.3",
+      "sample": "Mel04.3",
+      "patient": "Mel04",
+      "group": "OR",
+      "n_cells": 78,
+      "netith_e": 4.046191047417294
+    },
+    {
+      "key": "Mel102",
+      "sample": "Mel102",
+      "patient": "Mel102",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 322,
+      "netith_e": 3.269565651051016
+    },
+    {
+      "key": "Mel103",
+      "sample": "Mel103",
+      "patient": "Mel103",
+      "group": "Untreated",
+      "n_cells": 317,
+      "netith_e": 3.874439267255951
+    },
+    {
+      "key": "Mel105",
+      "sample": "Mel105",
+      "patient": "Mel105",
+      "group": "Untreated",
+      "n_cells": 234,
+      "netith_e": 3.7325278880289643
+    },
+    {
+      "key": "Mel106",
+      "sample": "Mel106",
+      "patient": "Mel106",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 190,
+      "netith_e": 3.84688446260591
+    },
+    {
+      "key": "Mel110",
+      "sample": "Mel110",
+      "patient": "Mel110",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 258,
+      "netith_e": 4.019054392531888
+    },
+    {
+      "key": "Mel112",
+      "sample": "Mel112",
+      "patient": "Mel112",
+      "group": "Untreated",
+      "n_cells": 113,
+      "netith_e": 3.870882655846136
+    },
+    {
+      "key": "Mel116",
+      "sample": "Mel116",
+      "patient": "Mel116",
+      "group": "Untreated",
+      "n_cells": 84,
+      "netith_e": 3.8254126621751396
+    },
+    {
+      "key": "Mel121.1",
+      "sample": "Mel121.1",
+      "patient": "Mel121",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 105,
+      "netith_e": 4.106684572086314
+    },
+    {
+      "key": "Mel126",
+      "sample": "Mel126",
+      "patient": "Mel126",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 95,
+      "netith_e": 4.012132089881187
+    },
+    {
+      "key": "Mel128",
+      "sample": "Mel128",
+      "patient": "Mel128",
+      "group": "Untreated",
+      "n_cells": 89,
+      "netith_e": 3.912398863558552
+    },
+    {
+      "key": "Mel129pa",
+      "sample": "Mel129pa",
+      "patient": "Mel129",
+      "group": "",
+      "n_cells": 179,
+      "netith_e": 3.612787548703709
+    },
+    {
+      "key": "Mel129pb",
+      "sample": "Mel129pb",
+      "patient": "Mel129",
+      "group": "",
+      "n_cells": 64,
+      "netith_e": 3.572481698983028
+    },
+    {
+      "key": "Mel194",
+      "sample": "Mel194",
+      "patient": "Mel194",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 249,
+      "netith_e": 3.3099654586467495
+    },
+    {
+      "key": "Mel478",
+      "sample": "Mel478",
+      "patient": "Mel478",
+      "group": "Untreated",
+      "n_cells": 154,
+      "netith_e": 4.041453864675537
+    },
+    {
+      "key": "Mel53",
+      "sample": "Mel53",
+      "patient": "Mel53",
+      "group": "Untreated",
+      "n_cells": 143,
+      "netith_e": 3.7012612381190775
+    },
+    {
+      "key": "Mel58",
+      "sample": "Mel58",
+      "patient": "Mel58",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 142,
+      "netith_e": 3.1556781945793144
+    },
+    {
+      "key": "Mel60",
+      "sample": "Mel60",
+      "patient": "Mel60",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 226,
+      "netith_e": 2.067923386854229
+    },
+    {
+      "key": "Mel71",
+      "sample": "Mel71",
+      "patient": "Mel71",
+      "group": "Untreated",
+      "n_cells": 89,
+      "netith_e": 3.309869673560201
+    },
+    {
+      "key": "Mel72",
+      "sample": "Mel72",
+      "patient": "Mel72",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 181,
+      "netith_e": 3.481982437736156
+    },
+    {
+      "key": "Mel74",
+      "sample": "Mel74",
+      "patient": "Mel74",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 147,
+      "netith_e": 2.4283199808093494
+    },
+    {
+      "key": "Mel75",
+      "sample": "Mel75",
+      "patient": "Mel75",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 506,
+      "netith_e": 2.2143422876393384
+    },
+    {
+      "key": "Mel78",
+      "sample": "Mel78",
+      "patient": "Mel78",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 124,
+      "netith_e": 2.8116491221256688
+    },
+    {
+      "key": "Mel79",
+      "sample": "Mel79",
+      "patient": "Mel79",
+      "group": "Untreated",
+      "n_cells": 894,
+      "netith_e": 2.8590941262298033
+    },
+    {
+      "key": "Mel80",
+      "sample": "Mel80",
+      "patient": "Mel80",
+      "group": "Untreated",
+      "n_cells": 431,
+      "netith_e": 2.235444188314668
+    },
+    {
+      "key": "Mel81",
+      "sample": "Mel81",
+      "patient": "Mel81",
+      "group": "Untreated",
+      "n_cells": 205,
+      "netith_e": 3.4878883071362234
+    },
+    {
+      "key": "Mel82",
+      "sample": "Mel82",
+      "patient": "Mel82",
+      "group": "Untreated",
+      "n_cells": 84,
+      "netith_e": 3.857793062193099
+    },
+    {
+      "key": "Mel84",
+      "sample": "Mel84",
+      "patient": "Mel84",
+      "group": "Untreated",
+      "n_cells": 159,
+      "netith_e": 3.5200020866120583
+    },
+    {
+      "key": "Mel88",
+      "sample": "Mel88",
+      "patient": "Mel88",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 352,
+      "netith_e": 2.9473507832386314
+    },
+    {
+      "key": "Mel89",
+      "sample": "Mel89",
+      "patient": "Mel89",
+      "group": "Untreated",
+      "n_cells": 391,
+      "netith_e": 3.0886031484317105
+    },
+    {
+      "key": "Mel94",
+      "sample": "Mel94",
+      "patient": "Mel94",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 311,
+      "netith_e": 3.4355025835767985
+    },
+    {
+      "key": "Mel98",
+      "sample": "Mel98",
+      "patient": "Mel98",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 270,
+      "netith_e": 3.3606159789251095
+    }
+  ],
+  "per_patient": [
+    {
+      "key": "Mel04",
+      "patient": "Mel04",
+      "group": "OR",
+      "n_cells": 78,
+      "netith_e": 4.046191047417294,
+      "mal_frac": 0.0
+    },
+    {
+      "key": "Mel102",
+      "patient": "Mel102",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 322,
+      "netith_e": 3.269565651051016,
+      "mal_frac": 0.5248447204968945
+    },
+    {
+      "key": "Mel103",
+      "patient": "Mel103",
+      "group": "Untreated",
+      "n_cells": 317,
+      "netith_e": 3.874439267255951,
+      "mal_frac": 0.43217665615141954
+    },
+    {
+      "key": "Mel105",
+      "patient": "Mel105",
+      "group": "Untreated",
+      "n_cells": 234,
+      "netith_e": 3.7325278880289643,
+      "mal_frac": 0.05982905982905983
+    },
+    {
+      "key": "Mel106",
+      "patient": "Mel106",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 190,
+      "netith_e": 3.84688446260591,
+      "mal_frac": 0.49473684210526314
+    },
+    {
+      "key": "Mel110",
+      "patient": "Mel110",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 258,
+      "netith_e": 4.019054392531888,
+      "mal_frac": 0.47674418604651164
+    },
+    {
+      "key": "Mel112",
+      "patient": "Mel112",
+      "group": "Untreated",
+      "n_cells": 113,
+      "netith_e": 3.870882655846136,
+      "mal_frac": 0.24778761061946902
+    },
+    {
+      "key": "Mel116",
+      "patient": "Mel116",
+      "group": "Untreated",
+      "n_cells": 84,
+      "netith_e": 3.8254126621751396,
+      "mal_frac": 0.0
+    },
+    {
+      "key": "Mel121",
+      "patient": "Mel121",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 105,
+      "netith_e": 4.106684572086314,
+      "mal_frac": 0.047619047619047616
+    },
+    {
+      "key": "Mel126",
+      "patient": "Mel126",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 95,
+      "netith_e": 4.012132089881187,
+      "mal_frac": 0.0
+    },
+    {
+      "key": "Mel128",
+      "patient": "Mel128",
+      "group": "Untreated",
+      "n_cells": 89,
+      "netith_e": 3.912398863558552,
+      "mal_frac": 0.29213483146067415
+    },
+    {
+      "key": "Mel129",
+      "patient": "Mel129",
+      "group": "",
+      "n_cells": 243,
+      "netith_e": 3.550522724235279,
+      "mal_frac": 0.3786008230452675
+    },
+    {
+      "key": "Mel194",
+      "patient": "Mel194",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 249,
+      "netith_e": 3.3099654586467495,
+      "mal_frac": 0.3855421686746988
+    },
+    {
+      "key": "Mel478",
+      "patient": "Mel478",
+      "group": "Untreated",
+      "n_cells": 154,
+      "netith_e": 4.041453864675537,
+      "mal_frac": 0.0
+    },
+    {
+      "key": "Mel53",
+      "patient": "Mel53",
+      "group": "Untreated",
+      "n_cells": 143,
+      "netith_e": 3.7012612381190775,
+      "mal_frac": 0.0979020979020979
+    },
+    {
+      "key": "Mel58",
+      "patient": "Mel58",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 142,
+      "netith_e": 3.1556781945793144,
+      "mal_frac": 0.0
+    },
+    {
+      "key": "Mel60",
+      "patient": "Mel60",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 226,
+      "netith_e": 2.067923386854229,
+      "mal_frac": 0.05309734513274336
+    },
+    {
+      "key": "Mel71",
+      "patient": "Mel71",
+      "group": "Untreated",
+      "n_cells": 89,
+      "netith_e": 3.309869673560201,
+      "mal_frac": 0.6966292134831461
+    },
+    {
+      "key": "Mel72",
+      "patient": "Mel72",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 181,
+      "netith_e": 3.481982437736156,
+      "mal_frac": 0.0
+    },
+    {
+      "key": "Mel74",
+      "patient": "Mel74",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 147,
+      "netith_e": 2.4283199808093494,
+      "mal_frac": 0.0
+    },
+    {
+      "key": "Mel75",
+      "patient": "Mel75",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 506,
+      "netith_e": 2.2143422876393384,
+      "mal_frac": 0.0
+    },
+    {
+      "key": "Mel78",
+      "patient": "Mel78",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 124,
+      "netith_e": 2.8116491221256688,
+      "mal_frac": 0.967741935483871
+    },
+    {
+      "key": "Mel79",
+      "patient": "Mel79",
+      "group": "Untreated",
+      "n_cells": 894,
+      "netith_e": 2.8590941262298033,
+      "mal_frac": 0.5436241610738255
+    },
+    {
+      "key": "Mel80",
+      "patient": "Mel80",
+      "group": "Untreated",
+      "n_cells": 431,
+      "netith_e": 2.235444188314668,
+      "mal_frac": 0.21345707656612528
+    },
+    {
+      "key": "Mel81",
+      "patient": "Mel81",
+      "group": "Untreated",
+      "n_cells": 205,
+      "netith_e": 3.4878883071362234,
+      "mal_frac": 0.5853658536585366
+    },
+    {
+      "key": "Mel82",
+      "patient": "Mel82",
+      "group": "Untreated",
+      "n_cells": 84,
+      "netith_e": 3.857793062193099,
+      "mal_frac": 0.07142857142857142
+    },
+    {
+      "key": "Mel84",
+      "patient": "Mel84",
+      "group": "Untreated",
+      "n_cells": 159,
+      "netith_e": 3.5200020866120583,
+      "mal_frac": 0.10062893081761007
+    },
+    {
+      "key": "Mel88",
+      "patient": "Mel88",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 352,
+      "netith_e": 2.9473507832386314,
+      "mal_frac": 0.3522727272727273
+    },
+    {
+      "key": "Mel89",
+      "patient": "Mel89",
+      "group": "Untreated",
+      "n_cells": 391,
+      "netith_e": 3.0886031484317105,
+      "mal_frac": 0.2557544757033248
+    },
+    {
+      "key": "Mel94",
+      "patient": "Mel94",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 311,
+      "netith_e": 3.4355025835767985,
+      "mal_frac": 0.01929260450160772
+    },
+    {
+      "key": "Mel98",
+      "patient": "Mel98",
+      "group": "Post-ICI (resistant)",
+      "n_cells": 270,
+      "netith_e": 3.3606159789251095,
+      "mal_frac": 0.2814814814814815
+    }
+  ],
+  "note": "Whole-tumour cohort; Post-ICI resistant vs Untreated (only 1 OR sample excluded); construction identical to main compendium."
+}

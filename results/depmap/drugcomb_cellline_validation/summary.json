@@ -1,0 +1,17 @@
+{
+ "shared_cell_lines": 48,
+ "n_target_pairs": 10,
+ "observed_pair_cell_units": 257,
+ "observed_any_hits": 5,
+ "observed_med_hits": 1,
+ "null_mean": 9.678,
+ "null_ci": [
+  4.0,
+  15.0
+ ],
+ "permutation_p": 0.973026973026973,
+ "global_any_rate": 0.047173358133644656,
+ "n_permutations": 1000,
+ "seed": 7,
+ "degree_tolerance": 5
+}

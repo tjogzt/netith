@@ -1,0 +1,533 @@
+Cohort,SampleID,SampleType,DonorID,Sex,Chemistry,Tissue
+AML_Galen2019,AML1012-D0,tumor,AML1012,F,Seq-Well,Bone marrow
+AML_Galen2019,AML210A-D0,tumor,AML210A,M,Seq-Well,Bone marrow
+AML_Galen2019,AML314-D0,tumor,AML314,M,Seq-Well,Bone marrow
+AML_Galen2019,AML328-D0,tumor,AML328,F,Seq-Well,Bone marrow
+AML_Galen2019,AML329-D0,tumor,AML329,F,Seq-Well,Bone marrow
+AML_Galen2019,AML371-D0,tumor,AML371,M,Seq-Well,Bone marrow
+AML_Galen2019,AML419A-D0,tumor,AML419A,F,Seq-Well,Bone marrow
+AML_Galen2019,AML420B-D0,tumor,AML420B,M,Seq-Well,Bone marrow
+AML_Galen2019,AML475-D0,tumor,AML475,M,Seq-Well,Bone marrow
+AML_Galen2019,AML556-D0,tumor,AML556,M,Seq-Well,Bone marrow
+AML_Galen2019,AML707B-D0,tumor,AML707B,M,Seq-Well,Bone marrow
+AML_Galen2019,AML870-D0,tumor,AML870,M,Seq-Well,Bone marrow
+AML_Galen2019,AML916-D0,tumor,AML916,F,Seq-Well,Bone marrow
+AML_Galen2019,AML921A-D0,tumor,AML921A,M,Seq-Well,Bone marrow
+AML_Galen2019,BM1,normal,BM1,M,Seq-Well,Bone marrow
+AML_Galen2019,BM2,normal,BM2,M,Seq-Well,Bone marrow
+AML_Galen2019,BM3,normal,BM3,M,Seq-Well,Bone marrow
+AML_Galen2019,BM4,normal,BM4,M,Seq-Well,Bone marrow
+BLCA_Juric2025,BC_1,tumor,BC_1,M,10x 3' v3,Bladder
+BLCA_Juric2025,BC_10,tumor,BC_10,F,10x 3' v3,Bladder
+BLCA_Juric2025,BC_11,tumor,BC_11,M,10x 3' v3,Bladder
+BLCA_Juric2025,BC_12,tumor,BC_12,F,10x 3' v3,Bladder
+BLCA_Juric2025,BC_13,tumor,BC_13,M,10x 3' v3,Bladder
+BLCA_Juric2025,BC_18,tumor,BC_18,M,10x 3' v3,Bladder
+BLCA_Juric2025,BC_19,tumor,BC_19,M,10x 3' v3,Bladder
+BLCA_Juric2025,BC_25,tumor,BC_19,M,10x 3' v3,Bladder
+BLCA_Juric2025,BC_3,tumor,BC_3,F,10x 3' v3,Bladder
+BLCA_Juric2025,BC_4,tumor,BC_4,M,10x 3' v3,Bladder
+BLCA_Juric2025,BC_5,tumor,BC_5,M,10x 3' v3,Bladder
+BLCA_Juric2025,BC_6,tumor,BC_6,M,10x 3' v3,Bladder
+BLCA_Juric2025,BC_7,tumor,BC_7,F,10x 3' v3,Bladder
+BLCA_Juric2025,BC_9,tumor,BC_9,M,10x 3' v3,Bladder
+ccRCC_Hu2024,F20_T,tumor,F20_T,F,10x GEX,Kidney
+ccRCC_Hu2024,H46_T,tumor,H46_T,M,10x GEX,Kidney
+ccRCC_Hu2024,J38_T,tumor,J38_T,M,10x GEX,Kidney
+ccRCC_Hu2024,L28_T,tumor,L28_T,M,10x GEX,Kidney
+ccRCC_Hu2024,R114_T,tumor,R114_T,M,10x GEX,Kidney
+ccRCC_Hu2024,R29_T,tumor,R29_T,M,10x GEX,Kidney
+ccRCC_Hu2024,R51_T,tumor,R51_T,M,10x GEX,Kidney
+ccRCC_Hu2024,S15_T,tumor,S15_T,F,10x GEX,Kidney
+ccRCC_Hu2024,W116_T,tumor,W116_T,F,10x GEX,Kidney
+ccRCC_Hu2024,W5_T,tumor,W5_T,M,10x GEX,Kidney
+ccRCC_Hu2024,X117_T,tumor,X117_T,M,10x GEX,Kidney
+ccRCC_Hu2024,X22_T,tumor,X22_T,F,10x GEX,Kidney
+ccRCC_Hu2024,X49_T,tumor,X49_T,M,10x GEX,Kidney
+ccRCC_Hu2024,X98_T,tumor,X98_T,M,10x GEX,Kidney
+ccRCC_Hu2024,Y10_T,tumor,Y10_T,M,10x GEX,Kidney
+ccRCC_Hu2024,Y12_T,tumor,Y12_T,F,10x GEX,Kidney
+ccRCC_Hu2024,Y27_T,tumor,Y27_T,M,10x GEX,Kidney
+ccRCC_Hu2024,Y7_T,tumor,Y7_T,F,10x GEX,Kidney
+ccRCC_Hu2024,Y89_T,tumor,Y89_T,M,10x GEX,Kidney
+ccRCC_Hu2024,Z43_T,tumor,Z43_T,M,10x GEX,Kidney
+CRC_Pelka2021,C103_T,tumor,C103,M,10x 3' v2,Colon
+CRC_Pelka2021,C104_T,tumor,C104,M,10x 3' v2,Colon
+CRC_Pelka2021,C105_T,tumor,C105,M,10x 3' v2,Colon
+CRC_Pelka2021,C106_N,normal_adjacent,C106,M,10x 3' v2,Colon
+CRC_Pelka2021,C106_T,tumor,C106,M,10x 3' v2,Colon
+CRC_Pelka2021,C107_N,normal_adjacent,C107,M,10x 3' v2,Colon
+CRC_Pelka2021,C107_T,tumor,C107,M,10x 3' v2,Colon
+CRC_Pelka2021,C109_N,normal_adjacent,C109,F,10x 3' v2,Colon
+CRC_Pelka2021,C109_T,tumor,C109,F,10x 3' v2,Colon
+CRC_Pelka2021,C110_N,normal_adjacent,C110,M,10x 3' v2,Colon
+CRC_Pelka2021,C110_T,tumor,C110,M,10x 3' v2,Colon
+CRC_Pelka2021,C111_N,normal_adjacent,C111,F,10x 3' v2,Colon
+CRC_Pelka2021,C111_T,tumor,C111,F,10x 3' v2,Colon
+CRC_Pelka2021,C112_N,normal_adjacent,C112,M,10x 3' v2,Colon
+CRC_Pelka2021,C112_T,tumor,C112,M,10x 3' v2,Colon
+CRC_Pelka2021,C113_N,normal_adjacent,C113,M,10x 3' v2,Colon
+CRC_Pelka2021,C113_T,tumor,C113,M,10x 3' v2,Colon
+CRC_Pelka2021,C114_N,normal_adjacent,C114,M,10x 3' v2,Colon
+CRC_Pelka2021,C114_T,tumor,C114,M,10x 3' v2,Colon
+CRC_Pelka2021,C115_N,normal_adjacent,C115,M,10x 3' v2,Colon
+CRC_Pelka2021,C115_T,tumor,C115,M,10x 3' v2,Colon
+CRC_Pelka2021,C116_N,normal_adjacent,C116,M,10x 3' v2,Colon
+CRC_Pelka2021,C116_T,tumor,C116,M,10x 3' v2,Colon
+CRC_Pelka2021,C118_T,tumor,C118,M,10x 3' v2,Colon
+CRC_Pelka2021,C119_T,tumor,C119,M,10x 3' v2,Colon
+CRC_Pelka2021,C122_N,normal_adjacent,C122,F,10x 3' v2,Colon
+CRC_Pelka2021,C122_T,tumor,C122,F,10x 3' v2,Colon
+CRC_Pelka2021,C123_N,normal_adjacent,C123,M,10x 3' v2,Colon
+CRC_Pelka2021,C123_T,tumor,C123,M,10x 3' v2,Colon
+CRC_Pelka2021,C124_N,normal_adjacent,C124,F,10x 3' v2,Colon
+CRC_Pelka2021,C124_T,tumor,C124,F,10x 3' v2,Colon
+CRC_Pelka2021,C125_N,normal_adjacent,C125,M,10x 3' v2,Colon
+CRC_Pelka2021,C125_T,tumor,C125,M,10x 3' v2,Colon
+CRC_Pelka2021,C126_N,normal_adjacent,C126,F,10x 3' v2,Colon
+CRC_Pelka2021,C126_T,tumor,C126,F,10x 3' v2,Colon
+CRC_Pelka2021,C129_N,normal_adjacent,C129,F,10x 3' v2,Colon
+CRC_Pelka2021,C129_T,tumor,C129,F,10x 3' v2,Colon
+CRC_Pelka2021,C130_N,normal_adjacent,C130,F,10x 3' v2,Colon
+CRC_Pelka2021,C130_TA,tumor,C130,F,10x 3' v2,Colon
+CRC_Pelka2021,C130_TB,tumor,C130,F,10x 3' v2,Colon
+CRC_Pelka2021,C132_N,normal_adjacent,C132,M,10x 3' v2,Colon
+CRC_Pelka2021,C132_T,tumor,C132,M,10x 3' v2,Colon
+CRC_Pelka2021,C133_N,normal_adjacent,C133,F,10x 3' v2,Colon
+CRC_Pelka2021,C133_T,tumor,C133,F,10x 3' v2,Colon
+CRC_Pelka2021,C134_N,normal_adjacent,C134,M,10x 3' v2,Colon
+CRC_Pelka2021,C134_T,tumor,C134,M,10x 3' v2,Colon
+CRC_Pelka2021,C135_N,normal_adjacent,C135,M,10x 3' v2,Colon
+CRC_Pelka2021,C135_T,tumor,C135,M,10x 3' v2,Colon
+CRC_Pelka2021,C136_N,normal_adjacent,C136,M,10x 3' v2,Colon
+CRC_Pelka2021,C136_T,tumor,C136,M,10x 3' v2,Colon
+CRC_Pelka2021,C137_N,normal_adjacent,C137,F,10x 3' v2,Colon
+CRC_Pelka2021,C137_T,tumor,C137,F,10x 3' v2,Colon
+CRC_Pelka2021,C138_N,normal_adjacent,C138,M,10x 3' v2,Colon
+CRC_Pelka2021,C138_T,tumor,C138,M,10x 3' v2,Colon
+CRC_Pelka2021,C139_N,normal_adjacent,C139,F,10x 3' v2,Colon
+CRC_Pelka2021,C139_T,tumor,C139,F,10x 3' v2,Colon
+CRC_Pelka2021,C140_N,normal_adjacent,C140,M,10x 3' v2,Colon
+CRC_Pelka2021,C140_T,tumor,C140,M,10x 3' v2,Colon
+CRC_Pelka2021,C142_N,normal_adjacent,C142,F,10x 3' v2,Colon
+CRC_Pelka2021,C142_T,tumor,C142,F,10x 3' v2,Colon
+CRC_Pelka2021,C143_N,normal_adjacent,C143,F,10x 3' v2,Colon
+CRC_Pelka2021,C143_T,tumor,C143,F,10x 3' v2,Colon
+CRC_Pelka2021,C144_T,tumor,C144,M,10x 3' v2,Colon
+CRC_Pelka2021,C145_T,tumor,C145,F,10x 3' v2,Colon
+CRC_Pelka2021,C146_T,tumor,C146,F,10x 3' v2,Colon
+CRC_Pelka2021,C147_T,tumor,C147,F,10x 3' v2,Colon
+CRC_Pelka2021,C149_T,tumor,C149,F,10x 3' v2,Colon
+CRC_Pelka2021,C150_T,tumor,C150,M,10x 3' v2,Colon
+CRC_Pelka2021,C151_N,normal_adjacent,C151,F,10x 3' v2,Colon
+CRC_Pelka2021,C151_T,tumor,C151,F,10x 3' v2,Colon
+CRC_Pelka2021,C152_N,normal_adjacent,C152,F,10x 3' v2,Colon
+CRC_Pelka2021,C152_T,tumor,C152,F,10x 3' v2,Colon
+CRC_Pelka2021,C153_T,tumor,C153,F,10x 3' v2,Colon
+CRC_Pelka2021,C154_T,tumor,C154,F,10x 3' v3,Colon
+CRC_Pelka2021,C155_N,normal_adjacent,C155,F,10x 3' v3,Colon
+CRC_Pelka2021,C155_T,tumor,C155,F,10x 3' v3,Colon
+CRC_Pelka2021,C156_T,tumor,C156,F,10x 3' v3,Colon
+CRC_Pelka2021,C157_N,normal_adjacent,C157,F,10x 3' v3,Colon
+CRC_Pelka2021,C157_T,tumor,C157,F,10x 3' v3,Colon
+CRC_Pelka2021,C158_T,tumor,C158,F,10x 3' v3,Colon
+CRC_Pelka2021,C159_T,tumor,C159,M,10x 3' v3,Colon
+CRC_Pelka2021,C160_T,tumor,C160,F,10x 3' v3,Colon
+CRC_Pelka2021,C161_T,tumor,C161,M,10x 3' v3,Colon
+CRC_Pelka2021,C162_N,normal_adjacent,C162,M,10x 3' v3,Colon
+CRC_Pelka2021,C162_T,tumor,C162,M,10x 3' v3,Colon
+CRC_Pelka2021,C163_T,tumor,C163,F,10x 3' v3,Colon
+CRC_Pelka2021,C164_T,tumor,C164,F,10x 3' v3,Colon
+CRC_Pelka2021,C165_N,normal_adjacent,C165,M,10x 3' v3,Colon
+CRC_Pelka2021,C165_T,tumor,C165,M,10x 3' v3,Colon
+CRC_Pelka2021,C166_T,tumor,C166,M,10x 3' v3,Colon
+CRC_Pelka2021,C167_T,tumor,C167,F,10x 3' v3,Colon
+CRC_Pelka2021,C168_T,tumor,C168,M,10x 3' v3,Colon
+CRC_Pelka2021,C169_T,tumor,C169,M,10x 3' v3,Colon
+CRC_Pelka2021,C170_N,normal_adjacent,C170,F,10x 3' v3,Colon
+CRC_Pelka2021,C170_T,tumor,C170,F,10x 3' v3,Colon
+CRC_Pelka2021,C171_TA,tumor,C171,M,10x 3' v3,Colon
+CRC_Pelka2021,C171_TB,tumor,C171,M,10x 3' v3,Colon
+CRC_Pelka2021,C172_T,tumor,C172,F,10x 3' v3,Colon
+CRC_Pelka2021,C173_T,tumor,C173,F,10x 3' v3,Colon
+ESCA_Zhang2021,P104T,tumor,P104,M,10x 5',Esophagus
+ESCA_Zhang2021,P107T,tumor,P107,M,10x 5',Esophagus
+ESCA_Zhang2021,P10T,tumor,P10,M,10x 5',Esophagus
+ESCA_Zhang2021,P11T,tumor,P11,F,10x 5',Esophagus
+ESCA_Zhang2021,P126N,normal_adjacent,P126,M,10x 5',Esophagus
+ESCA_Zhang2021,P126T,tumor,P126,M,10x 5',Esophagus
+ESCA_Zhang2021,P127N,normal_adjacent,P127,M,10x 5',Esophagus
+ESCA_Zhang2021,P127T,tumor,P127,M,10x 5',Esophagus
+ESCA_Zhang2021,P128N,normal_adjacent,P128,M,10x 5',Esophagus
+ESCA_Zhang2021,P128T,tumor,P128,M,10x 5',Esophagus
+ESCA_Zhang2021,P12T,tumor,P12,M,10x 5',Esophagus
+ESCA_Zhang2021,P130N,normal_adjacent,P130,M,10x 5',Esophagus
+ESCA_Zhang2021,P130T,tumor,P130,M,10x 5',Esophagus
+ESCA_Zhang2021,P15T,tumor,P15,F,10x 5',Esophagus
+ESCA_Zhang2021,P16T,tumor,P16,M,10x 5',Esophagus
+ESCA_Zhang2021,P17T,tumor,P17,F,10x 5',Esophagus
+ESCA_Zhang2021,P19T,tumor,P19,F,10x 5',Esophagus
+ESCA_Zhang2021,P1T,tumor,P1,M,10x 5',Esophagus
+ESCA_Zhang2021,P20T,tumor,P20,M,10x 5',Esophagus
+ESCA_Zhang2021,P21T,tumor,P21,M,10x 5',Esophagus
+ESCA_Zhang2021,P22T,tumor,P22,M,10x 5',Esophagus
+ESCA_Zhang2021,P23T,tumor,P23,M,10x 5',Esophagus
+ESCA_Zhang2021,P24T,tumor,P24,M,10x 5',Esophagus
+ESCA_Zhang2021,P26T,tumor,P26,M,10x 5',Esophagus
+ESCA_Zhang2021,P27T,tumor,P27,M,10x 5',Esophagus
+ESCA_Zhang2021,P28T,tumor,P28,M,10x 5',Esophagus
+ESCA_Zhang2021,P2T,tumor,P2,F,10x 5',Esophagus
+ESCA_Zhang2021,P30T,tumor,P30,F,10x 5',Esophagus
+ESCA_Zhang2021,P31T,tumor,P31,M,10x 5',Esophagus
+ESCA_Zhang2021,P32T,tumor,P32,M,10x 5',Esophagus
+ESCA_Zhang2021,P36T,tumor,P36,F,10x 5',Esophagus
+ESCA_Zhang2021,P37T,tumor,P37,M,10x 5',Esophagus
+ESCA_Zhang2021,P38T,tumor,P38,M,10x 5',Esophagus
+ESCA_Zhang2021,P39T,tumor,P39,M,10x 5',Esophagus
+ESCA_Zhang2021,P40T,tumor,P40,M,10x 5',Esophagus
+ESCA_Zhang2021,P42T,tumor,P42,M,10x 5',Esophagus
+ESCA_Zhang2021,P44T,tumor,P44,M,10x 5',Esophagus
+ESCA_Zhang2021,P47T,tumor,P47,M,10x 5',Esophagus
+ESCA_Zhang2021,P48T,tumor,P48,F,10x 5',Esophagus
+ESCA_Zhang2021,P49T,tumor,P49,F,10x 5',Esophagus
+ESCA_Zhang2021,P4T,tumor,P4,F,10x 5',Esophagus
+ESCA_Zhang2021,P52T,tumor,P52,M,10x 5',Esophagus
+ESCA_Zhang2021,P54T,tumor,P54,F,10x 5',Esophagus
+ESCA_Zhang2021,P56T,tumor,P56,M,10x 5',Esophagus
+ESCA_Zhang2021,P57T,tumor,P57,M,10x 5',Esophagus
+ESCA_Zhang2021,P5T,tumor,P5,M,10x 5',Esophagus
+ESCA_Zhang2021,P61T,tumor,P61,F,10x 5',Esophagus
+ESCA_Zhang2021,P62T,tumor,P62,M,10x 5',Esophagus
+ESCA_Zhang2021,P63T,tumor,P63,F,10x 5',Esophagus
+ESCA_Zhang2021,P65T,tumor,P65,M,10x 5',Esophagus
+ESCA_Zhang2021,P74T,tumor,P74,M,10x 5',Esophagus
+ESCA_Zhang2021,P75T,tumor,P75,M,10x 5',Esophagus
+ESCA_Zhang2021,P76T,tumor,P76,M,10x 5',Esophagus
+ESCA_Zhang2021,P79T,tumor,P79,M,10x 5',Esophagus
+ESCA_Zhang2021,P80T,tumor,P80,F,10x 5',Esophagus
+ESCA_Zhang2021,P82T,tumor,P82,M,10x 5',Esophagus
+ESCA_Zhang2021,P83T,tumor,P83,M,10x 5',Esophagus
+ESCA_Zhang2021,P84T,tumor,P84,F,10x 5',Esophagus
+ESCA_Zhang2021,P87T,tumor,P87,M,10x 5',Esophagus
+ESCA_Zhang2021,P89T,tumor,P89,M,10x 5',Esophagus
+ESCA_Zhang2021,P8T,tumor,P8,F,10x 5',Esophagus
+ESCA_Zhang2021,P91T,tumor,P91,M,10x 5',Esophagus
+ESCA_Zhang2021,P94T,tumor,P94,M,10x 5',Esophagus
+ESCA_Zhang2021,P9T,tumor,P9,M,10x 5',Esophagus
+FL_Han2022,Control-053,normal,RLN1,F,10x 5' v1,lymph node
+FL_Han2022,Control-069,normal,RLN2,M,10x 5' v1,lymph node
+FL_Han2022,Control-084,normal,RLN3,F,10x 5' v1,lymph node
+FL_Han2022,FL-005,tumor,FL001,F,10x 5' v1,lymph node
+FL_Han2022,FL-012,tumor,FL002,M,10x 5' v1,lymph node
+FL_Han2022,FL-013,tumor,FL003,M,10x 5' v1,lymph node
+FL_Han2022,FL-031,tumor,FL007,M,10x 5' v1,lymph node
+FL_Han2022,FL-045,tumor,FL012,M,10x 5' v1,lymph node
+FL_Han2022,FL-060,tumor,FL014,F,10x 5' v1,lymph node
+FL_Han2022,FL-062,tumor,FL015,F,10x 5' v1,lymph node
+FL_Han2022,FL-074,tumor,FL019,F,10x 5' v1,lymph node
+FL_Han2022,FL-078,tumor,FL020,F,10x 5' v1,lymph node
+GBM_Spitzer2025,P21T1,tumor,P21,M,10x 3' v3,Brain
+GBM_Spitzer2025,P22T1,tumor,P22,M,10x 3' v3,Brain
+GBM_Spitzer2025,P23T1,tumor,P23,F,10x 3' v3,Brain
+GBM_Spitzer2025,P24T1,tumor,P24,M,10x 3' v3,Brain
+GBM_Spitzer2025,P25T1,tumor,P25,M,10x 3' v3,Brain
+GBM_Spitzer2025,P26T1,tumor,P26,F,10x 3' v3,Brain
+GBM_Spitzer2025,P27T1,tumor,P27,M,10x 3' v3,Brain
+GBM_Spitzer2025,P28T1,tumor,P28,F,10x 3' v3,Brain
+GBM_Spitzer2025,P29T1,tumor,P29,F,10x 3' v3,Brain
+GBM_Spitzer2025,P2T1,tumor,P2,M,10x 3' v3,Brain
+GBM_Spitzer2025,P30T1,tumor,P30,F,10x 3' v3,Brain
+GBM_Spitzer2025,P31T1,tumor,P31,F,10x 3' v3,Brain
+GBM_Spitzer2025,P33T1,tumor,P33,F,10x 3' v3,Brain
+GBM_Spitzer2025,P38T1,tumor,P38,F,10x 3' v3,Brain
+GBM_Spitzer2025,P45T1,tumor,P45,M,10x 3' v3,Brain
+GBM_Spitzer2025,P49T1,tumor,P49,F,10x 3' v3,Brain
+GBM_Spitzer2025,P52T1,tumor,P52,M,10x 3' v3,Brain
+GBM_Spitzer2025,P54T1,tumor,P54,M,10x 3' v3,Brain
+GBM_Spitzer2025,P63T1,tumor,P63,M,10x 3' v3,Brain
+GBM_Spitzer2025,P8T1,tumor,P8,M,10x 3' v3,Brain
+GC_Kumar2022,sample1,normal_adjacent,NGCII518,M,10x 5',Stomach
+GC_Kumar2022,sample10,tumor,NGCII525,M,10x 5',Stomach
+GC_Kumar2022,sample11,normal_adjacent,NGCII527,M,10x 5',Stomach
+GC_Kumar2022,sample12,tumor,NGCII527,M,10x 5',Stomach
+GC_Kumar2022,sample13,tumor,NGCII529,F,10x 5',Stomach
+GC_Kumar2022,sample14,tumor,NGCII502,M,10x 5',Stomach
+GC_Kumar2022,sample15,tumor,NGCII511,M,10x 5',Stomach
+GC_Kumar2022,sample16,tumor,NGCII499,M,10x 5',Stomach
+GC_Kumar2022,sample17,tumor,NGCII509,M,10x 5',Stomach
+GC_Kumar2022,sample18,tumor,NGCII498,F,10x 5',Stomach
+GC_Kumar2022,sample2,tumor,NGCII518,M,10x 5',Stomach
+GC_Kumar2022,sample21,normal_adjacent,NGCII513,M,10x 5',Stomach
+GC_Kumar2022,sample22,tumor,NGCII513,M,10x 5',Stomach
+GC_Kumar2022,sample23,normal_adjacent,NGCII514,F,10x 5',Stomach
+GC_Kumar2022,sample24,tumor,NGCII514,F,10x 5',Stomach
+GC_Kumar2022,sample25,normal_adjacent,NGCII512,F,10x 5',Stomach
+GC_Kumar2022,sample26,tumor,NGCII512,F,10x 5',Stomach
+GC_Kumar2022,sample27,tumor,NGCII510,F,10x 5',Stomach
+GC_Kumar2022,sample28,tumor,NGCII531,F,10x 5',Stomach
+GC_Kumar2022,sample29,tumor,NGCII522,M,10x 5',Stomach
+GC_Kumar2022,sample3,tumor,NGCII519,M,10x 5',Stomach
+GC_Kumar2022,sample30,tumor,NGCII533,M,10x 5',Stomach
+GC_Kumar2022,sample31,normal_adjacent,NGCII536,M,10x 5',Stomach
+GC_Kumar2022,sample32,tumor,NGCII539,F,10x 5',Stomach
+GC_Kumar2022,sample33,tumor,NGCII540,M,10x 5',Stomach
+GC_Kumar2022,sample34,tumor,NGCII541,M,10x 5',Stomach
+GC_Kumar2022,sample35,normal_adjacent,NGCII538,F,10x 5',Stomach
+GC_Kumar2022,sample36,tumor,NGCII538,F,10x 5',Stomach
+GC_Kumar2022,sample39,tumor,NGCII543,F,10x 5',Stomach
+GC_Kumar2022,sample4,normal_adjacent,NGCII520,M,10x 5',Stomach
+GC_Kumar2022,sample40,tumor,NGCII545,M,10x 5',Stomach
+GC_Kumar2022,sample5,tumor,NGCII520,M,10x 5',Stomach
+GC_Kumar2022,sample6,normal_adjacent,NGCII521,M,10x 5',Stomach
+GC_Kumar2022,sample7,tumor,NGCII521,M,10x 5',Stomach
+GC_Kumar2022,sample8,tumor,NGCII524,M,10x 5',Stomach
+GC_Kumar2022,sample9,normal_adjacent,NGCII525,M,10x 5',Stomach
+HNSCC_Choi2023,C04,tumor,P4,F,10x 3' v2,Oral cavity
+HNSCC_Choi2023,C06,tumor,P6,M,10x 3' v2,Oral cavity
+HNSCC_Choi2023,C07,tumor,P7,M,10x 3' v2,Oral cavity
+HNSCC_Choi2023,C15,tumor,P15,F,10x 3' v2,Oral cavity
+HNSCC_Choi2023,C21,tumor,P21,M,10x 3' v2,Oral cavity
+HNSCC_Choi2023,C26,tumor,P26,M,10x 3' v2,Oral cavity
+HNSCC_Choi2023,C30,tumor,P30,M,10x 3' v2,Oral cavity
+HNSCC_Choi2023,C31,tumor,P31,M,10x 3' v2,Oral cavity
+HNSCC_Choi2023,C51,tumor,P51,M,10x 3' v2,Oral cavity
+HNSCC_Choi2023,C60,tumor,P60,F,10x 3' v2,Oral cavity
+LIHC_Xue2022,HRR572954,tumor,HRR572954,F,10x 3' v3,Liver
+LIHC_Xue2022,HRR572956,tumor,HRR572956,F,10x 3' v3,Liver
+LIHC_Xue2022,HRR572962,tumor,HRR572962,M,10x 3' v3,Liver
+LIHC_Xue2022,HRR572967,tumor,HRR572967,F,10x 3' v3,Liver
+LIHC_Xue2022,HRR572968,tumor,HRR572968,F,10x 3' v3,Liver
+LIHC_Xue2022,HRR572972,tumor,HRR572972,M,10x 3' v3,Liver
+LIHC_Xue2022,HRR572984,tumor,HRR572984,M,10x 3' v3,Liver
+LIHC_Xue2022,HRR572987,tumor,HRR572987,F,10x 3' v3,Liver
+LIHC_Xue2022,HRR572988,tumor,HRR572988,M,10x 3' v3,Liver
+LIHC_Xue2022,HRR572995,tumor,HRR572995,M,10x 3' v3,Liver
+LIHC_Xue2022,HRR572999,tumor,HRR572999,M,10x 3' v3,Liver
+LIHC_Xue2022,HRR573002,tumor,HRR573002,M,10x 3' v3,Liver
+LIHC_Xue2022,HRR573003,tumor,HRR573003,F,10x 3' v3,Liver
+LIHC_Xue2022,HRR573009,tumor,HRR573009,F,10x 3' v3,Liver
+LIHC_Xue2022,HRR573017,tumor,HRR573017,F,10x 3' v3,Liver
+LIHC_Xue2022,HRR573020,tumor,HRR573020,M,10x 3' v3,Liver
+LIHC_Xue2022,HRR573025,tumor,HRR573025,F,10x 3' v3,Liver
+LIHC_Xue2022,HRR573029,tumor,HRR573029,F,10x 3' v3,Liver
+LIHC_Xue2022,HRR573042,tumor,HRR573042,M,10x 3' v3,Liver
+LIHC_Xue2022,HRR573043,tumor,HRR573043,F,10x 3' v3,Liver
+LIHC_Xue2022,HRR573044,tumor,HRR573044,F,10x 3' v3,Liver
+LIHC_Xue2022,HRR573054,tumor,HRR573054,M,10x 3' v3,Liver
+LIHC_Xue2022,HRR573056,tumor,HRR573056,M,10x 3' v3,Liver
+LIHC_Xue2022,HRR573059,tumor,HRR573059,M,10x 3' v3,Liver
+LIHC_Xue2022,HRR573085,tumor,HRR573085,F,10x 3' v3,Liver
+LIHC_Xue2022,HRR573091,tumor,HRR573091,M,10x 3' v3,Liver
+NSCLC_Salcher2022,Adams_Kaminski_2020_001C,normal,Adams_Kaminski_2020_001C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_002C,normal,Adams_Kaminski_2020_002C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_003C,normal,Adams_Kaminski_2020_003C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_022C-a,normal,Adams_Kaminski_2020_222C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_022C-b,normal,Adams_Kaminski_2020_222C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_034C,normal,Adams_Kaminski_2020_034C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_065C,normal,Adams_Kaminski_2020_065C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_081C,normal,Adams_Kaminski_2020_081C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_084C,normal,Adams_Kaminski_2020_084C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_092C,normal,Adams_Kaminski_2020_092C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_098C-a,normal,Adams_Kaminski_2020_098C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_098C-b,normal,Adams_Kaminski_2020_098C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_133C-a,normal,Adams_Kaminski_2020_133C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_137C,normal,Adams_Kaminski_2020_137C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_137C-a,normal,Adams_Kaminski_2020_1372C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_137C-b,normal,Adams_Kaminski_2020_1372C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_160C,normal,Adams_Kaminski_2020_160C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_192C-a,normal,Adams_Kaminski_2020_192C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_208C,normal,Adams_Kaminski_2020_208C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_218C-a,normal,Adams_Kaminski_2020_218C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_218C-b,normal,Adams_Kaminski_2020_218C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_219C-a,normal,Adams_Kaminski_2020_218C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_219C-b,normal,Adams_Kaminski_2020_218C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_222C,normal,Adams_Kaminski_2020_222C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_226C-a,normal,Adams_Kaminski_2020_226C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_226C-b,normal,Adams_Kaminski_2020_226C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_244C,normal,Adams_Kaminski_2020_244C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_253C,normal,Adams_Kaminski_2020_253C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_296C,normal,Adams_Kaminski_2020_296C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_388C,normal,Adams_Kaminski_2020_388C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_396C,normal,Adams_Kaminski_2020_396C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_439C,normal,Adams_Kaminski_2020_439C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_439C-b,normal,Adams_Kaminski_2020_439C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_454C,normal,Adams_Kaminski_2020_454C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_465C,normal,Adams_Kaminski_2020_465C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_483C,normal,Adams_Kaminski_2020_483C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_484C,normal,Adams_Kaminski_2020_484C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Adams_Kaminski_2020_92C,normal,Adams_Kaminski_2020_192C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Chen_Zhang_2020_NSCLC-1,tumor,Chen_Zhang_2020_NSCLC-1,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Chen_Zhang_2020_NSCLC-10,tumor,Chen_Zhang_2020_NSCLC-10,M,10x 3' v3,Lung
+NSCLC_Salcher2022,Chen_Zhang_2020_NSCLC-11,tumor,Chen_Zhang_2020_NSCLC-11,M,10x 3' v3,Lung
+NSCLC_Salcher2022,Chen_Zhang_2020_NSCLC-2,tumor,Chen_Zhang_2020_NSCLC-2,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Chen_Zhang_2020_NSCLC-3,tumor,Chen_Zhang_2020_NSCLC-3,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Chen_Zhang_2020_NSCLC-4,tumor,Chen_Zhang_2020_NSCLC-4,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Chen_Zhang_2020_NSCLC-5,tumor,Chen_Zhang_2020_NSCLC-5,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Chen_Zhang_2020_NSCLC-6,tumor,Chen_Zhang_2020_NSCLC-6,M,10x 3' v3,Lung
+NSCLC_Salcher2022,Chen_Zhang_2020_NSCLC-7,tumor,Chen_Zhang_2020_NSCLC-7,F,10x 3' v3,Lung
+NSCLC_Salcher2022,Chen_Zhang_2020_NSCLC-8,tumor,Chen_Zhang_2020_NSCLC-8,M,10x 3' v3,Lung
+NSCLC_Salcher2022,Chen_Zhang_2020_NSCLC-9,tumor,Chen_Zhang_2020_NSCLC-9,M,10x 3' v3,Lung
+NSCLC_Salcher2022,Goveia_Carmeliet_2020_patient_32_tumor_primary,tumor,Goveia_Carmeliet_2020_patient_32,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Goveia_Carmeliet_2020_patient_40_normal_adjacent,normal_adjacent,Goveia_Carmeliet_2020_patient_40,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Goveia_Carmeliet_2020_patient_40_tumor_primary,tumor,Goveia_Carmeliet_2020_patient_40,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Goveia_Carmeliet_2020_patient_41_normal_adjacent,normal_adjacent,Goveia_Carmeliet_2020_patient_41,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Goveia_Carmeliet_2020_patient_41_tumor_primary,tumor,Goveia_Carmeliet_2020_patient_41,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Goveia_Carmeliet_2020_patient_42_normal_adjacent,normal_adjacent,Goveia_Carmeliet_2020_patient_42,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Goveia_Carmeliet_2020_patient_42_tumor_primary,tumor,Goveia_Carmeliet_2020_patient_42,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Goveia_Carmeliet_2020_patient_45_normal_adjacent,normal_adjacent,Goveia_Carmeliet_2020_patient_45,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Goveia_Carmeliet_2020_patient_45_tumor_primary,tumor,Goveia_Carmeliet_2020_patient_45,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Goveia_Carmeliet_2020_patient_46_normal_adjacent,normal_adjacent,Goveia_Carmeliet_2020_patient_46,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Goveia_Carmeliet_2020_patient_46_tumor_primary,tumor,Goveia_Carmeliet_2020_patient_46,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Goveia_Carmeliet_2020_patient_50_normal_adjacent,normal_adjacent,Goveia_Carmeliet_2020_patient_50,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Goveia_Carmeliet_2020_patient_50_tumor_primary,tumor,Goveia_Carmeliet_2020_patient_50,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Habermann_Kropski_2020_THD0001,normal,Habermann_Kropski_2020_THD0001,M,10x 5' v1,Lung
+NSCLC_Salcher2022,Habermann_Kropski_2020_THD0005,normal,Habermann_Kropski_2020_THD0005,M,10x 5' v1,Lung
+NSCLC_Salcher2022,Habermann_Kropski_2020_VUHD071,normal,Habermann_Kropski_2020_VUHD071,M,10x 5' v1,Lung
+NSCLC_Salcher2022,Habermann_Kropski_2020_VUHD65,normal,Habermann_Kropski_2020_VUHD65,M,10x 5' v1,Lung
+NSCLC_Salcher2022,Habermann_Kropski_2020_VUHD66,normal,Habermann_Kropski_2020_VUHD66,M,10x 5' v1,Lung
+NSCLC_Salcher2022,Habermann_Kropski_2020_VUHD67,normal,Habermann_Kropski_2020_VUHD67,F,10x 5' v1,Lung
+NSCLC_Salcher2022,Habermann_Kropski_2020_VUHD68,normal,Habermann_Kropski_2020_VUHD68,M,10x 5' v1,Lung
+NSCLC_Salcher2022,Habermann_Kropski_2020_VUHD69,normal,Habermann_Kropski_2020_VUHD69,F,10x 5' v1,Lung
+NSCLC_Salcher2022,Habermann_Kropski_2020_VUHD70,normal,Habermann_Kropski_2020_VUHD70,M,10x 5' v1,Lung
+NSCLC_Salcher2022,He_Fan_2021_LUAD1,tumor,He_Fan_2021_P1,F,10x 3' v2,Lung
+NSCLC_Salcher2022,He_Fan_2021_LUAD2,tumor,He_Fan_2021_P2,M,10x 3' v2,Lung
+NSCLC_Salcher2022,He_Fan_2021_LUAD3,tumor,He_Fan_2021_P3,F,10x 3' v2,Lung
+NSCLC_Salcher2022,He_Fan_2021_LUAD4,tumor,He_Fan_2021_P4,M,10x 3' v2,Lung
+NSCLC_Salcher2022,He_Fan_2021_LUAD5,tumor,He_Fan_2021_P5,F,10x 3' v2,Lung
+NSCLC_Salcher2022,He_Fan_2021_N1,normal_adjacent,He_Fan_2021_P1,F,10x 3' v2,Lung
+NSCLC_Salcher2022,He_Fan_2021_N2,normal_adjacent,He_Fan_2021_P2,M,10x 3' v2,Lung
+NSCLC_Salcher2022,He_Fan_2021_N3,normal_adjacent,He_Fan_2021_P3,F,10x 3' v2,Lung
+NSCLC_Salcher2022,He_Fan_2021_N4,normal_adjacent,He_Fan_2021_P4,M,10x 3' v2,Lung
+NSCLC_Salcher2022,He_Fan_2021_N5,normal_adjacent,He_Fan_2021_P5,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_BRONCHO_58,tumor,Kim_Lee_2020_P1058,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_EBUS_06,tumor,Kim_Lee_2020_P1006,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_EBUS_28,tumor,Kim_Lee_2020_P1028,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_EBUS_49,tumor,Kim_Lee_2020_P1049,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_N01,normal_adjacent,Kim_Lee_2020_P0001,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_N06,normal_adjacent,Kim_Lee_2020_P0006,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_N08,normal_adjacent,Kim_Lee_2020_P0008,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_N09,normal_adjacent,Kim_Lee_2020_P0009,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_N18,normal_adjacent,Kim_Lee_2020_P0018,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_N19,normal_adjacent,Kim_Lee_2020_P0019,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_N20,normal_adjacent,Kim_Lee_2020_P0020,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_N28,normal_adjacent,Kim_Lee_2020_P0028,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_N30,normal_adjacent,Kim_Lee_2020_P0030,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_N31,normal_adjacent,Kim_Lee_2020_P0031,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_N34,normal_adjacent,Kim_Lee_2020_P0034,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_T06,tumor,Kim_Lee_2020_P0006,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_T08,tumor,Kim_Lee_2020_P0008,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_T09,tumor,Kim_Lee_2020_P0009,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_T18,tumor,Kim_Lee_2020_P0018,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_T19,tumor,Kim_Lee_2020_P0019,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_T20,tumor,Kim_Lee_2020_P0020,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_T25,tumor,Kim_Lee_2020_P0025,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_T28,tumor,Kim_Lee_2020_P0028,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_T30,tumor,Kim_Lee_2020_P0030,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_T31,tumor,Kim_Lee_2020_P0031,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Kim_Lee_2020_LUNG_T34,tumor,Kim_Lee_2020_P0034,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6149v1_1247,normal_adjacent,Lambrechts_Thienpont_2018_6149v1_2,M,10x 3' v1,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6149v1_BT1A,tumor,Lambrechts_Thienpont_2018_6149v1_1,F,10x 3' v1,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6149v1_BT1B,tumor,Lambrechts_Thienpont_2018_6149v1_1,F,10x 3' v1,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6149v1_BT1C,tumor,Lambrechts_Thienpont_2018_6149v1_1,F,10x 3' v1,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6149v1_BT2A,tumor,Lambrechts_Thienpont_2018_6149v1_2,M,10x 3' v1,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6149v1_BT2B,tumor,Lambrechts_Thienpont_2018_6149v1_2,M,10x 3' v1,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6149v2_BT1290,tumor,Lambrechts_Thienpont_2018_6149v2_3,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6149v2_BT1291,tumor,Lambrechts_Thienpont_2018_6149v2_3,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6149v2_BT1292,tumor,Lambrechts_Thienpont_2018_6149v2_3,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6149v2_BT1293,normal_adjacent,Lambrechts_Thienpont_2018_6149v2_3,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6149v2_BT1294,normal_adjacent,Lambrechts_Thienpont_2018_6149v2_4,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6149v2_BT1295,tumor,Lambrechts_Thienpont_2018_6149v2_4,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6149v2_BT1296,tumor,Lambrechts_Thienpont_2018_6149v2_4,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6149v2_BT1297,tumor,Lambrechts_Thienpont_2018_6149v2_4,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6149v2_BT1298,tumor,Lambrechts_Thienpont_2018_6149v2_5,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6149v2_BT1299,tumor,Lambrechts_Thienpont_2018_6149v2_5,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6149v2_BT1300,tumor,Lambrechts_Thienpont_2018_6149v2_5,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6149v2_BT1301,normal_adjacent,Lambrechts_Thienpont_2018_6149v2_5,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6653_BT1375,tumor,Lambrechts_Thienpont_2018_6653_7,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6653_BT1376,tumor,Lambrechts_Thienpont_2018_6653_7,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6653_BT1377,tumor,Lambrechts_Thienpont_2018_6653_7,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6653_BT1378,normal_adjacent,Lambrechts_Thienpont_2018_6653_7,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6653_scrBT1425_hg19,tumor,Lambrechts_Thienpont_2018_6653_8,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6653_scrBT1426_hg19,tumor,Lambrechts_Thienpont_2018_6653_8,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6653_scrBT1427_hg19,tumor,Lambrechts_Thienpont_2018_6653_8,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6653_scrBT1428_hg19,normal_adjacent,Lambrechts_Thienpont_2018_6653_8,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6653_scrBT1429m,normal_adjacent,Lambrechts_Thienpont_2018_6653_6,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6653_scrBT1430m,tumor,Lambrechts_Thienpont_2018_6653_6,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6653_scrBT1431m,tumor,Lambrechts_Thienpont_2018_6653_6,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Lambrechts_Thienpont_2018_6653_scrBT1432m,tumor,Lambrechts_Thienpont_2018_6653_6,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Madissoon_Meyer_2020_HCATisStab7509734,normal,Madissoon_Meyer_2020_343B,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Madissoon_Meyer_2020_HCATisStab7509735,normal,Madissoon_Meyer_2020_343B,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Madissoon_Meyer_2020_HCATisStab7509736,normal,Madissoon_Meyer_2020_343B,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Madissoon_Meyer_2020_HCATisStab7587202,normal,Madissoon_Meyer_2020_356C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Madissoon_Meyer_2020_HCATisStab7587205,normal,Madissoon_Meyer_2020_356C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Madissoon_Meyer_2020_HCATisStab7587208,normal,Madissoon_Meyer_2020_356C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Madissoon_Meyer_2020_HCATisStab7587211,normal,Madissoon_Meyer_2020_356C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Madissoon_Meyer_2020_HCATisStab7646032,normal,Madissoon_Meyer_2020_367C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Madissoon_Meyer_2020_HCATisStab7646033,normal,Madissoon_Meyer_2020_367C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Madissoon_Meyer_2020_HCATisStab7646034,normal,Madissoon_Meyer_2020_367C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Madissoon_Meyer_2020_HCATisStab7646035,normal,Madissoon_Meyer_2020_367C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Madissoon_Meyer_2020_HCATisStab7659968,normal,Madissoon_Meyer_2020_368C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Madissoon_Meyer_2020_HCATisStab7659969,normal,Madissoon_Meyer_2020_368C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Madissoon_Meyer_2020_HCATisStab7659970,normal,Madissoon_Meyer_2020_368C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Madissoon_Meyer_2020_HCATisStab7659971,normal,Madissoon_Meyer_2020_368C,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Madissoon_Meyer_2020_HCATisStab7747197,normal,Madissoon_Meyer_2020_390C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Madissoon_Meyer_2020_HCATisStab7747198,normal,Madissoon_Meyer_2020_390C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Madissoon_Meyer_2020_HCATisStab7747199,normal,Madissoon_Meyer_2020_390C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Madissoon_Meyer_2020_HCATisStab7747200,normal,Madissoon_Meyer_2020_390C,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Maier_Merad_2020_313,tumor,Maier_Merad_2020_371,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Maier_Merad_2020_316,normal_adjacent,Maier_Merad_2020_378,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Maier_Merad_2020_317,tumor,Maier_Merad_2020_378,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Maier_Merad_2020_318,tumor,Maier_Merad_2020_393,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Maier_Merad_2020_319,normal_adjacent,Maier_Merad_2020_403,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Maier_Merad_2020_340,tumor,Maier_Merad_2020_522,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Maier_Merad_2020_37,normal_adjacent,Maier_Merad_2020_564,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Maier_Merad_2020_38,tumor,Maier_Merad_2020_564,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Maier_Merad_2020_43,tumor,Maier_Merad_2020_571,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Maier_Merad_2020_44,normal_adjacent,Maier_Merad_2020_572,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Maier_Merad_2020_45,tumor,Maier_Merad_2020_572,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Maier_Merad_2020_47,tumor,Maier_Merad_2020_578,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Maier_Merad_2020_52,tumor,Maier_Merad_2020_584,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Maier_Merad_2020_53,tumor,Maier_Merad_2020_584,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Maier_Merad_2020_56,normal_adjacent,Maier_Merad_2020_593,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Maier_Merad_2020_58,tumor,Maier_Merad_2020_596,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Maier_Merad_2020_62,tumor,Maier_Merad_2020_630,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Maier_Merad_2020_95,tumor,Maier_Merad_2020_626,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Reyfman_Misharin_2018_Donor_01,normal,Reyfman_Misharin_2018_Donor_01,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Reyfman_Misharin_2018_Donor_02,normal,Reyfman_Misharin_2018_Donor_02,M,10x 3' v2,Lung
+NSCLC_Salcher2022,Reyfman_Misharin_2018_Donor_03,normal,Reyfman_Misharin_2018_Donor_03,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Reyfman_Misharin_2018_Donor_04,normal,Reyfman_Misharin_2018_Donor_04,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Reyfman_Misharin_2018_Donor_05,normal,Reyfman_Misharin_2018_Donor_05,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Reyfman_Misharin_2018_Donor_06,normal,Reyfman_Misharin_2018_Donor_06,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Reyfman_Misharin_2018_Donor_07,normal,Reyfman_Misharin_2018_Donor_07,F,10x 3' v2,Lung
+NSCLC_Salcher2022,Reyfman_Misharin_2018_Donor_08,normal,Reyfman_Misharin_2018_Donor_08,M,10x 3' v2,Lung
+PDAC_Hwang2022,U1,tumor,U1,F,10x 3' v3,Pancreas
+PDAC_Hwang2022,U10,tumor,U10,M,10x 3' v3,Pancreas
+PDAC_Hwang2022,U11,tumor,U11,F,10x 3' v3,Pancreas
+PDAC_Hwang2022,U12,tumor,U12,F,10x 3' v3,Pancreas
+PDAC_Hwang2022,U13,tumor,U13,M,10x 3' v2,Pancreas
+PDAC_Hwang2022,U14,tumor,U14,M,10x 3' v3,Pancreas
+PDAC_Hwang2022,U15,tumor,U15,F,10x 3' v2,Pancreas
+PDAC_Hwang2022,U16,tumor,U16,M,10x 3' v3,Pancreas
+PDAC_Hwang2022,U17,tumor,U17,F,10x 3' v3,Pancreas
+PDAC_Hwang2022,U18,tumor,U18,M,10x 3' v3,Pancreas
+PDAC_Hwang2022,U2,tumor,U2,F,10x 3' v3,Pancreas
+PDAC_Hwang2022,U3,tumor,U3,F,10x 3' v3,Pancreas
+PDAC_Hwang2022,U4,tumor,U4,M,10x 3' v2,Pancreas
+PDAC_Hwang2022,U5,tumor,U5,M,10x 3' v3,Pancreas
+PDAC_Hwang2022,U6,tumor,U6,M,10x 3' v3,Pancreas
+PDAC_Hwang2022,U7,tumor,U7,M,10x 3' v3,Pancreas
+PDAC_Hwang2022,U8,tumor,U8,F,10x 3' v3,Pancreas
+PDAC_Hwang2022,U9,tumor,U9,M,10x 3' v3,Pancreas
+THCA_Pu2021,PTC1_P,normal_adjacent,PTC1,F,10x v3,Thyroid
+THCA_Pu2021,PTC1_T,tumor,PTC1,F,10x v3,Thyroid
+THCA_Pu2021,PTC10_T,tumor,PTC10,M,10x v3,Thyroid
+THCA_Pu2021,PTC2_P,normal_adjacent,PTC2,F,10x v3,Thyroid
+THCA_Pu2021,PTC2_T,tumor,PTC2,F,10x v3,Thyroid
+THCA_Pu2021,PTC3_P,normal_adjacent,PTC3,M,10x v3,Thyroid
+THCA_Pu2021,PTC3_T,tumor,PTC3,M,10x v3,Thyroid
+THCA_Pu2021,PTC5_P,normal_adjacent,PTC5,M,10x v3,Thyroid
+THCA_Pu2021,PTC5_T,tumor,PTC5,M,10x v3,Thyroid
+THCA_Pu2021,PTC8_P,normal_adjacent,PTC8,F,10x v3,Thyroid
+THCA_Pu2021,PTC8_T,tumor,PTC8,F,10x v3,Thyroid
+THCA_Pu2021,PTC9_P,normal_adjacent,PTC9,F,10x v3,Thyroid
+THCA_Pu2021,PTC9_T,tumor,PTC9,F,10x v3,Thyroid

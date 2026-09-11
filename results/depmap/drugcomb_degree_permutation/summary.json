@@ -1,0 +1,22 @@
+{
+ "n_records": 466033,
+ "n_pairs": 64186,
+ "n_drugs": 4100,
+ "synergy_threshold": 10.0,
+ "n_known_pairs_median": 8381,
+ "n_predictions": 154,
+ "n_matched": 11,
+ "observed_concordance_median": 1,
+ "observed_concordance_any": 6,
+ "null_mean": 1.232,
+ "null_median": 1.0,
+ "null_ci": [
+  0.0,
+  3.0
+ ],
+ "permutation_p": 0.7492507492507493,
+ "global_baseline_rate": 0.13057364534322127,
+ "degree_tolerance": 5,
+ "n_permutations": 1000,
+ "seed": 42
+}

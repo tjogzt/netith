@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.28)  10 SEP 2026 23:50
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.28)  11 SEP 2026 12:31
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1224,10 +1224,10 @@ LaTeX Font Warning: Font shape `TU/STSong(0)/m/it' undefined
 
 [4] [5] [6] [7] [8] [9] [10] [11] [12]
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 1098.
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 1099.
  [13] [14] [15] [16] [17]
 LaTeX Font Info:    Font shape `TU/STIXTwoText(0)/b/n' will be
-(Font)              scaled to size 14.4pt on input line 1382.
+(Font)              scaled to size 14.4pt on input line 1383.
  [18]
 File: figures/FigS1_spatial_transcriptomics.png Graphic file (type bmp)
 <figures/FigS1_spatial_transcriptomics.png>
@@ -1248,12 +1248,12 @@ File: figures/FigS5_sc_cohort_forest.png Graphic file (type bmp)
 <figures/FigS5_sc_cohort_forest.png>
 
 
-LaTeX Warning: Float too large for page by 24.36996pt on input line 1537.
+LaTeX Warning: Float too large for page by 24.36996pt on input line 1538.
 
 File: figures/FigS6_descriptor_census.png Graphic file (type bmp)
 <figures/FigS6_descriptor_census.png>
 
-LaTeX Warning: Float too large for page by 24.3456pt on input line 1555.
+LaTeX Warning: Float too large for page by 24.3456pt on input line 1556.
 
 [23
 

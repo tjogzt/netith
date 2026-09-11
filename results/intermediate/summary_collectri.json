@@ -1,0 +1,9 @@
+{
+  "n_cells_processed": 7977,
+  "n_patients": 105,
+  "n_genes_focused": 239,
+  "n_edges_collectri": 415,
+  "n_tfs": 62,
+  "mean_entropy": 5.183366613522845,
+  "std_entropy": 0.39759381684910955
+}

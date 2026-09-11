@@ -73,14 +73,16 @@ CENSUS_DIR.mkdir(parents=True, exist_ok=True)
 SEED = 42
 RNG = np.random.default_rng(SEED)
 
-GDSC_EXPR = f"{ROOT}/data/gdsc/rna_expr.csv"
-GDSC_MAP = f"{ROOT}/data/gdsc/ensg_symbol_map.csv"
-GDSC_ANNOT = f"{ROOT}/data/gdsc/cell_annot.csv"
-COLLECTRI = f"{ROOT}/data/collectri_network.csv"
+# Derived caches under <repo>/data are produced by scripts/00_data/01_preprocess_data.py;
+# each is overridable via its own env var so the release tree can reuse an existing cache.
+GDSC_EXPR = Path(os.environ.get("NETITH_GDSC_EXPR", f"{ROOT}/data/gdsc/rna_expr.csv"))
+GDSC_MAP = Path(os.environ.get("NETITH_GDSC_MAP", f"{ROOT}/data/gdsc/ensg_symbol_map.csv"))
+GDSC_ANNOT = Path(os.environ.get("NETITH_GDSC_ANNOT", f"{ROOT}/data/gdsc/cell_annot.csv"))
+COLLECTRI = Path(os.environ.get("NETITH_COLLECTRI_CSV", f"{ROOT}/data/collectri_network.csv"))
 IC50_FILE = f"{DATA_ROOT}/gdsc_download/GDSC2_IC50_all.csv"
 TCGA_EXPR = f"{DATA_ROOT}/xena/tcgapancan/EB++AdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena.gz"
 PURITY_CSV = "/tmp/census_aran_purity.csv"
-GSE25066 = f"{ROOT}/data/external/gse25066/GSE25066_series_matrix.txt"
+GSE25066 = Path(os.environ.get("NETITH_GSE25066_MATRIX", f"{ROOT}/data/external/gse25066/GSE25066_series_matrix.txt"))
 NETITH_GDSC = f"{ROOT}/results/gdsc/gdsc_netith_cell_lines.csv"
 NETITH_TCGA = f"{ROOT}/results/tcga/tcga_netith.csv"
 NETITH_GSE = f"{ROOT}/results/neoadjuvant/gse25066_fixed_network_netith.csv"
@@ -449,7 +451,7 @@ def stage_gse():
         vals = np.array([[float(v) if v not in ("", "NA") else np.nan for v in r[1:]] for r in data])
         mat = pd.DataFrame(vals, index=idx, columns=[h.strip('"') for h in header[1:]])
         # GPL96 SOFT platform: table after !platform_table_begin
-        with open(f"{ROOT}/data/external/gse25066/GPL96_full.txt") as fh:
+        with open(os.environ.get("NETITH_GPL96_PLATFORM", f"{ROOT}/data/external/gse25066/GPL96_full.txt")) as fh:
             lines = fh.readlines()
         beg = next(i for i, l in enumerate(lines) if l.startswith("!platform_table_begin"))
         tbl = [l.rstrip("\r\n") for l in lines[beg + 1:]]

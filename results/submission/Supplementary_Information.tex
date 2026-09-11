@@ -899,7 +899,7 @@ contribution from the node-amplitude channel, NetITH was recomputed with
 per-sample rank-equalized node magnitudes (\textbar z\textbar{} replaced
 by rank(\textbar z\textbar)/n within each sample, removing all
 cross-node amplitude information;
-\texttt{code/R/21\_amplitude\_equalized\_null.R};
+\texttt{code/R/11\_amplitude\_equalized\_null.R};
 \texttt{results/control/amplitude\_equalized\_null.\{json,md\}}). The
 amplitude-free construction retains median Spearman ρ=0.158 across the
 286 drugs with 285/286 positive --- the curated wiring and edge signs
@@ -943,8 +943,9 @@ R² collapses from 0.28 in GDSC to a median 0.007 across 32 TCGA cancer
 types (\textasciitilde40-fold). Module-level shared architecture
 therefore coexists with TF-level non-transferability: the same
 high-entropy state is reached through different TF combinations in
-different environments (scripts \texttt{run\_crossplatform.py},
-\texttt{generate\_manuscript\_figures\_v2.py}; main-text Fig. 3h).
+different environments (scripts
+\texttt{scripts/01\_core/run\_crossplatform.py},
+\texttt{code/R/figures/fig03\_robustness.R}; main-text Fig. 3h).
 
 \subsubsection{SI-N16 · TF-activity baseline (decoupleR-style
 estimators) and signed-edge
@@ -985,7 +986,7 @@ and the 286-drug associations on the GDSC panel: the real median ρ=0.232
 exceeds the sign-null distribution (mean 0.016, SD 0.054, range −0.115
 to 0.134; empirical p=1/51; z=3.96), so the signed construction is not
 an arbitrary modelling choice
-(\texttt{code/R/07\_signed\_permutation\_null.R};
+(\texttt{code/R/08\_signed\_permutation\_null.R};
 \texttt{results/control/signed\_permutation\_null.json}). For reference,
 a sign-agnostic scalar baseline on the same genes (focused-gene MAD)
 gives median ρ=0.274
@@ -1000,7 +1001,7 @@ GDSC2 AUC readout was available for all 286 drugs; recomputing the
 NetITH associations on AUC instead of ln(IC50) abolishes them (median
 ρ=0.022; 160/286 drugs positive; versus 0.232 and 286/286 for ln(IC50);
 cross-drug Spearman ρ(IC50, AUC)=0.248;
-\texttt{code/R/08\_auc\_sensitivity.R};
+\texttt{code/R/09\_auc\_sensitivity.R};
 \texttt{results/control/auc\_sensitivity.json}). The PRISM Repurposing
 19Q4 raw matrix on the data disk is a 403 placeholder, so a full
 cross-platform root-cause decomposition (drug-spectrum vs
@@ -1093,7 +1094,7 @@ association (286/286 directional, 276 FDR\textless0.05) therefore does
 not generalize to the PRISM assay.
 
 \textbf{Three-factor attribution
-(\texttt{code/R/22\_prism\_root\_cause.R};
+(\texttt{code/R/12\_prism\_root\_cause.R};
 \texttt{results/control/prism\_root\_cause.\{json,md\}};
 \texttt{prism\_root\_cause\_drugs.csv}).} The PRISM raw matrix was not
 re-obtainable (the figshare distribution returns 403 from our network),
@@ -1462,29 +1463,29 @@ Laplacian, eigvalsh). Source:
 patient-level NetITH\_E outcome association in the primary compendium
 (d=0.62--0.69, p=0.017; Shannon-construction-specific) was probed in two
 independent cohorts with identical constructions
-(\texttt{code/R/11\_gse120575\_replication.py},
-\texttt{12\_gse72056\_replication.py}): (i) GSE120575 (Sade-Feldman et
-al., Cell 2018; 16,291 CD45-sorted immune cells, 48 sampling points, 17
-responders/31 non-responders; 236/239 focused genes) showed no
-responder-vs-non-responder NetITH\_E difference (d=0.091 {[}95\% CI
-−0.45, 0.68{]}, p=0.71); (ii) GSE72056 (Tirosh et al., Science 2016;
-4,645 whole-tumour cells, 19 patients; 237/239 genes) showed tumour
-cells exceeding immune/stromal cells in per-cell NetITH (d=0.571,
-p=2.65×10⁻⁴⁷; 1,257 malignant versus 3,388 non-malignant cells), an
-effect size comparable to the primary outcome signal. Together with the
-immune-cell null, the signal localises to the tumour-cell compartment
-rather than an immune-intrinsic property. Outcome-level replications
-with the identical construction in further annotated cohorts
-(\texttt{results/scrnaseq\_validation/*.md}): GSE115978 (Jerby-Arnon et
-al., Cell 2018; 15 post-ICI-resistant versus 14 untreated samples)
-d=−0.50 {[}−1.37, 0.19{]}, p=0.20; GSE123139 (Li et al., Nat Med 2019;
-immunotherapy-treated versus naive, 11/8 patients) d=−0.20 {[}−1.22,
-0.90{]}, p=0.78; overall survival in GSE120575 (HR=1.39 per SD {[}0.63,
-3.06{]}, p=0.41; 32 patients, 9 events) and in a 26-patient
-hepatocellular-carcinoma cohort (Xue et al., Nature 2022; HR=1.08
-{[}0.68, 1.72{]}, p=0.74; 22 events) --- no cohort reproduced the
-outcome association at nominal significance (Supplementary Figure 5).
-Multiplicity: the primary test was pre-specified on the Shannon
+(\texttt{scripts/05\_replications/03\_gse120575\_replication.py},
+\texttt{scripts/05\_replications/04\_gse72056\_replication.py}): (i)
+GSE120575 (Sade-Feldman et al., Cell 2018; 16,291 CD45-sorted immune
+cells, 48 sampling points, 17 responders/31 non-responders; 236/239
+focused genes) showed no responder-vs-non-responder NetITH\_E difference
+(d=0.091 {[}95\% CI −0.45, 0.68{]}, p=0.71); (ii) GSE72056 (Tirosh et
+al., Science 2016; 4,645 whole-tumour cells, 19 patients; 237/239 genes)
+showed tumour cells exceeding immune/stromal cells in per-cell NetITH
+(d=0.571, p=2.65×10⁻⁴⁷; 1,257 malignant versus 3,388 non-malignant
+cells), an effect size comparable to the primary outcome signal.
+Together with the immune-cell null, the signal localises to the
+tumour-cell compartment rather than an immune-intrinsic property.
+Outcome-level replications with the identical construction in further
+annotated cohorts (\texttt{results/scrnaseq\_validation/*.md}):
+GSE115978 (Jerby-Arnon et al., Cell 2018; 15 post-ICI-resistant versus
+14 untreated samples) d=−0.50 {[}−1.37, 0.19{]}, p=0.20; GSE123139 (Li
+et al., Nat Med 2019; immunotherapy-treated versus naive, 11/8 patients)
+d=−0.20 {[}−1.22, 0.90{]}, p=0.78; overall survival in GSE120575
+(HR=1.39 per SD {[}0.63, 3.06{]}, p=0.41; 32 patients, 9 events) and in
+a 26-patient hepatocellular-carcinoma cohort (Xue et al., Nature 2022;
+HR=1.08 {[}0.68, 1.72{]}, p=0.74; 22 events) --- no cohort reproduced
+the outcome association at nominal significance (Supplementary Figure
+5). Multiplicity: the primary test was pre-specified on the Shannon
 construction; a conservative Bonferroni correction for the five related
 constructions examined on the same comparison (Shannon, three
 von-Neumann variants, co-expression) yields p=0.086, so the compendium

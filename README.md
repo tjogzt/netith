@@ -17,24 +17,32 @@ NetITH is the von Neumann entropy of a sample-specific Laplacian built on a cura
 ## Repository layout
 
 ```
-scripts/
-├── 00_data/          Data preparation (expression preprocessing; download script)
-├── 01_core/          NetITH computation and primary analyses (GDSC, TCGA, meta-analysis, calibration)
-├── 02_controls/      Construct controls and audits (null model, MAD, purity/depth, permutation,
-│                     TF-activity baselines, 50% TF subsets, PRISM, DepMap version audit, benchmarks)
-├── 03_drugs_ner/     Drug sensitivity, CRISPR dependency, NER hypothesis generation, DrugComb validation
-├── 04_singlecell/    Single-cell validation (GSE131907, co-expression formulation, EMT/stemness/DTP)
-├── 05_spatial/       Spatial transcriptomics (Visium, Xenium, multi-cancer; incl. visualisation)
-├── 06_clinical/      Clinical analyses (GSE25066 neoadjuvant, IMvigor210, DCA, nomogram, panel feasibility)
-├── 07_figures/       Manuscript figure generation (Fig 1–4, Extended Data, Supplementary Figures)
-├── 08_tests/         Automated consistency checks and regression tests
-└── archive/          Exploratory/legacy scripts retained locally; not part of the published pipeline
+├── code/R/           R analysis chain (00–16, sequentially numbered) + run_all.R
+│   └── figures/      All 20 manuscript figures (Fig 1–4, EDFig 1–10, Fig S1–S6)
+├── scripts/
+│   ├── 00_data/          Data preparation (expression preprocessing; download script)
+│   ├── 01_core/          NetITH computation and primary analyses (GDSC, TCGA, meta-analysis, calibration)
+│   ├── 02_controls/      Construct controls and audits (null model, MAD, purity/depth, permutation,
+│   │                     TF-activity baselines, 50% TF subsets, PRISM, DepMap version audit, benchmarks)
+│   ├── 03_drugs_ner/     Drug sensitivity, CRISPR dependency, NER hypothesis generation, DrugComb validation
+│   ├── 04_singlecell/    Single-cell validation (GSE131907, co-expression formulation, EMT/stemness/DTP)
+│   ├── 05_replications/  Independent cohort replications (GSE120575, GSE72056, GSE123139, GSE115978, Xue2022)
+│   ├── 06_spatial/       Spatial transcriptomics (Visium, Xenium, multi-cancer; incl. visualisation)
+│   ├── 07_clinical/      Clinical analyses (GSE25066 neoadjuvant, IMvigor210, DCA, nomogram, panel feasibility)
+│   ├── 08_tests/         Automated consistency checks and regression tests
+│   └── archive/          Exploratory/legacy scripts retained locally; not part of the published pipeline
+├── src/              Shared library (network_entropy, grn_inference, benchmarking, visualization)
+├── tests/            Unit tests
+├── release/          Curated GitHub release tree (see release/README.md)
+└── results/          Analysis outputs; results/submission/ = journal submission package
 ```
 
-`scripts/07_figures/generate_manuscript_figures_v2.py` regenerates all main figures;
+`code/R/run_all.R` runs the full chain (R analyses + replication scripts + all figures);
 `scripts/08_tests/verify_consistency.py` runs 23 automated data-integrity checks.
 
-Pipeline scripts: 59 (each script = one manuscript analysis); exploratory/legacy scripts are kept in `scripts/archive/` and are not part of the published pipeline.
+R analysis chain: 17 scripts (00–16, sequentially numbered) + 20 figure scripts; Python pipeline: 59 scripts
+(each = one manuscript analysis); exploratory/legacy scripts are kept in `scripts/archive/` and are not
+part of the published pipeline.
 
 ## Environment
 

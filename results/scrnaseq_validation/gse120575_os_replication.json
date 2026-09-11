@@ -1,0 +1,729 @@
+{
+  "dataset": "GSE120575",
+  "level": "patient+timepoint",
+  "n_patients": 32,
+  "n_patient_events": 9,
+  "n_timepoints": 48,
+  "n_tp_events": 15,
+  "cox_patient": {
+    "hr": 1.39433118422326,
+    "ci95": [
+      0.634631849412698,
+      3.06344450423755
+    ],
+    "wald_p": 0.407827657071738
+  },
+  "logrank_patient": {
+    "p": 0.499449239851895
+  },
+  "cox_timepoint": {
+    "hr": 1.10325260677304,
+    "ci95": [
+      0.661117323405534,
+      1.84107460394725
+    ],
+    "wald_p": 0.706848926709866
+  },
+  "logrank_timepoint": {
+    "p": 0.792306187945913
+  },
+  "rnr_reference": {
+    "cohen_d": 0.0905356284257421,
+    "mw_p": 0.7140157992361847,
+    "n_R": 17,
+    "n_NR": 31
+  },
+  "per_patient": [
+    {
+      "patient": "P1",
+      "netith_e": 3.506383138090346,
+      "n_cells": 873.0,
+      "n_tps": 3.0,
+      "os_days": 822.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P10",
+      "netith_e": 3.5998448306935984,
+      "n_cells": 308.0,
+      "n_tps": 1.0,
+      "os_days": 1197.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P11",
+      "netith_e": 3.7240699262812718,
+      "n_cells": 313.0,
+      "n_tps": 1.0,
+      "os_days": 300.0,
+      "status": 1.0
+    },
+    {
+      "patient": "P12",
+      "netith_e": 3.5199557184955585,
+      "n_cells": 653.0,
+      "n_tps": 2.0,
+      "os_days": 101.0,
+      "status": 1.0
+    },
+    {
+      "patient": "P13",
+      "netith_e": 3.4924114283342935,
+      "n_cells": 265.0,
+      "n_tps": 1.0,
+      "os_days": 507.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P14",
+      "netith_e": 3.6785854547923473,
+      "n_cells": 329.0,
+      "n_tps": 1.0,
+      "os_days": 588.0,
+      "status": 1.0
+    },
+    {
+      "patient": "P15",
+      "netith_e": 3.2622143094078826,
+      "n_cells": 608.0,
+      "n_tps": 2.0,
+      "os_days": 163.0,
+      "status": 1.0
+    },
+    {
+      "patient": "P16",
+      "netith_e": 3.6663782453492617,
+      "n_cells": 369.0,
+      "n_tps": 1.0,
+      "os_days": 476.0,
+      "status": 1.0
+    },
+    {
+      "patient": "P17",
+      "netith_e": 3.513249958929793,
+      "n_cells": 238.0,
+      "n_tps": 1.0,
+      "os_days": 361.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P18",
+      "netith_e": 3.6625406396478835,
+      "n_cells": 357.0,
+      "n_tps": 1.0,
+      "os_days": 746.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P19",
+      "netith_e": 3.4079089826412816,
+      "n_cells": 328.0,
+      "n_tps": 1.0,
+      "os_days": 570.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P2",
+      "netith_e": 3.6457113353576887,
+      "n_cells": 638.0,
+      "n_tps": 2.0,
+      "os_days": 347.0,
+      "status": 1.0
+    },
+    {
+      "patient": "P20",
+      "netith_e": 3.4179971301521053,
+      "n_cells": 681.0,
+      "n_tps": 2.0,
+      "os_days": 413.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P21",
+      "netith_e": 3.521001149013,
+      "n_cells": 213.0,
+      "n_tps": 1.0,
+      "os_days": 1340.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P22",
+      "netith_e": 3.771010716761262,
+      "n_cells": 260.0,
+      "n_tps": 1.0,
+      "os_days": 64.0,
+      "status": 1.0
+    },
+    {
+      "patient": "P23",
+      "netith_e": 3.5100191029958783,
+      "n_cells": 720.0,
+      "n_tps": 2.0,
+      "os_days": 674.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P24",
+      "netith_e": 3.383614071283217,
+      "n_cells": 338.0,
+      "n_tps": 1.0,
+      "os_days": 54.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P25",
+      "netith_e": 3.5277097545809886,
+      "n_cells": 371.0,
+      "n_tps": 1.0,
+      "os_days": 676.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P26",
+      "netith_e": 3.6616275105323894,
+      "n_cells": 333.0,
+      "n_tps": 1.0,
+      "os_days": 517.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P27",
+      "netith_e": 3.4602186391941494,
+      "n_cells": 343.0,
+      "n_tps": 1.0,
+      "os_days": 73.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P28",
+      "netith_e": 3.353784655357491,
+      "n_cells": 1078.0,
+      "n_tps": 3.0,
+      "os_days": 61.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P29",
+      "netith_e": 3.861892775641707,
+      "n_cells": 163.0,
+      "n_tps": 1.0,
+      "os_days": 417.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P3",
+      "netith_e": 3.5216189298638607,
+      "n_cells": 962.0,
+      "n_tps": 3.0,
+      "os_days": 521.0,
+      "status": 1.0
+    },
+    {
+      "patient": "P30",
+      "netith_e": 3.3182530196993314,
+      "n_cells": 369.0,
+      "n_tps": 1.0,
+      "os_days": 580.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P31",
+      "netith_e": 3.3719956127853314,
+      "n_cells": 351.0,
+      "n_tps": 1.0,
+      "os_days": 126.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P33",
+      "netith_e": 3.673599083741554,
+      "n_cells": 452.0,
+      "n_tps": 1.0,
+      "os_days": 130.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P35",
+      "netith_e": 3.69968590122184,
+      "n_cells": 238.0,
+      "n_tps": 1.0,
+      "os_days": 511.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P4",
+      "netith_e": 3.543856028494321,
+      "n_cells": 732.0,
+      "n_tps": 2.0,
+      "os_days": 539.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P5",
+      "netith_e": 3.5264339230548982,
+      "n_cells": 628.0,
+      "n_tps": 2.0,
+      "os_days": 369.0,
+      "status": 1.0
+    },
+    {
+      "patient": "P6",
+      "netith_e": 3.638064648040516,
+      "n_cells": 596.0,
+      "n_tps": 2.0,
+      "os_days": 777.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P7",
+      "netith_e": 3.590516590641932,
+      "n_cells": 599.0,
+      "n_tps": 2.0,
+      "os_days": 339.0,
+      "status": 0.0
+    },
+    {
+      "patient": "P8",
+      "netith_e": 3.399754525548483,
+      "n_cells": 594.0,
+      "n_tps": 2.0,
+      "os_days": 388.0,
+      "status": 0.0
+    }
+  ],
+  "per_timepoint": [
+    {
+      "timepoint": "Post_P1",
+      "patient": "P1",
+      "netith_e": 3.488720964482808,
+      "n_cells": 291,
+      "os_days": 822,
+      "status": 0,
+      "response": "Responder"
+    },
+    {
+      "timepoint": "Post_P10",
+      "patient": "P10",
+      "netith_e": 3.5998448306935984,
+      "n_cells": 308,
+      "os_days": 1197,
+      "status": 0,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P11",
+      "patient": "P11",
+      "netith_e": 3.7240699262812718,
+      "n_cells": 313,
+      "os_days": 300,
+      "status": 1,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P12",
+      "patient": "P12",
+      "netith_e": 3.6408446120870224,
+      "n_cells": 323,
+      "os_days": 101,
+      "status": 1,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P13",
+      "patient": "P13",
+      "netith_e": 3.4924114283342935,
+      "n_cells": 265,
+      "os_days": 507,
+      "status": 0,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P14",
+      "patient": "P14",
+      "netith_e": 3.6785854547923473,
+      "n_cells": 329,
+      "os_days": 588,
+      "status": 1,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P15",
+      "patient": "P15",
+      "netith_e": 3.4126217793754954,
+      "n_cells": 304,
+      "os_days": 163,
+      "status": 1,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P16",
+      "patient": "P16",
+      "netith_e": 3.6663782453492617,
+      "n_cells": 369,
+      "os_days": 476,
+      "status": 1,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P17",
+      "patient": "P17",
+      "netith_e": 3.513249958929793,
+      "n_cells": 238,
+      "os_days": 361,
+      "status": 0,
+      "response": "Responder"
+    },
+    {
+      "timepoint": "Post_P18",
+      "patient": "P18",
+      "netith_e": 3.6625406396478835,
+      "n_cells": 357,
+      "os_days": 746,
+      "status": 0,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P19",
+      "patient": "P19",
+      "netith_e": 3.4079089826412816,
+      "n_cells": 328,
+      "os_days": 570,
+      "status": 0,
+      "response": "Responder"
+    },
+    {
+      "timepoint": "Post_P1_2",
+      "patient": "P1",
+      "netith_e": 3.6563709100702617,
+      "n_cells": 353,
+      "os_days": 822,
+      "status": 0,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P2",
+      "patient": "P2",
+      "netith_e": 3.54983989327021,
+      "n_cells": 301,
+      "os_days": 347,
+      "status": 1,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P20",
+      "patient": "P20",
+      "netith_e": 3.654389538233754,
+      "n_cells": 358,
+      "os_days": 413,
+      "status": 0,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P21",
+      "patient": "P21",
+      "netith_e": 3.521001149013,
+      "n_cells": 213,
+      "os_days": 1340,
+      "status": 0,
+      "response": "Responder"
+    },
+    {
+      "timepoint": "Post_P22",
+      "patient": "P22",
+      "netith_e": 3.771010716761262,
+      "n_cells": 260,
+      "os_days": 64,
+      "status": 1,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P23",
+      "patient": "P23",
+      "netith_e": 3.6723786001180585,
+      "n_cells": 358,
+      "os_days": 674,
+      "status": 0,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P23_2",
+      "patient": "P23",
+      "netith_e": 3.58305966782045,
+      "n_cells": 362,
+      "os_days": 674,
+      "status": 0,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P28",
+      "patient": "P28",
+      "netith_e": 3.396903623311636,
+      "n_cells": 369,
+      "os_days": 61,
+      "status": 0,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P28_2",
+      "patient": "P28",
+      "netith_e": 3.6317119923185963,
+      "n_cells": 372,
+      "os_days": 61,
+      "status": 0,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P3",
+      "patient": "P3",
+      "netith_e": 3.5456246700317005,
+      "n_cells": 359,
+      "os_days": 521,
+      "status": 1,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P30",
+      "patient": "P30",
+      "netith_e": 3.3182530196993314,
+      "n_cells": 369,
+      "os_days": 580,
+      "status": 0,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P3_2",
+      "patient": "P3",
+      "netith_e": 4.0361742585466756,
+      "n_cells": 358,
+      "os_days": 521,
+      "status": 1,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P4",
+      "patient": "P4",
+      "netith_e": 3.6312039838792978,
+      "n_cells": 421,
+      "os_days": 539,
+      "status": 0,
+      "response": "Responder"
+    },
+    {
+      "timepoint": "Post_P5",
+      "patient": "P5",
+      "netith_e": 3.5744778996701796,
+      "n_cells": 292,
+      "os_days": 369,
+      "status": 1,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P5_2",
+      "patient": "P5",
+      "netith_e": 3.56659755017147,
+      "n_cells": 336,
+      "os_days": 369,
+      "status": 1,
+      "response": "Responder"
+    },
+    {
+      "timepoint": "Post_P6",
+      "patient": "P6",
+      "netith_e": 3.784099440018627,
+      "n_cells": 308,
+      "os_days": 777,
+      "status": 0,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Post_P7",
+      "patient": "P7",
+      "netith_e": 3.6594762489427737,
+      "n_cells": 231,
+      "os_days": 339,
+      "status": 0,
+      "response": "Responder"
+    },
+    {
+      "timepoint": "Post_P8",
+      "patient": "P8",
+      "netith_e": 3.5326702624242334,
+      "n_cells": 327,
+      "os_days": 388,
+      "status": 0,
+      "response": "Responder"
+    },
+    {
+      "timepoint": "Pre_P1",
+      "patient": "P1",
+      "netith_e": 3.8209983133448766,
+      "n_cells": 229,
+      "os_days": 822,
+      "status": 0,
+      "response": "Responder"
+    },
+    {
+      "timepoint": "Pre_P12",
+      "patient": "P12",
+      "netith_e": 3.6315129549033403,
+      "n_cells": 330,
+      "os_days": 101,
+      "status": 1,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Pre_P15",
+      "patient": "P15",
+      "netith_e": 3.298919083222501,
+      "n_cells": 304,
+      "os_days": 163,
+      "status": 1,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Pre_P2",
+      "patient": "P2",
+      "netith_e": 3.602345925153275,
+      "n_cells": 337,
+      "os_days": 347,
+      "status": 1,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Pre_P20",
+      "patient": "P20",
+      "netith_e": 3.3110393947075156,
+      "n_cells": 323,
+      "os_days": 413,
+      "status": 0,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Pre_P24",
+      "patient": "P24",
+      "netith_e": 3.383614071283217,
+      "n_cells": 338,
+      "os_days": 54,
+      "status": 0,
+      "response": "Responder"
+    },
+    {
+      "timepoint": "Pre_P25",
+      "patient": "P25",
+      "netith_e": 3.5277097545809886,
+      "n_cells": 371,
+      "os_days": 676,
+      "status": 0,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Pre_P26",
+      "patient": "P26",
+      "netith_e": 3.6616275105323894,
+      "n_cells": 333,
+      "os_days": 517,
+      "status": 0,
+      "response": "Responder"
+    },
+    {
+      "timepoint": "Pre_P27",
+      "patient": "P27",
+      "netith_e": 3.4602186391941494,
+      "n_cells": 343,
+      "os_days": 73,
+      "status": 0,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Pre_P28",
+      "patient": "P28",
+      "netith_e": 3.7260090098514294,
+      "n_cells": 337,
+      "os_days": 61,
+      "status": 0,
+      "response": "Responder"
+    },
+    {
+      "timepoint": "Pre_P29",
+      "patient": "P29",
+      "netith_e": 3.861892775641707,
+      "n_cells": 163,
+      "os_days": 417,
+      "status": 0,
+      "response": "Responder"
+    },
+    {
+      "timepoint": "Pre_P3",
+      "patient": "P3",
+      "netith_e": 3.900444724242976,
+      "n_cells": 245,
+      "os_days": 521,
+      "status": 1,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Pre_P31",
+      "patient": "P31",
+      "netith_e": 3.3719956127853314,
+      "n_cells": 351,
+      "os_days": 126,
+      "status": 0,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Pre_P33",
+      "patient": "P33",
+      "netith_e": 3.673599083741554,
+      "n_cells": 452,
+      "os_days": 130,
+      "status": 0,
+      "response": "Responder"
+    },
+    {
+      "timepoint": "Pre_P35",
+      "patient": "P35",
+      "netith_e": 3.69968590122184,
+      "n_cells": 238,
+      "os_days": 511,
+      "status": 0,
+      "response": "Responder"
+    },
+    {
+      "timepoint": "Pre_P4",
+      "patient": "P4",
+      "netith_e": 3.8160560561914645,
+      "n_cells": 311,
+      "os_days": 539,
+      "status": 0,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Pre_P6",
+      "patient": "P6",
+      "netith_e": 3.605145131710487,
+      "n_cells": 288,
+      "os_days": 777,
+      "status": 0,
+      "response": "Non-responder"
+    },
+    {
+      "timepoint": "Pre_P7",
+      "patient": "P7",
+      "netith_e": 3.6878967838546517,
+      "n_cells": 368,
+      "os_days": 339,
+      "status": 0,
+      "response": "Responder"
+    },
+    {
+      "timepoint": "Pre_P8",
+      "patient": "P8",
+      "netith_e": 3.5932045293295607,
+      "n_cells": 267,
+      "os_days": 388,
+      "status": 0,
+      "response": "Responder"
+    }
+  ],
+  "note": "OS from Cell 2018 Table S1 (supplement-10); immune-cell cohort; NetITH_E construction identical to main compendium."
+}

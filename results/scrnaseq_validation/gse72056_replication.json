@@ -1,0 +1,136 @@
+{
+  "dataset": "GSE72056",
+  "n_cells": 4645,
+  "n_patients": 19,
+  "n_focused_genes": 237,
+  "n_edges": 644,
+  "tumour_vs_immune": {
+    "n_mal": 1257,
+    "n_imm": 3388,
+    "cohen_d": 0.5710907255621103,
+    "mw_p": 2.647462145172428e-47,
+    "mal_median": 5.359672770050203,
+    "imm_median": 5.2482505577188485
+  },
+  "patient_netith_e_vs_malignant_frac": {
+    "spearman_rho": -0.30308664138748925,
+    "p": 0.20717931395366615
+  },
+  "per_patient": [
+    {
+      "patient": "53",
+      "netith_e": 4.127322476077301,
+      "n_cells": 143.0,
+      "malignant_frac": 0.11188811188811189
+    },
+    {
+      "patient": "58",
+      "netith_e": 3.7513730107611205,
+      "n_cells": 142.0,
+      "malignant_frac": 0.0
+    },
+    {
+      "patient": "59",
+      "netith_e": 3.846931325858453,
+      "n_cells": 70.0,
+      "malignant_frac": 0.7714285714285715
+    },
+    {
+      "patient": "60",
+      "netith_e": 3.8746240988254494,
+      "n_cells": 226.0,
+      "malignant_frac": 0.03982300884955752
+    },
+    {
+      "patient": "65",
+      "netith_e": 3.780763409413696,
+      "n_cells": 63.0,
+      "malignant_frac": 0.06349206349206349
+    },
+    {
+      "patient": "67",
+      "netith_e": 3.9086757699715093,
+      "n_cells": 95.0,
+      "malignant_frac": 0.0
+    },
+    {
+      "patient": "71",
+      "netith_e": 3.716993294690481,
+      "n_cells": 89.0,
+      "malignant_frac": 0.6067415730337079
+    },
+    {
+      "patient": "72",
+      "netith_e": 3.7747358256445898,
+      "n_cells": 181.0,
+      "malignant_frac": 0.0
+    },
+    {
+      "patient": "74",
+      "netith_e": 3.818419892472526,
+      "n_cells": 147.0,
+      "malignant_frac": 0.0
+    },
+    {
+      "patient": "75",
+      "netith_e": 3.5115576086666334,
+      "n_cells": 344.0,
+      "malignant_frac": 0.00872093023255814
+    },
+    {
+      "patient": "78",
+      "netith_e": 3.732523475746911,
+      "n_cells": 131.0,
+      "malignant_frac": 0.916030534351145
+    },
+    {
+      "patient": "79",
+      "netith_e": 3.2935653139511287,
+      "n_cells": 896.0,
+      "malignant_frac": 0.5223214285714286
+    },
+    {
+      "patient": "80",
+      "netith_e": 3.2164955904462835,
+      "n_cells": 480.0,
+      "malignant_frac": 0.2604166666666667
+    },
+    {
+      "patient": "81",
+      "netith_e": 3.7411779366652853,
+      "n_cells": 205.0,
+      "malignant_frac": 0.6487804878048781
+    },
+    {
+      "patient": "82",
+      "netith_e": 3.6997848919212353,
+      "n_cells": 84.0,
+      "malignant_frac": 0.38095238095238093
+    },
+    {
+      "patient": "84",
+      "netith_e": 3.9611873825488293,
+      "n_cells": 159.0,
+      "malignant_frac": 0.0880503144654088
+    },
+    {
+      "patient": "88",
+      "netith_e": 3.454821038805288,
+      "n_cells": 351.0,
+      "malignant_frac": 0.3333333333333333
+    },
+    {
+      "patient": "89",
+      "netith_e": 3.349365281474142,
+      "n_cells": 475.0,
+      "malignant_frac": 0.2063157894736842
+    },
+    {
+      "patient": "94",
+      "netith_e": 3.5827500156983625,
+      "n_cells": 364.0,
+      "malignant_frac": 0.027472527472527472
+    }
+  ],
+  "note": "survival table (Tirosh 2016 Table S1) not programmatically accessible (Science Cloudflare); outcome replication deferred; tumour-vs-immune contrast and construction consistency tested instead"
+}

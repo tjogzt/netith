@@ -1,0 +1,22 @@
+{
+  "BRCA": {
+    "n_spots": 3377,
+    "gradient_rho_nominal": 0.15150076442185692,
+    "gradient_p_nominal": 8.605268432025983e-19,
+    "morans_i_netith": 0.974697911626014,
+    "block_perm_empirical_p": 0.726,
+    "block_perm_null_mean": 0.15254166028521324,
+    "block_perm_null_sd": 0.001689109519754735,
+    "n_blocks": 100
+  },
+  "OV": {
+    "n_spots": 4205,
+    "gradient_rho_nominal": -0.01650522995343504,
+    "gradient_p_nominal": 0.2845957470501575,
+    "morans_i_netith": 0.9977839446242865,
+    "block_perm_empirical_p": 0.001,
+    "block_perm_null_mean": -0.01207628387353608,
+    "block_perm_null_sd": 0.0007389858285890193,
+    "n_blocks": 64
+  }
+}
