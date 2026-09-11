@@ -229,7 +229,7 @@ All custom analysis code (Python; complete pipeline runs in ~3 h on a standard w
 
 ### Author Contributions
 
-H.T. and T.Z. conceived and designed the study. H.T., Q.M., P.C., C.X., Y.W. and Q.S. contributed to data curation, analysis and validation. T.Z. performed the core analyses and wrote the manuscript; H.T. contributed to writing and revision. T.Z. supervised the work. All authors reviewed and approved the final manuscript. *(Draft — author-by-author roles to be confirmed by the corresponding author.)*
+T.Z. conceived and designed the study, performed the core analyses, interpreted the results, wrote the manuscript, and supervised the work. H.T. contributed substantially to data curation, secondary analyses, and figure preparation, and revised the manuscript. Q.M., P.C., C.X., Y.W. and Q.S. contributed to data curation, validation, and clinical interpretation. All authors reviewed and approved the final manuscript.
 
 ### Competing Interests
 
