@@ -1,4 +1,4 @@
-# Reporting Summary (Bioinformatics, Oxford University Press)
+# Reporting Summary (Briefings in Bioinformatics, Oxford University Press)
 
 **Corresponding author**: Tao Zhu (zhutao@tjh.tjmu.edu.cn; ORCID 0009-0001-0779-2245)
 **Date of submission**: August 2026
@@ -60,6 +60,6 @@ No.
 
 ## Notes for the authors (internal)
 
-- 以上为要点草稿:填写时请按 Bioinformatics 投稿系统的要求逐字段勾选/填入(期刊对 Reporting Summary 的表单要求以其投稿系统为准)。
+- 以上为要点草稿:填写时请按 Briefings in Bioinformatics 投稿系统的要求逐字段勾选/填入(期刊对 Reporting Summary 的表单要求以其投稿系统为准)。
 - 若走 double-anonymized review,Reporting Summary 单独文件提交(不含作者信息?以系统提示为准)。
 - 样本量/排除/重复三栏是审稿人最常核对处——与 Online Methods Data Provenance 完全一致。

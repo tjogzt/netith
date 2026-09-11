@@ -50,4 +50,15 @@ c 审查员:"A 显著仍不足以冲高 BiB——升档的充分条件是独立�
 ## 6. 状态
 
 - 待用户批准后执行 §4 必做项(遵循 REVIEW_PROTOCOL:先报告批准后改)。
-- 后续 A 的计算脚本复用 `scripts/02_controls/run_descriptor_census.py` 的 rewire 函数,输出 `results/control/census/null_netith_rewired.json`。
+- 后续 A 的计算脚本复用 `scripts/02_controls/run_descriptor_census.py` 的 rewire 函数,输出 `results/control/census/null_netith_census_rewire.json`。
+
+## 7. 终局决定(2026-09-10 作者批准)
+
+- 用户决定:**冲 BiB**(Briefings in Bioinformatics,2025 JIF 7.3/5yr 8.7,全 OA APC US$3,885)。
+  依据:PubMed 2025 实测 BiB 原创研究占 ≈89%(622 篇中综述 69 篇),benchmark 文体对口;
+  后续 A 已通过(real 0.232 vs 同款重连 null 0.141,p=1/51);ARS 面板 Minor Revision
+  条目已全部执行(S9 稳定化:SR p=0.137/DNE 0.059 边际/activity 500 抽 p=0.114 均未通过,
+  "仅 NetITH 通过"结论成立)。
+- 执行:封面信重定向 BiB(协议为第一卖点+七描述子普查校准句+原创研究方法定位);
+  README/manifest/reporting/GITHUB/enquiry/email 目标期刊全链同步;Cover_Letter 重编译 3 页 0 缺字。
+- 详见 reviews/four-way-team/journal_landscape_survey.md(候选全景)与 D-75。

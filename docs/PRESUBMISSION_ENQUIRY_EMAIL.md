@@ -1,13 +1,13 @@
-To: The Editor, Bioinformatics (Oxford University Press; verify the current editorial contact address on the journal's website before sending)
+To: The Editor, Briefings in Bioinformatics (Oxford University Press; verify the current editorial contact address on the journal's website before sending)
 Subject: Presubmission enquiry: spectral entropy of transcription-factor networks — is this framing within scope?
 
 Dear Editor,
 
-We are considering submitting an Original Paper (methods-oriented; Methods and Applications Reports candidate) to Bioinformatics and would value your guidance on scope before formal submission.
+We are considering submitting an Original Research (methods and benchmark survey) to Briefings in Bioinformatics and would value your guidance on scope before formal submission.
 
 We introduce NetITH, the von Neumann entropy of a sample-specific transcription-factor–target graph (curated, signed CollecTRI prior; per-sample expression z-scores), and benchmark it systematically across 1,013 cell lines, 11,069 tumour samples, 31,777 single cells, and spatial sections. The central, deliberately honest finding is bounded transferability: drug-response associations are consistent in cell lines (286/286 directional; 276 FDR<0.05) yet comparable to a simple dispersion baseline; regulatory determinants attenuate in tumours (JUN R² 0.28→0.126 under the fixed network and matched definition); survival associations are inconclusive; and predicted drug combinations show no enrichment against degree-matched controls. We complement this with degree-preserving random-network null models, an amplitude-matched null, baseline, purity/depth confounding controls, and numerical spectral characterization, and we distill these into a four-test reporting protocol for network-state descriptors.
 
-Does this framing — a rigorous characterization of what a network-state descriptor measures and where it fails, rather than a positive biomarker claim — fit Bioinformatics' scope? A complete manuscript is ready; we would proceed immediately upon your encouragement.
+Does this framing — a rigorous characterization of what a network-state descriptor measures and where it fails, rather than a positive biomarker claim — fit Briefings in Bioinformatics' scope? A complete manuscript is ready; we would proceed immediately upon your encouragement.
 
 Sincerely,
 

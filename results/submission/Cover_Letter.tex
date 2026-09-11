@@ -114,9 +114,10 @@
 
 \section{Cover Letter}\label{cover-letter}
 
-\textbf{Date}: September 9, 2026
+\textbf{Date}: September 10, 2026
 
-\textbf{To}: The Editor, \emph{Bioinformatics} (Oxford University Press)
+\textbf{To}: The Editor, \emph{Briefings in Bioinformatics} (Oxford
+University Press)
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -125,13 +126,13 @@ Dear Editor,
 We submit our manuscript, ``NetITH: a spectral-entropy descriptor of
 transcription-factor networks with context-dependent, partly
 transferable clinical associations,'' for consideration in
-\emph{Bioinformatics}. We introduce NetITH, a spectral entropy
-descriptor of sample-specific transcription-factor--target networks (von
-Neumann entropy of a CollecTRI-informed TF--target Laplacian), and
-evaluate its mathematical robustness and biological associations across
-public bulk (GDSC, 1,013 cell lines; TCGA, 11,069 tumour and
-matched-normal samples), single-cell (31,777 cells), and spatial
-transcriptomic datasets.
+\emph{Briefings in Bioinformatics}. We introduce NetITH, a spectral
+entropy descriptor of sample-specific transcription-factor--target
+networks (von Neumann entropy of a CollecTRI-informed TF--target
+Laplacian), and evaluate its mathematical robustness and biological
+associations across public bulk (GDSC, 1,013 cell lines; TCGA, 11,069
+tumour and matched-normal samples), single-cell (31,777 cells), and
+spatial transcriptomic datasets.
 
 The central result is not a universally prognostic biomarker, but a
 \textbf{context-dependent network state}: NetITH is consistently
@@ -153,9 +154,10 @@ threshold-dependent and showed \textbf{no enrichment against
 degree-matched controls (p=0.75)}, which we report as a negative result
 and treat as a limit on computational corroboration.
 
-\textbf{Why Bioinformatics.} We believe this work offers the journal's
-readership three things. First, a complete characterization of von
-Neumann graph entropy under a curated, signed prior (edge weights
+\textbf{Why Briefings in Bioinformatics.} We believe this work offers
+the journal's readership three things. First, a complete
+characterization of von Neumann graph entropy under a curated, signed
+prior (edge weights
 w·\textbar z(TF)\textbar·\textbar z(target)\textbar{} with w ∈
 \{−1,+1\}; negative eigenvalues clipped before trace normalization) with
 per-sample activity: exact spectral construction, numerical validation
@@ -167,18 +169,29 @@ this descriptor class, what the quantity actually measures. Second, a
 formalized four-test reporting protocol --- (1) topology versus a
 degree-preserving null, (2) scalar dispersion baseline on the same gene
 set, (3) purity/depth confounding, and (4) fixed-network cross-platform
-transfer --- each test with a pre-specified criterion and applied to two
-existing descriptors (TF-activity aggregates and Teschendorff signaling
-entropy), which we propose for any network-state descriptor. Third, a
-quantified warning about cell-line→tumour transfer: regulatory
-coefficients learned in one system attenuate in another (JUN R²
-0.28→0.126; per-TF coefficients uncorrelated across platforms), a lesson
-with direct consequences for computational biology practice. The paper
-is structured as a methods-oriented characterization --- metric
-definition → mathematical/numerical characterization → systematic
-benchmarking (vs.~5 ITH metrics) → boundary results → a reporting
-protocol --- of the kind published in the journal's Methods and
-Applications Reports section.
+transfer --- each test with a pre-specified criterion, proposed for any
+network-state descriptor and calibrated on a seven-descriptor census
+(signaling entropy, differential network entropy, a TF-activity variance
+aggregate, expression Shannon entropy, expression MAD, and a CytoTRACE
+proxy; Supplementary Fig. 6): NetITH is the only member whose
+topology-null pass is robust (real median drug ρ=0.232 versus a 50-draw
+rewired null, empirical p=1/51, the same double-edge-swap design applied
+to all network descriptors), it carries the lowest purity confounding
+(max \textbar ρ\textbar=0.093 across five purity estimates versus
+0.19--0.62 for the panel), and it is the only descriptor with 286/286
+directionally positive drug associations --- while the census also
+documents, as part of the protocol's calibration, that ln(IC50)-readout
+specificity is shared by all expression-based descriptors and that
+scalar baselines lead in raw association strength. Third, a quantified
+warning about cell-line→tumour transfer: regulatory coefficients learned
+in one system attenuate in another (JUN R² 0.28→0.126; per-TF
+coefficients uncorrelated across platforms), a lesson with direct
+consequences for computational biology practice. The paper is structured
+as a methods-and-benchmark characterization --- metric definition →
+mathematical/numerical characterization → systematic benchmarking (vs.~5
+ITH metrics) → boundary results → a reporting protocol with a calibrated
+reference panel --- matching the journal's original-research methods
+coverage, which now substantially outnumbers its review articles.
 
 To our knowledge, NetITH is distinct in combining a curated TF--target
 prior with a sample-specific spectral entropy formulation and in
@@ -205,8 +218,8 @@ office)}\label{manuscript-information-for-the-editorial-office}
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Submission type}: Original Paper (methods-oriented; Methods
-  and Applications Reports candidate)
+  \textbf{Submission type}: Original Research (methods and benchmark
+  survey)
 \item
   \textbf{Main text}: Introduction through Discussion (abstract: 143
   words; excludes Online Methods, references, and figure legends)
