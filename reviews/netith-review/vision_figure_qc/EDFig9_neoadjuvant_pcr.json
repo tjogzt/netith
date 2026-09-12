@@ -1,0 +1,12 @@
+{
+  "truncation": "no",
+  "axes": "ok",
+  "legend": "missing",
+  "panels": ["A", "B", "C"],
+  "readable": "yes",
+  "numbers": "none",
+  "artifacts": "none",
+  "overall": "check"
+}
+
+[vision run: 20260912-234532 | model: Qwen/Qwen3-VL-32B-Instruct]

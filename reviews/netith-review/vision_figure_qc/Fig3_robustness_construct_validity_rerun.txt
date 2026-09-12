@@ -1,0 +1,6 @@
+1) No text truncation or overlap observed; all labels and annotations are clearly legible and positioned appropriately.
+2) All panels have labeled axes; no legends are required as all panels are self-contained with clear labels and annotations.
+3) No implausible numbers or rendering artifacts detected; all values and distributions appear consistent with expected biological or statistical ranges.
+4) Overall: PASS — all panels are well-rendered, numerically consistent, and clearly labeled with no visual or data integrity issues.
+
+[vision run: 20260912-235524 | model: Qwen/Qwen3-VL-32B-Instruct]

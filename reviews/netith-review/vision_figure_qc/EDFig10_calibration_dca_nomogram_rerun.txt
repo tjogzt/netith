@@ -1,0 +1,22 @@
+1) Text truncation or overlap?  
+- Panel A: "Wasserstein distance" label is slightly cut off at top left.  
+- Panel B: Labels for BRCA, CRC, etc., are slightly crowded but readable.  
+- Panel C: No truncation or overlap observed.  
+→ Minor truncation in Panel A.
+
+2) Axes/legend missing on any panel?  
+- Panel A: Y-axis labeled "Wasserstein distance", X-axis labeled "raw" and "quantile normalized" — complete.  
+- Panel B: X-axis labeled "Delta net benefit (NetITH model vs. treat-all)", Y-axis has cancer labels — complete.  
+- Panel C: X-axis labeled "C-index", Y-axis has cancer labels, legend present — complete.  
+→ All panels have necessary axes and legend.
+
+3) Any implausible number or rendering artifact?  
+- Panel A: "0.002" appears as a label on X-axis under "quantile normalized" — likely a p-value or significance indicator, not a data point; plausible.  
+- Panel B: Histogram shows delta net benefit from -0.5 to 0.5, with tau=0.20 specified — plausible.  
+- Panel C: C-index values between 0.5 and 0.8 — plausible for prognostic models.  
+→ No implausible numbers or rendering artifacts.
+
+4) Overall: PASS or CHECK (with reason).  
+→ CHECK. Reason: Minor text truncation in Panel A ("Wasserstein distance" label cut off) and slight crowding of cancer labels in Panel B. While not critical, these issues may affect readability in print or high-resolution output. Otherwise, all data and labels are clear and accurate.
+
+[vision run: 20260912-235513 | model: Qwen/Qwen3-VL-32B-Instruct]

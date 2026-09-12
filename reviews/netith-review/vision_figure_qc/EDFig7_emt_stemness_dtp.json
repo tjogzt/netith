@@ -1,0 +1,12 @@
+{
+  "truncation": "no",
+  "axes": "ok",
+  "legend": "ok",
+  "panels": ["GDSC: EMT vs NetITH", "TCGA: Stemness vs NetITH", "DTP Gene Enrichment Among NetITH-Correlated Targets", "Biological Anchoring Summary"],
+  "readable": "yes",
+  "numbers": "none",
+  "artifacts": "none",
+  "overall": "pass"
+}
+
+[vision run: 20260912-234515 | model: Qwen/Qwen3-VL-32B-Instruct]
