@@ -42,7 +42,7 @@ pA <- ggplot(d, aes(NetITH, signaling_entropy)) +
   geom_point(colour = COL_SIG, alpha = 0.4, size = 1.2) +
   annotate("text", x = quantile(d$NetITH, 0.97), y = quantile(d$signaling_entropy, 0.03),
            hjust = 1, size = FONT_BASE/.pt, colour = "grey40", label = sprintf("n=%d", nn)) +
-  labs(title = sprintf("SR vs NetITH\nρ=%.3f, p=%.1e", rho, pv),
+  labs(title = sprintf("A  SR vs NetITH\nρ=%.3f, p=%.1e", rho, pv),
        x = "NetITH (CollecTRI)", y = "Signaling Entropy (STRING PPI)") +
   theme_pub()
 
@@ -56,7 +56,7 @@ pB <- ggplot(db, aes(value, fill = metric, colour = metric)) +
                  position = "identity", linewidth = 0.2) +
   scale_fill_manual(values = c("NetITH" = COL_NETITH, "SR (STRING)" = COL_GDSC)) +
   scale_colour_manual(values = c("NetITH" = COL_NETITH, "SR (STRING)" = COL_GDSC)) +
-  labs(title = "Distribution Comparison", x = "Entropy Value", y = "Density") +
+  labs(title = "B  Distribution Comparison", x = "Entropy Value", y = "Density") +
   theme_pub() + theme(legend.position = "top", legend.title = element_blank())
 
 # BH-corrected FDR (the cached CSV fdr column was computed as Bonferroni p*n by
@@ -70,16 +70,8 @@ dc <- data.table(
   label = c("NetITH\n(CollecTRI)", "Signaling\nEntropy\n(STRING)"),
   pct   = 100,
   col   = c(COL_NETITH, COL_GREY))
-pC <- ggplot(dc, aes(pct, y)) +
-  geom_col(aes(fill = label), width = 0.5) +
-  scale_fill_manual(values = setNames(dc$col, dc$label), guide = "none") +
-  annotate("text", x = 100, y = 0, label = "100%", hjust = -0.3, vjust = 0.5,
-           size = 8/.pt, fontface = "bold") +
-  scale_y_continuous(breaks = 0:1, labels = c("NetITH\n(CollecTRI)", "Signaling\nEntropy\n(STRING)")) +
-  coord_cartesian(xlim = c(0, 110)) +
-  labs(title = "Directional Consistency\n(286 GDSC drugs)",
-       x = "Drugs with ρ≥0 (%)", y = NULL) +
-  theme_pub()
+# Panel C (directional consistency bar chart) removed: redundant with the
+# 286/286 positive-direction result shown in Fig. 2B and reported in the text.
 
 # ---- Panel D: benchmark summary (text) -----------------------------------------
 lines <- c(
@@ -93,20 +85,20 @@ lines <- c(
   "and Signaling Entropy (STRING PPI)",
   "represent complementary network views",
   "of tumor functional heterogeneity.")
-pD <- ggplot() + xlim(0, 1) + ylim(0, 1) +
+pC <- ggplot() + xlim(0, 1) + ylim(0, 1) +
   annotate("text", x = 0.04, y = 0.96, hjust = 0, vjust = 1, size = FONT_BASE/.pt,
            label = paste(lines, collapse = "\n")) +
   theme_void() +
-  labs(title = "Benchmark Summary") +
+  labs(title = "C  Benchmark Summary") +
   theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5),
         plot.margin = margin(2, 2, 2, 2, "mm"))
 
 # ---- composite + save -----------------------------------------------------------
-p <- (pA | pB) / (pC | pD) +
+p <- (pA | pB) / pC +
   plot_annotation(title = "NetITH vs Teschendorff Signaling Entropy Benchmark",
                   theme = theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5)))
 save_fig(p, NAME, height_mm = H_MM)
-save_panels(list(pA, pB, pC, pD), NAME)
+save_panels(list(pA, pB, pC), NAME)
 
 # ---- print key numbers (must match cached CSV) -----------------------------------
 cat("=== EDFig6 key numbers ===\n")

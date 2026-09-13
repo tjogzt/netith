@@ -65,12 +65,12 @@ mw_p <- suppressWarnings(wilcox.test(tu, nt)$p.value)     # p=2.07e-95
 bar_df <- data.frame(
   group  = factor(c("tumor", "non-tumor"), levels = c("tumor", "non-tumor")),
   median = c(median(tu), median(nt)),
-  se3    = c(3 * sd(tu) / sqrt(length(tu)), 3 * sd(nt) / sqrt(length(nt))))
-ymin <- min(bar_df$median - bar_df$se3) - 0.01
-ymax <- max(bar_df$median + bar_df$se3) + 0.035
+  sdev   = c(sd(tu), sd(nt)))
+ymin <- min(bar_df$median - bar_df$sdev) - 0.01
+ymax <- max(bar_df$median + bar_df$sdev) + 0.035
 pB <- ggplot(bar_df, aes(group, median, fill = group)) +
   geom_col(width = 0.5, alpha = 0.75) +
-  geom_errorbar(aes(ymin = median - se3, ymax = median + se3),
+  geom_errorbar(aes(ymin = median - sdev, ymax = median + sdev),
                 width = 0.12, linewidth = 0.4) +
   scale_fill_manual(values = c(COL_GDSC, COL_NS), guide = "none") +
   scale_x_discrete(labels = c(sprintf("tumor\n(n=%s)", format(length(tu), big.mark = ",")),

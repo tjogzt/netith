@@ -52,9 +52,9 @@ g_vals <- gdsc$NetITH[!is.na(gdsc$NetITH)]
 t_vals <- tcga$netith_bulk[!is.na(tcga$netith_bulk)]
 pB <- ggplot() +
   geom_histogram(aes(g_vals, after_stat(density)), bins = 60, fill = COL_GDSC,
-                 alpha = 0.45, colour = NA) +
+                 alpha = 0.45, colour = COL_GDSC, linewidth = 0.3) +
   geom_histogram(aes(t_vals, after_stat(density)), bins = 60, fill = COL_TCGA,
-                 alpha = 0.45, colour = NA) +
+                 alpha = 0.45, colour = COL_TCGA, linewidth = 0.3, linetype = "dashed") +
   annotate("label", x = Inf, y = Inf, hjust = 1.05, vjust = 1.1, size = FONT_BASE/.pt,
            label = sprintf("GDSC (n=%s cell lines)\nmedian=%.2f\n\nTCGA (n=%s tumour + normal samples)\nmedian=%.2f",
                            format(length(g_vals), big.mark = ","), median(g_vals),

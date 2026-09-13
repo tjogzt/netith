@@ -106,7 +106,7 @@ pA <- ggplot(emt_d, aes(emt, NetITH)) +
   annotate("text", x = quantile(emt_d$emt, 0.97), y = quantile(emt_d$NetITH, 0.02),
            hjust = 1, size = FONT_BASE/.pt, colour = "grey40",
            label = sprintf("n=%d", st_emt["n"])) +
-  labs(title = sprintf("GDSC: EMT vs NetITH\nρ=%.2f, p=%s", st_emt["rho"],
+  labs(title = sprintf("A  GDSC: EMT vs NetITH\nρ=%.2f, p=%s", st_emt["rho"],
           ifelse(st_emt["p"] < 0.001, sprintf("%.1e", st_emt["p"]), sprintf("%.2f", st_emt["p"]))),
        x = "EMT Score (76-gene)", y = "NetITH") +
   theme_pub()
@@ -148,12 +148,12 @@ cat(sprintf("  [B] EREG  : rho=%.4f, p=%.2e, n=%d (cached: %.4f, %.2e)\n",
 stopifnot(abs(st_m["rho"] - res$mrnasi_rho) < 0.01, st_m["n"] == res$mrnasi_n)
 
 pB <- ggplot(md, aes(RNAss, netith_bulk)) +
-  geom_point(colour = NPG_COLORS[7], alpha = 0.3, size = 0.8) +
+  geom_point(colour = COL_MRNASI, alpha = 0.3, size = 0.8) +
   geom_smooth(method = "lm", se = FALSE, colour = COL_GDSC, linewidth = 0.5) +
   annotate("text", x = quantile(md$RNAss, 0.97), y = quantile(md$netith_bulk, 0.02),
            hjust = 1, size = FONT_BASE/.pt, colour = "grey40",
            label = sprintf("n=%d", st_m["n"])) +
-  labs(title = sprintf("TCGA: Stemness vs NetITH\nρ=%.2f, p=%s", st_m["rho"],
+  labs(title = sprintf("B  TCGA: Stemness vs NetITH\nρ=%.2f, p=%s", st_m["rho"],
           ifelse(st_m["p"] < 0.001, sprintf("%.1e", st_m["p"]), sprintf("%.2f", st_m["p"]))),
        x = "mRNAsi (Malta 2018)", y = "NetITH (bulk)") +
   theme_pub()
@@ -200,9 +200,9 @@ pC <- ggplot(vol, aes(rho, neglogp, colour = grp)) +
   geom_point(data = vol[grp == "All genes"], alpha = 0.3, size = 0.4) +
   geom_point(data = vol[grp != "All genes"], alpha = 0.85, size = 1.6) +
   scale_colour_manual(values = c("All genes" = COL_GREY,
-                                 "DTP-up (n=49)" = NPG_COLORS[8],
-                                 "DTP-up (n=50)" = NPG_COLORS[8])) +
-  labs(title = sprintf("DTP Gene Enrichment Among NetITH-Correlated Targets\nFisher p=%.3f, OR=%.2f",
+                                 "DTP-up (n=49)" = COL_EREG,
+                                 "DTP-up (n=50)" = COL_EREG)) +
+  labs(title = sprintf("C  DTP Gene Enrichment Among NetITH-Correlated Targets\nFisher p=%.3f, OR=%.2f",
                        res$dtp_fisher_p, res$dtp_odds_ratio),
        x = "Spearman ρ (gene vs NetITH)", y = "-log10(p)") +
   theme_pub() + theme(legend.position = "top", legend.title = element_blank())
@@ -214,17 +214,18 @@ bar_d <- data.table(
   label = c("EMT\n(GDSC)", "mRNAsi\n(TCGA)", "EREG\n(TCGA)"),
   rho   = c(res$emt_gdsc_rho, res$mrnasi_rho, res$ereg_rho),
   p     = c(res$emt_gdsc_p,   res$mrnasi_p,   res$ereg_p),
-  col   = c(COL_SIG, NPG_COLORS[7], NPG_COLORS[8]))
+  col   = c(COL_SIG, COL_MRNASI, COL_EREG))
 bar_d[, sig := ifelse(p < 0.001, "***", ifelse(p < 0.01, "**", ifelse(p < 0.05, "*", "ns")))]
 
 pD <- ggplot(bar_d, aes(label, rho)) +
   geom_col(aes(fill = label), width = 0.6, alpha = 0.75, colour = "black", linewidth = 0.3) +
-  scale_fill_manual(values = setNames(bar_d$col, bar_d$label), guide = "none") +
+  scale_fill_manual(values = setNames(bar_d$col, bar_d$label), name = NULL) +
+  theme(legend.position = "top", legend.text = element_text(size = FONT_BASE)) +
   geom_hline(yintercept = 0, linewidth = 0.3) +
   geom_text(aes(y = rho + ifelse(rho >= 0, 0.012, -0.045),
                 label = sprintf("r=%.3f\n%s", rho, sig)),
             size = FONT_BASE/.pt, fontface = "bold") +
-  labs(title = "Biological Anchoring Summary", x = NULL, y = "Spearman ρ with NetITH") +
+  labs(title = "D  Biological Anchoring Summary\n(*** p<0.001, ** p<0.01, * p<0.05, ns p≥0.05)", x = NULL, y = "Spearman ρ with NetITH") +
   theme_pub()
 
 # ==============================================================================

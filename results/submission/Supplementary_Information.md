@@ -4,6 +4,8 @@
 
 ## SI Methods
 
+**Error-bar conventions.** Throughout the figures, error bars denote the 95% confidence interval of the effect estimate in main figures and forest plots; bar/box panels in supplementary figures use mean ± SD unless the individual figure legend states otherwise (e.g., Supplementary Fig. 1B medians ± SD).
+
 ### SI-M1 · Robustness of NetITH computation (details)
 
 A focused set of 239 CollecTRI genes (64 TF-role and 175 target-role genes) was used for primary analysis. The full 800-TF set is weakly correlated with the focused set (ρ=0.205), confirming that the focused set captures a distinct, high-signal-to-noise regulatory dimension. To assess robustness to TF selection, we recomputed NetITH for 50 random 50% TF subsets (32 of 64 focused TFs per subset; `results/control/tf_subset_50pct_per_subset.csv`, `tf_subset_50pct_summary.json`; Supplementary Figure 3): drug-sensitivity directionality was largely preserved (median 283/286 drugs with ρ>0, range 162–286; median ρ=0.168, IQR 0.114–0.199, vs 0.235 for the full set), and subset NetITH correlated strongly with full-set NetITH (median Spearman ρ=0.69, range 0.37–0.83), while absolute NetITH values scaled with TF-set size (range 3.8–15.1 bits vs 5.1–6.7 bits for the full set). CollecTRI is literature-curated and may overrepresent well-studied TFs (e.g., AP-1 family); this curation bias is discussed in Limitations. SVD-based approximation with k=200 achieves <2.2% reconstruction error, enabling scaling to >1,000 genes. Computation time is 0.058s per sample for an 800×800 matrix (scipy.linalg.eigvalsh). Sensitivity to the Spearman correlation threshold on the adjacency matrix was assessed at |ρ| thresholds of 0, 0.1, 0.2, and 0.3; the 100% directional consistency and key effect sizes were robust across thresholds, though absolute NetITH values decreased monotonically with higher thresholds as expected.
@@ -260,9 +262,9 @@ This file is self-contained: all supplementary notes, methods, figures (embedded
 
 \clearpage
 
-**Supplementary Figure 1: Spatial transcriptomics (single sections; hypothesis-generating, Extended-Data style).**
+**Supplementary Figure 1: Spatial transcriptomics (single sections; hypothesis-generating).**
 ![Supplementary Figure 1](figures/FigS1_spatial_transcriptomics.png)
-(A) BRCA Visium (one section, n=3,377 spots): mean spot-level NetITH by distance from centroid; Spearman ρ=+0.152, p=8.6×10⁻¹⁹ (two-sided). Spots are spatial units within one section (not independent biological replicates). (B) Xenium single-cell (one IDC section; 30,000-cell random sample: 15,000 tumour vs. 15,000 non-tumour cells): per-cell NetITH with medians (error bars: median ± 3 SE; n=15,000 per group); Mann-Whitney p=2×10⁻⁹⁵. (C) Ovarian Visium (one section, n=4,205 spots): ρ=−0.017, p=0.28 — no radial gradient (negative control).
+(A) BRCA Visium (one section, n=3,377 spots): mean spot-level NetITH by distance from centroid; Spearman ρ=+0.152, p=8.6×10⁻¹⁹ (two-sided). Spots are spatial units within one section (not independent biological replicates). (B) Xenium single-cell (one IDC section; 30,000-cell random sample: 15,000 tumour vs. 15,000 non-tumour cells): per-cell NetITH with medians (error bars: ± SD; n=15,000 per group); Mann-Whitney p=2×10⁻⁹⁵. (C) Ovarian Visium (one section, n=4,205 spots): ρ=−0.017, p=0.28 — no radial gradient (negative control).
 
 **Supplementary Figure 2: Sample-flow diagrams.**
 ![Supplementary Figure 2](figures/FigS2_sample_flow.png)
@@ -292,7 +294,7 @@ Per-dataset funnel of sample numbers from raw profiling to final analysis (GDSC,
 
 ![Supplementary Figure 6](figures/FigS6_descriptor_census.png)
 
-## Supplementary Figure Legends (Figs S7–S16)
+## Supplementary Figure Legends (Figs S7–S15)
 
 ![Supplementary Figure 7](figures/FigS7_causal_graph.png)
 
@@ -316,7 +318,7 @@ Per-dataset funnel of sample numbers from raw profiling to final analysis (GDSC,
 
 ![Supplementary Figure 12](figures/FigS12_teschendorff_benchmark.png)
 
-**Supplementary Fig. 12: Teschendorff signaling entropy benchmark.** (A) Signaling entropy vs. NetITH (n=507 GDSC cell lines; Spearman ρ=0.193, p=1.2×10⁻⁵) — weakly correlated, distinct construct. (B) Distribution comparison (NetITH vs. signaling entropy). (C) Directional drug-association consistency: NetITH 286/286 drugs ρ≥0 vs. signaling entropy. (D) Benchmark summary statistics. Signaling entropy computed on the 800 most variable GDSC genes with a correlation-derived adjacency matrix (|Pearson r| thresholded at the 97th percentile of |r|, the top 3%; correlation-weighted; SI-M3).
+**Supplementary Fig. 12: Teschendorff signaling entropy benchmark.** (A) Signaling entropy vs. NetITH (n=507 GDSC cell lines; Spearman ρ=0.193, p=1.2×10⁻⁵) — weakly correlated, distinct construct. (B) Distribution comparison (NetITH vs. signaling entropy). (C) Benchmark summary statistics. (Directional consistency, 286/286 drugs ρ≥0, is reported in the text and shown in main Fig. 2B.) Signaling entropy computed on the 800 most variable GDSC genes with a correlation-derived adjacency matrix (|Pearson r| thresholded at the 97th percentile of |r|, the top 3%; correlation-weighted; SI-M3).
 
 ![Supplementary Figure 13](figures/FigS13_emt_stemness_dtp.png)
 
@@ -326,13 +328,11 @@ Per-dataset funnel of sample numbers from raw profiling to final analysis (GDSC,
 
 **Supplementary Fig. 14: TCGA treatment-stratified survival.** (A) Adjusted NetITH HR by treatment stratum (All/Treated/Untreated; bars: 95% CIs). (B) Three-year survival by NetITH median × stratum. (C) Per-cancer treated vs. untreated HR. (D) NetITH distribution by stratum. (E) Treated-patient NetITH HR by cancer. (F) Summary interpretation. Treated HR=0.845 (p=0.081), untreated HR=1.002, interaction p=0.54 — inconclusive.
 
-![Supplementary Figure 15](figures/FigS15_neoadjuvant_pcr.png)
+*Former Supplementary Fig. 15 (neoadjuvant GSE25066 forest plot, tertile rates, response distribution) has been consolidated into main Fig. 2C (tertile pCR rates with a NetITH-by-pCR inset); full numbers remain in Supplementary Table 26 and the SI-M1 text above.*
 
-**Supplementary Fig. 15: Within-system neoadjuvant chemotherapy validation (GSE25066).** (A) NetITH–pCR OR per SD under the fixed 239-gene network: OR=0.86 [0.64–1.14], p=0.29; an earlier reduced-construction variant gave OR=1.27 [0.93–1.74], p=0.13 (construction artifact, see Results). (B) pCR rate by NetITH tertile under the fixed network (21.6/16.7/17.6%). (C) NetITH distribution by pCR status (Mann-Whitney p=0.400). DRFS: univariable Cox HR=1.17 per SD [0.91–1.51], p=0.23 (n=306, 64 events).
+![Supplementary Figure 15](figures/FigS15_calibration_dca_nomogram.png)
 
-![Supplementary Figure 16](figures/FigS16_calibration_dca_nomogram.png)
-
-**Supplementary Fig. 16: Cross-platform calibration and clinical-decision analyses.** (A) Wasserstein distance before (2.79) vs. after quantile normalization (0.002; KS p=1.0); n=1,013 GDSC + 11,069 TCGA samples. (B) Decision curve analysis: Δ net benefit vs. treat-all at τ=0.20 by cancer type (n per cancer labeled); positive in BRCA/CRC/KIRC, negative in BLCA/HNSC/LUAD. (C) Nomogram discrimination: univariate vs. multivariable C-index across 7 cancer types (n=2,092); NetITH not independently prognostic after clinical adjustment (all MV p>0.19).
+**Supplementary Fig. 15: Cross-platform calibration and clinical-decision analyses.** (A) Wasserstein distance before (2.79) vs. after quantile normalization (0.002; KS p=1.0); n=1,013 GDSC + 11,069 TCGA samples. (B) Decision curve analysis: Δ net benefit vs. treat-all at τ=0.20 by cancer type (n per cancer labeled); positive in BRCA/CRC/KIRC, negative in BLCA/HNSC/LUAD. (C) Nomogram discrimination: univariate vs. multivariable C-index across 7 cancer types (n=2,092); NetITH not independently prognostic after clinical adjustment (all MV p>0.19).
 
 
 

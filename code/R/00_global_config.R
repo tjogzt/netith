@@ -36,7 +36,7 @@ DATA_DISK <- Sys.getenv("NETITH_DATA_DISK", unset = "/Volumes/tjogzt4T")  # exte
 
 
 # ---- unified NPG (Nature Publishing Group) colour palette ----------------
-# NetITH is #4DBBD5 (cyan) throughout; GDSC red; TCGA green; signature blue.
+# NetITH is #2E6F8E (steel blue) throughout; GDSC red; TCGA green; signature blue.
 COL_NETITH <- "#2E6F8E"   # NetITH (main)
 COL_GDSC   <- "#C03A2B"   # GDSC / drug-response datasets
 COL_TCGA   <- "#4A7C59"   # TCGA / clinical datasets
@@ -48,8 +48,13 @@ COL_GREY   <- "#E0E0E0"   # background points
 COL_ACCENT <- "#5B8C5A"   # semantic-free emphasis (e.g. concordant/selected marks)
 COL_BLACK  <- "#000000"
 
+# ---- named extension colours (formerly NPG_COLORS[7]/[8] direct indices) ----
+COL_PHOSPHO <- "#FF7F00"  # phospho layer (figS11)
+COL_MRNASI  <- "#668B6E"  # mRNAsi stemness (figS13D)
+COL_EREG    <- "#D9922E"  # EREG persister marker + DTP-up points (figS13C/D)
+
 NPG_COLORS <- c(COL_NETITH, COL_GDSC, COL_TCGA, COL_SIG, COL_NER, COL_NS,
-                "#668B6E", "#D9922E", "#7A6F9E", "#8C6D5D")
+                COL_MRNASI, COL_EREG, "#7A6F9E", "#8C6D5D")
 
 # ---- journal canvas constants (double column = 180 mm, direct output) ------
 # Rule: target size straight out; NEVER generate large then shrink.

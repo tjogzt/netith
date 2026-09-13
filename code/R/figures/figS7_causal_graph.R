@@ -48,8 +48,11 @@ pA <- ggplot() +
              arrow = arrow(type = "closed", length = unit(0.09, "inches"))) +
   # AP-1-family edges (JUN/FOS/ATF sources) in COL_NER, matching the JUN/AP-1
   # emphasis colour used in Fig3F; COL_TCGA/COL_GDSC are reserved for cohorts.
-  scale_colour_manual(values = c(`TRUE` = COL_NER, `FALSE` = COL_REF), guide = "none") +
-  scale_linewidth_continuous(range = c(0.3, 2.0), guide = "none") +
+  scale_colour_manual(values = c(`TRUE` = COL_NER, `FALSE` = COL_REF),
+                      name = "AP-1 edge",
+                      labels = c(`TRUE` = "AP-1 family", `FALSE` = "other")) +
+  scale_linewidth_continuous(range = c(0.3, 2.0), name = "|causal strength|",
+                             guide = guide_legend(override.aes = list(colour = "grey40"))) +
   geom_point(data = nd, aes(x, y), size = 7, shape = 21, fill = COL_NETITH,
              colour = COL_NETITH, alpha = 0.85) +
   geom_text(data = nd, aes(x, y, label = name), size = FONT_BASE/.pt, fontface = "bold") +
@@ -58,7 +61,9 @@ pA <- ggplot() +
   labs(title = sprintf("DirectLiNGAM: %d directed edges | AP-1 family dominant", nrow(edges))) +
   theme_void(base_size = FONT_BASE) +
   theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5),
-        plot.margin = margin(2, 2, 2, 2, "mm"))
+        plot.margin = margin(2, 2, 2, 2, "mm"),
+        legend.text = element_text(size = FONT_BASE),
+        legend.title = element_text(size = FONT_BASE))
 
 save_fig(pA, NAME, height_mm = 139.7, width_mm = 85)
 save_panels(list(pA), NAME)

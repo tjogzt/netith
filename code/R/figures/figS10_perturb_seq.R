@@ -53,7 +53,7 @@ b_label <- sprintf("%s\n%.1f%% mediated\nCI95 [%.1f%%, %.1f%%]",
                    100 * top$ci95_low, 100 * top$ci95_high)
 pB <- ggplot() +
   xlim(0, 1) + ylim(0, 1) +
-  annotate("text", x = 0.5, y = 0.5, label = b_label, size = 10 / .pt,
+  annotate("text", x = 0.5, y = 0.5, label = b_label, size = FONT_BASE / .pt,
            fontface = "bold", colour = COL_NETITH, hjust = 0.5, vjust = 0.5) +
   labs(title = "B  TF perturbation mediation") +
   theme_void(base_size = FONT_BASE) +

@@ -53,7 +53,7 @@ pA <- ggplot(fa, aes(hr, label)) +
   annotate("text", x = fa$hi + 0.02, y = fa$label,
            label = sprintf("HR=%.3f %s", fa$hr, fa$star), size = FONT_BASE/.pt, hjust = 0) +
   coord_cartesian(xlim = c(0.55, 1.70)) +
-  labs(title = "(A) NetITH HR by\nTreatment Status", x = "Hazard Ratio (95% CI)", y = NULL) +
+  labs(title = "A  NetITH HR by\nTreatment Status", x = "Hazard Ratio (95% CI)", y = NULL) +
   theme_pub()
 
 # ---- Panel B: 3-year survival by NetITH median split x treatment ---------------
@@ -74,7 +74,7 @@ pB <- ggplot(g, aes(lbl, surv3)) +
   scale_fill_manual(values = setNames(g$col, g$lbl), guide = "none") +
   geom_text(aes(label = sprintf("%.2f", surv3)), vjust = -0.4, size = FONT_BASE/.pt) +
   scale_y_continuous(limits = c(0, 1), labels = scales::percent_format(accuracy = 1)) +
-  labs(title = "(B) 3-Year Survival by\nNetITH x Treatment",
+  labs(title = "B  3-Year Survival by\nNetITH x Treatment",
        x = NULL, y = "3-Year Survival Rate") +
   theme_pub()
 
@@ -92,7 +92,7 @@ pC <- ggplot(pv, aes(Treated, Untreated)) +
   scale_colour_identity() +
   geom_text(aes(label = cancer), size = FONT_BASE/.pt, alpha = 0.7, vjust = -0.8) +
   coord_cartesian(xlim = c(0.2, 2.0), ylim = c(0.2, 2.0)) +
-  labs(title = "(C) Per-Cancer: Treated vs\nUntreated HR",
+  labs(title = "C  Per-Cancer: Treated vs\nUntreated HR",
        x = "HR Treated", y = "HR Untreated") +
   theme_pub()
 
@@ -101,7 +101,7 @@ pD <- ggplot(tc2, aes(netith_bulk, fill = treated_label)) +
   geom_histogram(aes(y = after_stat(density)), bins = 50, alpha = 0.5, position = "identity",
                  linewidth = 0.2) +
   scale_fill_manual(values = c("Treated" = COL_GDSC, "Untreated/Unknown" = COL_NETITH)) +
-  labs(title = "(D) NetITH Distribution\nby Treatment", x = "NetITH", y = "Density") +
+  labs(title = "D  NetITH Distribution\nby Treatment", x = "NetITH", y = "Density") +
   theme_pub() + theme(legend.position = "top", legend.title = element_blank())
 
 # ---- Panel E: NetITH HR in treated patients (by cancer) --------------------------
@@ -114,8 +114,8 @@ pE <- ggplot(trt, aes(log2(pmin(pmax(HR, 0.125), 8)), y)) +
   geom_col(aes(fill = col), width = 0.7) +
   scale_fill_identity() +
   geom_vline(xintercept = 0, linewidth = 0.5) +
-  scale_y_continuous(breaks = trt$y, labels = sprintf("%s (n=%d)", trt$cancer, trt$n)) +
-  labs(title = "(E) NetITH HR in\nTreated Patients", x = "log2(HR)", y = NULL) +
+  scale_y_continuous(breaks = trt$y, labels = sprintf("%s\n(n=%d)", trt$cancer, trt$n)) +
+  labs(title = "E  NetITH HR in\nTreated Patients", x = "log2(HR)", y = NULL) +
   theme_pub()
 
 # ---- Panel F: summary text --------------------------------------------------------

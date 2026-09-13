@@ -30,11 +30,16 @@ cr[, neg_log_p := -log10(pmax(p_crispr_netith, 1e-100))]
 cr[, sig := p_crispr_netith < bonf]
 n_sig <- sum(cr$sig)
 
-pA <- ggplot(cr, aes(rho_crispr_netith, neg_log_p)) +
-  geom_point(data = cr[sig == FALSE], colour = COL_NS, size = 0.3, alpha = 0.15, shape = 16) +
-  geom_point(data = cr[sig == TRUE], colour = COL_SIG, size = 1.5, alpha = 0.6, shape = 16) +
+cr[, grp := fifelse(sig, "Bonferroni-significant", "not significant")]
+pA <- ggplot(cr, aes(rho_crispr_netith, neg_log_p, colour = grp)) +
+  geom_point(data = cr[grp == "not significant"], size = 0.3, alpha = 0.15, shape = 16) +
+  geom_point(data = cr[grp != "not significant"], size = 1.5, alpha = 0.6, shape = 16) +
   geom_hline(yintercept = -log10(bonf), linetype = "dashed", colour = "grey50", linewidth = 0.3) +
   geom_vline(xintercept = 0, colour = "grey50", linewidth = 0.3) +
+  scale_colour_manual(values = c("Bonferroni-significant" = COL_SIG,
+                                 "not significant" = COL_NS), name = NULL) +
+  guides(colour = guide_legend(override.aes = list(size = c(1.5, 0.3),
+                                                   alpha = c(0.6, 0.15)))) +
   annotate("text", x = min(cr$rho_crispr_netith), y = -log10(bonf), hjust = 0, vjust = -0.6,
            size = FONT_BASE/.pt, colour = "grey40",
            label = sprintf("Bonferroni (%.2e)", bonf)) +
@@ -44,7 +49,7 @@ pA <- ggplot(cr, aes(rho_crispr_netith, neg_log_p)) +
   labs(title = "CRISPR\u2013NetITH genome-wide (DepMap)",
        x = "\u03c1 (CRISPR CERES vs. NetITH)",
        y = "-log\u2081\u2080(p)") +
-  theme_pub()
+  theme_pub() + theme(legend.position = "top", legend.text = element_text(size = FONT_BASE))
 
 save_fig(pA, NAME, height_mm = 139.7, width_mm = 85)
 save_panels(list(pA), NAME)

@@ -89,7 +89,8 @@ pA <- ggplot(stats_long) +
   geom_point(aes(med, descriptor, colour = descriptor, shape = readout), size = 2.2) +
   scale_colour_manual(values = COLS_DESC, guide = "none") +
   scale_shape_manual(values = c("ln(IC50)" = 19, "AUC" = 1), name = NULL) +
-  scale_x_continuous(limits = c(-0.30, 0.45), breaks = seq(-0.3, 0.4, 0.1)) +
+  scale_x_continuous(limits = c(-0.30, 0.45), breaks = seq(-0.3, 0.4, 0.1),
+                     labels = scales::label_number(accuracy = 0.01)) +
   scale_y_discrete(labels = DESC[levels(stats$descriptor)]) +
   labs(title = "A  Drug association (286 compounds)",
        x = "median Spearman \u03c1", y = NULL) +
@@ -133,8 +134,8 @@ pD <- ggplot(tr_df[!is.na(or)]) +
        x = "odds ratio (95% CI, log scale)", y = NULL) +
   theme_pub() + title_left
 
-composite <- pA / pB / pC / pD
-save_fig(composite, NAME, height_mm = 300, width_mm = 85)
+composite <- (pA | pB) / (pC | pD)
+save_fig(composite, NAME, height_mm = 150, width_mm = 180)
 save_panels(list(pA, pB, pC, pD), NAME)
 
 cat("=== FigS6 key numbers ===\n")

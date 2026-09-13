@@ -96,6 +96,31 @@ pC <- ggplot(rate, aes(tert, rate, fill = tert)) +
        x = "NetITH tertile", y = "pCR rate (%)") +
   theme_pub()
 
+# inset (lower-right): NetITH by pCR status on the fixed 239-gene network
+# (absorbed from former Supplementary Fig. 15C; n=306, 57 pCR / 249 RD)
+n1 <- sum(fix$pcr_bin == 1); n0 <- sum(fix$pcr_bin == 0)
+fix[, resp := factor(ifelse(pcr_bin == 1, sprintf("pCR\n(n=%d)", n1),
+                            sprintf("RD\n(n=%d)", n0)),
+                     levels = c(sprintf("pCR\n(n=%d)", n1), sprintf("RD\n(n=%d)", n0)))]
+mw_fix <- suppressWarnings(wilcox.test(NetITH_239 ~ pcr_bin, data = fix))
+mw_lab <- ifelse(mw_fix$p.value < 0.05, "*", "ns")
+pC_inset <- ggplot(fix, aes(resp, NetITH_239)) +
+  geom_boxplot(aes(fill = resp), width = 0.45, outlier.shape = NA, alpha = 0.75,
+               linewidth = 0.3) +
+  scale_fill_manual(values = setNames(c(COL_GDSC, COL_TCGA),
+                                      c(sprintf("pCR\n(n=%d)", n1),
+                                        sprintf("RD\n(n=%d)", n0))), guide = "none") +
+  geom_jitter(width = 0.06, size = 0.3, alpha = 0.35) +
+  annotate("text", x = 1.5, y = max(fix$NetITH_239) + 0.12 * diff(range(fix$NetITH_239)),
+           hjust = 0.5, size = FONT_BASE/.pt,
+           label = sprintf("Mann-Whitney %s (p=%.3f)", mw_lab, mw_fix$p.value)) +
+  labs(x = NULL, y = "NetITH (fixed network)") +
+  theme_pub() +
+  theme(axis.text.x = element_text(size = FONT_BASE),
+        axis.title.y = element_text(size = FONT_BASE))
+pC <- pC + patchwork::inset_element(pC_inset, left = 0.50, bottom = 0.06,
+                                    right = 0.99, top = 0.62, align_to = "panel")
+
 # ---- Panel D: IMvigor210 immunotherapy ------------------------------------------
 imv <- fread(file.path(RESULTS_DIR, "imvigor210", "imvigor210_netith_results.csv"))
 imv[, bres := fcase(binaryResponse == "CR/PR", 1, binaryResponse == "SD/PD", 0, default = NA_real_)]

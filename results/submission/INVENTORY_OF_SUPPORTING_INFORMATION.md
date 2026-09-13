@@ -25,8 +25,8 @@ This inventory lists every display item and supporting item in the submission, i
 | Supplementary Fig. 12 | Teschendorff STRING-based signaling entropy benchmark. |
 | Supplementary Fig. 13 | Biological anchoring: EMT, stemness, and drug-tolerant persisters. |
 | Supplementary Fig. 14 | TCGA treatment-stratified survival. |
-| Supplementary Fig. 15 | Within-system neoadjuvant chemotherapy validation (GSE25066). |
-| Supplementary Fig. 16 | Cross-platform calibration and clinical-decision analyses. |
+| Supplementary Fig. 15 | Cross-platform calibration and clinical-decision analyses. |
+| (former Supp. Fig. 15) | Neoadjuvant GSE25066 panels consolidated into main Fig. 2C. |
 
 ## Supplementary tables 27–28 (formerly Extended Data)
 

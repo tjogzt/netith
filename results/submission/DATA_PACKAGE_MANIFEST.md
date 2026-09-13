@@ -15,7 +15,7 @@
 | Fig 3 | Robustness, construct validity, cross-platform drivers | `results/figures/manuscript/Fig3_robustness_construct_validity.pdf` |
 | Fig 4 | NER as hypothesis generation | `results/figures/manuscript/Fig4_ner_hypothesis_generation.pdf` |
 | Supplementary Fig 1 | Spatial transcriptomics (single sections, hypothesis-generating) | `results/figures/manuscript/FigS1_spatial_transcriptomics.pdf` |
-| Supplementary Fig. 16 | Calibration / DCA / nomogram (moved from main) | `results/figures/manuscript/FigS16_calibration_dca_nomogram.pdf` |
+| Supplementary Fig. 15 | Calibration / DCA / nomogram (moved from main) | `results/figures/manuscript/FigS15_calibration_dca_nomogram.pdf` |
 
 Regeneration: `python3 scripts/07_figures/generate_manuscript_figures_v2.py` (fail-fast, real data).
 
@@ -68,7 +68,7 @@ Regeneration: `python3 scripts/07_figures/generate_manuscript_figures_v2.py` (fa
 | S24 | Phospho-NetITH drug comparison (286 drugs) | `results/depmap/ext_d6_drug_comparison.csv`; `ext_d6_phospho_netith.csv` |
 | S25 | Co-expression formulation sensitivity analysis (113 patients) | `results/scrnaseq_validation/coexpr_formulation_patients.csv`; `coexpr_formulation_per_cancer.csv`; `coexpr_formulation_summary.json` |
 | S26 | Within-system chemotherapy validation (GSE25066, 306 pCR-annotated) | `results/neoadjuvant/gse25066_netith_pcr.csv`; `gse25066_summary.json` |
-| Supplementary Fig. 15 | Within-system neoadjuvant chemotherapy validation (GSE25066): forest plot, tertile pCR rates, distribution | `results/figures/manuscript/FigS15_neoadjuvant_pcr.pdf`; `results/figures/manuscript/FigS15_neoadjuvant_pcr.png`; `scripts/07_figures/generate_figS11_neoadjuvant.py` |
+| (former Supp. Fig. 15) | Neoadjuvant GSE25066 panels consolidated into main Fig. 2C; script `code/R/figures/fig02_drug_response.R` |
 
 **New this revision**: treatment-stratified analysis files — `results/chemo_subset/tcga_treatment_classified.csv`, `results/chemo_subset/chemo_per_cancer_results.csv`, `results/chemo_subset/chemo_results.json` (JSON format needed by `scripts/07_figures/generate_manuscript_figures_v2.py`).
 

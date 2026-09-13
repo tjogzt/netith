@@ -80,7 +80,7 @@ pA <- ggplot(d_cohorts, aes(x = d, y = cohort, colour = class)) +
   geom_vline(xintercept = 0, linetype = "dashed", colour = COL_REF, linewidth = 0.4) +
   geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.25, linewidth = 1.4) +
   geom_point(size = 2.4) +
-  geom_text(aes(x = 2.55, label = lab), hjust = 1, size = 8/2.834, colour = "black",
+  geom_text(aes(x = 2.55, label = lab), hjust = 1, size = FONT_BASE/.pt, colour = "black",
             family = "Arial") +
   scale_colour_manual(values = CLASS_COL, name = "Cohort class") +
   scale_x_continuous(limits = c(-1.6, 2.6), breaks = seq(-1.5, 1, 0.5)) +
@@ -94,7 +94,7 @@ pB <- ggplot(hr_cohorts, aes(x = hr, y = cohort, colour = class)) +
   geom_vline(xintercept = 1, linetype = "dashed", colour = COL_REF, linewidth = 0.4) +
   geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.25, linewidth = 1.4) +
   geom_point(size = 2.4) +
-  geom_text(aes(x = 9.5, label = lab), hjust = 1, size = 8/2.834, colour = "black",
+  geom_text(aes(x = 9.5, label = lab), hjust = 1, size = FONT_BASE/.pt, colour = "black",
             family = "Arial") +
   scale_colour_manual(values = CLASS_COL, name = "Cohort class") +
   scale_x_log10(limits = c(0.5, 10), breaks = c(0.5, 1, 2, 4, 8)) +

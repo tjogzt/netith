@@ -59,11 +59,11 @@ flows <- list(
 col_plot <- function(title, stages) {
   n <- length(stages)
   yc <- seq(0.92, by = -0.24, length.out = n)          # box centres (pitch 0.24)
-  p <- ggplot() + xlim(0, 1) + ylim(0.05, 1.05) +
+  p <- ggplot() + xlim(0, 1) + ylim(0.05, 1.14) +
     labs(title = title) +
     theme_void(base_size = FONT_BASE) +
     theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5,
-                                    margin = margin(b = 2, unit = "mm")))
+                                    margin = margin(b = 3, unit = "mm")))
   for (i in seq_len(n)) {
     p <- p +
       annotate("rect", xmin = 0.02, xmax = 0.98,

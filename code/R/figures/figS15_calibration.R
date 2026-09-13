@@ -6,7 +6,7 @@
 # Inputs  : results/depmap/crossplatform_calibration_stats.csv,
 #           results/tcga/dca_summary.csv,
 #           results/tcga/nomogram_cox_results.csv
-# Outputs : results/figures/r/FigS16_calibration_dca_nomogram.{pdf,png}
+# Outputs : results/figures/r/FigS15_calibration_dca_nomogram.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
 # Usage   : Rscript code/R/figures/figS16_calibration.R
 # ============================================================================
@@ -18,7 +18,7 @@ CODE_DIR <- file.path(PROJECT_ROOT, "code", "R")
 source(file.path(CODE_DIR, "00_global_config.R"))
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork) })
 
-NAME <- "FigS16_calibration_dca_nomogram"
+NAME <- "FigS15_calibration_dca_nomogram"
 H_MM <- 2.4297 / 7.0866 * 180   # 61.7 mm (Python figsize 7.0866 x 2.4297 in)
 
 cal <- fread(file.path(RESULTS_DIR, "depmap", "crossplatform_calibration_stats.csv"))

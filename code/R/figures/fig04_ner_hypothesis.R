@@ -65,7 +65,7 @@ n2_range <- n2[, range(delta_netith_pred)]
 pB <- ggplot(n2, aes(delta_netith_pred)) +
   geom_histogram(bins = 50, fill = COL_NETITH, alpha = .hist_alpha, colour = NA) +
   geom_vline(xintercept = 0, colour = "grey50", linewidth = 0.3) +
-  labs(title = sprintf("B  NER-2: TF combination search (%s combinations)",
+  labs(title = sprintf("B  NER-2: TF combination search\n(%s combinations)",
                        format(nrow(n2), big.mark = ",")),
        x = "predicted \u0394NetITH", y = "combinations") +
   theme_pub()
@@ -82,33 +82,11 @@ pC <- ggplot(top20, aes(get(slope_col), drug)) +
        x = slope_col, y = NULL) +
   theme_pub()
 
-# ---- Panel D: NER-5 DrugComb v1.4 concordance (threshold-dependent) ------
-# Numbers per results/NUMBER_TRUTH_TABLE.csv (DC_MATCHED=11, DC_PERM=6/11,
-# DC_STRICT=1/11; global 18.1% / 13.1%). Python hardcodes 6/5/1.
-dc <- data.table(cat = c("permissive\n(any ZIP>10)", "not concordant",
-                         "strict\n(median ZIP>10)"),
-                 n   = c(6, 5, 1))
-pD <- ggplot(dc, aes(cat, n)) +
-  geom_col(aes(fill = cat), width = 0.5,
-           alpha = c(0.7, 0.7, 0.85)) +
-  scale_fill_manual(values = c("permissive\n(any ZIP>10)" = COL_SIG,
-                               "not concordant" = COL_NS,
-                               "strict\n(median ZIP>10)" = COL_GDSC), guide = "none") +
-  annotate("text", x = 1, y = 6.35, hjust = 0.5, size = .annot7, label = "6 (54.5%)") +
-  annotate("text", x = 3, y = 1.35, hjust = 0.5, size = .annot7, label = "1 (9.1%)") +
-  annotate("text", x = 2, y = -0.55, hjust = 0.5, vjust = 1, size = .annot7,
-           colour = "grey45", fontface = "italic",
-           label = "global rates: 18.1% permissive / 13.1% strict") +
-  scale_y_continuous(breaks = seq(0, 6, 2)) +
-  coord_cartesian(ylim = c(-1.1, 7.3)) +
-  labs(title = "D  NER-5: DrugComb v1.4 database concordance\n(threshold-dependent)",
-       x = NULL, y = "concordant pairs (of 11 matched in DrugComb v1.4)") +
-  theme_pub()
-
-# ---- Assemble (2 x 2 grid; Python gridspec 2x2) ---------------------------
-panels <- list(pA, pB, pC, pD)
-composite <- (pA | pB) / (pC | pD)
-save_fig(composite, NAME, height_mm = 158.8)   # 7.0866 x 6.2529 in -> 158.8 mm
+# ---- Assemble (3-panel; panel D, DrugComb concordance 6/5/1, moved to
+# Supplementary Table 6; see SI-M4 NER-5 and Fig. 4 legend) -----------------
+panels <- list(pA, pB, pC)
+composite <- pA + pB + pC + plot_layout(design = "AA\nBC")
+save_fig(composite, NAME, height_mm = 158.8)
 save_panels(panels, NAME)
 
 # ---- Key numbers per panel (cross-checked against cached CSVs) ------------
