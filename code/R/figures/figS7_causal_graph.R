@@ -1,12 +1,12 @@
 # ============================================================================
-# figED1_causal_graph.R — Supplementary Figure 7
+# figS7_causal_graph.R — Supplementary Figure 7
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
 # Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
 # Created : 2026-09-07
 # Inputs  : results/depmap/ext_d1_causal_discovery.csv
 # Outputs : results/figures/r/FigS7_causal_graph.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
-# Usage   : Rscript code/R/figures/figED1_causal_graph.R
+# Usage   : Rscript code/R/figures/figS7_causal_graph.R
 # Note    : Node positions come from a Fruchterman-Reingold layout (seed 49); all numbers (edge count, AP-1 count, weights) are read from cache.
 # ============================================================================
 

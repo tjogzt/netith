@@ -1,12 +1,12 @@
 # ============================================================================
-# figED2_crispr_volcano.R — Supplementary Figure 8
+# figS8_crispr_volcano.R — Supplementary Figure 8
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
 # Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
 # Created : 2026-09-06
 # Inputs  : results/depmap/ext_d1_crispr_netith_correlations.csv
 # Outputs : results/figures/r/FigS8_crispr_volcano.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
-# Usage   : Rscript code/R/figures/figED2_crispr_volcano.R
+# Usage   : Rscript code/R/figures/figS8_crispr_volcano.R
 # ============================================================================
 
 .d <- getwd()

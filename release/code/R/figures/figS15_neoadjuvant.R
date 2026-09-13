@@ -1,5 +1,5 @@
 # ============================================================================
-# figED9_neoadjuvant.R — Supplementary Figure 15
+# figS15_neoadjuvant.R — Supplementary Figure 15
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
 # Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
 # Created : 2026-09-06
@@ -7,7 +7,7 @@
 #           results/neoadjuvant/gse25066_fixed_network_summary.json (cached stats)
 # Outputs : results/figures/r/FigS15_neoadjuvant_pcr.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
-# Usage   : Rscript code/R/figures/figED9_neoadjuvant.R
+# Usage   : Rscript code/R/figures/figS15_neoadjuvant.R
 # ============================================================================
 
 .d <- getwd()

@@ -1,5 +1,5 @@
 # ============================================================================
-# figED10_calibration.R — Supplementary Figure 16
+# figS16_calibration.R — Supplementary Figure 16
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
 # Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
 # Created : 2026-09-07
@@ -8,7 +8,7 @@
 #           results/tcga/nomogram_cox_results.csv
 # Outputs : results/figures/r/FigS16_calibration_dca_nomogram.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
-# Usage   : Rscript code/R/figures/figED10_calibration.R
+# Usage   : Rscript code/R/figures/figS16_calibration.R
 # ============================================================================
 
 .d <- getwd()

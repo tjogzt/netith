@@ -1,5 +1,5 @@
 # ============================================================================
-# figED7_emt_stemness.R — Supplementary Figure 13
+# figS13_emt_stemness.R — Supplementary Figure 13
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
 # Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
 # Created : 2026-09-07
@@ -10,7 +10,7 @@
 #           (data disk via NETITH_DATA_DISK env; see Usage)
 # Outputs : results/figures/r/FigS13_emt_stemness_dtp.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
-# Usage   : NETITH_DATA_ROOT=$NETITH_DATA_DISK/data Rscript code/R/figures/figED7_emt_stemness.R
+# Usage   : NETITH_DATA_ROOT=$NETITH_DATA_DISK/data Rscript code/R/figures/figS13_emt_stemness.R
 # Note    : Former placeholder panel B (TCGA Hallmark EMT ssGSEA) removed: ssGSEA scores unavailable; GDSC EMT panel A suffices.
 # ============================================================================
 

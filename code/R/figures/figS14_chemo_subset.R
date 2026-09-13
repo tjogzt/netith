@@ -1,5 +1,5 @@
 # ============================================================================
-# figED8_chemo_subset.R — Supplementary Figure 14
+# figS14_chemo_subset.R — Supplementary Figure 14
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
 # Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
 # Created : 2026-09-07
@@ -8,7 +8,7 @@
 #           results/chemo_subset/tcga_treatment_classified.csv
 # Outputs : results/figures/r/FigS14_treatment_stratified.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
-# Usage   : Rscript code/R/figures/figED8_chemo_subset.R
+# Usage   : Rscript code/R/figures/figS14_chemo_subset.R
 # ============================================================================
 
 .d <- getwd()
