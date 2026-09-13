@@ -214,7 +214,7 @@ All primary data are publicly available from their source consortia (accessions 
 
 ### Code Availability
 
-All custom analysis code (Python; complete pipeline runs in ~3 h on a standard workstation) is available in a public GitHub repository (github.com/tjogzt/netith, tagged release v5.7) and archived with a DOI via Zenodo; the environment is locked in `environment.yml`. A reviewer-accessible private archive (with the tagged code, processed data, and expected output checksums) will be provided to editors and reviewers during review, in line with journal policy that custom code central to the conclusions be available to reviewers; if the repository cannot yet be made public, the private archive satisfies this requirement. Reproducibility from raw data to every figure is documented in the repository README with per-figure commands and source-data files.
+All custom analysis code (Python; complete pipeline runs in ~3 h on a standard workstation) is available in a public GitHub repository (github.com/tjogzt/netith, tagged release v5.7.1) and archived with a DOI via Zenodo; the environment is locked in `environment.yml`. A reviewer-accessible private archive (with the tagged code, processed data, and expected output checksums) will be provided to editors and reviewers during review, in line with journal policy that custom code central to the conclusions be available to reviewers; if the repository cannot yet be made public, the private archive satisfies this requirement. Reproducibility from raw data to every figure is documented in the repository README with per-figure commands and source-data files.
 
 ### Author Contributions
 
