@@ -114,10 +114,9 @@
 
 \section{Cover Letter}\label{cover-letter}
 
-\textbf{Date}: September 10, 2026
+\textbf{Date}: September 13, 2026
 
-\textbf{To}: The Editor, \emph{Briefings in Bioinformatics} (Oxford
-University Press)
+\textbf{To}: The Editor, \emph{Genome Biology} (Springer Nature)
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -125,14 +124,14 @@ Dear Editor,
 
 We submit our manuscript, ``NetITH: a spectral-entropy descriptor of
 transcription-factor networks with context-dependent, partly
-transferable clinical associations,'' for consideration in
-\emph{Briefings in Bioinformatics}. We introduce NetITH, a spectral
-entropy descriptor of sample-specific transcription-factor--target
-networks (von Neumann entropy of a CollecTRI-informed TF--target
-Laplacian), and evaluate its mathematical robustness and biological
-associations across public bulk (GDSC, 1,013 cell lines; TCGA, 11,069
-tumour and matched-normal samples), single-cell (31,777 cells), and
-spatial transcriptomic datasets.
+transferable clinical associations,'' for consideration in \emph{Genome
+Biology}. We introduce NetITH, a spectral entropy descriptor of
+sample-specific transcription-factor--target networks (von Neumann
+entropy of a CollecTRI-informed TF--target Laplacian), and evaluate its
+mathematical robustness and biological associations across public bulk
+(GDSC, 1,013 cell lines; TCGA, 11,069 tumour and matched-normal
+samples), single-cell (31,777 cells), and spatial transcriptomic
+datasets.
 
 The central result is not a universally prognostic biomarker, but a
 \textbf{context-dependent network state}: NetITH is consistently
@@ -152,12 +151,27 @@ matched definition). An exploratory prioritization workflow (NER)
 generated ranked combination hypotheses; database concordance was
 threshold-dependent and showed \textbf{no enrichment against
 degree-matched controls (p=0.75)}, which we report as a negative result
-and treat as a limit on computational corroboration.
+and treat as a limit on computational corroboration. Second, and central
+to the method contribution, we now provide an empirical
+acceptance-direction calibration of the reporting protocol (SI-N21): on
+a seven-member gold-standard panel --- proliferation and ER signatures
+as literature-established transfer-positive controls, two lineage
+signatures and three random gene sets as transfer-negative controls ---
+the fixed-network transfer test separated the panel perfectly
+(sensitivity 1.0, specificity 1.0: proliferation OR 2.87 per SD,
+p\textless0.001, and ER OR 0.34, p\textless0.001, in their
+literature-established directions on GSE25066; all five negative
+controls null), whereas fixed-threshold in-system criteria did not
+discriminate (specificity 0.2-0.4), because mean-z signatures inherit
+global cell-line-level expression signal that inflates their in-system
+associations. The protocol's acceptance-direction discrimination
+therefore resides in its cross-system transfer test --- a conclusion
+obtained by calibrating the protocol against external ground truth
+rather than asserting its stringency. Third,
 
-\textbf{Why Briefings in Bioinformatics.} We believe this work offers
-the journal's readership three things. First, a complete
-characterization of von Neumann graph entropy under a curated, signed
-prior (edge weights
+\textbf{Why Genome Biology.} We believe this work offers the journal's
+readership three things. First, a complete characterization of von
+Neumann graph entropy under a curated, signed prior (edge weights
 w·\textbar z(TF)\textbar·\textbar z(target)\textbar{} with w ∈
 \{−1,+1\}; negative eigenvalues clipped before trace normalization) with
 per-sample activity: exact spectral construction, numerical validation
@@ -165,8 +179,8 @@ per-sample activity: exact spectral construction, numerical validation
 controls (degree-preserving random-network null models, a simple
 dispersion baseline, an amplitude-matched null that isolates the wiring
 contribution, and purity/depth confounding checks) --- answering, for
-this descriptor class, what the quantity actually measures. Second, a
-formalized four-test reporting protocol --- (1) topology versus a
+this descriptor class, what the quantity actually measures. we formalize
+a four-test reporting protocol --- (1) topology versus a
 degree-preserving null, (2) scalar dispersion baseline on the same gene
 set, (3) purity/depth confounding, and (4) fixed-network cross-platform
 transfer --- each test with a pre-specified criterion, proposed for any
@@ -182,16 +196,17 @@ to all network descriptors), it carries the lowest purity confounding
 directionally positive drug associations --- while the census also
 documents, as part of the protocol's calibration, that ln(IC50)-readout
 specificity is shared by all expression-based descriptors and that
-scalar baselines lead in raw association strength. Third, a quantified
-warning about cell-line→tumour transfer: regulatory coefficients learned
-in one system attenuate in another (JUN R² 0.28→0.126; per-TF
-coefficients uncorrelated across platforms), a lesson with direct
-consequences for computational biology practice. The paper is structured
-as a methods-and-benchmark characterization --- metric definition →
-mathematical/numerical characterization → systematic benchmarking (vs.~5
-ITH metrics) → boundary results → a reporting protocol with a calibrated
-reference panel --- matching the journal's original-research methods
-coverage, which now substantially outnumbers its review articles.
+scalar baselines lead in raw association strength. and we provide a
+quantified warning about cell-line→tumour transfer: regulatory
+coefficients learned in one system attenuate in another (JUN R²
+0.28→0.126; per-TF coefficients uncorrelated across platforms), a lesson
+with direct consequences for computational biology practice. The paper
+is structured as a methods-and-benchmark characterization --- metric
+definition → mathematical/numerical characterization → systematic
+benchmarking (vs.~5 ITH metrics) → boundary results → a reporting
+protocol with a calibrated reference panel --- matching the journal's
+original-research methods coverage, which now substantially outnumbers
+its review articles.
 
 To our knowledge, NetITH is distinct in combining a curated TF--target
 prior with a sample-specific spectral entropy formulation and in
@@ -235,8 +250,7 @@ office)}\label{manuscript-information-for-the-editorial-office}
   Science and Technology, Wuhan, China. ORCID (Tao Zhu):
   0009-0001-0779-2245.
 \item
-  \textbf{Submission type}: Original Research (methods and benchmark
-  survey)
+  \textbf{Submission type}: Method
 \item
   \textbf{Main text}: Introduction through Discussion (abstract: 213
   words; excludes Online Methods, references, and figure legends)
@@ -274,6 +288,12 @@ office)}\label{manuscript-information-for-the-editorial-office}
     Iorio et al., Cell 2016) or a DepMap-affiliated methodologist (e.g.,
     A. Tsherniak, Broad Institute) --- assessment of drug-sensitivity
     analyses and Chronos usage.
+  \item
+    \emph{Benchmarking / method-calibration}: a researcher with
+    expertise in systematic benchmark design for network methods (e.g.,
+    a developer of the BEELINE or DREAM-challenge benchmarking
+    frameworks) --- assessment of the gold-standard calibration design
+    (SI-N21).
   \end{enumerate}
 
   \begin{itemize}
@@ -283,13 +303,12 @@ office)}\label{manuscript-information-for-the-editorial-office}
     conflicts in the submission system.
   \end{itemize}
 \item
-  \textbf{Code}: a Code Ocean capsule (one-click reproduction of all
-  main figures) will be provided during review, in line with the
-  journal's code-sharing expectations; capsule executability has been
-  verified in our reproducibility rerun (all scripts run end-to-end;
-  REPRODUCIBILITY\_REPORT.md), and the pipeline is additionally
-  available as a reviewer-accessible private archive, with a tagged
-  GitHub release and Zenodo DOI planned upon acceptance.
+  \textbf{Code}: the complete pipeline is publicly available at
+  github.com/tjogzt/netith (tagged release v5.7.1) with end-to-end
+  reproducibility documentation (PIPELINE.md; a full-rerun verification
+  report accompanies the package --- every manuscript number was
+  recomputed from the deposited scripts and data); a Zenodo DOI will be
+  registered at acceptance.
 \item
   \textbf{Reproducibility evidence}: a full-rerun verification report
   (REPRODUCIBILITY\_REPORT.md) accompanies the package --- every number

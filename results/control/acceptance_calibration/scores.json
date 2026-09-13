@@ -1,0 +1,265 @@
+{
+ "proliferation": {
+  "genes": [
+   "MKI67",
+   "PCNA",
+   "MCM2",
+   "TOP2A"
+  ],
+  "n_genes": 4,
+  "gdsc": {
+   "median_rho": -0.19352231086756538,
+   "n_pos": 17,
+   "n_drugs": 286,
+   "n_fdr05": 256
+  },
+  "purity": {
+   "ESTIMATE": -0.019952252851805814,
+   "ABSOLUTE": 0.15662946000162245,
+   "LUMP": -0.39624414708849026,
+   "IHC": -0.08535230372452782,
+   "CPE": -0.1699725326063382,
+   "max_abs": 0.39624414708849026
+  },
+  "gse25066": {
+   "n": 306,
+   "or_per_sd": 2.8652382090395307,
+   "p": 8.291850957629145e-08
+  },
+  "label": "transfer-positive",
+  "direction": 1
+ },
+ "ER_signature": {
+  "genes": [
+   "ESR1",
+   "PGR",
+   "GATA3",
+   "FOXA1",
+   "TFF1",
+   "AGR3",
+   "XBP1"
+  ],
+  "n_genes": 7,
+  "gdsc": {
+   "median_rho": -0.0015353782365715566,
+   "n_pos": 140,
+   "n_drugs": 286,
+   "n_fdr05": 45
+  },
+  "purity": {
+   "ESTIMATE": -0.180761295924659,
+   "ABSOLUTE": -0.04498702618895865,
+   "LUMP": -0.050504230510314586,
+   "IHC": -0.22234734239761864,
+   "CPE": -0.14478066136901432,
+   "max_abs": 0.22234734239761864
+  },
+  "gse25066": {
+   "n": 306,
+   "or_per_sd": 0.34103168965274666,
+   "p": 6.651275671826767e-09
+  },
+  "label": "transfer-positive",
+  "direction": -1
+ },
+ "melanocyte": {
+  "genes": [
+   "MLANA",
+   "PMEL",
+   "TYR",
+   "DCT",
+   "MITF"
+  ],
+  "n_genes": 5,
+  "gdsc": {
+   "median_rho": 0.15862092050406387,
+   "n_pos": 271,
+   "n_drugs": 286,
+   "n_fdr05": 244
+  },
+  "purity": {
+   "ESTIMATE": -0.2202611840824999,
+   "ABSOLUTE": -0.15503565419016407,
+   "LUMP": 0.15045850357659432,
+   "IHC": 0.08365836371501015,
+   "CPE": -0.016506883419972064,
+   "max_abs": 0.2202611840824999
+  },
+  "gse25066": {
+   "n": 306,
+   "or_per_sd": 0.803531128378408,
+   "p": 0.135222801377355
+  },
+  "label": "transfer-negative",
+  "direction": 0
+ },
+ "hepatocyte": {
+  "genes": [
+   "ALB",
+   "AFP",
+   "TTR",
+   "FGA",
+   "APOA1"
+  ],
+  "n_genes": 5,
+  "gdsc": {
+   "median_rho": -0.07680889339489755,
+   "n_pos": 17,
+   "n_drugs": 286,
+   "n_fdr05": 120
+  },
+  "purity": {
+   "ESTIMATE": -0.0590013628554708,
+   "ABSOLUTE": -0.10437778678123193,
+   "LUMP": 0.002829706004048023,
+   "IHC": 0.0462556484987627,
+   "CPE": -0.04204660145671248,
+   "max_abs": 0.10437778678123193
+  },
+  "gse25066": {
+   "n": 306,
+   "or_per_sd": 0.853580154761194,
+   "p": 0.28037347167141746
+  },
+  "label": "transfer-negative",
+  "direction": 0
+ },
+ "random_1": {
+  "genes": [
+   "GRINA",
+   "AFF1",
+   "CLCN3",
+   "MICAL3",
+   "LAMP1",
+   "PUS1",
+   "COCH",
+   "ZNF416",
+   "OR51E2",
+   "NR3C2",
+   "SRP14",
+   "IFT25",
+   "EVA1B",
+   "TMEM203",
+   "CEACAM6",
+   "LIG4",
+   "GPR139",
+   "TIGD7",
+   "TRH",
+   "CFDP1"
+  ],
+  "n_genes": 20,
+  "gdsc": {
+   "median_rho": -0.04993814458090301,
+   "n_pos": 55,
+   "n_drugs": 286,
+   "n_fdr05": 46
+  },
+  "purity": {
+   "ESTIMATE": 0.16801814736472304,
+   "ABSOLUTE": 0.10156664791688762,
+   "LUMP": 0.42664714398559933,
+   "IHC": 0.021004764692707033,
+   "CPE": 0.2679947750175905,
+   "max_abs": 0.42664714398559933
+  },
+  "gse25066": {
+   "n": 306,
+   "or_per_sd": 0.7461758554310399,
+   "p": 0.0519118065067984
+  },
+  "label": "transfer-negative",
+  "direction": 0
+ },
+ "random_2": {
+  "genes": [
+   "GSG1L",
+   "MIR7-3HG",
+   "TP63",
+   "SVIL",
+   "ESPNL",
+   "TMEM125",
+   "KCNMB3",
+   "STX10",
+   "BRD4",
+   "C1QBP",
+   "UCMA",
+   "EEF2K",
+   "ACER2",
+   "ZNF132",
+   "POLR3E",
+   "PDCD11",
+   "OR5H14",
+   "CTDSP2",
+   "NTAN1",
+   "XPO4"
+  ],
+  "n_genes": 20,
+  "gdsc": {
+   "median_rho": -0.2683962559980469,
+   "n_pos": 2,
+   "n_drugs": 286,
+   "n_fdr05": 273
+  },
+  "purity": {
+   "ESTIMATE": -0.06521343566353587,
+   "ABSOLUTE": -0.03997239630466961,
+   "LUMP": -0.19775291830918187,
+   "IHC": -0.1733592935312193,
+   "CPE": -0.13516944984993737,
+   "max_abs": 0.19775291830918187
+  },
+  "gse25066": {
+   "n": 306,
+   "or_per_sd": 1.1595053926043688,
+   "p": 0.3224548109378308
+  },
+  "label": "transfer-negative",
+  "direction": 0
+ },
+ "random_3": {
+  "genes": [
+   "TFAP2C",
+   "SPATA1",
+   "CCDC110",
+   "ADI1",
+   "EMX1",
+   "OR6C74",
+   "ZNF445",
+   "POMC",
+   "RPL10L",
+   "RAB2A",
+   "GIMAP8",
+   "GNRH2",
+   "ASB8",
+   "IFITM2",
+   "TPPP3",
+   "GKN1",
+   "MYLK3",
+   "ATP4B",
+   "TTC23L",
+   "WDR93"
+  ],
+  "n_genes": 20,
+  "gdsc": {
+   "median_rho": -0.1322261448742845,
+   "n_pos": 13,
+   "n_drugs": 286,
+   "n_fdr05": 228
+  },
+  "purity": {
+   "ESTIMATE": -0.22336822113607666,
+   "ABSOLUTE": -0.04381231420763331,
+   "LUMP": 0.14036961813259244,
+   "IHC": -0.02063609276127473,
+   "CPE": -0.04310944214514416,
+   "max_abs": 0.22336822113607666
+  },
+  "gse25066": {
+   "n": 306,
+   "or_per_sd": 0.7917336527905302,
+   "p": 0.11912889973847023
+  },
+  "label": "transfer-negative",
+  "direction": 0
+ }
+}

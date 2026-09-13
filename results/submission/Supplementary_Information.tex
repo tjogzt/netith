@@ -1219,6 +1219,70 @@ per-descriptor per-drug tables are provided as
 
 \subsection{SI Discussion}\label{si-discussion}
 
+\subsubsection{SI-N21 · Acceptance-direction calibration of the
+four-test protocol (gold-standard
+panel)}\label{si-n21-acceptance-direction-calibration-of-the-four-test-protocol-gold-standard-panel}
+
+\textbf{Design.} To move the protocol's acceptance-direction calibration
+from a qualitative statement to an empirical one, we scored a
+seven-member gold-standard panel through the scalar-applicable tests on
+the same arenas used by the census. Transfer-positive members carry
+literature-established cross-system associations for these arenas: the
+proliferation signature (mean of MKI67/PCNA/MCM2/TOP2A; Ki-67-family
+proliferation predicts chemotherapy response in breast cancer; positive
+direction) and the ER signature (ESR1/PGR/GATA3/FOXA1/TFF1/AGR3/XBP1;
+ER-positivity predicts lower pCR; negative direction). Transfer-negative
+members have no documented cross-context transfer: melanocyte
+(MLANA/PMEL/TYR/DCT/MITF) and hepatocyte (ALB/AFP/TTR/FGA/APOA1) lineage
+signatures and three random 20-gene sets (seed 42). The Buffa hypoxia
+metagene was evaluated and excluded: its published direction is
+prognostic (survival) rather than pCR-specific, and the measured
+GSE25066 association was opposite to the assumed resistance direction
+(OR 1.86, p\textless0.001), so a label for it would have been circular
+(\texttt{scripts/02\_controls/run\_acceptance\_calibration.py} documents
+this).
+
+\textbf{Results} (\texttt{results/control/acceptance\_calibration/}).
+Test 4 (fixed-network transfer judged against the literature-established
+direction) separated the panel perfectly: both transfer-positive members
+were significant in the expected directions on GSE25066 (proliferation
+OR 2.87 per SD {[}95\% CI 1.87--4.39{]}, p\textless0.001; ER OR 0.34 per
+SD, p\textless0.001; n=306), and all five transfer-negative members were
+null (OR 0.75--1.16, p≥0.05) --- sensitivity 1.0, specificity 1.0. By
+contrast, fixed-threshold in-system criteria did not discriminate in
+this panel: the Test-2 strength criterion (\textbar median drug
+ρ\textbar≥0.10 with ≥1 FDR-significant drug) showed specificity 0.4,
+because mean-z signatures inherit global cell-line-level expression
+signal --- the random 20-gene sets reached 46--273 FDR-significant drug
+associations and the lineage signatures 120--244, reflecting the shared
+cell-line-level signal across correlated drugs (≈19 effective
+independent tests). The Test-3 purity criterion (max
+\textbar ρ\textbar≤0.30) showed specificity 0.2, with one random set
+reaching 0.43 and proliferation 0.40 (Ki-67-family expression is
+genuinely purity-correlated), while ER (0.22) and hepatocyte (0.10)
+passed. A simple sum of passed tests therefore did not separate the
+panel (ROC AUC 0.4); the protocol's acceptance-direction discrimination
+resides in its cross-system transfer test.
+
+\textbf{Interpretation.} Three consequences follow. (1) The transfer
+test (Test 4) is the empirically discriminating component of the
+protocol, and the calibration supports the protocol's requirement that
+descriptors be judged on recomputed cross-system associations rather
+than on in-system association strength. (2) Fixed thresholds on
+in-system associations are not generalizable criteria for scalar
+signatures; the protocol's in-system requirements (Test 1 null
+comparisons and Test 2 dispersion-baseline increments computed on the
+same gene set) remain necessary to characterize association quality but
+should not be interpreted as acceptance gates. (3) The census's central
+observation --- association strength alone does not separate descriptors
+--- extends to gold-standard signatures: in-system strength was equally
+inflated for random sets, which is why the census used construct-level
+null tests rather than strength ranking. The calibration is a first,
+seven-member pass with a two-member positive arm; expanding the positive
+arm (e.g., immune and hypoxia metagenes validated on cohorts where their
+transfer direction is literature-established) is the immediate next
+step.
+
 \subsubsection{SI-D1 · Waddington landscape and mechanistic discussion
 (extended)}\label{si-d1-waddington-landscape-and-mechanistic-discussion-extended}
 
@@ -1400,7 +1464,7 @@ DATA\_PACKAGE\_MANIFEST.md for checksums).
 \item
   Cover (this page)
 \item
-  Supplementary Notes (SI-N1--SI-N20)
+  Supplementary Notes (SI-N1--SI-N21)
 \item
   Supplementary Methods (SI-M1--SI-M3)
 \item

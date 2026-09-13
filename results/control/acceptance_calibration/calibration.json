@@ -1,0 +1,153 @@
+{
+ "per_descriptor": {
+  "proliferation": {
+   "t2_pass": true,
+   "t2_strength": -0.194,
+   "t2_fdr": 256,
+   "t2_direction_consistency": 0.059,
+   "t3_pass": false,
+   "t3_max_purity_rho": 0.396,
+   "t4_pass": true,
+   "t4_or": 2.865,
+   "t4_p": 0.0,
+   "score": 2,
+   "label": "transfer-positive",
+   "direction": 1
+  },
+  "ER_signature": {
+   "t2_pass": false,
+   "t2_strength": -0.002,
+   "t2_fdr": 45,
+   "t2_direction_consistency": 0.49,
+   "t3_pass": true,
+   "t3_max_purity_rho": 0.222,
+   "t4_pass": true,
+   "t4_or": 0.341,
+   "t4_p": 0.0,
+   "score": 2,
+   "label": "transfer-positive",
+   "direction": -1
+  },
+  "melanocyte": {
+   "t2_pass": true,
+   "t2_strength": 0.159,
+   "t2_fdr": 244,
+   "t2_direction_consistency": 0.948,
+   "t3_pass": true,
+   "t3_max_purity_rho": 0.22,
+   "t4_pass": false,
+   "t4_or": 0.804,
+   "t4_p": 0.1352,
+   "score": 2,
+   "label": "transfer-negative",
+   "direction": 0
+  },
+  "hepatocyte": {
+   "t2_pass": false,
+   "t2_strength": -0.077,
+   "t2_fdr": 120,
+   "t2_direction_consistency": 0.059,
+   "t3_pass": true,
+   "t3_max_purity_rho": 0.104,
+   "t4_pass": false,
+   "t4_or": 0.854,
+   "t4_p": 0.2804,
+   "score": 1,
+   "label": "transfer-negative",
+   "direction": 0
+  },
+  "random_1": {
+   "t2_pass": false,
+   "t2_strength": -0.05,
+   "t2_fdr": 46,
+   "t2_direction_consistency": 0.192,
+   "t3_pass": false,
+   "t3_max_purity_rho": 0.427,
+   "t4_pass": false,
+   "t4_or": 0.746,
+   "t4_p": 0.0519,
+   "score": 0,
+   "label": "transfer-negative",
+   "direction": 0
+  },
+  "random_2": {
+   "t2_pass": true,
+   "t2_strength": -0.268,
+   "t2_fdr": 273,
+   "t2_direction_consistency": 0.007,
+   "t3_pass": true,
+   "t3_max_purity_rho": 0.198,
+   "t4_pass": false,
+   "t4_or": 1.16,
+   "t4_p": 0.3225,
+   "score": 2,
+   "label": "transfer-negative",
+   "direction": 0
+  },
+  "random_3": {
+   "t2_pass": true,
+   "t2_strength": -0.132,
+   "t2_fdr": 228,
+   "t2_direction_consistency": 0.045,
+   "t3_pass": true,
+   "t3_max_purity_rho": 0.223,
+   "t4_pass": false,
+   "t4_or": 0.792,
+   "t4_p": 0.1191,
+   "score": 2,
+   "label": "transfer-negative",
+   "direction": 0
+  }
+ },
+ "calibration": {
+  "t2_pass": {
+   "tp": 1,
+   "fn": 1,
+   "fp": 3,
+   "tn": 2,
+   "sensitivity": 0.5,
+   "specificity": 0.4
+  },
+  "t3_pass": {
+   "tp": 1,
+   "fn": 1,
+   "fp": 4,
+   "tn": 1,
+   "sensitivity": 0.5,
+   "specificity": 0.2
+  },
+  "t4_pass": {
+   "tp": 2,
+   "fn": 0,
+   "fp": 0,
+   "tn": 5,
+   "sensitivity": 1.0,
+   "specificity": 1.0
+  },
+  "roc": [
+   {
+    "threshold": "2",
+    "tpr": 1.0,
+    "fpr": 0.6
+   },
+   {
+    "threshold": "1",
+    "tpr": 1.0,
+    "fpr": 0.8
+   },
+   {
+    "threshold": "0",
+    "tpr": 1.0,
+    "fpr": 1.0
+   },
+   {
+    "threshold": "-1",
+    "tpr": 1.0,
+    "fpr": 1.0
+   }
+  ],
+  "auc": 0.4,
+  "n_positive": 2,
+  "n_negative": 5
+ }
+}

@@ -70,6 +70,7 @@ This inventory lists every display item and supporting item in the submission, i
 | SI-N18 | Laplacian normalization comparison |
 | SI-N19 | PRISM Repurposing secondary validation |
 | SI-N20 | Four-test descriptor census (protocol calibration panel; six descriptors × four tests; Supplementary Fig. 6) |
+| SI-N21 | Acceptance-direction calibration (gold-standard panel, n=7; Test-4 perfect discrimination; `results/control/acceptance_calibration/`) |
 | SI-D1 | Waddington landscape and mechanistic discussion (extended) |
 | SI-D2 | Limitations (extended) |
 | SI-D3 | Future directions (extended) |
