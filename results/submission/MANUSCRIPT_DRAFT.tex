@@ -154,22 +154,24 @@ sample-specific Laplacian on a CollecTRI TF--target graph (239 nodes)
 with cohort-level expression weights, and evaluate it in 1,013 cell
 lines, 11,069 tumour and matched-normal samples and 31,777 single cells
 (single-cell analyses use the Shannon-entropy construction NetITH\_E;
-Supplementary Note N15). NetITH is independent of mutation burden. It
-tracks higher ln(IC50) for all 286 GDSC compounds (276 with
-FDR\textless0.05) --- an association that is readout-specific (present
-for ln(IC50), absent for AUC) and matches an expression-dispersion
-baseline in strength, with incremental R² of 0.003. In TCGA the survival
-association is directionally protective but inconclusive (HR=0.83,
-p=0.12); a neoadjuvant cohort shows no association under the
-fixed-network recomputation (OR=0.86 per SD, p=0.29); a previously
-reported opposite-direction trend proved to be a construction artifact.
-Cell-line TF coefficients attenuate substantially in tumours under the
-fixed network (\emph{JUN}-only R² falling from 0.28 to 0.126). Predicted
-drug combinations show no DrugComb enrichment (p=0.75). NetITH is
-therefore a characterized network-state descriptor and should not be
-interpreted as a biomarker. We distill a four-test reporting protocol
-for such
-descriptors.}{Tumour transcriptomes differ not only in abundance but in how transcription-factor--target interactions are engaged. We define NetITH as the von Neumann entropy of a sample-specific Laplacian on a CollecTRI TF--target graph (239 nodes) with cohort-level expression weights, and evaluate it in 1,013 cell lines, 11,069 tumour and matched-normal samples and 31,777 single cells (single-cell analyses use the Shannon-entropy construction NetITH\_E; Supplementary Note N15). NetITH is independent of mutation burden. It tracks higher ln(IC50) for all 286 GDSC compounds (276 with FDR\textless0.05) --- an association that is readout-specific (present for ln(IC50), absent for AUC) and matches an expression-dispersion baseline in strength, with incremental R² of 0.003. In TCGA the survival association is directionally protective but inconclusive (HR=0.83, p=0.12); a neoadjuvant cohort shows no association under the fixed-network recomputation (OR=0.86 per SD, p=0.29); a previously reported opposite-direction trend proved to be a construction artifact. Cell-line TF coefficients attenuate substantially in tumours under the fixed network (JUN-only R² falling from 0.28 to 0.126). Predicted drug combinations show no DrugComb enrichment (p=0.75). NetITH is therefore a characterized network-state descriptor and should not be interpreted as a biomarker. We distill a four-test reporting protocol for such descriptors.}}\label{tumour-transcriptomes-differ-not-only-in-abundance-but-in-how-transcription-factortarget-interactions-are-engaged.-we-define-netith-as-the-von-neumann-entropy-of-a-sample-specific-laplacian-on-a-collectri-tftarget-graph-239-nodes-with-cohort-level-expression-weights-and-evaluate-it-in-1013-cell-lines-11069-tumour-and-matched-normal-samples-and-31777-single-cells-single-cell-analyses-use-the-shannon-entropy-construction-netith_e-supplementary-note-n15.-netith-is-independent-of-mutation-burden.-it-tracks-higher-lnic50-for-all-286-gdsc-compounds-276-with-fdr0.05-an-association-that-is-readout-specific-present-for-lnic50-absent-for-auc-and-matches-an-expression-dispersion-baseline-in-strength-with-incremental-ruxb2-of-0.003.-in-tcga-the-survival-association-is-directionally-protective-but-inconclusive-hr0.83-p0.12-a-neoadjuvant-cohort-shows-no-association-under-the-fixed-network-recomputation-or0.86-per-sd-p0.29-a-previously-reported-opposite-direction-trend-proved-to-be-a-construction-artifact.-cell-line-tf-coefficients-attenuate-substantially-in-tumours-under-the-fixed-network-jun-only-ruxb2-falling-from-0.28-to-0.126.-predicted-drug-combinations-show-no-drugcomb-enrichment-p0.75.-netith-is-therefore-a-characterized-network-state-descriptor-and-should-not-be-interpreted-as-a-biomarker.-we-distill-a-four-test-reporting-protocol-for-such-descriptors.}
+Supplementary Note N15). Under a four-test characterization, NetITH
+passes the topology-null and confounding tests, only partially satisfies
+the scalar-baseline test, and does not transfer under the fixed-network
+test. It is independent of mutation burden. It tracks higher ln(IC50)
+for all 286 GDSC compounds (276 with FDR\textless0.05) --- an
+association that is readout-specific (present for ln(IC50), absent for
+AUC) and matches an expression-dispersion baseline in strength, with
+incremental R² of 0.003. In TCGA the survival association is
+directionally protective but inconclusive (HR=0.83, p=0.12); a
+neoadjuvant cohort shows no association under the fixed-network
+recomputation (OR=0.86 per SD, p=0.29); a previously reported
+opposite-direction trend proved to be a construction artifact. Cell-line
+TF coefficients attenuate substantially in tumours under the fixed
+network (\emph{JUN}-only R² falling from 0.28 to 0.126). Predicted drug
+combinations show no DrugComb enrichment (p=0.75). NetITH is therefore a
+characterized network-state descriptor and should not be interpreted as
+a biomarker. We distill a four-test reporting protocol for such
+descriptors.}{Tumour transcriptomes differ not only in abundance but in how transcription-factor--target interactions are engaged. We define NetITH as the von Neumann entropy of a sample-specific Laplacian on a CollecTRI TF--target graph (239 nodes) with cohort-level expression weights, and evaluate it in 1,013 cell lines, 11,069 tumour and matched-normal samples and 31,777 single cells (single-cell analyses use the Shannon-entropy construction NetITH\_E; Supplementary Note N15). Under a four-test characterization, NetITH passes the topology-null and confounding tests, only partially satisfies the scalar-baseline test, and does not transfer under the fixed-network test. It is independent of mutation burden. It tracks higher ln(IC50) for all 286 GDSC compounds (276 with FDR\textless0.05) --- an association that is readout-specific (present for ln(IC50), absent for AUC) and matches an expression-dispersion baseline in strength, with incremental R² of 0.003. In TCGA the survival association is directionally protective but inconclusive (HR=0.83, p=0.12); a neoadjuvant cohort shows no association under the fixed-network recomputation (OR=0.86 per SD, p=0.29); a previously reported opposite-direction trend proved to be a construction artifact. Cell-line TF coefficients attenuate substantially in tumours under the fixed network (JUN-only R² falling from 0.28 to 0.126). Predicted drug combinations show no DrugComb enrichment (p=0.75). NetITH is therefore a characterized network-state descriptor and should not be interpreted as a biomarker. We distill a four-test reporting protocol for such descriptors.}}\label{tumour-transcriptomes-differ-not-only-in-abundance-but-in-how-transcription-factortarget-interactions-are-engaged.-we-define-netith-as-the-von-neumann-entropy-of-a-sample-specific-laplacian-on-a-collectri-tftarget-graph-239-nodes-with-cohort-level-expression-weights-and-evaluate-it-in-1013-cell-lines-11069-tumour-and-matched-normal-samples-and-31777-single-cells-single-cell-analyses-use-the-shannon-entropy-construction-netith_e-supplementary-note-n15.-under-a-four-test-characterization-netith-passes-the-topology-null-and-confounding-tests-only-partially-satisfies-the-scalar-baseline-test-and-does-not-transfer-under-the-fixed-network-test.-it-is-independent-of-mutation-burden.-it-tracks-higher-lnic50-for-all-286-gdsc-compounds-276-with-fdr0.05-an-association-that-is-readout-specific-present-for-lnic50-absent-for-auc-and-matches-an-expression-dispersion-baseline-in-strength-with-incremental-ruxb2-of-0.003.-in-tcga-the-survival-association-is-directionally-protective-but-inconclusive-hr0.83-p0.12-a-neoadjuvant-cohort-shows-no-association-under-the-fixed-network-recomputation-or0.86-per-sd-p0.29-a-previously-reported-opposite-direction-trend-proved-to-be-a-construction-artifact.-cell-line-tf-coefficients-attenuate-substantially-in-tumours-under-the-fixed-network-jun-only-ruxb2-falling-from-0.28-to-0.126.-predicted-drug-combinations-show-no-drugcomb-enrichment-p0.75.-netith-is-therefore-a-characterized-network-state-descriptor-and-should-not-be-interpreted-as-a-biomarker.-we-distill-a-four-test-reporting-protocol-for-such-descriptors.}
 
 Tumour heterogeneity --- the coexistence of distinct cellular states
 within a single neoplasm --- has been a recognized challenge in oncology
@@ -762,13 +764,16 @@ the MAD/CytoTRACE baselines carry purity correlations of 0.19--0.62
 versus NetITH's \textbar ρ\textbar≤0.093, and, having no topology, they
 cannot be null-tested against a curated regulatory structure the way
 NetITH can. NetITH is retained as the interpretable, purity-robust
-member of the panel rather than the strongest correlator. Third, no
-biological replication in single-section spatial and small single-cell
-cohorts: Visium and Xenium analyses rest on one section each and 13--36
-patients per cancer type, so resolution-dependent gradients are
-hypothesis-generating. Fourth, the drug-response association is measured
-on ln(IC50), which is confounded by proliferation rate {[}18{]} ---
-recomputation on the AUC readout abolishes the association (median
+member of the panel rather than the strongest correlator; the two
+measures are complementary rather than substitutes --- Shannon transfers
+better across platforms, while NetITH is purity-robust and, unlike any
+scalar baseline, testable against a curated regulatory structure. Third,
+no biological replication in single-section spatial and small
+single-cell cohorts: Visium and Xenium analyses rest on one section each
+and 13--36 patients per cancer type, so resolution-dependent gradients
+are hypothesis-generating. Fourth, the drug-response association is
+measured on ln(IC50), which is confounded by proliferation rate {[}18{]}
+--- recomputation on the AUC readout abolishes the association (median
 ρ=0.02; SI-N14), and GR-metric (GR50/GRmax) recomputation was not
 possible because GDSC GR values are not publicly available; the PRISM
 raw matrix was likewise unavailable for re-analysis, so the cross-screen
@@ -813,7 +818,10 @@ entropy is construct-orthogonal to NetITH (ρ=0.193; Supplementary Fig.
 12), and the full panel's test outcomes follow from the census below
 (Supplementary Fig. 6; SI-N20). NetITH passes Tests 1 and 3, only
 partially satisfies Test 2 (its raw association strength is comparable
-to a scalar dispersion baseline on the same genes), and fails Test 4 ---
+to a scalar dispersion baseline on the same genes), and does not
+transfer under Test 4 --- an informational test rather than a
+dispositive rejection criterion, since the transfer test may be
+stringent for context-dependent measures (see Census calibration) ---
 which is the basis for the context-dependence conclusion.
 
 \textbf{Census calibration.} The protocol's discriminative value is
