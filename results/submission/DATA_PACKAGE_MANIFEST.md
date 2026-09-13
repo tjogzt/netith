@@ -15,7 +15,7 @@
 | Fig 3 | Robustness, construct validity, cross-platform drivers | `results/figures/manuscript/Fig3_robustness_construct_validity.pdf` |
 | Fig 4 | NER as hypothesis generation | `results/figures/manuscript/Fig4_ner_hypothesis_generation.pdf` |
 | Supplementary Fig 1 | Spatial transcriptomics (single sections, hypothesis-generating) | `results/figures/manuscript/FigS1_spatial_transcriptomics.pdf` |
-| Extended Data Fig 10 | Calibration / DCA / nomogram (moved from main) | `results/figures/manuscript/EDFig10_calibration_dca_nomogram.pdf` |
+| Supplementary Fig. 16 | Calibration / DCA / nomogram (moved from main) | `results/figures/manuscript/FigS16_calibration_dca_nomogram.pdf` |
 
 Regeneration: `python3 scripts/07_figures/generate_manuscript_figures_v2.py` (fail-fast, real data).
 
@@ -29,14 +29,14 @@ Regeneration: `python3 scripts/07_figures/generate_manuscript_figures_v2.py` (fa
 
 | Figure | Content | Source PDF |
 |--------|---------|------------|
-| Extended Data Fig 1 | DirectLiNGAM causal graph (14 TF-TF edges) | `results/figures/manuscript/EDFig1_causal_graph.pdf` |
-| Extended Data Fig 2 | Genome-wide CRISPR-NetITH volcano | `results/figures/manuscript/EDFig2_crispr_volcano.pdf` |
-| Extended Data Fig 3 | Proliferation mediation (Sobel, 200 drugs) | `results/figures/manuscript/EDFig3_proliferation_mediation.pdf` |
-| Extended Data Fig 4 | Perturb-seq landscape + TF mediation + combinatorial screen | `results/figures/manuscript/EDFig4_perturb_seq.pdf` |
-| Extended Data Fig 5 | Phospho-NetITH | `results/figures/manuscript/EDFig5_phospho_netith.pdf` |
-| Extended Data Fig 6 | Teschendorff signaling-entropy benchmark | `results/figures/manuscript/EDFig6_teschendorff_benchmark.pdf` |
-| Extended Data Fig 7 | EMT / stemness / DTP biological anchoring | `results/figures/manuscript/EDFig7_emt_stemness_dtp.pdf` |
-| Extended Data Fig 8 | TCGA treatment-stratified survival (within-system validation) | `results/figures/manuscript/EDFig8_treatment_stratified.pdf` |
+| Supplementary Fig. 7 | DirectLiNGAM causal graph (14 TF-TF edges) | `results/figures/manuscript/FigS7_causal_graph.pdf` |
+| Supplementary Fig. 8 | Genome-wide CRISPR-NetITH volcano | `results/figures/manuscript/FigS8_crispr_volcano.pdf` |
+| Supplementary Fig. 9 | Proliferation mediation (Sobel, 200 drugs) | `results/figures/manuscript/FigS9_proliferation_mediation.pdf` |
+| Supplementary Fig. 10 | Perturb-seq landscape + TF mediation + combinatorial screen | `results/figures/manuscript/FigS10_perturb_seq.pdf` |
+| Supplementary Fig. 11 | Phospho-NetITH | `results/figures/manuscript/FigS11_phospho_netith.pdf` |
+| Supplementary Fig. 12 | Teschendorff signaling-entropy benchmark | `results/figures/manuscript/FigS12_teschendorff_benchmark.pdf` |
+| Supplementary Fig. 13 | EMT / stemness / DTP biological anchoring | `results/figures/manuscript/FigS13_emt_stemness_dtp.pdf` |
+| Supplementary Fig. 14 | TCGA treatment-stratified survival (within-system validation) | `results/figures/manuscript/FigS14_treatment_stratified.pdf` |
 
 ## 3. Supplementary Tables (26: S1–S26) — File Mapping
 
@@ -68,7 +68,7 @@ Regeneration: `python3 scripts/07_figures/generate_manuscript_figures_v2.py` (fa
 | S24 | Phospho-NetITH drug comparison (286 drugs) | `results/depmap/ext_d6_drug_comparison.csv`; `ext_d6_phospho_netith.csv` |
 | S25 | Co-expression formulation sensitivity analysis (113 patients) | `results/scrnaseq_validation/coexpr_formulation_patients.csv`; `coexpr_formulation_per_cancer.csv`; `coexpr_formulation_summary.json` |
 | S26 | Within-system chemotherapy validation (GSE25066, 306 pCR-annotated) | `results/neoadjuvant/gse25066_netith_pcr.csv`; `gse25066_summary.json` |
-| Extended Data Fig 9 | Within-system neoadjuvant chemotherapy validation (GSE25066): forest plot, tertile pCR rates, distribution | `results/figures/manuscript/EDFig9_neoadjuvant_pcr.pdf`; `results/figures/manuscript/EDFig9_neoadjuvant_pcr.png`; `scripts/07_figures/generate_figS11_neoadjuvant.py` |
+| Supplementary Fig. 15 | Within-system neoadjuvant chemotherapy validation (GSE25066): forest plot, tertile pCR rates, distribution | `results/figures/manuscript/FigS15_neoadjuvant_pcr.pdf`; `results/figures/manuscript/FigS15_neoadjuvant_pcr.png`; `scripts/07_figures/generate_figS11_neoadjuvant.py` |
 
 **New this revision**: treatment-stratified analysis files — `results/chemo_subset/tcga_treatment_classified.csv`, `results/chemo_subset/chemo_per_cancer_results.csv`, `results/chemo_subset/chemo_results.json` (JSON format needed by `scripts/07_figures/generate_manuscript_figures_v2.py`).
 
@@ -106,7 +106,7 @@ These three files + the 24 table files above constitute the minimum reproducible
 
 | Directory | Content | Count |
 |-----------|---------|-------|
-| `results/submission/figures/` | Main Fig1–4 + Extended Data Fig1–10 + Supplementary Fig1–3, vector PDF + 300-dpi PNG each | 34 files |
+| `results/submission/figures/` | Main Fig1–4 + Supplementary Fig. 7–10 + Supplementary Fig1–3, vector PDF + 300-dpi PNG each | 34 files |
 | `results/submission/tables/` | Supplementary Tables S1–S26 data files, prefixed `Supplementary_Table_NN_` | 44 files |
 | `results/submission/source_data/` | Figure source data (all CSV/JSON inputs of `scripts/07_figures/generate_manuscript_figures_v2.py`, flattened with `__` path separators) — satisfies Nature Portfolio figure source-data policy | 31 files |
 | `results/submission/MANUSCRIPT_DRAFT.md`, `.docx`, `.tex`, `.pdf` | Main manuscript (v5.7) | 4 files |

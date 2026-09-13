@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.28)  13 SEP 2026 00:11
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.28)  13 SEP 2026 16:43
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1255,9 +1255,85 @@ File: figures/FigS6_descriptor_census.png Graphic file (type bmp)
 
 LaTeX Warning: Float too large for page by 24.3456pt on input line 1556.
 
+File: figures/FigS7_causal_graph.png Graphic file (type bmp)
+<figures/FigS7_causal_graph.png>
+File: figures/FigS8_crispr_volcano.png Graphic file (type bmp)
+<figures/FigS8_crispr_volcano.png>
+File: figures/FigS9_proliferation_mediation.png Graphic file (type bmp)
+<figures/FigS9_proliferation_mediation.png>
+File: figures/FigS10_perturb_seq.png Graphic file (type bmp)
+<figures/FigS10_perturb_seq.png>
 [23
 
-] [24] [25] [26] [27] (./Supplementary_Information.aux)
+] [24] [25] [26] [27] [28] [29]
+File: figures/FigS11_phospho_netith.png Graphic file (type bmp)
+<figures/FigS11_phospho_netith.png>
+File: figures/FigS12_teschendorff_benchmark.png Graphic file (type bmp)
+<figures/FigS12_teschendorff_benchmark.png>
+File: figures/FigS13_emt_stemness_dtp.png Graphic file (type bmp)
+<figures/FigS13_emt_stemness_dtp.png>
+File: figures/FigS14_treatment_stratified.png Graphic file (type bmp)
+<figures/FigS14_treatment_stratified.png>
+File: figures/FigS15_neoadjuvant_pcr.png Graphic file (type bmp)
+<figures/FigS15_neoadjuvant_pcr.png>
+File: figures/FigS16_calibration_dca_nomogram.png Graphic file (type bmp)
+<figures/FigS16_calibration_dca_nomogram.png>
+ [30] [31] [32] [33]
+Overfull \hbox (7.0561pt too wide) in paragraph at lines 1742--1743
+[]\TU/STIXTwoText(0)/b/n/10 Construction  
+ []
+
+
+Overfull \hbox (0.90611pt too wide) in paragraph at lines 1752--1753
+[]\TU/STIXTwoText(0)/b/n/10 Symmetric?  
+ []
+
+
+Overfull \hbox (3.1661pt too wide) in paragraph at lines 1756--1757
+[]\TU/STIXTwoText(0)/b/n/10 Comparable 
+ []
+
+
+Overfull \hbox (8.26611pt too wide) in paragraph at lines 1762--1762
+[]|\TU/STIXTwoText(0)/b/n/10 NetITH_bulk|  
+ []
+
+
+Overfull \hbox (17.1961pt too wide) in paragraph at lines 1766--1766
+[]|\TU/STIXTwoText(0)/b/n/10 NetITH_coexpr|  
+ []
+
+
+Overfull \hbox (10.95612pt too wide) in paragraph at lines 1766--1766
+\TU/STIXTwoText(0)/b/n/10 neighborhood 
+ []
+
+
+Overfull \hbox (6.98592pt too wide) in paragraph at lines 1767--1767
+[]|\TU/STIXTwoText(0)/b/n/10 |ρ(TF,target)| 
+ []
+
+
+Overfull \hbox (3.85611pt too wide) in paragraph at lines 1769--1769
+[]|\TU/STIXTwoText(0)/b/n/10 NetITH_cell|  
+ []
+
+
+Overfull \hbox (3.85611pt too wide) in paragraph at lines 1772--1772
+\TU/STIXTwoText(0)/b/n/10 NetITH_cell 
+ []
+
+
+Overfull \hbox (2.54611pt too wide) in paragraph at lines 1774--1774
+[]|\TU/STIXTwoText(0)/b/n/10 phosphosite 
+ []
+
+
+Overfull \hbox (8.26611pt too wide) in paragraph at lines 1774--1775
+\TU/STIXTwoText(0)/b/n/10 NetITH_bulk|  
+ []
+
+[34] [35] [36] (./Supplementary_Information.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026/07/01>
@@ -1268,12 +1344,12 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
  ) 
 Here is how much of TeX's memory you used:
- 20879 strings out of 470148
- 406078 string characters out of 5476707
- 994465 words of memory out of 5000000
- 49201 multiletter control sequences out of 15000+600000
+ 20972 strings out of 470148
+ 409752 string characters out of 5476707
+ 994663 words of memory out of 5000000
+ 49284 multiletter control sequences out of 15000+600000
  631912 words of font info for 86 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 90i,7n,116p,1022b,483s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,9n,116p,1022b,505s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Supplementary_Information.pdf (27 pages).
+Output written on Supplementary_Information.pdf (36 pages).

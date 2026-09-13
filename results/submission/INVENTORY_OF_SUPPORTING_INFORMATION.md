@@ -2,7 +2,7 @@
 
 **Manuscript**: NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations.
 
-This inventory lists every display item and supporting item in the submission, its legend/title, and its location. The full legends are in the manuscript (Figure Legends / Extended Data Legends) and in the Supplementary Information file.
+This inventory lists every display item and supporting item in the submission, its legend/title, and its location. The full legends are in the manuscript (Figure Legends) and in the Supplementary Information file (Supplementary Figure Legends, Figs S1–S16).
 
 ## Main figures (4)
 
@@ -13,28 +13,28 @@ This inventory lists every display item and supporting item in the submission, i
 | Figure 3 | Robustness, construct validity, and cross-platform drivers.** |
 | Figure 4 | NER as hypothesis generation.** |
 
-## Extended Data figures (10)
+## Supplementary figures 7–16 (10, formerly Extended Data)
 
 | Item | Legend first sentence |
 |------|----------------------|
-| Extended Data Fig. 1 | Causal signal exploration (DirectLiNGAM). |
-| Extended Data Fig. 2 | CRISPR differential dependency (DepMap 26Q1 Chronos). |
-| Extended Data Fig. 3 | Proliferation mediation (bootstrap). |
-| Extended Data Fig. 4 | Perturbation landscape and TF mediation. |
-| Extended Data Fig. 5 | Phospho-NetITH (signaling-layer extension). |
-| Extended Data Fig. 6 | Teschendorff STRING-based signaling entropy benchmark. |
-| Extended Data Fig. 7 | Biological anchoring: EMT, stemness, and drug-tolerant persisters. |
-| Extended Data Fig. 8 | TCGA treatment-stratified survival. |
-| Extended Data Fig. 9 | Within-system neoadjuvant chemotherapy validation (GSE25066). |
-| Extended Data Fig. 10 | Cross-platform calibration and clinical-decision analyses. |
+| Supplementary Fig. 7 | Causal signal exploration (DirectLiNGAM). |
+| Supplementary Fig. 8 | CRISPR differential dependency (DepMap 26Q1 Chronos). |
+| Supplementary Fig. 9 | Proliferation mediation (bootstrap). |
+| Supplementary Fig. 10 | Perturbation landscape and TF mediation. |
+| Supplementary Fig. 11 | Phospho-NetITH (signaling-layer extension). |
+| Supplementary Fig. 12 | Teschendorff STRING-based signaling entropy benchmark. |
+| Supplementary Fig. 13 | Biological anchoring: EMT, stemness, and drug-tolerant persisters. |
+| Supplementary Fig. 14 | TCGA treatment-stratified survival. |
+| Supplementary Fig. 15 | Within-system neoadjuvant chemotherapy validation (GSE25066). |
+| Supplementary Fig. 16 | Cross-platform calibration and clinical-decision analyses. |
 
-## Extended Data tables (2)
+## Supplementary tables 27–28 (formerly Extended Data)
 
 | Item | Legend first sentence |
 |------|----------------------|
-| Extended Data Table 2 | Multivariable logistic regression for anti-PD-L1 response in IMvigor210 (n=205 complete cases). |
+| Supplementary Table 28 | Multivariable logistic regression for anti-PD-L1 response in IMvigor210 (n=205 complete cases). |
 
-## Supplementary figures (6)
+## Supplementary figures (16)
 
 - **Supplementary Figure 1**: Spatial transcriptomics (BRCA Visium, Xenium single-cell, ovarian Visium negative control); full legend in SI.
 - **Supplementary Figure 2**: Sample-flow diagrams (GDSC, TCGA, GSE25066, IMvigor210, single-cell compendium); full legend in SI.

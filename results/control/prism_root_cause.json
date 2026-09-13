@@ -43,10 +43,10 @@
   "paired_wilcoxon_auc_p": 0.003135,
   "residual_median_prism_minus_gdsc_auc": -0.048172,
   "residual_median_prism_minus_gdsc_ic50": -0.204595,
-  "subsample487_null_mean": 0.23093,
-  "subsample487_null_sd": 0.020395,
-  "subsample487_null_range": [0.18, 0.291314],
-  "n_sub": 487,
+  "subsample488_null_mean": 0.23243,
+  "subsample488_null_sd": 0.020488,
+  "subsample488_null_range": [0.180177, 0.28073],
+  "n_sub": 488,
   "n_draw": 100,
   "note": "PRISM raw matrix unavailable (figshare 403 from this network); archived per-drug PRISM results are the authoritative PRISM numbers; cell-line factor approximated by GDSC subsample null at the PRISM-matched size."
 }

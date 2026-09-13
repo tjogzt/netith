@@ -258,7 +258,7 @@
 
 - A-01 投稿类型 Analysis→Article（用户同意）；A-02 标题采用评审建议版（用户同意）："Spectral entropy of transcription-factor networks is a context-dependent, poorly transferable descriptor of tumour regulatory state"（主文稿/cover/manifest 同步）。
 - A-04 排版：latex_header 加 raggedright 防断字；IC₅₀→IC50 全链（主文 11+SI 9 处）。
-- A-07 构造表 Table S2 → Extended Data Table 1（消除与 NetITH 矩阵表编号冲突）。
+- A-07 构造表 Table S2 → Supplementary Table 27（消除与 NetITH 矩阵表编号冲突）。
 - A-08 补充图全链重排 S3–S14 → S1–S12（正文/SI/图注/cover 引用 + 图文件按内容映射重命名 + 图脚本 savefig 名 + manifest）；S14 样本流图注补写；cover display items 计数修正。
 - 重编译：主文稿 22 页、SI 12 页、cover 2 页，0 缺字。
 - 待办：A-09 图注精简、A-10 投稿要件、A-18 compendium accession、A-20 近 5 年文献、B/C 系列。
@@ -277,7 +277,7 @@
 - 待办：A-10 投稿要件（作者/ORCID/Reporting Summary、建议审稿人邮箱核实、Code Ocean capsule 创建）；DepMap 最新版稳健性复算（投稿前）；presubmission enquiry 发送前核对。
 - 用户最后两点建议（D-37）：enquiry 重写为 170 词聚焦版（四要素 + 直接问 scope + 内部诚实声明解析刻画未完成）；P0 两项（图 4D 冲突、SI 无图表）确认已闭环。
 - 下一步（作者执行）：发 enquiry → 若鼓励即提交；投稿前仍待 A-10 要件（作者/ORCID/Reporting Summary/建议审稿人核实/Code Ocean capsule）；解析刻画可作后续增强（enquiry 未承诺）。
-- NCS 规范核查（D-38, F1-F16 + C1-C10 全执行）：文献升级（CellOracle/Dictys 正式版 + 谱系 4 篇 + decoupleR,50 条全稿重排）；239-TF 表述修正；ED 升格（12→ED Fig 1-10 + SI Fig 1-2,Table 1→ED Table 2）；结构（无标题 Introduction/Results 首段）；主文 3,322 词；基因斜体/公式编号；作者信息入主文；P1 分析（TF activity 基线 + bootstrap 中介）。
+- NCS 规范核查（D-38, F1-F16 + C1-C10 全执行）：文献升级（CellOracle/Dictys 正式版 + 谱系 4 篇 + decoupleR,50 条全稿重排）；239-TF 表述修正；ED 升格（12→Supplementary Fig. 7-10 + SI Fig 1-2,Table 1→Supplementary Table 2）；结构（无标题 Introduction/Results 首段）；主文 3,322 词；基因斜体/公式编号；作者信息入主文；P1 分析（TF activity 基线 + bootstrap 中介）。
 - 待办：基金/致谢/作者贡献占位（作者填）；Reporting Summary（F14）；Zenodo/GitHub/Code Ocean 真实链接（F15）；DepMap 最新版复算；建议审稿人邮箱核实。
 - DepMap 26Q1 版本审计（D-39）：确认分析所用文件实为 26Q1（SHA-256 核实 + paralog_sl 项目清单佐证），更正全稿 "23Q4" 标注；精确复算 differential dependency 得真实数字（18,435 tested/129 FDR/FERMT2 最大效应），删除无来源旧稿数字（3,456/14/NCKAP1L −1.56），Table S4 换真文件，SI-N17 记录。
 - 待办：Reporting Summary、基金/致谢、Zenodo/GitHub/Code Ocean 链接、建议审稿人核实。
@@ -296,7 +296,7 @@
 - D-44（W1–W9 + S1–S11 + CL1–CL7 全执行）：主文 3,486 词/摘要 143 词;SI 重排+表格命名规范化（Supplementary_Table_NN_*,SHA256 44 项重算一致）;SI_MAPPING_TABLE.md + INVENTORY_OF_SUPPORTING_INFORMATION.md + GITHUB_README.md 新建;50% TF 子集真实重算（FigS3,SI-M1 夸大声明修正为 median 283/286,ρ 0.168 vs 0.235）;247→276 FDR 三处修复;封面信 De Domenico 单位核实（帕多瓦大学,ref.15）;三文档 22/21/3 页 0 缺字,verify 22 项全过。新增 7 文件入 SHA256 清单（现 138 文件）。
 - 待办（作者）:Reporting Summary 终稿、基金/致谢/贡献、Zenodo/GitHub/Code Ocean 创建、建议审稿人邮箱核实、presubmission enquiry 发送。
 
-- D-45（主文六节重组 + 投稿前自检）:Results 按建议目录重组(Construct Controls 新节;§3+§4 合并;§7+§9 合并;校准/DCA/nomogram 压一段);词数 3,349 ≤3,350;摘要 143;基因符号全斜体;ED Fig7 补引用;方括号占位清零;封面信同步;三文档 21/21/3 页 0 缺字,verify 22 项全过。
+- D-45（主文六节重组 + 投稿前自检）:Results 按建议目录重组(Construct Controls 新节;§3+§4 合并;§7+§9 合并;校准/DCA/nomogram 压一段);词数 3,349 ≤3,350;摘要 143;基因符号全斜体;Supplementary Fig. 13 补引用;方括号占位清零;封面信同步;三文档 21/21/3 页 0 缺字,verify 22 项全过。
 - 待办（作者）:Reporting Summary 终稿、基金/致谢/贡献、Zenodo/GitHub/Code Ocean 创建、建议审稿人邮箱核实、presubmission enquiry 发送。
 
 - D-46（代码库 GitHub 整理）:107 脚本重组为 9 个流水线子目录;92 核心脚本英文注释+ROOT/DATA_ROOT 相对路径(106+74 处替换);archive 30 个遗留脚本不提交(README 记录);README/LICENSE/environment.yml/.gitignore/data README/archive README 全套;50 处文档引用同步;121 脚本 py_compile 全过 + verify 22 项全过;git init + 2 commits(331 文件)。
