@@ -6,15 +6,15 @@
   },
   "null": {
     "design": "census rewire_weighted (undirected double-edge swap, degree-preserving, signed weights shuffled, 50 draws, seed 42)",
-    "n": 50,
-    "mean": 0.14089295921716796,
-    "sd": 0.03214721955725796,
+    "n": 1000,
+    "mean": 0.13961987074226517,
+    "sd": 0.03654026317168657,
     "range": [
-      0.05545402424234218,
-      0.1931668644667809
+      -0.01409272777596128,
+      0.23652706944627688
     ]
   },
-  "emp_p": 0.0196078431372549,
+  "emp_p": 0.001998001998001998,
   "manuscript_reference_null": {
     "design": "directed configuration-model rewire (manuscript Test-1, cached)",
     "median_rho": 0.13,

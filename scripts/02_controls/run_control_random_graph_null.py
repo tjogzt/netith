@@ -46,7 +46,7 @@ edges = np.load(EDGES_NPY)
 exprz = np.load(EXPRZ_NPY)
 cells = list(np.load(CELLS_NPY))
 ic50 = pd.read_csv(IC50_CSV, index_col=0)
-N_REWIRE = 50
+N_REWIRE = 1000
 RNG = np.random.default_rng(42)
 
 n_genes = exprz.shape[1]

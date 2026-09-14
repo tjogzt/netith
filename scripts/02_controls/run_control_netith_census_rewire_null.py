@@ -51,7 +51,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 OUT_DIR = ROOT / "results" / "control" / "census"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 RNG = np.random.default_rng(42)
-N_REWIRE = 50
+N_REWIRE = 1000
 
 
 def netith_from_edges(E, W, exprz):

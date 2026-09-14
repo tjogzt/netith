@@ -85,7 +85,7 @@ cat("[signed-null] real construction...\n")
 real_nt <- netith_construction(e$weight)
 real_rho <- median(drug_assoc(real_nt))
 
-n_perm <- 50
+n_perm <- 1000
 null_med <- numeric(n_perm)
 set.seed(SEED)  # seed ONCE before the loop: the RNG must advance between
 # permutations, otherwise every draw is identical and the null distribution

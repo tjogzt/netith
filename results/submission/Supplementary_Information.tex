@@ -305,13 +305,16 @@ strongest negative in B-lymphoblastic leukaemia, −0.257, with
 B-cell/lymphoid lineages such as B-NHL among the most negative) ---
 directionally consistent with the B-cell-lineage enrichment in the
 convergence analysis (SI-N7) and indicative of a minor
-immune-composition component (purity controls, SI-N14). (ii)
-Lineage-adjusted partial correlations: 264/286 drugs remained
-ρ\textgreater0 after adjustment (raw: 286/286). (iii) Incremental
-prediction: adding NetITH to a baseline of lineage + expression MAD +
-expression PC1 + proliferation metagene improved ln(IC50) prediction by
-mean ΔR²=0.003 (median 0.002; positive for 100\% of 30 sampled drugs)
---- directionally consistent but quantitatively small; NetITH is a
+cell-lineage-identity component --- in GDSC cell lines B-cell-lineage
+genes reflect lineage identity rather than infiltrating immune
+composition (purity controls, SI-N14). (ii) Lineage-adjusted partial
+correlations: 264/286 drugs remained ρ\textgreater0 after adjustment
+(raw: 286/286). (iii) Incremental prediction: adding NetITH to a
+baseline of lineage + expression MAD + expression PC1 + proliferation
+metagene improved ln(IC50) prediction by mean ΔR²=0.0019 (median 0.0011;
+range 0--0.0158; positive for 286/286 compounds; Wilcoxon p=1.2×10⁻⁴⁸
+against zero; \texttt{results/control/delta\_r2\_full\_286.csv}) ---
+directionally consistent but quantitatively small; NetITH is a
 descriptive regulatory-diversity measure, not a strong IC50 predictor.
 (iv) Drug inter-correlation: median \textbar ρ\textbar{} between drugs =
 0.43; effective number of independent tests ≈19 of 286 (Cheverud--Nyholt
@@ -486,7 +489,7 @@ lineage markers (PAX5, CD19, CD79B, POU2AF1, BCL2), the
 pan-haematopoietic adapter NCKAP1L, and further immune genes (IKZF1,
 IRF8, SYK, SPI1, CORO1A); three (IRF2, PAX5, SPI1) are CollecTRI-listed
 transcription factors. The immune enrichment is consistent with a minor
-immune-composition component rather than tumour-intrinsic regulation
+cell-lineage-identity component rather than tumour-intrinsic regulation
 (see purity controls, SI-N14).
 
 \textbf{Predictive-insufficiency specifications.} Top-1,000
@@ -936,19 +939,19 @@ is individually the stronger raw predictor.
 To characterize which TFs drive NetITH within and across platforms,
 TF--TF correlation clustering was applied to the GDSC panel: Spearman
 correlations among the focused CollecTRI TFs were hierarchically
-clustered, yielding three stable modules --- AP-1/Stress (JUN, ATF4,
-FOS, STAT1, FOXP3), Epigenetic/Developmental (PAX5, SOX2, EZH2, CTCF),
-and Differentiation (GATA3, FOXA1, PPARG). Per-cancer OLS regression of
-NetITH on TF expression (module conservation analysis;
+clustered, yielding three stable modules --- AP-1/Stress/immune-TF (JUN,
+ATF4, FOS, STAT1, FOXP3), Epigenetic/Developmental (PAX5, SOX2, EZH2,
+CTCF), and Differentiation (GATA3, FOXA1, PPARG). Per-cancer OLS
+regression of NetITH on TF expression (module conservation analysis;
 \texttt{results/tcga/module\_conservation\_summary.csv},
 \texttt{module\_conservation\_tf\_coefs.csv}) showed that the
-AP-1/Stress module contributes a median \textasciitilde50\% of explained
-variance (module R² / full-model R²) in TCGA, while per-TF coefficients
-are essentially uncorrelated across platforms (median ρ≈0) and JUN-only
-R² collapses from 0.28 in GDSC to a median 0.007 across 32 TCGA cancer
-types (\textasciitilde40-fold). Module-level shared architecture
-therefore coexists with TF-level non-transferability: the same
-high-entropy state is reached through different TF combinations in
+AP-1/Stress/immune-TF module contributes a median \textasciitilde50\% of
+explained variance (module R² / full-model R²) in TCGA, while per-TF
+coefficients are essentially uncorrelated across platforms (median ρ≈0)
+and JUN-only R² collapses from 0.28 in GDSC to a median 0.007 across 32
+TCGA cancer types (\textasciitilde40-fold). Module-level shared
+architecture therefore coexists with TF-level non-transferability: the
+same high-entropy state is reached through different TF combinations in
 different environments (scripts
 \texttt{scripts/01\_core/run\_crossplatform.py},
 \texttt{code/R/figures/fig03\_robustness.R}; main-text Fig. 3h).
@@ -987,11 +990,13 @@ quantity carries information that activity vectors do not
 \textbf{Signed-permutation null.} To test whether the \emph{sign} of
 each curated CollecTRI interaction carries association signal beyond
 topology, we randomly flipped edge signs (topology and
-\textbar w\textbar{} preserved; 50 draws; seed 49) and recomputed NetITH
-and the 286-drug associations on the GDSC panel: the real median ρ=0.232
-exceeds the sign-null distribution (mean 0.016, SD 0.054, range −0.115
-to 0.134; empirical p=1/51; z=3.96), so the signed construction is not
-an arbitrary modelling choice
+\textbar w\textbar{} preserved; 1,000 draws, 999 valid, seed 49; one
+draw degenerate with constant NetITH across cell lines) and recomputed
+NetITH and the 286-drug associations on the GDSC panel: the real median
+ρ=0.232 exceeds the sign-null distribution (mean 0.006, SD 0.053, range
+−0.201 to 0.159; empirical p=0.001; z=4.24;
+\texttt{scripts/08\_tests/run\_signed\_permutation\_1000.py}), so the
+signed construction is not an arbitrary modelling choice
 (\texttt{code/R/08\_signed\_permutation\_null.R};
 \texttt{results/control/signed\_permutation\_null.json}). For reference,
 a sign-agnostic scalar baseline on the same genes (focused-gene MAD)
@@ -1019,7 +1024,6 @@ this substitute diagnosis are acknowledged: (i) Hill-slope heterogeneity
 can bias IC50 estimates by 2--3 log units (Iorio et al., Nature 2016),
 and the GDSC2 release does not expose per-drug Hill slopes, so a
 slope-stratified sensitivity could not be run; (ii) the
-signed-permutation null uses 50 draws (empirical p resolution 1/51); the
 unsigned-\textbar w\textbar{} comparison (median ρ=0.174) provides an
 independent, deterministic counterpart that does not rely on permutation
 resolution.
@@ -1082,6 +1086,29 @@ degree-heterogeneous regulatory graphs the normalized Laplacian spectrum
 is dominated by near-zero modes, which wash out sample-level
 differences; the non-normalized choice is therefore not a tuning
 decision but a precondition for the reported associations.
+
+\textbf{Clipped-spectrum normalization disclosure.} The signed edge
+weights make \textbf{L} = \textbf{D} − \textbf{A} indefinite in a
+minority of samples; negative eigenvalues are clipped to zero and the
+clipped spectrum is normalized by the \emph{unclipped} trace, so the
+resulting spectrum sums to 1+ε with ε = Σ\textbar λ⁻\textbar/Tr L. In
+GDSC, ε = 0 in 80.3\% of samples (n=1,013); among the 19.7\% with
+negative eigenvalues (n=200), median ε = 1.97\% (IQR 0.83--3.31\%; max
+18.26\%; \texttt{results/control/clip\_mass\_gdsc.csv}). H is therefore
+a clipped spectral entropy on a near-normalized spectrum, not a von
+Neumann entropy in the strict density-matrix sense (Online Methods). A
+fully renormalized variant (dividing by the clipped-spectrum sum) shifts
+H by median +0.11 bits in affected samples (range −0.80 to +0.72) and
+reorders those samples (Spearman ρ=0.70 between variants), so the two
+normalizations are treated as distinct constructions; the published
+construction (unclipped-trace normalization) is the one used throughout.
+On the 286-drug panel, the renormalized variant retains the association
+direction (285/286 positive) but reduces the median association from
+0.232 to 0.157 (per-drug ρ correlation between variants 0.74;
+\texttt{results/control/clip\_mass\_drug\_rho\_comparison.csv}) --- the
+unclipped-trace construction is therefore the stronger but
+mathematically approximate one, and the paper reports it as its defining
+construction with this caveat explicit.
 
 \subsubsection{SI-N19 · PRISM Repurposing secondary validation and
 root-cause
@@ -1151,7 +1178,9 @@ per SD) (\texttt{scripts/02\_controls/run\_descriptor\_census.py};
 differential network entropy were recomputed under 50 degree-preserving
 rewirings (verified edge-count-preserving double-edge swaps; edge
 weights shuffled onto the rewired topology; seed 42 --- the same design
-applied to NetITH's 574-edge focused topology;
+applied to NetITH's 574-edge focused topology, where the 1,000-draw
+execution gives null mean 0.140 (range −0.014 to 0.237) versus real
+0.232, empirical p=0.002;
 \texttt{results/control/census/null\_sr\_dne\_activity.json} records the
 per-draw values). Signaling entropy's real median drug ρ=0.180 lies
 inside its rewired null (range −0.293 to 0.275; empirical p=0.14): its
@@ -1167,8 +1196,8 @@ the identical design give empirical p 0.333 and 0.020, and a stabilized
 \texttt{results/control/census/null\_activity\_500draws.json}) --- the
 50-draw pass was a realization artifact of the narrow null band, and the
 aggregate is reported as not passing. NetITH passes the identical
-rewiring design robustly: real 0.232 versus a 50-draw null with mean
-0.141 and range 0.055--0.193 (empirical p=1/51;
+rewiring design robustly: real 0.232 versus a 1,000-draw null with mean
+0.140 and range −0.014 to 0.237 (empirical p=0.002;
 \texttt{scripts/02\_controls/run\_control\_netith\_census\_rewire\_null.py};
 \texttt{results/control/census/null\_netith\_census\_rewire.json}) ---
 consistent with the manuscript's directed configuration-model null
@@ -1299,15 +1328,18 @@ them to maintain differentiation programs that restrain aggressive
 behavior while also enabling rapid adaptation under therapeutic
 pressure. An alternative, more parsimonious interpretation is that
 NetITH partially captures a proliferation-differentiation axis --- the
-AP-1/Stress module dominating the NetITH signal is a canonical
+AP-1/Stress/immune-TF module dominating the NetITH signal is a canonical
 proliferation-associated program, and the prognostic association may
 reflect differentiation status rather than a distinct ``entropy''
 dimension. Our formal Sobel mediation analysis {[}16{]} (detailed in
 SI-N3; Supplementary Fig. 9) showed a median mediated proportion of only
 14.8\% of the NetITH--drug sensitivity association (bootstrap percentile
 CI; IQR 11.9--18.9\%; a single-mediator, cross-sectional, observational
-estimate), indicating that the dominant signal is
-proliferation-independent.
+estimate), indicating that the mediation fraction on this narrow
+four-gene proxy is modest --- while acknowledging that the AUC-readout
+collapse and the PRISM null constitute stronger, readout-level evidence
+that the ln(IC50) association is substantially proliferation-confounded
+(main text; SI-N19).
 
 \subsubsection{SI-D2 · Limitations
 (extended)}\label{si-d2-limitations-extended}
@@ -1332,11 +1364,15 @@ incomplete treatment records; IMvigor210 showed a non-significant
 response association (OR=0.88 per SD {[}0.66--1.16{]}, p=0.36) but a
 nominally significant resistance-consistent OS trend (HR=1.14 per SD
 {[}1.01--1.28{]}, p=0.036). A within-system neoadjuvant chemotherapy
-analysis (GSE25066) showed the opposite direction: higher NetITH
-associated with higher pCR (OR=1.27 per SD, p=0.13; MD Anderson OR=1.44,
-p=0.050; Supplementary Table 26), indicating that the GDSC-derived
-resistance association may be cell-line-specific rather than a general
-clinical property. Verification in clinical trial cohorts where both
+analysis (GSE25066) is reported in the main text (Fig. 2C). An early
+analysis on a reduced construction (top-300 variable genes; 62 CollecTRI
+edges) suggested higher NetITH with higher pCR (OR=1.27 per SD, p=0.13;
+MD Anderson subset OR=1.44, p=0.050; Supplementary Table 26);
+recomputation on the fixed 239-gene network reversed the direction to
+OR=0.86 per SD (p=0.29). Both estimates are null, so the early trend
+reflects the construction change and neither version constitutes
+evidence for a within-system reversal of the GDSC resistance association
+(main text). Verification in clinical trial cohorts where both
 transcriptomic and uniform treatment response are measured in the same
 patients is needed. We also note that after clinical adjustment TMB
 retains independent prognostic value in BLCA, SKCM, and KIRC while
@@ -1422,27 +1458,35 @@ composite clinical assays that capture the functional heterogeneity
 dimension without requiring full transcriptomic coverage; and (d)
 prospective design of a custom capture panel (e.g., 500--1,000 genes)
 specifically optimized for CollecTRI edge coverage rather than mutation
-detection, enabling clinical-grade NetITH estimation from targeted
-sequencing; (5) Multi-sample, multi-resolution spatial transcriptomics
-(Visium + Xenium/MERFISH on serial sections from the same tissue blocks)
-to systematically characterize the resolution-dependent gradient
-inversion; (6) Extension to single-cell cohorts with paired
-treatment-response data (chemotherapy, targeted therapy, immunotherapy)
-in addition to survival annotation, building on the multi-cancer
-scRNA-seq validation (7 cancer types, 113 patients) already presented;
-(7) Integration of spatial NetITH with multiplexed imaging (CODEX, MIBI)
-for protein-level validation of network entropy gradients; (8)
-Prospective specimen-collection studies comparing NetITH in core-needle
-vs.~margin-directed biopsies. Concrete first designs: (i) a
-uniform-treatment neoadjuvant cohort (e.g., I-SPY2 biospecimens or an
-equivalent trial biobank) with a pre-specified pCR endpoint, a
-pre-registered analysis plan, and the primary construction fixed to the
-239-gene network before unblinding; (ii) a frozen-reference scoring rule
-using the deposited GDSC/TCGA quantiles (SI-N4), making NetITH
-computable one sample at a time; (iii) a targeted capture design
-covering the hub TFs of the 239-gene set to test panel-compatible
-surrogacy (current infeasibility: stable estimation requires ≥5,000
-genes).
+detection, noting that current feasibility limits ((iii) below: stable
+estimation requires ≥5,000 genes) make this a long-term design goal
+rather than a near-term plan; (5) Multi-sample, multi-resolution spatial
+transcriptomics (Visium + Xenium/MERFISH on serial sections from the
+same tissue blocks) to systematically characterize the
+resolution-dependent gradient inversion; (6) Extension to single-cell
+cohorts with paired treatment-response data (chemotherapy, targeted
+therapy, immunotherapy) in addition to survival annotation, building on
+the multi-cancer scRNA-seq validation (7 cancer types, 113 patients)
+already presented; (7) Integration of spatial NetITH with multiplexed
+imaging (CODEX, MIBI) for protein-level validation of network entropy
+gradients; (8) Prospective specimen-collection studies comparing NetITH
+in core-needle vs.~margin-directed biopsies. Any clinical-NetITH
+surrogate must first clear an honest return-on-investment bar: NetITH's
+incremental drug-response prediction is mean ΔR²=0.0019 (median 0.0011)
+and it does not transfer under the fixed-network test, so a clinical
+NetITH would need to justify itself against the proliferation signature
+(GSE25066 OR=2.87 per SD, p\textless0.001; SI-N21) before panel
+investment. Until that bar is cleared, the clinical-surrogate pathway
+remains a long-term prospect rather than an immediate direction.
+Concrete first designs: (i) a uniform-treatment neoadjuvant cohort
+(e.g., I-SPY2 biospecimens or an equivalent trial biobank) with a
+pre-specified pCR endpoint, a pre-registered analysis plan, and the
+primary construction fixed to the 239-gene network before unblinding;
+(ii) a frozen-reference scoring rule using the deposited GDSC/TCGA
+quantiles (SI-N4), making NetITH computable one sample at a time; (iii)
+a targeted capture design covering the hub TFs of the 239-gene set to
+test panel-compatible surrogacy (current infeasibility: stable
+estimation requires ≥5,000 genes).
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -1476,7 +1520,7 @@ DATA\_PACKAGE\_MANIFEST.md for checksums).
 \item
   Supplementary Discussion (SI-D1--SI-D3)
 \item
-  Supplementary Figures S1--S16 (embedded)
+  Supplementary Figures S1--S15 (embedded)
 \item
   Supplementary Tables S1--S28
 \item
@@ -1535,15 +1579,15 @@ patient-level NetITH\_E outcome association in the primary compendium
 independent cohorts with identical constructions
 (\texttt{scripts/05\_replications/03\_gse120575\_replication.py},
 \texttt{scripts/05\_replications/04\_gse72056\_replication.py}): (i)
-GSE120575 (Sade-Feldman et al., Cell 2018; 16,291 CD45-sorted immune
-cells, 48 sampling points, 17 responders/31 non-responders; 236/239
-focused genes) showed no responder-vs-non-responder NetITH\_E difference
-(d=0.091 {[}95\% CI −0.45, 0.68{]}, p=0.71); (ii) GSE72056 (Tirosh et
-al., Science 2016; 4,645 whole-tumour cells, 19 patients; 237/239 genes)
-showed tumour cells exceeding immune/stromal cells in per-cell NetITH
-(d=0.571, p=2.65×10⁻⁴⁷; 1,257 malignant versus 3,388 non-malignant
-cells), an effect size comparable to the primary outcome signal.
-Together with the immune-cell null, the signal localises to the
+GSE120575 (Sade-Feldman et al., Cell 2018 {[}56{]}; 16,291 CD45-sorted
+immune cells, 48 sampling points, 17 responders/31 non-responders;
+236/239 focused genes) showed no responder-vs-non-responder NetITH\_E
+difference (d=0.091 {[}95\% CI −0.45, 0.68{]}, p=0.71); (ii) GSE72056
+(Tirosh et al., Science 2016; 4,645 whole-tumour cells, 19 patients;
+237/239 genes) showed tumour cells exceeding immune/stromal cells in
+per-cell NetITH (d=0.571, p=2.65×10⁻⁴⁷; 1,257 malignant versus 3,388
+non-malignant cells), an effect size comparable to the primary outcome
+signal. Together with the immune-cell null, the signal localises to the
 tumour-cell compartment rather than an immune-intrinsic property.
 Outcome-level replications with the identical construction in further
 annotated cohorts (\texttt{results/scrnaseq\_validation/*.md}):
@@ -1552,16 +1596,16 @@ GSE115978 (Jerby-Arnon et al., Cell 2018; 15 post-ICI-resistant versus
 et al., Nat Med 2019; immunotherapy-treated versus naive, 11/8 patients)
 d=−0.20 {[}−1.22, 0.90{]}, p=0.78; overall survival in GSE120575
 (HR=1.39 per SD {[}0.63, 3.06{]}, p=0.41; 32 patients, 9 events) and in
-a 26-patient hepatocellular-carcinoma cohort (Xue et al., Nature 2022;
-HR=1.08 {[}0.68, 1.72{]}, p=0.74; 22 events) --- no cohort reproduced
-the outcome association at nominal significance (Supplementary Figure
-5). Multiplicity: the primary test was pre-specified on the Shannon
-construction; a conservative Bonferroni correction for the five related
-constructions examined on the same comparison (Shannon, three
-von-Neumann variants, co-expression) yields p=0.086, so the compendium
-signal is reported as an effect-size observation (bootstrap 95\% CI
-0.37--0.87, pooled-SD definition), not a multiplicity-controlled
-finding.
+a 26-patient hepatocellular-carcinoma cohort (Xue et al., Nature 2022
+{[}59{]}; HR=1.08 {[}0.68, 1.72{]}, p=0.74; 22 events) --- no cohort
+reproduced the outcome association at nominal significance
+(Supplementary Figure 5). Multiplicity: the primary test was
+pre-specified on the Shannon construction; a conservative Bonferroni
+correction for the five related constructions examined on the same
+comparison (Shannon, three von-Neumann variants, co-expression) yields
+p=0.086, so the compendium signal is reported as an effect-size
+observation (bootstrap 95\% CI 0.37--0.87, pooled-SD definition), not a
+multiplicity-controlled finding.
 
 \textbf{Supplementary Figure 4: Spectral comparison of the signed
 vs.~unsigned constructions.} (A) Normalised Laplacian eigenvalue spectra
@@ -1570,18 +1614,19 @@ vs.~unsigned constructions.} (A) Normalised Laplacian eigenvalue spectra
 the unsigned \textbar w\textbar{} construction (dashed) share the same
 topology and weight magnitudes, differing only in edge signs. (B)
 Information-gain decomposition of the 286-drug median Spearman ρ (NetITH
-vs.~ln(IC50)): sign-null (signs randomised, 50 draws) 0.016 → unsigned
-0.174 → signed 0.232; the signed direction contributes ≈58\% of the
-association strength (signed − unsigned = 0.058). (C) NetITH
-distributions across 1,013 GDSC cell lines for both constructions
-(medians 5.699 vs.~5.692; Spearman ρ=0.813 between constructions). (D)
-Channel decomposition of the 286-drug median ρ: amplitude-only
-(focused-gene MAD) 0.274; full NetITH 0.232; wiring+sign-only
-(amplitude-equalized construction, per-sample rank-equalized node
-magnitudes) 0.158; degree-preserving rewired null on the equalized
-construction 0.102 ± 0.029 (100 draws; empirical p=0.02). The equalized
-construction is near-orthogonal to the amplitude channel (Spearman
-ρ=−0.098 vs per-sample MAD).
+vs.~ln(IC50)): sign-null (signs randomised, 1,000 draws, 999 valid)
+0.006 → unsigned 0.174 → signed 0.232; the signed direction contributes
+≈25\% of the association strength (signed − unsigned = 0.058 of 0.232),
+the topology/expression structure ≈72\%, and the sign-null floor ≈3\%.
+(C) NetITH distributions across 1,013 GDSC cell lines for both
+constructions (medians 5.699 vs.~5.692; Spearman ρ=0.813 between
+constructions). (D) Channel decomposition of the 286-drug median ρ:
+amplitude-only (focused-gene MAD) 0.274; full NetITH 0.232;
+wiring+sign-only (amplitude-equalized construction, per-sample
+rank-equalized node magnitudes) 0.158; degree-preserving rewired null on
+the equalized construction 0.102 ± 0.029 (100 draws; empirical p=0.02).
+The equalized construction is near-orthogonal to the amplitude channel
+(Spearman ρ=−0.098 vs per-sample MAD).
 
 \clearpage
 
@@ -1593,11 +1638,11 @@ definition) and the replication/localisation cohorts GSE115978
 vs.~non-responders), GSE123139 (immunotherapy-treated vs.~naive) and
 GSE72056 (tumour vs.~immune cells; analytic 95\% CI, in-script
 computation). (B) Overall-survival hazard ratios (95\% CI) for GSE120575
-(32 patients, 9 events) and the Xue 2022 hepatocellular-carcinoma cohort
-(26 patients, 22 events). No cohort reproduced the compendium
-association at nominal significance; the discovery estimate is not
-multiplicity-controlled (conservative Bonferroni over the five related
-constructions: p=0.086). Source:
+(32 patients, 9 events) and the Xue 2022 {[}59{]}
+hepatocellular-carcinoma cohort (26 patients, 22 events). No cohort
+reproduced the compendium association at nominal significance; the
+discovery estimate is not multiplicity-controlled (conservative
+Bonferroni over the five related constructions: p=0.086). Source:
 \texttt{results/scrnaseq\_validation/*.json};
 \texttt{code/R/figures/figS5\_sc\_cohort\_forest.R}.
 
