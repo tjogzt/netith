@@ -334,32 +334,32 @@ prediction (Supplementary Fig. 11; SI-N1).
 \subsubsection{Construct Controls}\label{construct-controls}
 
 NetITH's associations survive four construct-level controls. First, a
-directed configuration-model null (50 rewired networks with identical
+directed configuration-model null (1,000 rewired networks with identical
 in- and out-degree sequences, self-loops excluded, signed weights
-permuted onto the rewired topology) gives median drug-association
-ρ=0.130 (range 0.049--0.199) versus 0.232 for the curated CollecTRI
-topology (empirical p=1/51≈0.02, the smallest attainable with 50
-rewires; z=3.45, two-sided p=5.7×10⁻⁴; Fig. 1d) --- the edge set, not
-degree or expression magnitude alone, carries the association (SI-N14).
-A signed-permutation null (randomly flipping edge signs with topology
-and \textbar w\textbar{} preserved; 1,000 draws, 999 valid) reduced the
-median drug ρ to 0.006 (SD 0.053, range −0.201 to 0.159; empirical
-p=0.001; z=4.24) --- the sign of each curated interaction, not merely
-the topology, carries most of the association signal, and the signed
-construction used throughout is therefore not an arbitrary modelling
-choice (SI-N14). Quantitatively, the information gain decomposes as:
-sign-null (signs randomised) median ρ=0.006 → unsigned
-(\textbar w\textbar) 0.174 → signed 0.232 (Supplementary Fig. 4),
-i.e.~the signed direction contributes ≈25\% of the association strength
-(0.058/0.232), the topology/expression structure ≈72\% (0.168/0.232),
-and the sign-null floor ≈3\%; head-to-head with a correlation-scaffold
-implementation of Teschendorff signaling entropy (the canonical
-PPI-scaffold version could not be reproduced gene-universe-wise; SI-M3)
-on 507 shared cell lines and the same 286 drugs, NetITH's median ρ
-(0.217) exceeds SR's (0.158; paired Wilcoxon p=1.3×10⁻³¹; permutation
-p=0.001; \texttt{results/control/sr\_head\_to\_head.json}). Second, a
-simple dispersion baseline: NetITH correlates moderately with expression
-MAD (ρ=0.335 GDSC; 0.225 TCGA), and its drug associations remain
+permuted onto the rewired topology) gives a null median drug-association
+ρ distribution of mean 0.127 (SD 0.031, range 0.002--0.215) versus 0.232
+for the curated CollecTRI topology (empirical p=0.001; z=3.35; Fig. 1d)
+--- the edge set, not degree or expression magnitude alone, carries the
+association (SI-N14). A signed-permutation null (randomly flipping edge
+signs with topology and \textbar w\textbar{} preserved; 1,000 draws, 999
+valid) reduced the median drug ρ to 0.006 (SD 0.053, range −0.201 to
+0.159; empirical p=0.001; z=4.24) --- the sign of each curated
+interaction, not merely the topology, carries most of the association
+signal, and the signed construction used throughout is therefore not an
+arbitrary modelling choice (SI-N14). Quantitatively, the information
+gain decomposes as: sign-null (signs randomised) median ρ=0.006 →
+unsigned (\textbar w\textbar) 0.174 → signed 0.232 (Supplementary Fig.
+4), i.e.~the signed direction contributes ≈25\% of the association
+strength (0.058/0.232), the topology/expression structure ≈72\%
+(0.168/0.232), and the sign-null floor ≈3\%; head-to-head with a
+correlation-scaffold implementation of Teschendorff signaling entropy
+(the canonical PPI-scaffold version could not be reproduced
+gene-universe-wise; SI-M3) on 507 shared cell lines and the same 286
+drugs, NetITH's median ρ (0.217) exceeds SR's (0.158; paired Wilcoxon
+p=1.3×10⁻³¹; permutation p=0.001;
+\texttt{results/control/sr\_head\_to\_head.json}). Second, a simple
+dispersion baseline: NetITH correlates moderately with expression MAD
+(ρ=0.335 GDSC; 0.225 TCGA), and its drug associations remain
 directionally positive for 284/286 compounds after MAD partial
 adjustment (261 FDR\textless0.05), but incremental prediction over
 lineage and expression features is small (mean ΔR²=0.0019, median

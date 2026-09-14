@@ -39,12 +39,13 @@ OUT = f"{ROOT}/results/control"
 # Intermediate null-model artifacts prepared upstream (see README; staged under /tmp).
 EDGES_NPY = '/tmp/nullmodel_focused_edges_signed.npy'  # (E,3) tf,target,SIGNED weight
 EXPRZ_NPY = '/tmp/nullmodel_exprz.npy'                 # cells × genes (per-gene z, clip3)
-CELLS_NPY = '/tmp/nullmodel_cells.npy'
+CELLS_TXT = '/tmp/nullmodel_cells.txt'
 IC50_CSV = '/tmp/nullmodel_ic50.csv'
 
 edges = np.load(EDGES_NPY)
 exprz = np.load(EXPRZ_NPY)
-cells = list(np.load(CELLS_NPY))
+with open(CELLS_TXT) as f:
+    cells = [line.strip() for line in f if line.strip()]
 ic50 = pd.read_csv(IC50_CSV, index_col=0)
 N_REWIRE = 1000
 RNG = np.random.default_rng(42)
@@ -54,23 +55,25 @@ E0 = np.array([(int(e[0]), int(e[1])) for e in edges])
 W0 = np.array([float(e[2]) for e in edges])   # signed
 
 def netith_from_edges(E, W, exprz):
-    """Exact main-pipeline NetITH (signed weights, symmetrized L, eigvalsh(L))."""
+    """Exact main-pipeline NetITH (signed weights, symmetrized L, eigvalsh).
+    Vectorized over cells: batched eigvalsh via numpy.linalg.eigvalsh."""
     n_cells, n_genes = exprz.shape
-    out = np.zeros(n_cells)
-    src, tgt = E[:,0], E[:,1]
-    for c in range(n_cells):
-        z = exprz[c]
-        wgt = W * np.abs(z[src]) * np.abs(z[tgt])
-        Ac = np.zeros((n_genes, n_genes))
-        np.add.at(Ac, (src, tgt), wgt)
-        Ac = Ac + Ac.T
-        deg = Ac.sum(axis=1); trace = deg.sum()
-        if trace < 1e-10:
-            continue
-        eigs = eigvalsh(np.diag(deg) - Ac)
-        eigs = np.clip(eigs, 0, None)
-        rho = np.clip(eigs / trace, 1e-12, 1.0)
-        out[c] = -np.sum(rho * np.log2(rho))
+    src, tgt = E[:, 0], E[:, 1]
+    contrib = W[None, :] * np.abs(exprz[:, src]) * np.abs(exprz[:, tgt])  # (cells, E)
+    A = np.zeros((n_cells, n_genes, n_genes))
+    np.add.at(A, (np.arange(n_cells)[:, None], src[None, :], tgt[None, :]), contrib)
+    A = A + A.transpose(0, 2, 1)
+    deg = A.sum(axis=2)
+    L = np.zeros_like(A)
+    di = np.arange(n_genes)
+    L[:, di, di] = deg
+    L -= A
+    trace = deg.sum(axis=1)
+    eigs = np.linalg.eigvalsh(L)
+    eigs = np.clip(eigs, 0, None)
+    rho = np.clip(eigs / (trace[:, None] + 1e-10), 1e-12, 1.0)
+    out = -np.sum(rho * np.log2(rho), axis=1)
+    out[trace < 1e-10] = 0.0
     return out
 
 def degree_preserving_rewire(E, W, rng, n_swap=100):
