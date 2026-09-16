@@ -1,11 +1,11 @@
 # NetITH — a spectral-entropy descriptor of transcription-factor networks
 
-**NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations**
+**NetITH: a characterized spectral-entropy descriptor of transcription-factor networks, with a four-test reporting protocol for network-state scores**
 
 Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T
 Department of Obstetrics and Gynecology, National Clinical Research Center for Obstetrics and Gynecology, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China
 
-This repository is the complete, runnable replication package for the NetITH manuscript (target: *Briefings in Bioinformatics*; submission in preparation). All manuscript figures, extended-data figures, supplementary figures and tables can be reproduced end-to-end from the scripts and data below (~3 h on a standard workstation).
+This repository is the complete, runnable replication package for the NetITH manuscript (target: *Bioinformatics*, Oxford University Press; submission in preparation). All manuscript figures, extended-data figures, supplementary figures and tables can be reproduced end-to-end from the scripts and data below (~3 h on a standard workstation).
 
 ## What NetITH measures
 
@@ -85,7 +85,7 @@ The R layer is the authoritative implementation for figures and manuscript stati
 
 ## Citation
 
-Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T. NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations. *Briefings in Bioinformatics* (submission in preparation).
+Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T. NetITH: a characterized spectral-entropy descriptor of transcription-factor networks, with a four-test reporting protocol for network-state scores. *Bioinformatics* (submission in preparation).
 
 ## License
 

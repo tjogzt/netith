@@ -1,7 +1,7 @@
 # NetITH Submission Data Package Manifest
 
-**Manuscript**: NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations (Draft v5.6, 2026-08-16)
-**Target journal**: *Briefings in Bioinformatics* (Oxford University Press)
+**Manuscript**: NetITH: a characterized spectral-entropy descriptor of transcription-factor networks, with a four-test reporting protocol for network-state scores
+**Target journal**: *Bioinformatics* (Oxford University Press)
 **Status**: Deposition-ready mapping. All files listed below exist under `results/` in the project repository `/Volumes/thinkplus/network/subject10`.
 
 ---

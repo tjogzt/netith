@@ -1,6 +1,6 @@
 # NetITH — Spectral entropy of transcription-factor networks
 
-**Manuscript**: NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations (Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T; target: *Briefings in Bioinformatics* (Oxford)).
+**Manuscript**: NetITH: a characterized spectral-entropy descriptor of transcription-factor networks, with a four-test reporting protocol for network-state scores (Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T; target: *Bioinformatics* (Oxford University Press)).
 
 This repository contains the analysis code for the manuscript. Data inputs are public from their source consortia (see `MAPPING_TABLE.md` / `DATA_PACKAGE_MANIFEST.md` in the submission package); processed outputs are deposited on Zenodo (DOI placeholder) and mirrored in `results/`.
 

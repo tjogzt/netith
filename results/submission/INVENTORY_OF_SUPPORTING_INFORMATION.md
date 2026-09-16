@@ -1,6 +1,6 @@
 # Inventory of Supporting Information
 
-**Manuscript**: NetITH: a spectral-entropy descriptor of transcription-factor networks with context-dependent, partly transferable clinical associations.
+**Manuscript**: NetITH: a characterized spectral-entropy descriptor of transcription-factor networks, with a four-test reporting protocol for network-state scores.
 
 This inventory lists every display item and supporting item in the submission, its legend/title, and its location. The full legends are in the manuscript (Figure Legends) and in the Supplementary Information file (Supplementary Figure Legends, Figs S1–S16).
 
