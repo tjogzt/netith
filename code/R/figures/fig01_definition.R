@@ -89,7 +89,7 @@ pC <- ggplot() +
   theme_pub()
 
 # ---- Panel D: real vs null drug-association strength ---------------------------
-pD <- ggplot(data.frame(x = c("CollecTRI\nnetwork", "50 rewired\nnetworks"),
+pD <- ggplot(data.frame(x = c("CollecTRI\nnetwork", "1,000 rewired\nnetworks"),
                         y = c(null$real_median_rho, null$null_median_rho_mean),
                         sd = c(0, null$null_median_rho_sd)),
              aes(x, y, fill = x)) +

@@ -294,8 +294,10 @@ suppression effects), we report bootstrap percentile intervals rather
 than normal-approximation inference
 (\texttt{scripts/02\_controls/run\_mediation\_bootstrap.py});
 proliferation partially attenuates but does not explain the NetITH--drug
-sensitivity relationship --- the association is dominated by a
-proliferation-independent direct effect (Supplementary Fig. 9).
+sensitivity relationship --- the mediation fraction on this four-gene
+proxy is modest; the AUC-readout collapse and the PRISM null constitute
+stronger, readout-level evidence that the ln(IC50) association is
+substantially proliferation-confounded (main text; SI-N19).
 
 \textbf{Drug-association robustness (P0-8 analyses).} (i) Lineage
 stratification (25 lineages with ≥15 cell lines): median NetITH--IC50
@@ -426,8 +428,10 @@ threshold). Net benefit was computed from Cox-PH risk scores
 \texttt{tables/Supplementary\_Table\_20\_dca\_summary.csv}.}
 
 Net benefit over treat-all is positive in BRCA, CRC, and KIRC, negative
-in BLCA, HNSC, and LUAD, and neutral in LIHC --- clinical utility is
-cancer-type-dependent.
+in BLCA, HNSC, and LUAD, and neutral in LIHC --- apparent net benefit is
+cancer-type-dependent; these decision-curve statistics are exploratory
+calibration examples and must not be read as evidence of clinical
+utility (main text).
 
 \subsubsection{SI-N6 · TCGA treatment-stratified validation
 (details)}\label{si-n6-tcga-treatment-stratified-validation-details}
@@ -949,10 +953,12 @@ AP-1/Stress/immune-TF module contributes a median \textasciitilde50\% of
 explained variance (module R² / full-model R²) in TCGA, while per-TF
 coefficients are essentially uncorrelated across platforms (median ρ≈0)
 and JUN-only R² collapses from 0.28 in GDSC to a median 0.007 across 32
-TCGA cancer types (\textasciitilde40-fold). Module-level shared
-architecture therefore coexists with TF-level non-transferability: the
-same high-entropy state is reached through different TF combinations in
-different environments (scripts
+TCGA cancer types under the earlier expression-level definition
+(\textasciitilde40-fold; superseded by the matched-definition estimate
+0.126 pan-cancer, median 0.173 across 33 types, main text). Module-level
+shared architecture therefore coexists with TF-level
+non-transferability: the same high-entropy state is reached through
+different TF combinations in different environments (scripts
 \texttt{scripts/01\_core/run\_crossplatform.py},
 \texttt{code/R/figures/fig03\_robustness.R}; main-text Fig. 3h).
 
@@ -1178,7 +1184,7 @@ per SD) (\texttt{scripts/02\_controls/run\_descriptor\_census.py};
 differential network entropy were recomputed under 50 degree-preserving
 rewirings (verified edge-count-preserving double-edge swaps; edge
 weights shuffled onto the rewired topology; seed 42 --- the same design
-applied to NetITH's 574-edge focused topology, where the 1,000-draw
+applied to NetITH's 613-edge focused topology, where the 1,000-draw
 execution gives null mean 0.140 (range −0.014 to 0.237) versus real
 0.232, empirical p=0.002;
 \texttt{results/control/census/null\_sr\_dne\_activity.json} records the
@@ -1200,8 +1206,8 @@ rewiring design robustly: real 0.232 versus a 1,000-draw null with mean
 0.140 and range −0.014 to 0.237 (empirical p=0.002;
 \texttt{scripts/02\_controls/run\_control\_netith\_census\_rewire\_null.py};
 \texttt{results/control/census/null\_netith\_census\_rewire.json}) ---
-consistent with the manuscript's directed configuration-model null
-(median 0.130).
+consistent with the manuscript's directed configuration-model null (mean
+0.127, SD 0.031, 1,000 rewires).
 
 \textbf{Test 2 (scalar baseline).} Scalar descriptors reach the
 strongest raw associations (CytoTRACE proxy 0.384, MAD 0.381, Shannon
@@ -1492,16 +1498,19 @@ estimation requires ≥5,000 genes).
 
 \textbf{Supplementary Information for}
 
-\section{NetITH: a spectral-entropy descriptor of transcription-factor
-networks with context-dependent, partly transferable clinical
-associations}\label{netith-a-spectral-entropy-descriptor-of-transcription-factor-networks-with-context-dependent-partly-transferable-clinical-associations}
+\section{NetITH: a characterized spectral-entropy descriptor of
+transcription-factor networks, with a four-test reporting protocol for
+network-state
+scores}\label{netith-a-characterized-spectral-entropy-descriptor-of-transcription-factor-networks-with-a-four-test-reporting-protocol-for-network-state-scores}
 
 \emph{Corresponding author}: {[}Name{]}, {[}Affiliation{]}, {[}Email{]}
 
-This file is self-contained: all supplementary notes, methods, figures
-(embedded), tables, and the code map are provided here. Large data
-matrices (CSV) and figures at publication resolution are additionally
-provided as separate files in the submission package (see
+Throughout this file, ``von Neumann entropy'' denotes the clipped
+spectral entropy of the signed construction defined in Online Methods
+(SI-N18). This file is self-contained: all supplementary notes, methods,
+figures (embedded), tables, and the code map are provided here. Large
+data matrices (CSV) and figures at publication resolution are
+additionally provided as separate files in the submission package (see
 DATA\_PACKAGE\_MANIFEST.md for checksums).
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
@@ -1597,7 +1606,7 @@ et al., Nat Med 2019; immunotherapy-treated versus naive, 11/8 patients)
 d=−0.20 {[}−1.22, 0.90{]}, p=0.78; overall survival in GSE120575
 (HR=1.39 per SD {[}0.63, 3.06{]}, p=0.41; 32 patients, 9 events) and in
 a 26-patient hepatocellular-carcinoma cohort (Xue et al., Nature 2022
-{[}59{]}; HR=1.08 {[}0.68, 1.72{]}, p=0.74; 22 events) --- no cohort
+{[}58{]}; HR=1.08 {[}0.68, 1.72{]}, p=0.74; 22 events) --- no cohort
 reproduced the outcome association at nominal significance
 (Supplementary Figure 5). Multiplicity: the primary test was
 pre-specified on the Shannon construction; a conservative Bonferroni
@@ -1638,7 +1647,7 @@ definition) and the replication/localisation cohorts GSE115978
 vs.~non-responders), GSE123139 (immunotherapy-treated vs.~naive) and
 GSE72056 (tumour vs.~immune cells; analytic 95\% CI, in-script
 computation). (B) Overall-survival hazard ratios (95\% CI) for GSE120575
-(32 patients, 9 events) and the Xue 2022 {[}59{]}
+(32 patients, 9 events) and the Xue 2022 {[}58{]}
 hepatocellular-carcinoma cohort (26 patients, 22 events). No cohort
 reproduced the compendium association at nominal significance; the
 discovery estimate is not multiplicity-controlled (conservative
@@ -1784,7 +1793,7 @@ drug-tolerant persisters.} (A) EMT score vs.~NetITH (GDSC; n=1,013;
 p=2×10⁻⁴³). (C) DTP-up marker enrichment among NetITH-correlated targets
 (volcano; Fisher p=0.96). (D) Summary of anchoring correlations (EMT
 GDSC, mRNAsi, \emph{EREG}/\emph{EXPSS} ρ=−0.16). NetITH captures
-effective dimensionality rather than a plasticity pathway.
+regulatory-graph spectral dispersion rather than a plasticity pathway.
 
 \begin{figure}
 \centering
