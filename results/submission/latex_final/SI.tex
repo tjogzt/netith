@@ -7,6 +7,7 @@
 \usepackage{lineno}
 \linenumbers
 \usepackage{graphicx}
+\usepackage{float}
 \setkeys{Gin}{keepaspectratio}
 \usepackage{booktabs}
 \usepackage[font=small,labelfont=bf]{caption}
@@ -314,13 +315,13 @@ Throughout this file, "von Neumann entropy" denotes the clipped spectral entropy
 \section*{Supplementary Figures}
 \clearpage
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/FigS1_spatial_transcriptomics.pdf}
 \caption{\textbf{Supplementary Figure 1.} Spatial transcriptomics (single sections; hypothesis-generating). (A) BRCA Visium (one section, n=3,377 spots): mean spot-level NetITH by distance from centroid; Spearman ρ=+0.152, p=8.6×10⁻¹⁹ (two-sided). Spots are spatial units within one section (not independent biological replicates). (B) Xenium single-cell (one IDC section; 30,000-cell random sample: 15,000 tumour vs. 15,000 non-tumour cells): per-cell NetITH with medians (error bars: ± SD; n=15,000 per group); Mann-Whitney p=2×10⁻⁹⁵. (C) Ovarian Visium (one section, n=4,205 spots): ρ=−0.017, p=0.28 — no radial gradient (negative control).}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/FigS2_sample_flow.pdf}
 \caption{\textbf{Supplementary Figure 2.} Sample-flow diagrams. Per-dataset funnel of sample numbers from raw profiling to final analysis (GDSC, TCGA, GSE25066, IMvigor210, single-cell compendium); each stage labeled with the actual number of samples/cells retained and the filtering rationale (Online Methods, Data Provenance).}
@@ -330,7 +331,7 @@ Throughout this file, "von Neumann entropy" denotes the clipped spectral entropy
 
 \clearpage
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.55\textwidth]{figures/FigS3_tf_subset_50pct.pdf}
 \caption{\textbf{Supplementary Figure 3.} Random 50\% TF-subset robustness (GDSC, n=50 subsets). (A) Per-subset median Spearman ρ between NetITH and ln(IC50) across 286 GDSC drugs (box; dashed line: full-set median ρ=0.235). Subset median ρ: 0.168 (IQR 0.114–0.199). (B) Per-subset count of drugs with ρ>0: median 283/286 (range 162–286; dashed line at 286). (C) Spearman correlation of subset NetITH with full-set NetITH per subset (median ρ=0.69, range 0.37–0.83). Subset construction: 32 of 64 focused TFs drawn at random per subset; only edges from selected TFs retained; per-cell-line NetITH recomputed with the identical pipeline (symmetrized Laplacian, eigvalsh). Source: \texttt{results/control/tf\_subset\_50pct\_per\_subset.csv}.}
@@ -338,7 +339,7 @@ Throughout this file, "von Neumann entropy" denotes the clipped spectral entropy
 
 ---
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.25\textwidth]{figures/FigS4_signed_vs_unsigned.pdf}
 \caption{\textbf{Supplementary Figure 4.} Spectral comparison of the signed vs. unsigned constructions. (A) Normalised Laplacian eigenvalue spectra (λᵢ/tr(L)) for three representative GDSC cell lines at the 10th/50th/90th NetITH percentiles; the signed construction (solid) and the unsigned |w| construction (dashed) share the same topology and weight magnitudes, differing only in edge signs. (B) Information-gain decomposition of the 286-drug median Spearman ρ (NetITH vs. ln(IC50)): sign-null (signs randomised, 1,000 draws, 999 valid) 0.006 → unsigned 0.174 → signed 0.232; the signed direction contributes ≈25\% of the association strength (signed − unsigned = 0.058 of 0.232), the topology/expression structure ≈72\%, and the sign-null floor ≈3\%. (C) NetITH distributions across 1,013 GDSC cell lines for both constructions (medians 5.699 vs. 5.692; Spearman ρ=0.813 between constructions). (D) Channel decomposition of the 286-drug median ρ: amplitude-only (focused-gene MAD) 0.274; full NetITH 0.232; wiring+sign-only (amplitude-equalized construction, per-sample rank-equalized node magnitudes) 0.158; degree-preserving rewired null on the equalized construction 0.102 ± 0.029 (100 draws; empirical p=0.02). The equalized construction is near-orthogonal to the amplitude channel (Spearman ρ=−0.098 vs per-sample MAD).}
@@ -346,62 +347,62 @@ Throughout this file, "von Neumann entropy" denotes the clipped spectral entropy
 
 \clearpage
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.55\textwidth]{figures/FigS5_sc_cohort_forest.pdf}
 \caption{\textbf{Supplementary Figure 5.} Cross-cohort forest plot of the single-cell outcome signal. (A) Cohen's d (95\% CI) for the discovery compendium (favourable vs. unfavourable outcome, 113 patients; pooled-SD definition) and the replication/localisation cohorts GSE115978 (post-ICI-resistant vs. untreated), GSE120575 (immune cells, responders vs. non-responders), GSE123139 (immunotherapy-treated vs. naive) and GSE72056 (tumour vs. immune cells; analytic 95\% CI, in-script computation). (B) Overall-survival hazard ratios (95\% CI) for GSE120575 (32 patients, 9 events) and the Xue 2022 [58] hepatocellular-carcinoma cohort (26 patients, 22 events). No cohort reproduced the compendium association at nominal significance; the discovery estimate is not multiplicity-controlled (conservative Bonferroni over the five related constructions: p=0.086). Source: \texttt{results/scrnaseq\_validation/*.json}; \texttt{code/R/figures/figS5\_sc\_cohort\_forest.R}.}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/FigS6_descriptor_census.pdf}
 \caption{\textbf{Supplementary Figure 6.} Four-test descriptor census (protocol calibration). (A) Median Spearman ρ of each descriptor with GDSC ln(IC50) (filled) and AUC (open) across 286 compounds (NetITH included as reference). (B) Median ρ by per-drug ln(IC50) dynamic-range tertile. (C) Test 1: real versus 50 rewired/shuffled nulls (signaling entropy, differential network entropy; regulon-shuffle null for the TF-activity aggregate; NetITH's amplitude-matched null from Fig. 1d). (D) Test 4: GSE25066 neoadjuvant pCR odds ratios per SD (log scale). All descriptor values computed on the shared 800-gene correlation scaffold (SI-M3); NetITH uses the fixed 239-gene CollecTRI construction throughout. See SI-N20 and \texttt{results/control/census/}.}
 \end{figure}
 \clearpage
 \section*{Supplementary Figure Legends (Figs S7–S15)}
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.55\textwidth]{figures/FigS7_causal_graph.pdf}
 \caption{\textbf{Supplementary Figure 7.} Causal signal exploration (DirectLiNGAM). (A) Directed causal graph inferred by DirectLiNGAM on the 239-gene CollecTRI focused-set expression matrix together with NetITH, proliferation, and drug-sensitivity scores (n=1,013 GDSC cell lines): 15 directed edges, dominated by the AP-1 family (\emph{JUN}→\emph{FOS}, \emph{JUN}→\emph{FOSL1}, \emph{JUN}→\emph{ATF3}; one reverse edge STAT3→\emph{JUN}). DirectLiNGAM assumes linear non-Gaussian structure with no hidden confounding; because the 239-gene focused set across mixed tissue origins violates these assumptions in principle, results are exploratory directional evidence, not causal validation.}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.55\textwidth]{figures/FigS8_crispr_volcano.pdf}
 \caption{\textbf{Supplementary Figure 8.} CRISPR–NetITH correlation landscape (DepMap 26Q1 Chronos). Volcano of per-gene Spearman correlations between NetITH and CRISPR gene effect (CERES) across 605 GDSC cell lines matched to DepMap: 17,931 genes with sufficient variation tested; 21 genes exceed the Bonferroni threshold (p<2.8×10⁻⁶ = 0.05/17,931; dashed line); ρ ranges from −0.35 to +0.28. Even the strongest single-gene dependencies leave NetITH largely unexplained (|ρ|≤0.35), consistent with the network-level nature of the score (Fig. 3b).}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/FigS9_proliferation_mediation.pdf}
 \caption{\textbf{Supplementary Figure 9.} Proliferation mediation (bootstrap). (A) Mediated proportion by drug class: bootstrap median 14.8\% (IQR 11.9–18.9\%) across 286 GDSC drugs — a single-mediator, cross-sectional, observational estimate; indirect-effect percentile CI excludes zero for 274/286 drugs. (B) Per-drug bootstrap indirect-effect estimates. (C) NetITH–IC50 Spearman ρ before vs. after proliferation adjustment (286 drugs). Proliferation partially attenuates but does not explain the drug association.}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{figures/FigS10_perturb_seq.pdf}
 \caption{\textbf{Supplementary Figure 10.} Perturbation landscape and TF mediation. (A) Virtual perturbation: ΔNetITH from expression-tertile stratification of 17,201 genes (Cohen's d volcano); no gene changes NetITH by |Δ|>0.5 (max \emph{PTK2B}, Δ=−0.23). (B) TF perturbation mediation (text panel): strongest single-TF mediator among 45 TFs with estimable CRISPR→expression→NetITH mediation paths — \emph{PAX5} (82.2\% of the total effect mediated; bootstrap CI95 on the indirect effect as annotated). (C) Perturbation–drug signature coherence across 286 drugs (histogram of ρ, perturbation effect vs. drug sensitivity): mean ρ=−0.311; 283/286 drugs negative. (D) Combinatorial TF interaction screen (190 TF pairs; 11 significant, 5.8\%). All panels: one point/bar per gene/drug/pair.}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/FigS11_phospho_netith.pdf}
 \caption{\textbf{Supplementary Figure 11.} Phospho-NetITH (signaling-layer extension). (A) Phospho-NetITH vs. expression NetITH (n=911 cell lines; Spearman ρ=0.52). (B) Top 12 drugs with the largest change in |ρ| between the phospho- and expression-layer correlations (best: \emph{Sepantronium bromide}, |ρ| 0.001→0.016, +1,474\%). (C) Pathway-level phosphosite coverage (kinases per pathway). Phospho-NetITH adds no pharmacologically actionable signal beyond the transcriptomic layer (1/286 drugs improved).}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/FigS12_teschendorff_benchmark.pdf}
 \caption{\textbf{Supplementary Figure 12.} Teschendorff signaling entropy benchmark. (A) Signaling entropy vs. NetITH (n=507 GDSC cell lines; Spearman ρ=0.193, p=1.2×10⁻⁵) — weakly correlated, distinct construct. (B) Distribution comparison (NetITH vs. signaling entropy). (C) Benchmark summary statistics. (Directional consistency, 286/286 drugs ρ≥0, is reported in the text and shown in main Fig. 2B.) Signaling entropy computed on the 800 most variable GDSC genes with a correlation-derived adjacency matrix (|Pearson r| thresholded at the 97th percentile of |r|, the top 3\%; correlation-weighted; SI-M3).}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/FigS13_emt_stemness_dtp.pdf}
 \caption{\textbf{Supplementary Figure 13.} Biological anchoring: EMT, stemness, and drug-tolerant persisters. (A) EMT score vs. NetITH (GDSC; n=1,013; ρ=0.03, p=0.37). (B) mRNAsi stemness vs. NetITH (TCGA; n=9,547; ρ=−0.14, p=2×10⁻⁴³). (C) DTP-up marker enrichment among NetITH-correlated targets (volcano; Fisher p=0.96). (D) Summary of anchoring correlations (EMT GDSC, mRNAsi, \emph{EREG}/\emph{EXPSS} ρ=−0.16). NetITH captures regulatory-graph spectral dispersion rather than a plasticity pathway.}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/FigS14_treatment_stratified.pdf}
 \caption{\textbf{Supplementary Figure 14.} TCGA treatment-stratified survival. (A) Adjusted NetITH HR by treatment stratum (All/Treated/Untreated; bars: 95\% CIs). (B) Three-year survival by NetITH median × stratum. (C) Per-cancer treated vs. untreated HR. (D) NetITH distribution by stratum. (E) Treated-patient NetITH HR by cancer. (F) Summary interpretation. Treated HR=0.845 (p=0.081), untreated HR=1.002, interaction p=0.54 — inconclusive.}
@@ -409,7 +410,7 @@ Throughout this file, "von Neumann entropy" denotes the clipped spectral entropy
 
 \emph{Former Supplementary Fig. 15 (neoadjuvant GSE25066 forest plot, tertile rates, response distribution) has been consolidated into main Fig. 2C (tertile pCR rates with a NetITH-by-pCR inset); full numbers remain in Supplementary Table 26 and the SI-M1 text above.}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/FigS15_calibration_dca_nomogram.pdf}
 \caption{\textbf{Supplementary Figure 15.} Cross-platform calibration and clinical-decision analyses. (A) Wasserstein distance before (2.79) vs. after quantile normalization (0.002; KS p=1.0); n=1,013 GDSC + 11,069 TCGA samples. (B) Decision curve analysis: Δ net benefit vs. treat-all at τ=0.20 by cancer type (n per cancer labeled); positive in BRCA/CRC/KIRC, negative in BLCA/HNSC/LUAD. (C) Nomogram discrimination: univariate vs. multivariable C-index across 7 cancer types (n=2,092); NetITH not independently prognostic after clinical adjustment (all MV p>0.19).}
