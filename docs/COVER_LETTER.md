@@ -1,6 +1,6 @@
 # Cover Letter
 
-**Date**: September 14, 2026
+**Date**: September 21, 2026
 
 **To**: The Editor, *Bioinformatics* (Oxford University Press)
 

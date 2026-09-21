@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont={texgyretermes-bold.otf},ItalicFont={texgyretermes-italic.otf},BoldItalicFont={texgyretermes-bolditalic.otf}]
+\usepackage{setspace}
+\usepackage{newunicodechar}
+
+\newunicodechar{←}{$\leftarrow$}
+\newunicodechar{→}{$\rightarrow$}
+\newunicodechar{↓}{$\downarrow$}
+\newunicodechar{≥}{$\geq$}
+\newunicodechar{≤}{$\leq$}
+\newunicodechar{≈}{$\approx$}
+\newunicodechar{∈}{$\in$}
+\newunicodechar{ᵢ}{$_i$}
+\newunicodechar{ⱼ}{$_j$}
+\newunicodechar{ᵀ}{\textsuperscript{T}}
+\newunicodechar{↑}{$\uparrow$}
+\newunicodechar{∝}{$\propto$}
+\newunicodechar{⁰}{$^{0}$}
+\newunicodechar{¹}{$^{1}$}
+\newunicodechar{²}{$^{2}$}
+\newunicodechar{³}{$^{3}$}
+\newunicodechar{⁴}{$^{4}$}
+\newunicodechar{⁵}{$^{5}$}
+\newunicodechar{⁶}{$^{6}$}
+\newunicodechar{⁷}{$^{7}$}
+\newunicodechar{⁸}{$^{8}$}
+\newunicodechar{⁹}{$^{9}$}
+\newunicodechar{⁺}{$^{+}$}
+\newunicodechar{⁻}{$^{-}$}
+\newunicodechar{₀}{$_{0}$}
+\newunicodechar{₁}{$_{1}$}
+\newunicodechar{₂}{$_{2}$}
+\newunicodechar{₃}{$_{3}$}
+\newunicodechar{₄}{$_{4}$}
+\newunicodechar{₅}{$_{5}$}
+\newunicodechar{₆}{$_{6}$}
+\newunicodechar{₇}{$_{7}$}
+\newunicodechar{₈}{$_{8}$}
+\newunicodechar{₉}{$_{9}$}
+\newunicodechar{·}{\textperiodcentered}
+\newunicodechar{×}{$\times$}
+\newunicodechar{Δ}{$\Delta$}
+\newunicodechar{λ}{$\lambda$}
+\newunicodechar{ρ}{$\rho$}
+\newunicodechar{π}{$\pi$}
+\newunicodechar{Σ}{$\Sigma$}
+\newunicodechar{τ}{$\tau$}
+\newunicodechar{χ}{$\chi$}
+\newunicodechar{−}{$-$}
+\newunicodechar{′}{$^{\prime}$}
+
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\begin{document}
+\begin{flushleft}
+September 21, 2026
+\end{flushleft}
+\vspace{4mm}
+\textbf{The Editor-in-Chief}\\
+\textbf{\textit{Bioinformatics}}\\
+Oxford University Press
+\vspace{6mm}
+
+\textbf{Re: Submission to Bioinformatics: NetITH: a characterized spectral-entropy descriptor of transcription-factor networks, with a four-test reporting protocol for network-state scores}
+
+\textbf{Dear Editor,}
+
+
+We submit our manuscript, "NetITH: a characterized spectral-entropy descriptor of transcription-factor networks, with a four-test reporting protocol for network-state scores," for consideration in \emph{Bioinformatics} as a Methods paper.
+\textbf{What we did.} We define NetITH as a clipped spectral entropy of a sample-specific Laplacian on a curated CollecTRI TF–target graph (239 nodes, signed weights w·|z(TF)|·|z(target)|, w ∈ {−1,+1}) with cohort-level expression weights, and characterize it — rather than advocate it as a biomarker — across public bulk (GDSC, 1,013 cell lines; TCGA, 11,069 tumour and matched-normal samples), single-cell (31,777 cells in two distinct analyses), and spatial transcriptomic data. The descriptor's mathematical properties, construct controls, and sensitivity boundaries are reported with the same rigor as its associations.
+\textbf{What we found — honestly.} NetITH passes the topology-null and confounding tests, only partially satisfies the scalar-baseline test, and does not transfer under the fixed-network test. Its one drug-response association (higher NetITH with higher ln(IC50) for all 286 GDSC compounds, 276 FDR<0.05) is readout-specific (absent for AUC) and matches an expression-dispersion baseline in strength (mean incremental R²=0.0019). Clinical associations are inconclusive (TCGA HR=0.83, p=0.12; GSE25066 OR=0.86, p=0.29 under the fixed network; a previously reported opposite-direction trend reflects a construction change), and predicted drug combinations show no DrugComb enrichment (p=0.75). We report all of this as the paper's content, not its appendix: a characterized network-state descriptor whose boundary conditions are now known.
+\textbf{The transferable contribution.} The four-test reporting protocol we distill (topology null, scalar baseline, confounding, fixed-network transfer) is empirically calibrated on a six-descriptor census plus a seven-member gold-standard panel: its fixed-network transfer test separates descriptors with literature-established cross-system associations (sensitivity 1.0, specificity 1.0) where fixed in-system thresholds do not (specificity 0.2–0.4). The protocol is proposed as a reporting standard for any network-state descriptor before cross-system use — the deliverable we believe most valuable to the journal's readership.
+\textbf{Why Bioinformatics.} The manuscript's shape — a transparently bounded descriptor characterization, negative results reported at full rigor, a reusable evaluation protocol, and complete reproducibility infrastructure (versioned code, checksums, a private reviewer archive) — matches the journal's Methods scope, where characterization of a network-state score and an evaluation protocol for the descriptor class are contributions in their own right.
+\textbf{Declarations.} This manuscript has not been published elsewhere, is not under consideration by another journal, and has not been posted as a preprint. All authors have approved the submission. All analyses used publicly available, de-identified data under their respective data-use agreements; no ethics approval was required. \textbf{Funding.} This work was supported by the National Natural Science Foundation of China (grant numbers 82403759 to C.X. and 82403616 to Y.W.). The authors declare no competing interests.
+
+\vspace{4mm}
+\textbf{Conflicts of interest:} none declared.
+
+\textbf{Data availability:} All analysis code is available at https://github.com/tjogzt/netith;
+large intermediate matrices are deposited on Zenodo (records listed in the manuscript's Data
+Provenance section and in the Supplementary Information's Code Map).
+
+\textbf{Corresponding author:} Tao Zhu, MD, PhD\\
+Department of Obstetrics and Gynecology, Tongji Hospital, Tongji Medical College,\\
+Huazhong University of Science and Technology, Wuhan, China\\
+Email: zhutao@tjh.tjmu.edu.cn
+
+\vspace{6mm}
+Sincerely,
+
+Tao Zhu, on behalf of all authors
+\end{document}
