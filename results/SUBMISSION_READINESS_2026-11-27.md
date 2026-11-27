@@ -68,3 +68,18 @@
 **Contact:** zhutao@tjh.tjmu.edu.cn
 
 **Supplementary information:** Supplementary data are available at *Bioinformatics* online.
+
+---
+
+## 更新(2026-11-27,批准后执行)
+
+| 缺口 | 状态 | 落地内容 |
+|---|---|---|
+| G1 摘要超长 | ✅ 已解决 | 摘要替换为压缩版,**204 词**(五段式结构保留;核心数字全部保留);Cover Letter 自述同步为 204 词 |
+| G2 缺 Introduction | ✅ 已解决 | 新增 `## INTRODUCTION`(272 词,3 段:缺口—本文做法—三项预指定问题),Cover Letter "Introduction through Discussion" 口径现已成立 |
+| G3 Zenodo DOI | ⏳ 待你操作 | 仍为占位符(manifest + SI 各 1 处);完成 Zenodo 冻结存档后回填 |
+| G4 Cover Letter | ✅ 已解决 | 日期 2026-11-27;正文压至 ~500 词;自述摘要 204 词;新增 Generative AI 披露句;tex/pdf/docx 重建 |
+| G5 Acknowledgements/AI 声明 | ✅ 已解决 | 正文新增 Acknowledgements 段(含生成式 AI 使用披露与作者责任声明),置于 Competing Interests 前 |
+| G6 篇幅上限 | ⏳ 待官网确认 | 未压缩正文;OUP 安装页面被 Cloudflare 拦截,需投稿时确认页数/字数限制 |
+
+重建与验证:legacy MS 25 页 / SI 40 页;journal MS 44 页 / SI 59 页;Cover Letter 2 页;全部 0 缺字。`verify_consistency.py` 23/23、`verify_r_figures.py` 19/19 全过;SHA256 清单已再次重生成。

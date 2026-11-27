@@ -58,6 +58,7 @@
 \raggedright  % disable hyphenation (review readability)
 % --- figure sizing: fit width, never overflow ---
 \usepackage{graphicx}
+\usepackage{float}
 \setkeys{Gin}{width=\textwidth,keepaspectratio}
 % --- glyph mappings (eigvalsh-audit pipeline) ---
 \usepackage{newunicodechar}
@@ -114,7 +115,7 @@
 
 \section{Cover Letter}\label{cover-letter}
 
-\textbf{Date}: September 14, 2026
+\textbf{Date}: November 27, 2026
 
 \textbf{To}: The Editor, \emph{Bioinformatics} (Oxford University Press)
 
@@ -132,41 +133,37 @@ a sample-specific Laplacian on a curated CollecTRI TF--target graph (239
 nodes, signed weights
 w·\textbar z(TF)\textbar·\textbar z(target)\textbar, w ∈ \{−1,+1\}) with
 cohort-level expression weights, and characterize it --- rather than
-advocate it as a biomarker --- across public bulk (GDSC, 1,013 cell
-lines; TCGA, 11,069 tumour and matched-normal samples), single-cell
-(31,777 cells in two distinct analyses), and spatial transcriptomic
-data. The descriptor's mathematical properties, construct controls, and
-sensitivity boundaries are reported with the same rigor as its
-associations.
+advocate it as a biomarker --- across bulk (GDSC, 1,013 cell lines;
+TCGA, 11,069 tumour and matched-normal samples), single-cell (31,777
+cells) and spatial transcriptomic data. Its mathematical properties,
+construct controls and sensitivity boundaries are reported with the same
+rigor as its associations.
 
 \textbf{What we found --- honestly.} NetITH passes the topology-null and
 confounding tests, only partially satisfies the scalar-baseline test,
 and does not transfer under the fixed-network test. Its one
 drug-response association (higher NetITH with higher ln(IC50) for all
-286 GDSC compounds, 276 FDR\textless0.05) is readout-specific (absent
-for AUC) and matches an expression-dispersion baseline in strength (mean
-incremental R²=0.0019). Clinical associations are inconclusive (TCGA
-HR=0.83, p=0.12; GSE25066 OR=0.86, p=0.29 under the fixed network; a
-previously reported opposite-direction trend reflects a construction
-change), and predicted drug combinations show no DrugComb enrichment
-(p=0.75). We report all of this as the paper's content, not its
-appendix: a characterized network-state descriptor whose boundary
-conditions are now known.
+286 GDSC compounds; 276 FDR\textless0.05) is readout-specific and
+matches an expression-dispersion baseline in strength (mean incremental
+R²=0.0019). Clinical associations are inconclusive (TCGA HR=0.83,
+p=0.12; GSE25066 OR=0.86, p=0.29 under the fixed network; a previously
+reported opposite-direction trend reflects a construction change), and
+predicted drug combinations show no DrugComb enrichment (p=0.75). We
+report these boundaries as the paper's content, not its appendix.
 
 \textbf{The transferable contribution.} The four-test reporting protocol
 we distill (topology null, scalar baseline, confounding, fixed-network
-transfer) is empirically calibrated on a six-descriptor census plus a
-seven-member gold-standard panel: its fixed-network transfer test
-separates descriptors with literature-established cross-system
-associations (sensitivity 1.0, specificity 1.0) where fixed in-system
-thresholds do not (specificity 0.2--0.4). The protocol is proposed as a
-reporting standard for any network-state descriptor before cross-system
-use --- the deliverable we believe most valuable to the journal's
-readership.
+transfer) is calibrated on a six-descriptor census and a seven-member
+gold-standard panel: its fixed-network transfer test separates
+descriptors with literature-established cross-system associations
+(sensitivity and specificity 1.0), whereas fixed in-system thresholds do
+not (specificity 0.2--0.4). We propose it as a reporting standard for
+any network-state descriptor before cross-system use --- the deliverable
+we believe most valuable to the journal's readership.
 
 \textbf{Why Bioinformatics.} The manuscript's shape --- a transparently
 bounded descriptor characterization, negative results reported at full
-rigor, a reusable evaluation protocol, and complete reproducibility
+rigor, a reusable evaluation protocol and complete reproducibility
 infrastructure (versioned code, checksums, a private reviewer archive)
 --- matches the journal's Methods scope, where characterization of a
 network-state score and an evaluation protocol for the descriptor class
@@ -179,7 +176,11 @@ used publicly available, de-identified data under their respective
 data-use agreements; no ethics approval was required. \textbf{Funding.}
 This work was supported by the National Natural Science Foundation of
 China (grant numbers 82403759 to C.X. and 82403616 to Y.W.). The authors
-declare no competing interests.
+declare no competing interests. \textbf{Generative AI.} Language-model
+assistance was used for language editing, code drafting and internal
+consistency checking; all analyses, numerical results, interpretations
+and the final text were verified by the authors, who take full
+responsibility for the content.
 
 Sincerely,
 
@@ -210,9 +211,8 @@ office)}\label{manuscript-information-for-the-editorial-office}
 \item
   \textbf{Submission type}: Methods
 \item
-  \textbf{Main text}: Introduction through Discussion (abstract:
-  \textasciitilde287 words; excludes Online Methods, references, and
-  figure legends)
+  \textbf{Main text}: Introduction through Discussion (abstract: 204
+  words; excludes Online Methods, references, and figure legends)
 \item
   \textbf{Display items}: Main: 4 figures. Supplementary: 15 figures, 28
   tables, Supplementary Data files (CSV).
