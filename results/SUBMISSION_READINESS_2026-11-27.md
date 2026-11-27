@@ -71,15 +71,31 @@
 
 ---
 
-## 更新(2026-11-27,批准后执行)
+## 审稿驱动重构执行(2026-11-27,按审稿包与用户授权执行)
 
-| 缺口 | 状态 | 落地内容 |
+| 项 | 状态 | 落地内容 |
 |---|---|---|
-| G1 摘要超长 | ✅ 已解决 | 摘要替换为压缩版,**204 词**(五段式结构保留;核心数字全部保留);Cover Letter 自述同步为 204 词 |
-| G2 缺 Introduction | ✅ 已解决 | 新增 `## INTRODUCTION`(272 词,3 段:缺口—本文做法—三项预指定问题),Cover Letter "Introduction through Discussion" 口径现已成立 |
-| G3 Zenodo DOI | ⏳ 待你操作 | 仍为占位符(manifest + SI 各 1 处);完成 Zenodo 冻结存档后回填 |
-| G4 Cover Letter | ✅ 已解决 | 日期 2026-11-27;正文压至 ~500 词;自述摘要 204 词;新增 Generative AI 披露句;tex/pdf/docx 重建 |
-| G5 Acknowledgements/AI 声明 | ✅ 已解决 | 正文新增 Acknowledgements 段(含生成式 AI 使用披露与作者责任声明),置于 Competing Interests 前 |
-| G6 篇幅上限 | ⏳ 待官网确认 | 未压缩正文;OUP 安装页面被 Cloudflare 拦截,需投稿时确认页数/字数限制 |
+| G1 摘要 | ✅ | 210 词(五段式),保留全部核心数字;Cover Letter 自述同步 210 词 |
+| G2 Introduction | ✅ | 新增 272 词、3 段(缺口—做法—三项预指定问题) |
+| G3 Zenodo DOI | ⏳ 待用户 | 数据/代码清单已改为 accession/identifier 级;Zenodo 冻结后回填 DOI |
+| G4 Cover Letter | ✅ | 重写:Original Paper、日期 2026-11-27、~500 词、AI 披露、format-free 说明、display items 更新 |
+| G5 声明 | ✅ | Acknowledgements + AI 使用声明在正文 |
+| G6 篇幅 | ✅ | 主文(Intro+Results+Discussion+Methods summary,排除声明/图注/参考文献)≈4,920 词,符合 Original Paper ~5,000 词指南;Methods 细节下沉 SI-M4(2,463 词) |
 
-重建与验证:legacy MS 25 页 / SI 40 页;journal MS 44 页 / SI 59 页;Cover Letter 2 页;全部 0 缺字。`verify_consistency.py` 23/23、`verify_r_figures.py` 19/19 全过;SHA256 清单已再次重生成。
+**审稿修复(科学表述)**
+- 定位:标题/摘要/正文改为 characterized descriptor + four-test evaluation checklist;协议降级为 provisional checklist,新增 Table 2(每项检验的 estimand/设计/判据/状态),原边界表改为 Table 1。
+- 构造:两种 Laplacian 共同报告;删除 not a tuning decision but a precondition 矛盾;dynamic-range 理由按 laplacian_comparison.json 重写;符号分解重标为 nested constructions(random-sign 0.006 → unsigned 0.174 → signed 0.232;25%/72% 对比并注明不可加),SI-N14e/S4 图注同步。
+- Test 4:重定义为 external-system transfer;GSE25066 OR 1.27→0.86 与 JUN refit(0.28→0.126)移出 Test 4,作为构造/定义敏感性;冻结系数迁移以 ρ=−0.06 为准。
+- 一致性修复(20 项):Fig1 positive-control 矛盾、12,687→12,082、MAD-800 277/272 口径、扰动-药物 −0.311/283、4-TF R² 0.739→0.05/0.71/0.04、compendium 9/7、0.232/0.235 标注、Table 28→21(去重)、equation 1、S16/占位符/Former Fig note 清理、SI-D2 四限、GDSC microarray 标注、31,777 细胞口径等。
+
+**合规**
+- Original Paper 定位;主文词数达标;ML 报告子节;数据可用性改为数据集清单(accession/identifier,声明 [dataset] 参考文献在格式阶段补全);代码 GitHub tag + reviewer archive(代码 Zenodo DOI 于格式阶段补);摘要 210 词(五段式;OUP 摘要长度限制未取回,若投稿系统有 150 词硬限需再压)。
+- SI:新增 SI-M4 Detailed Online Methods;Supplementary Tables 1–27(Table 28 与 21 重复已合并);图 15、表 27、S1–S27。
+
+**构建与验证**
+- canonical PDF:MANUSCRIPT_DRAFT.pdf(21 页)、Supplementary_Information.pdf(46 页)、Cover_Letter.pdf(2 页);全部 0 缺字。
+- verify_consistency.py 23/23;R 图 19/19 未受影响。
+- latex_final/* 标记为 style draft(见 results/submission/latex_final/README_STATUS.md),待 acceptance 用期刊模板重生成。
+- SHA256 清单重生成(167 条)。
+
+**遗留需用户/后续处理**:①Zenodo 冻结存档并回填 DOI(数据+代码);②若期刊摘要硬限 150 词需再压缩(现 210 词);③acceptance 后按 OUP 模板重排 latex_final 并把数据集引用转为 [dataset] 条目;④建议用户通读压缩后的 Results/Discussion(约 −1,000 词),确认未损科学要点。

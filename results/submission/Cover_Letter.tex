@@ -124,50 +124,53 @@
 Dear Editor,
 
 We submit our manuscript, ``NetITH: a characterized spectral-entropy
-descriptor of transcription-factor networks, with a four-test reporting
-protocol for network-state scores,'' for consideration in
-\emph{Bioinformatics} as a Methods paper.
+descriptor of transcription-factor networks, and a four-test evaluation
+checklist for network-state scores,'' for consideration in
+\emph{Bioinformatics} as an \textbf{Original Paper}.
 
 \textbf{What we did.} We define NetITH as a clipped spectral entropy of
 a sample-specific Laplacian on a curated CollecTRI TF--target graph (239
-nodes, signed weights
-w·\textbar z(TF)\textbar·\textbar z(target)\textbar, w ∈ \{−1,+1\}) with
-cohort-level expression weights, and characterize it --- rather than
-advocate it as a biomarker --- across bulk (GDSC, 1,013 cell lines;
-TCGA, 11,069 tumour and matched-normal samples), single-cell (31,777
-cells) and spatial transcriptomic data. Its mathematical properties,
-construct controls and sensitivity boundaries are reported with the same
-rigor as its associations.
+nodes; cohort-level expression weights), and characterize it --- rather
+than advocate it as a biomarker --- across 1,013 GDSC cell lines, 11,069
+TCGA samples, 31,777 single cells from two collections, and
+single-section spatial transcriptomics. Its mathematical properties,
+construct controls (degree-preserving rewired nulls, sign-permutation
+and amplitude-matched nulls, purity and depth covariates) and
+sensitivity boundaries are reported alongside its associations.
 
-\textbf{What we found --- honestly.} NetITH passes the topology-null and
-confounding tests, only partially satisfies the scalar-baseline test,
-and does not transfer under the fixed-network test. Its one
-drug-response association (higher NetITH with higher ln(IC50) for all
-286 GDSC compounds; 276 FDR\textless0.05) is readout-specific and
-matches an expression-dispersion baseline in strength (mean incremental
-R²=0.0019). Clinical associations are inconclusive (TCGA HR=0.83,
-p=0.12; GSE25066 OR=0.86, p=0.29 under the fixed network; a previously
-reported opposite-direction trend reflects a construction change), and
-predicted drug combinations show no DrugComb enrichment (p=0.75). We
-report these boundaries as the paper's content, not its appendix.
+\textbf{What we found, reported at full size.} NetITH passes the
+topology-null and confounding tests, is not stronger than a same-gene
+expression-dispersion baseline, and fails an external-system transfer
+test. Its one drug-response association (higher NetITH with higher
+ln(IC50) for all 286 GDSC compounds; 276 FDR\textless0.05) is
+readout-specific (absent for AUC) and does not replicate in the PRISM
+screen (0/1,482 compounds FDR\textless0.05; median ρ=0.002). Clinical
+associations are context-dependent and inconclusive (TCGA HR=0.83,
+p=0.12; GSE25066 OR=0.86 under the fixed network; a previously reported
+opposite-direction trend reflects a construction change --- both
+estimates are null), and predicted drug combinations show no DrugComb
+enrichment (p=0.75). We report these boundaries as the paper's content,
+not its appendix.
 
-\textbf{The transferable contribution.} The four-test reporting protocol
-we distill (topology null, scalar baseline, confounding, fixed-network
-transfer) is calibrated on a six-descriptor census and a seven-member
-gold-standard panel: its fixed-network transfer test separates
-descriptors with literature-established cross-system associations
-(sensitivity and specificity 1.0), whereas fixed in-system thresholds do
-not (specificity 0.2--0.4). We propose it as a reporting standard for
-any network-state descriptor before cross-system use --- the deliverable
-we believe most valuable to the journal's readership.
+\textbf{The transferable contribution.} From these analyses we distilled
+a four-test evaluation checklist (topology null, scalar baseline,
+confounding, external-system transfer), with the estimand, design,
+decision rule and status of each test tabulated in the manuscript (Table
+2). It is preliminarily calibrated: on a six-descriptor census it
+separates descriptors on construct-level tests where association
+strength does not, and a first seven-member panel gives sensitivity and
+specificity 1.0 for the external-system transfer test, with
+exact-binomial 95\% lower bounds of 0.16 and 0.48 --- so we position it
+as a provisional checklist, not a validated reporting standard, and
+state how to extend the calibration.
 
 \textbf{Why Bioinformatics.} The manuscript's shape --- a transparently
 bounded descriptor characterization, negative results reported at full
-rigor, a reusable evaluation protocol and complete reproducibility
-infrastructure (versioned code, checksums, a private reviewer archive)
---- matches the journal's Methods scope, where characterization of a
-network-state score and an evaluation protocol for the descriptor class
-are contributions in their own right.
+rigor, a reusable evaluation checklist and complete reproducibility
+infrastructure (versioned code, checksums, reviewer archive) --- matches
+the journal's Methods scope, where characterization of a network-state
+score and evaluation guidance for the descriptor class are contributions
+in their own right.
 
 \textbf{Declarations.} This manuscript has not been published elsewhere,
 is not under consideration by another journal, and has not been posted
@@ -176,11 +179,20 @@ used publicly available, de-identified data under their respective
 data-use agreements; no ethics approval was required. \textbf{Funding.}
 This work was supported by the National Natural Science Foundation of
 China (grant numbers 82403759 to C.X. and 82403616 to Y.W.). The authors
-declare no competing interests. \textbf{Generative AI.} Language-model
-assistance was used for language editing, code drafting and internal
-consistency checking; all analyses, numerical results, interpretations
-and the final text were verified by the authors, who take full
-responsibility for the content.
+declare no competing interests. \textbf{Data and code availability.} All
+datasets are public and are listed with accessions/identifiers in the
+Data Availability section; custom code is available at
+https://github.com/tjogzt/netith (tagged release v5.7.1), and a
+reviewer-accessible archive with processed data and expected-output
+checksums is provided. \textbf{Generative AI.} Language-model assistance
+was used for language editing, code drafting and internal consistency
+checking; all analyses, numerical results, interpretations and the final
+text were verified by the authors, who take full responsibility for the
+content.
+
+The initial submission follows the journal's format-free policy; a
+journal-formatted version can be supplied at the revision stage. The
+abstract is 210 words.
 
 Sincerely,
 
@@ -209,13 +221,18 @@ office)}\label{manuscript-information-for-the-editorial-office}
   Science and Technology, Wuhan, China. ORCID (Tao Zhu):
   0009-0001-0779-2245.
 \item
-  \textbf{Submission type}: Methods
+  \textbf{Article type}: Original Paper
 \item
-  \textbf{Main text}: Introduction through Discussion (abstract: 204
-  words; excludes Online Methods, references, and figure legends)
+  \textbf{Main text}: Introduction through Discussion, with an Online
+  Methods summary; full computational details are in Supplementary
+  Methods SI-M4. Abstract: 210 words; main text (Introduction, Results,
+  Discussion and Methods summary) is under the journal's
+  \textasciitilde5,000-word guidance for Original Papers, excluding
+  figure legends and references.
 \item
-  \textbf{Display items}: Main: 4 figures. Supplementary: 15 figures, 28
-  tables, Supplementary Data files (CSV).
+  \textbf{Display items}: 4 main figures and 2 main tables;
+  Supplementary Information: 15 figures, 27 tables and Supplementary
+  Data files (CSV).
 \item
   \textbf{Suggested reviewers} (names/affiliations to be verified by the
   corresponding author in the submission system). These recommended
