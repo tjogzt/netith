@@ -48,9 +48,9 @@ pA <- ggplot(vp, aes(cohens_d, neg_log_p)) +
 tf <- fread(file.path(DEP, "ext_d5_tf_perturb_mediation.csv"))
 stopifnot(all(c("tf", "prop_mediated", "ci95_low", "ci95_high") %in% names(tf)))
 top <- tf[which.max(prop_mediated)]
-b_label <- sprintf("%s\n%.1f%% mediated\nCI95 [%.1f%%, %.1f%%]",
-                   top$tf, 100 * top$prop_mediated,
-                   100 * top$ci95_low, 100 * top$ci95_high)
+b_label <- sprintf("%s\nstrongest of %d TFs (selection-unadjusted)\n%.1f%% mediated\n(indirect %.3f / total %.3f)\nbootstrap 95%% CI [%.2f, %.2f]\nfor the indirect effect, not the proportion",
+                   top$tf, nrow(tf), 100 * top$prop_mediated,
+                   top$indirect_ab, top$total_c, top$ci95_low, top$ci95_high)
 pB <- ggplot() +
   xlim(0, 1) + ylim(0, 1) +
   annotate("text", x = 0.5, y = 0.5, label = b_label, size = FONT_BASE / .pt,
@@ -102,8 +102,9 @@ save_panels(list(pA, pB, pC, pD), NAME)
 
 cat(sprintf("  A: %d perturbations; Bonferroni %.2e; significant %d (%.1f%%)\n",
             n_vp, bonf_vp, n_sig_vp, 100 * n_sig_vp / n_vp))
-cat(sprintf("  B: top mediator: %s, %.1f%% mediated, CI95 [%.1f%%, %.1f%%]\n",
-            top$tf, 100 * top$prop_mediated, 100 * top$ci95_low, 100 * top$ci95_high))
+cat(sprintf("  B: top mediator: %s, %.1f%% mediated (indirect %.3f/total %.3f), CI95 [%.2f, %.2f] on the indirect scale; strongest of %d TFs\n",
+            top$tf, 100 * top$prop_mediated, top$indirect_ab, top$total_c,
+            top$ci95_low, top$ci95_high, nrow(tf)))
 cat(sprintf("  C: %d/%d negative, mean rho = %.3f\n", n_neg, length(rp), mean_rp))
 cat(sprintf("  D: %d/%d interaction pairs significant (%.1f%%)\n",
             n_sig_comb, n_comb, 100 * n_sig_comb / n_comb))

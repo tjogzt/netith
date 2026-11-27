@@ -7,7 +7,11 @@
 # Outputs : results/figures/r/FigS7_causal_graph.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
 # Usage   : Rscript code/R/figures/figS7_causal_graph.R
-# Note    : Node positions come from a Fruchterman-Reingold layout (seed 49); all numbers (edge count, AP-1 count, weights) are read from cache.
+# Note    : Node positions come from a Fruchterman-Reingold layout (seed 49); all numbers
+#           (edge count, AP-1 count, weights) are read from cache. The directed graph is an
+#           exploratory ordering from a PC-style skeleton plus a LiNGAM-style residual-
+#           independence rule (see scripts/03_drugs_ner/ext_d1_causal_validation.py), not
+#           the full DirectLiNGAM algorithm.
 # ============================================================================
 
 .d <- getwd()
@@ -20,7 +24,7 @@ suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(
 NAME <- "FigS7_causal_graph"
 DEP <- file.path(RESULTS_DIR, "depmap")
 
-cat("=== EDFig1: DirectLiNGAM causal graph ===\n")
+cat("=== FigS7: exploratory directionality graph (PC skeleton + LiNGAM-style ordering) ===\n")
 
 # ---- data: causal edges with inferred directions ----------------------------
 edges <- fread(file.path(DEP, "ext_d1_causal_discovery.csv"))
@@ -58,7 +62,8 @@ pA <- ggplot() +
   geom_text(data = nd, aes(x, y, label = name), size = FONT_BASE/.pt, fontface = "bold") +
   coord_equal(xlim = range(nd$x) + c(-1, 1) * 0.5 * diff(range(nd$x)),
               ylim = range(nd$y) + c(-1, 1) * 0.5 * diff(range(nd$y))) +
-  labs(title = sprintf("DirectLiNGAM: %d directed edges | AP-1 family dominant", nrow(edges))) +
+  labs(title = sprintf("PC skeleton + LiNGAM-style ordering: %d edges\n(%d/%d with AP-1-family source)",
+                      nrow(edges), sum(edges$ap1), nrow(edges))) +
   theme_void(base_size = FONT_BASE) +
   theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5),
         plot.margin = margin(2, 2, 2, 2, "mm"),

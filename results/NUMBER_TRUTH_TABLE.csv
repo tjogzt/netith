@@ -14,7 +14,7 @@ FOURTF_RF_IN,4-TF RF in-sample R2,0.71,"500 trees, depth 10",recomputed,Results 
 FOURTF_OOF,4-TF nested-CV out-of-fold R2,0.041,"outer 5-fold, inner alpha",run_p1_robustness.py,Results bullet,SI-N7,,verified
 FOURTF_EXT,4-TF GSE25066 transfer rho,-0.057,p=0.32,same,Results bullet,,former -0.06,corrected
 JUN_R2_GDSC,JUN-only R2 GDSC,0.28,tfcomb full-data linear,tf_combinatorial_model_comparison.csv,§4/Fig3H,SI-N15,former 0.474 corrected,corrected
-JUN_R2_TCGA,JUN-only R2 TCGA median,0.007,32 cancer types,module_conservation_summary.csv,§4/Fig3H/Discussion,,former 0.009 corrected,corrected
+JUN_R2_TCGA,JUN-only R2 TCGA median (expression-level, module-conservation construction),0.007,32 cancer types,module_conservation_summary.csv,SI-N15 (historical),,expression-level definition; superseded by JUN_R2_TCGA_MATCHED,retired
 RHO_800TF,800-TF vs focused rho,0.205,,netith_focused_vs_large.csv,Definition,SI-M1,former 0.181 corrected,corrected
 MODULE_AP1,AP-1/Stress module variance share TCGA,~50%,median module R2 / full R2 = 0.496,module_conservation_summary.csv,§4,SI-N15,former 52.5% corrected,corrected
 CRISPR_TESTED,CRISPR genes tested (DepMap 26Q1),"18,435",std>0.05 filter; 605 matched lines,depmap_differential_dependency.csv,Results bullet,SI-N7,"former 3,456 corrected",corrected
@@ -89,3 +89,7 @@ EXPPERM_GENE,gene-wise z-shuffle rho vs real,0.000 +/- 0.028,B=100; empirical p=
 EXPPERM_SAMPLE,sample-wise z-shuffle rho vs real,0.000 +/- 0.028,B=100; empirical p=0.000,same,SI,SI-N14,,verified
 SIGNED_EDGES,activation-only edges,514/613,99 repression edges dropped,signed_edge_sensitivity.json,SI,SI-N16,,verified
 SIGNED_DRUG,activation-only drug rho,0.170 median; 283/286 pos; 263 FDR<0.05,vs full 0.232/286/276,same,SI,SI-N16,,verified
+JUN_R2_TCGA_MATCHED,JUN-only R2 TCGA pan-cancer (matched edge-contribution definition, fixed 239-gene network),0.126,"n=11,069 tumours; 235/239 genes; 641 edges",results/tcga/jun_transfer_fixed_network_summary.json,Results §4; Fig 3h; SI-N15,,supersedes expression-level 0.007,verified
+JUN_R2_TCGA_PER_CANCER_MEDIAN,JUN-only R2 TCGA per-cancer median (matched definition),0.173,33 cancer types,results/tcga/tcga_jun_activity_r2_per_cancer_fixed.csv,Results §4; Fig 3h,,per-cancer distribution shown in Fig 3h,verified
+JUN_R2_EXPR_FIXED,JUN-only R2 (expression-level regression on the fixed construction), per-cancer median,0.028,33 cancer types,results/tcga/tcga_jun_expression_r2_per_cancer_fixed.csv,SI-N15,,definition-vs-construction decomposition,verified
+DIRECTLINGAM_SENS,DirectLiNGAM sensitivity: directed edges / undirected skeleton overlap / orientation agreement / AP-1-family sources,23 / 15 / 6 / 10,"same nine variables; n=572 complete cases; lingam 1.13.0",results/depmap/ext_d1_directlingam_sensitivity.json,SI-N2; Supplementary Fig. 7,,orientation rule-dependent; skeleton recovered,verified

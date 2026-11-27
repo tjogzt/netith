@@ -23,7 +23,7 @@ while (!file.exists(file.path(.d, "data", "collectri_network.csv")) && nchar(.d)
 PROJECT_ROOT <- .d
 CODE_DIR <- file.path(PROJECT_ROOT, "code", "R")
 source(file.path(CODE_DIR, "00_global_config.R"))
-suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork) })
+suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork); library(jsonlite) })
 
 NAME <- "Fig3_robustness_construct_validity"
 DEP_D <- file.path(RESULTS_DIR, "depmap")
@@ -146,22 +146,44 @@ pG <- ggplot(bm, aes(n_fdr05, label)) +
        x = "# drugs FDR<0.05 (of 286)", y = NULL) +
   theme_pub()
 
-# ---- Panel H: JUN regulon explanatory power (GDSC vs. TCGA) ---------------
+# ---- Panel H: JUN edge-contribution R2, matched definition -------------------
+# GDSC in-sample R2 (tf_combinatorial) vs TCGA pan-cancer R2 under the fixed
+# 239-gene network with the JUN edge-contribution definition (07_tcga_jun_fixed_network.R),
+# with per-cancer values (one point per cancer type) and their median.
 tfcc <- fread(file.path(DEP_D, "tf_combinatorial_model_comparison.csv"))
-jun_gdsc  <- tfcc[Model == "JUN only"][["R\u00b2 (Full)"]]
-mc <- fread(file.path(TCGA_D, "module_conservation_summary.csv"))
-jun_tcga  <- mc[, median(r2_jun)]
-hd <- data.table(grp = c("GDSC", "TCGA"), r2 = c(jun_gdsc, jun_tcga))
-hd[, lab := c(sprintf("GDSC (R\u00b2=%.2f)", jun_gdsc),
-              sprintf("TCGA (median R\u00b2\u2248%.3f)", jun_tcga))]
+jun_gdsc <- tfcc[Model == "JUN only"][["R² (Full)"]]
+jfix <- fromJSON(file.path(TCGA_D, "jun_transfer_fixed_network_summary.json"))$tcga_side
+per <- fread(file.path(TCGA_D, "tcga_jun_activity_r2_per_cancer_fixed.csv"))
+stopifnot(nrow(per) == jfix$n_cancers_activity, nrow(per) == 33L)
+hd <- data.table(grp = factor(c("GDSC", "TCGA"), levels = c("GDSC", "TCGA")),
+                 x   = c(1, 2),
+                 r2  = c(jun_gdsc, jfix$r2_jun_activity_pancancer))
+hd[, lab := c(sprintf("GDSC
+(in-sample)
+R²=%.2f", jun_gdsc),
+              sprintf("TCGA
+(pan-cancer, n=33 types)
+R²=%.3f", jfix$r2_jun_activity_pancancer))]
+per[, x := 2.42]
+med_r2 <- jfix$median_per_cancer_r2_activity
 pG0 <- pG  # keep G name stable below
-pH <- ggplot(hd, aes(grp, r2, fill = grp)) +
-  geom_col(width = 0.5, alpha = .bar_alpha) +
+pH <- ggplot() +
+  geom_col(data = hd, aes(x, r2, fill = grp), width = 0.55, alpha = .bar_alpha) +
+  geom_jitter(data = per, aes(x, r2), width = 0.13, height = 0, size = 0.7,
+              alpha = 0.5, colour = COL_TCGA) +
+  geom_hline(yintercept = med_r2, linetype = "dashed", colour = COL_REF, linewidth = 0.4) +
+  geom_text(data = hd, aes(x, r2, label = sprintf("%.2f", r2)),
+            vjust = -0.5, size = .base_fs / .pt) +
+  annotate("text", x = 2.42, y = med_r2, vjust = -0.5, size = .base_fs / .pt,
+           colour = "dimgrey", label = sprintf("per-cancer\nmedian %.2f", med_r2)) +
   scale_fill_manual(values = c(GDSC = COL_GDSC, TCGA = COL_TCGA), guide = "none") +
-  scale_x_discrete(labels = hd$lab) +
-  labs(title = "H  JUN regulon explanatory power\n(GDSC vs. TCGA)",
-       x = NULL, y = "JUN-only R\u00b2 (NetITH)") +
-  theme_pub()
+  scale_x_continuous(breaks = c(1, 2, 2.42),
+                     labels = c(hd$lab[1], hd$lab[2], "per-cancer")) +
+  coord_cartesian(xlim = c(0.45, 2.95), ylim = c(0, max(per$r2, hd$r2) * 1.15)) +
+  labs(title = "H  JUN edge-contribution R² (fixed network)",
+       x = NULL, y = "JUN-only R² (NetITH)") +
+  theme_pub() +
+  theme(axis.text.x = element_text(size = .base_fs, lineheight = 0.95))
 
 # ---- Assemble (4 rows x 2 cols; Python gridspec 4x2) ----------------------
 panels <- list(pA, pB, pC, pD, pE, pF, pG, pH)
@@ -186,6 +208,6 @@ cat(sprintf("[fig03] F: top10 TFs by pct_change: %s; JUN +%.2f%% (p=%.1e)\n",
             abl10[tf == "JUN", wilcoxon_p]))
 cat(sprintf("[fig03] G: n_fdr05 = %s (of %d drugs); NetITH = %d\n",
             paste(bm$n_fdr05, collapse = ","), bm$n_drugs[1], bm[grepl("NetITH", label), n_fdr05]))
-cat(sprintf("[fig03] H: JUN-only R2 GDSC = %.2f; TCGA median R2 = %.3f (n=%d cancer types)\n",
-            jun_gdsc, jun_tcga, nrow(mc)))
+cat(sprintf("[fig03] H: JUN-only R2 GDSC(in-sample) = %.3f; TCGA pan-cancer = %.3f; per-cancer median = %.3f (n=%d)\n",
+            jun_gdsc, jfix$r2_jun_activity_pancancer, med_r2, nrow(per)))
 cat("[fig03] done\n")

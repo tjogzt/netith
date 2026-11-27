@@ -1,0 +1,218 @@
+{
+  "method": "DirectLiNGAM (lingam 1.13.0), same nine variables as ext_d1_causal_validation.py",
+  "seed": 42,
+  "n_complete_cases": 572,
+  "variables": [
+    "JUN",
+    "FOS",
+    "JUNB",
+    "FOSL1",
+    "ATF3",
+    "STAT3",
+    "NetITH",
+    "Proliferation",
+    "DrugSensitivity"
+  ],
+  "causal_order": [
+    4,
+    5,
+    3,
+    0,
+    1,
+    7,
+    2,
+    6,
+    8
+  ],
+  "n_lingam_edges": 23,
+  "lingam_edges": [
+    {
+      "from": "JUN",
+      "to": "FOSL1",
+      "coef": 0.3295087281048561
+    },
+    {
+      "from": "JUN",
+      "to": "ATF3",
+      "coef": 0.29078858770709887
+    },
+    {
+      "from": "JUN",
+      "to": "STAT3",
+      "coef": 0.13679534689514047
+    },
+    {
+      "from": "FOS",
+      "to": "JUN",
+      "coef": 0.1587880560906669
+    },
+    {
+      "from": "FOS",
+      "to": "ATF3",
+      "coef": 0.29352883412351044
+    },
+    {
+      "from": "FOS",
+      "to": "STAT3",
+      "coef": 0.13590593290205294
+    },
+    {
+      "from": "JUNB",
+      "to": "FOS",
+      "coef": 0.48178685406236
+    },
+    {
+      "from": "JUNB",
+      "to": "ATF3",
+      "coef": 0.2202675464157298
+    },
+    {
+      "from": "JUNB",
+      "to": "STAT3",
+      "coef": 0.17029200360158409
+    },
+    {
+      "from": "JUNB",
+      "to": "Proliferation",
+      "coef": -0.09647830224614946
+    },
+    {
+      "from": "STAT3",
+      "to": "ATF3",
+      "coef": 0.16919286060362776
+    },
+    {
+      "from": "NetITH",
+      "to": "JUN",
+      "coef": 0.1324396651031137
+    },
+    {
+      "from": "NetITH",
+      "to": "JUNB",
+      "coef": -0.14213168831700937
+    },
+    {
+      "from": "NetITH",
+      "to": "ATF3",
+      "coef": -0.2132286034069534
+    },
+    {
+      "from": "NetITH",
+      "to": "STAT3",
+      "coef": 0.1724337018867904
+    },
+    {
+      "from": "NetITH",
+      "to": "Proliferation",
+      "coef": -0.11183299183511612
+    },
+    {
+      "from": "Proliferation",
+      "to": "JUN",
+      "coef": -0.1865045103221403
+    },
+    {
+      "from": "Proliferation",
+      "to": "ATF3",
+      "coef": -0.2587166599896913
+    },
+    {
+      "from": "DrugSensitivity",
+      "to": "JUN",
+      "coef": 0.19960228726641163
+    },
+    {
+      "from": "DrugSensitivity",
+      "to": "FOS",
+      "coef": 0.16041983764286763
+    },
+    {
+      "from": "DrugSensitivity",
+      "to": "JUNB",
+      "coef": -0.20931387020122513
+    },
+    {
+      "from": "DrugSensitivity",
+      "to": "FOSL1",
+      "coef": 0.23105030346279493
+    },
+    {
+      "from": "DrugSensitivity",
+      "to": "NetITH",
+      "coef": 0.2072859659742877
+    }
+  ],
+  "pc_edges": 15,
+  "overlap_undirected": 15,
+  "overlap_directed": 6,
+  "undirected_overlap_list": [
+    [
+      "ATF3",
+      "JUN"
+    ],
+    [
+      "ATF3",
+      "JUNB"
+    ],
+    [
+      "ATF3",
+      "NetITH"
+    ],
+    [
+      "ATF3",
+      "Proliferation"
+    ],
+    [
+      "DrugSensitivity",
+      "FOSL1"
+    ],
+    [
+      "DrugSensitivity",
+      "JUN"
+    ],
+    [
+      "DrugSensitivity",
+      "NetITH"
+    ],
+    [
+      "FOS",
+      "JUN"
+    ],
+    [
+      "FOS",
+      "JUNB"
+    ],
+    [
+      "FOSL1",
+      "JUN"
+    ],
+    [
+      "JUN",
+      "Proliferation"
+    ],
+    [
+      "JUN",
+      "STAT3"
+    ],
+    [
+      "JUNB",
+      "Proliferation"
+    ],
+    [
+      "JUNB",
+      "STAT3"
+    ],
+    [
+      "NetITH",
+      "STAT3"
+    ]
+  ],
+  "key_jun_pairs_present": {
+    "FOS|JUN": true,
+    "FOSL1|JUN": true,
+    "ATF3|JUN": true,
+    "JUN|STAT3": true
+  },
+  "ap1_family_sources_lingam": 10,
+  "ap1_family_sources_pc": 10
+}
