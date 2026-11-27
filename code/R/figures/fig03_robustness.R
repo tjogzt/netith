@@ -158,12 +158,9 @@ stopifnot(nrow(per) == jfix$n_cancers_activity, nrow(per) == 33L)
 hd <- data.table(grp = factor(c("GDSC", "TCGA"), levels = c("GDSC", "TCGA")),
                  x   = c(1, 2),
                  r2  = c(jun_gdsc, jfix$r2_jun_activity_pancancer))
-hd[, lab := c(sprintf("GDSC
-(in-sample)
-R²=%.2f", jun_gdsc),
-              sprintf("TCGA
-(pan-cancer, n=33 types)
-R²=%.3f", jfix$r2_jun_activity_pancancer))]
+hd[, lab := c(sprintf("GDSC\n(in-sample)\nR²=%.2f", jun_gdsc),
+              sprintf("TCGA\n(pan-cancer, n=33 types)\nR²=%.3f", jfix$r2_jun_activity_pancancer))]
+hd[, rlab := c(sprintf("%.2f", r2[1]), sprintf("%.3f", r2[2]))]
 per[, x := 2.42]
 med_r2 <- jfix$median_per_cancer_r2_activity
 pG0 <- pG  # keep G name stable below
@@ -172,10 +169,10 @@ pH <- ggplot() +
   geom_jitter(data = per, aes(x, r2), width = 0.13, height = 0, size = 0.7,
               alpha = 0.5, colour = COL_TCGA) +
   geom_hline(yintercept = med_r2, linetype = "dashed", colour = COL_REF, linewidth = 0.4) +
-  geom_text(data = hd, aes(x, r2, label = sprintf("%.2f", r2)),
+  geom_text(data = hd, aes(x, r2, label = rlab),
             vjust = -0.5, size = .base_fs / .pt) +
   annotate("text", x = 2.42, y = med_r2, vjust = -0.5, size = .base_fs / .pt,
-           colour = "dimgrey", label = sprintf("per-cancer\nmedian %.2f", med_r2)) +
+           colour = "dimgrey", label = sprintf("per-cancer\nmedian %.3f", med_r2)) +
   scale_fill_manual(values = c(GDSC = COL_GDSC, TCGA = COL_TCGA), guide = "none") +
   scale_x_continuous(breaks = c(1, 2, 2.42),
                      labels = c(hd$lab[1], hd$lab[2], "per-cancer")) +
