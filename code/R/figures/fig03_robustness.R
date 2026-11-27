@@ -76,7 +76,7 @@ pC <- ggplot(vp, aes(delta_netith)) +
   geom_histogram(bins = 80, fill = COL_NETITH, alpha = .hist_alpha, colour = NA) +
   geom_vline(xintercept = 0, colour = "grey50", linewidth = 0.3) +
   geom_vline(xintercept = c(-0.5, 0.5), colour = COL_REF, linetype = "dashed", linewidth = 0.4) +
-  labs(title = sprintf("C  Virtual perturbation (%s genes; none |\u0394|>0.5)",
+  labs(title = sprintf("C  Virtual perturbation (%s genes)\n(none |\u0394|>0.5)",
                        format(nrow(vp), big.mark = ",")),
        x = "\u0394NetITH (expression-tertile stratification)", y = "genes") +
   theme_pub()
@@ -86,10 +86,10 @@ cv <- fread(file.path(DEP_D, "perturbation", "convergence.csv"))
 n_conc_d <- cv[(both_sig == TRUE) & (concordant == TRUE), .N]
 max_d_expr <- cv[, max(abs(dnetith_expr))]
 pD <- ggplot() +
-  annotate("text", x = 0.5, y = 0.55, hjust = 0.5, vjust = 0.5, size = .annot9,
+  annotate("text", x = 0.5, y = 0.62, hjust = 0.5, vjust = 0.5, size = .annot9,
            label = sprintf("%s/%s concordant significant genes",
                            n_conc_d, format(nrow(cv), big.mark = ","))) +
-  annotate("text", x = 0.5, y = 0.32, hjust = 0.5, vjust = 0.5, size = .annot8, colour = "grey45",
+  annotate("text", x = 0.5, y = 0.26, hjust = 0.5, vjust = 0.5, size = .annot8, colour = "grey45",
            label = sprintf("max |d_expr| = %.2f\n(no gene changes NetITH >0.5)", max_d_expr)) +
   labs(title = "D  CRISPR\u2013expression convergence") +
   coord_cartesian(xlim = c(0, 1), ylim = c(0, 1)) +
@@ -103,21 +103,21 @@ pD <- ggplot() +
 #   4-TF RF in-sample = 0.71 (FOURTF_RF_IN), nested-CV OOF = 0.041
 #   (FOURTF_OOF, verified), top-1,000 Lasso in-sample = 0.34 (TOP1K_LASSO_IN).
 r2 <- data.table(
-  model = c("4-TF in-sample (RF)", "4-TF nested-CV (LASSO)", "top-1,000 Lasso"),
+  model = c("4-TF in-sample", "4-TF nested-CV", "top-1k Lasso"),
   r2    = c(0.71, 0.041, 0.34))
 pE <- ggplot(r2, aes(model, r2, fill = model)) +
   geom_col(width = 0.55, alpha = .bar_alpha) +
-  scale_fill_manual(values = c("4-TF in-sample (RF)" = COL_GDSC,
-                               "4-TF nested-CV (LASSO)" = COL_ACCENT,
-                               "top-1,000 Lasso" = COL_NS), guide = "none") +
+  scale_fill_manual(values = c("4-TF in-sample" = COL_GDSC,
+                               "4-TF nested-CV" = COL_ACCENT,
+                               "top-1k Lasso" = COL_NS), guide = "none") +
   geom_text(aes(label = sprintf("%.2f", r2)), vjust = -0.5, size = .base_fs / .pt) +
   scale_y_continuous(limits = c(0, 0.85), breaks = seq(0, 0.8, 0.2)) +
-  annotate("text", x = "4-TF nested-CV (LASSO)", y = 0.05, hjust = 0.5, vjust = 1.6,
+  annotate("text", x = "4-TF nested-CV", y = 0.30, hjust = 0.5, vjust = 0,
            size = .base_fs / .pt, colour = "dimgrey", label = "in-sample optimistic") +
   labs(title = "E  Predictive insufficiency (4-TF models)",
        x = NULL, y = "R\u00b2 (predicting NetITH)") +
   theme_pub() +
-  theme(axis.text.x = element_text(angle = 15, hjust = 1))
+  theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1))
 
 # ---- Panel F: GRN ablation (in silico TF removal), top 10 ----------------
 abl <- fread(file.path(DEP_D, "grn_ablation_results.csv"))
@@ -158,10 +158,10 @@ stopifnot(nrow(per) == jfix$n_cancers_activity, nrow(per) == 33L)
 hd <- data.table(grp = factor(c("GDSC", "TCGA"), levels = c("GDSC", "TCGA")),
                  x   = c(1, 2),
                  r2  = c(jun_gdsc, jfix$r2_jun_activity_pancancer))
-hd[, lab := c(sprintf("GDSC\n(in-sample)\nR²=%.2f", jun_gdsc),
-              sprintf("TCGA\n(pan-cancer, n=33 types)\nR²=%.3f", jfix$r2_jun_activity_pancancer))]
+hd[, lab := c(sprintf("GDSC\n(in-sample)", jun_gdsc),
+              sprintf("TCGA\n(pan-cancer)", jfix$r2_jun_activity_pancancer))]
 hd[, rlab := c(sprintf("%.2f", r2[1]), sprintf("%.3f", r2[2]))]
-per[, x := 2.42]
+per[, x := 2.58]
 med_r2 <- jfix$median_per_cancer_r2_activity
 pG0 <- pG  # keep G name stable below
 pH <- ggplot() +
@@ -171,13 +171,11 @@ pH <- ggplot() +
   geom_hline(yintercept = med_r2, linetype = "dashed", colour = COL_REF, linewidth = 0.4) +
   geom_text(data = hd, aes(x, r2, label = rlab),
             vjust = -0.5, size = .base_fs / .pt) +
-  annotate("text", x = 2.42, y = med_r2, vjust = -0.5, size = .base_fs / .pt,
-           colour = "dimgrey", label = sprintf("per-cancer\nmedian %.3f", med_r2)) +
   scale_fill_manual(values = c(GDSC = COL_GDSC, TCGA = COL_TCGA), guide = "none") +
-  scale_x_continuous(breaks = c(1, 2, 2.42),
-                     labels = c(hd$lab[1], hd$lab[2], "per-cancer")) +
-  coord_cartesian(xlim = c(0.45, 2.95), ylim = c(0, max(per$r2, hd$r2) * 1.15)) +
-  labs(title = "H  JUN edge-contribution R² (fixed network)",
+  scale_x_continuous(breaks = c(1, 2), labels = c(hd$lab[1], hd$lab[2])) +
+  coord_cartesian(xlim = c(0.45, 3.10), ylim = c(0, max(per$r2, hd$r2) * 1.22)) +
+  labs(title = sprintf("H  JUN edge-contribution R² (fixed network)\ndots: per-cancer (n=%d); dashed: median %.3f",
+                     nrow(per), med_r2),
        x = NULL, y = "JUN-only R² (NetITH)") +
   theme_pub() +
   theme(axis.text.x = element_text(size = .base_fs, lineheight = 0.95))

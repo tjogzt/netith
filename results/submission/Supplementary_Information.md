@@ -374,7 +374,7 @@ Large matrices (Supplementary Tables 1–2 and other multi-thousand-row tables) 
 - **Supplementary Table 20**: DCA net benefit summary (7 cancers; τ=0.10–0.30) — `tables/Supplementary_Table_20_dca_summary.csv`
 - **Supplementary Table 21**: IMvigor210 multivariable logistic regression (n=205 complete cases; NetITH OR=0.91, p=0.62; TMB OR=1.11, p<0.001) — `tables/Supplementary_Table_21_imvigor210_netith_results.csv`
 - **Supplementary Table 22**: Instrumental-variable analysis (2,738 drug–gene pairs; all F>10; IV/OLS ratio 1.49) — `tables/Supplementary_Table_22_ext_d1_iv_analysis.csv`
-- **Supplementary Table 23**: Combinatorial TF interaction screening (190 TF pairs; 7 significant) — `tables/Supplementary_Table_23_ext_d5_combinatorial_screen.csv`
+- **Supplementary Table 23**: Combinatorial TF interaction screening (190 TF pairs; 11 significant, 5.8%) — `tables/Supplementary_Table_23_ext_d5_combinatorial_screen.csv`
 - **Supplementary Table 24**: Phospho-NetITH drug prediction comparison (286 drugs; ρ=0.52 with expression NetITH; 1/286 improved) — `tables/Supplementary_Table_24_ext_d6_drug_comparison.csv`
 - **Supplementary Table 25**: Co-expression formulation sensitivity analysis (113 patients; ρ=0.343 with NetITH_E; outcome d=0.22, p=0.37) — `tables/Supplementary_Table_25_coexpr_formulation_patients.csv`
 - **Supplementary Table 26**: Within-system chemotherapy validation (GSE25066, 306 patients with pCR; fixed-network OR=0.86 per SD [0.64–1.14], p=0.29; reduced-construction variant OR=1.27, p=0.13; DRFS HR=1.17 per SD [0.91–1.51], p=0.23) — `tables/Supplementary_Table_26_gse25066_netith_pcr.csv`
