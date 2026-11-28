@@ -239,12 +239,12 @@ clinical/drug annotation → analysis) are shown in Supplementary Fig. 2.
 \begin{itemize}
 \tightlist
 \item
-  \textbf{GDSC}: Gene expression (RNA-seq, n=1,013 cell lines with
-  matched expression; 1,420 lines in the GDSC2 panel), drug sensitivity
-  (ln(IC50), 286 drugs analyzed with sufficient cell-line coverage),
-  CRISPR dependency (DepMap 26Q1, Chronos gene-effect scores, 18,530
-  genes {[}21{]}), copy number (GISTIC2), mutations (COSMIC v99)
-  {[}25{]} {[}26{]}
+  \textbf{GDSC}: Gene expression (Affymetrix microarray, GDSC2 CEL
+  files; n=1,013 cell lines with matched expression; 1,420 lines in the
+  GDSC2 panel), drug sensitivity (ln(IC50), 286 drugs analyzed with
+  sufficient cell-line coverage), CRISPR dependency (DepMap 26Q1,
+  Chronos gene-effect scores, 18,530 genes {[}21{]}), copy number
+  (GISTIC2), mutations (COSMIC v99) {[}25{]} {[}26{]}
 \item
   \textbf{TCGA}: RNA-seq (UCSC Xena Toil RNA-seq Recompute,
   EB++AdjustPANCAN matrix, 11,069 samples with NetITH {[}46{]}),
@@ -260,9 +260,10 @@ clinical/drug annotation → analysis) are shown in Supplementary Fig. 2.
   collection 61e422dd (dataset 134d34af; integrated cancer cell-specific
   scRNA-seq of immune-checkpoint-treated patients {[}29{]}), 355,941
   cells, 167 samples from 223 patients, 9 cancer types (TNBC, ER+, BCC,
-  ccRCC, HER2+, Mel, MBM, iCCA, HCC), with outcome annotation
-  (Favourable/Unfavourable; per-study definitions harmonized by the
-  collection curators). Constituent studies: Bassez {[}30{]}, Yost
+  ccRCC, HER2+, Mel, MBM, iCCA, HCC); seven had harmonised outcome
+  annotation (24,943 cells, 113 patients) and entered the outcome
+  analysis (Favourable/Unfavourable; per-study definitions harmonized by
+  the collection curators). Constituent studies: Bassez {[}30{]}, Yost
   {[}31{]}, Tirosh {[}32{]}, Jerby-Arnon {[}33{]}, Bi {[}34{]},
   Alvarez-Breckenridge et al.~(melanoma brain metastasis; treatment
   status per collection curation {[}29{]}), Pozniak et al.~(melanoma)
@@ -330,11 +331,14 @@ correlations over the k=50 nearest spatial neighbors, and the projected
 co-regulation matrix \textbf{W} = \textbf{AA}ᵀ replaced \textbf{A} in
 the Laplacian (\texttt{run\_spatial\_visium\_netith.py},
 \texttt{run\_xenium\_spatial\_netith.py}). The non-normalized form was
-selected because its entropy values span a 4--7-bit dynamic range across
-samples, whereas the normalized Laplacian yields near-constant entropy
-values across samples with no discriminative power (evaluated on the
-GDSC panel). For matrices \textgreater1,000 genes, randomized SVD
-approximation (k=200) was used (reconstruction error \textless2.2\%).
+adopted after observing that the normalized Laplacian gives no usable
+drug association (median ρ=−0.127 with 4/286 positive, versus +0.232
+with 286/286), and it also has the higher cross-sample coefficient of
+variation (0.039 vs 0.019) despite a narrower absolute range (5.05--6.73
+versus 3.80--7.44 bits); this choice is disclosed as post hoc in the
+main text (laplacian\_comparison.json; SI-N18). For matrices
+\textgreater1,000 genes, randomized SVD approximation (k=200) was used
+(reconstruction error \textless2.2\%; entropy error ≤0.022 bits).
 Normalized entropy H/log₂n (n = number of network nodes) is reported
 alongside raw H in cross-platform comparisons to control for
 network-size effects. Minimum gene set requirements were assessed by
@@ -343,6 +347,9 @@ downsampling the GDSC expression matrix: stable NetITH estimation
 expressed genes with CollecTRI coverage, while \textasciitilde10,000
 genes were needed for spatial transcriptomics platforms where CollecTRI
 edge density is lower per spot due to sparser expression measurements.
+
+\textbf{Equation 1 (NetITH).} With the trace-normalised clipped spectrum
+λ̃ᵢ = λᵢ/Tr L (negative λᵢ clipped to 0), H\_s = −Σᵢ λ̃ᵢ log₂ λ̃ᵢ.
 
 \textbf{Co-expression formulation sensitivity analysis (single-cell).}
 Patient-level NetITH was recomputed with the co-expression formulation
@@ -545,9 +552,8 @@ Assumptions}\label{data-provenance-quality-control-and-statistical-assumptions}
 \textbf{Data versions and accessions (all downloaded 2026-07-27; details
 in ENVIRONMENT.txt).} GDSC: GDSC2 panel (expression, IC50:
 GDSC2\_IC50\_all.csv, 286 drugs); TCGA: NetITH computed on the Xena
-pan-cancer RNA-seq matrix (EB++AdjustPANCAN, 11,069 samples including
-737 matched normals; TOIL RSEM TPM tumour expression described in Data
-Sources has 10,535 samples); MC3 v0.2.8 non-silent mutations (Synapse
+pan-cancer EB++AdjustPANCAN RNA-seq matrix (11,069 samples including 737
+matched normals); MC3 v0.2.8 non-silent mutations (Synapse
 syn7824274){[}47{]} , GISTIC2 CNV, Illumina 450K methylation; DepMap
 26Q1 Chronos gene effect (18,530-gene library, 1,208 cell lines; version
 audit in SI-N17); DrugComb v1.4 (Zenodo release); GSE25066 (GEO,
@@ -1460,8 +1466,9 @@ a sign-agnostic scalar baseline on the same genes (focused-gene MAD)
 gives median ρ=0.274
 (\texttt{results/control/focused\_mad\_baseline.md}); the head-to-head
 with Teschendorff signaling entropy on 507 shared cell lines gives SR
-median drug ρ=0.158 (versus 0.232 for NetITH on the same lines) with
-NetITH--SR construct correlation ρ=0.193
+median drug ρ=0.158 (versus 0.217 for NetITH on the same lines; paired
+Wilcoxon p=1.3×10⁻³¹; permutation p=0.001) with NetITH--SR construct
+correlation ρ=0.193
 (\texttt{results/control/signed\_permutation\_null.json}).
 
 \textbf{AUC-readout sensitivity (PRISM root-cause substitute).} The
@@ -1614,9 +1621,9 @@ design; without the raw matrix this residual cannot be further
 decomposed and is reported as an honesty bound. The attribution is a
 methodological diagnosis, not a claim that NetITH is assay-robust.
 
-\subsubsection{SI-N20 · Four-test descriptor census (protocol
+\subsubsection{SI-N20 · Four-test descriptor census (checklist
 calibration
-panel)}\label{si-n20-four-test-descriptor-census-protocol-calibration-panel}
+panel)}\label{si-n20-four-test-descriptor-census-checklist-calibration-panel}
 
 \textbf{Design.} To calibrate the four-test checklist's discriminative
 power, all four tests were applied uniformly to a six-descriptor panel
@@ -1761,22 +1768,22 @@ specificity), so this calibration is preliminary.
 
 \textbf{Interpretation.} Three consequences follow. (1) The transfer
 test (Test 4) is the empirically discriminating component of the
-protocol, and the calibration supports the protocol's requirement that
-descriptors be judged on recomputed cross-system associations rather
-than on in-system association strength. (2) Fixed thresholds on
-in-system associations are not generalizable criteria for scalar
-signatures; the protocol's in-system requirements (Test 1 null
-comparisons and Test 2 dispersion-baseline increments computed on the
-same gene set) remain necessary to characterize association quality but
-should not be interpreted as acceptance gates. (3) The census's central
-observation --- association strength alone does not separate descriptors
---- extends to gold-standard signatures: in-system strength was equally
-inflated for random sets, which is why the census used construct-level
-null tests rather than strength ranking. The calibration is a first,
-seven-member pass with a two-member positive arm; expanding the positive
-arm (e.g., immune and hypoxia metagenes validated on cohorts where their
-transfer direction is literature-established) is the immediate next
-step.
+protocol, and the calibration supports the checklist's requirement that
+descriptors be judged on external-system associations under frozen
+parameters or fixed-construction recomputation rather than on in-system
+association strength. (2) Fixed thresholds on in-system associations are
+not generalizable criteria for scalar signatures; the protocol's
+in-system requirements (Test 1 null comparisons and Test 2
+dispersion-baseline increments computed on the same gene set) remain
+necessary to characterize association quality but should not be
+interpreted as acceptance gates. (3) The census's central observation
+--- association strength alone does not separate descriptors --- extends
+to gold-standard signatures: in-system strength was equally inflated for
+random sets, which is why the census used construct-level null tests
+rather than strength ranking. The calibration is a first, seven-member
+pass with a two-member positive arm; expanding the positive arm (e.g.,
+immune and hypoxia metagenes validated on cohorts where their transfer
+direction is literature-established) is the immediate next step.
 
 \subsubsection{SI-D1 · Waddington landscape and mechanistic discussion
 (extended)}\label{si-d1-waddington-landscape-and-mechanistic-discussion-extended}
@@ -1815,7 +1822,7 @@ supplies only the numbers and cohort specifics, not a restatement of the
 conclusions.
 
 \textbf{Limitations.} (1) \textbf{Cross-platform validity.} The
-\textasciitilde2-fold GDSC-TCGA scale difference, though addressed by
+\textasciitilde1.9-fold GDSC--TCGA scale difference, though addressed by
 quantile normalization (Wasserstein ↓99.9\%), reflects fundamental in
 vitro--in vivo biological differences. The context-dependent association
 pattern is constructed from cross-platform comparisons (TCGA survival
@@ -2100,7 +2107,7 @@ ln(IC50) (filled) and AUC (open) across 286 compounds (NetITH included
 as reference). (B) Median ρ by per-drug ln(IC50) dynamic-range tertile.
 (C) Test 1: real versus 50 rewired/shuffled nulls (signaling entropy,
 differential network entropy; regulon-shuffle null for the TF-activity
-aggregate; NetITH's amplitude-matched null from Fig. 1d). (D) Test 4:
+aggregate; NetITH's amplitude-matched null from Fig. S4D). (D) Test 4:
 GSE25066 neoadjuvant pCR odds ratios per SD (log scale). All descriptor
 values computed on the shared 800-gene correlation scaffold (SI-M3);
 NetITH uses the fixed 239-gene CollecTRI construction throughout. See
@@ -2153,10 +2160,11 @@ but reversed 9/15 orientations (SI-N2).
 \textbf{Supplementary Fig. 8: CRISPR--NetITH correlation landscape
 (DepMap 26Q1 Chronos).} Volcano of per-gene Spearman correlations
 between NetITH and CRISPR gene effect (CERES) across 605 GDSC cell lines
-matched to DepMap: 17,931 genes with sufficient variation tested; 21
-genes exceed the Bonferroni threshold (p\textless2.8×10⁻⁶ = 0.05/17,931;
-dashed line); ρ ranges from −0.35 to +0.28. Even the strongest
-single-gene dependencies leave NetITH largely unexplained
+matched to DepMap: 17,931 genes with per-gene Spearman estimates (18,435
+genes tested in the differential-dependency analysis of Fig. 3b;
+SI-N17); 21 genes exceed the Bonferroni threshold (p\textless2.8×10⁻⁶ =
+0.05/17,931; dashed line); ρ ranges from −0.35 to +0.28. Even the
+strongest single-gene dependencies leave NetITH largely unexplained
 (\textbar ρ\textbar≤0.35), consistent with the network-level nature of
 the score (Fig. 3b).
 
@@ -2364,7 +2372,7 @@ within cohort \\
   (detailed + summary) ---
   \texttt{tables/Supplementary\_Table\_06\_drug\_combination\_validation\_detailed.csv}
 \item
-  \textbf{Supplementary Table 7}: GRN rewiring edge statistics (413
+  \textbf{Supplementary Table 7}: GRN rewiring edge statistics (656
   edges; per-edge and TF-level summaries) ---
   \texttt{tables/Supplementary\_Table\_07\_network\_rewiring\_edges.csv}
 \item
