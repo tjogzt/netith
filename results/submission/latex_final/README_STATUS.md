@@ -7,9 +7,12 @@ abstract and Introduction revised, Tables 1-2 and figure citations added), the
 canonical PDFs are generated from the Markdown sources by
 `scripts/08_tests/build_submission_pdfs.py`:
 
-- `results/submission/MANUSCRIPT_DRAFT.pdf` (21 pp)
-- `results/submission/Supplementary_Information.pdf` (46 pp)
+- `results/submission/MANUSCRIPT_DRAFT.pdf` (19 pp)
+- `results/submission/Supplementary_Information.pdf` (43 pp)
 - `results/submission/Cover_Letter.pdf` (2 pp)
+
+The canonical PDFs are now justified (default LaTeX justification + microtype; the old
+`\raggedright` in results/submission/latex_header.tex was removed on 2026-11-28).
 
 The `latex_final/*.tex`/`*.pdf` pair predates that restructuring and is retained
 only as a style reference. It must be regenerated (or replaced by the journal's

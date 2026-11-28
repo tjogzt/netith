@@ -93,7 +93,7 @@
 - SI:新增 SI-M4 Detailed Online Methods;Supplementary Tables 1–27(Table 28 与 21 重复已合并);图 15、表 27、S1–S27。
 
 **构建与验证**
-- canonical PDF:MANUSCRIPT_DRAFT.pdf(21 页)、Supplementary_Information.pdf(46 页)、Cover_Letter.pdf(2 页);全部 0 缺字。
+- canonical PDF:MANUSCRIPT_DRAFT.pdf(19 页)、Supplementary_Information.pdf(43 页)、Cover_Letter.pdf(2 页);正文两端对齐(2026-11-28 按用户要求由 \raggedright 改为 justified+microtype),0 缺字、0 Overfull hbox。
 - verify_consistency.py 23/23;R 图 19/19 未受影响。
 - latex_final/* 标记为 style draft(见 results/submission/latex_final/README_STATUS.md),待 acceptance 用期刊模板重生成。
 - SHA256 清单重生成(167 条)。

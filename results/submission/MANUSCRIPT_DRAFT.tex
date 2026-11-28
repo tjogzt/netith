@@ -65,7 +65,10 @@
 \onehalfspacing
 \usepackage{lineno}
 \linenumbers
-\raggedright  % disable hyphenation (review readability)
+% justified body text (author decision 2026-11-28): default LaTeX justification
+% with automatic hyphenation; microtype reduces rivers/overfull lines.
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
 % --- figure sizing: fit width, never overflow ---
 \usepackage{graphicx}
 \usepackage{float}
