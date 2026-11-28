@@ -1,0 +1,99 @@
+{
+  "team": "biohex",
+  "display_name": "BioHex 六合 · AI 生物信息学研究团队",
+  "mode": "independent",
+  "started": "2026-11-28T21:39:19",
+  "task_sha256": "e446db6ffba8c0cb594f43f54b41176892c92aafc67a1010f95e1fcb00d02224",
+  "task_path": "task2.md",
+  "context_files": [
+    {
+      "path": "context/MS_pretrim.md",
+      "sha256": "0c2340717781a4c3f801a7f8db5c76f1654c3d259b4e8ebe01f8b6f3ce24ece0"
+    },
+    {
+      "path": "context/MS_fixed.md",
+      "sha256": "0ca8e87d3663033e64857cb236c6a4803dd7530320939bedab7fe16557166799"
+    },
+    {
+      "path": "context/SI_fixed.md",
+      "sha256": "315fb2347cf023e73daaa4f084838606ed81d81d3381b187bda57e4335847c72"
+    },
+    {
+      "path": "context/CL_fixed.md",
+      "sha256": "ea09e5b0c3d9dde9bfe4483d8965997adad3537b976650bb3b144ce7b39f6bcb"
+    },
+    {
+      "path": "context/ROUND1_FINDINGS.md",
+      "sha256": "de4ac3cd1d49a2303f8706b49f6478bf625f7c1e2dab34cb3b670c967fd2494d"
+    },
+    {
+      "path": "context/VERIFICATION2.md",
+      "sha256": "5a1d4f75875c417bf7b8baabead603a6deaae68bd89c88b79f0d3c11698c6efb"
+    }
+  ],
+  "leader": "cn-deepseek",
+  "members": [
+    {
+      "id": "cn-deepseek",
+      "alias": "DeepSeek",
+      "model": "deepseek/deepseek-v4-pro",
+      "vendor": "DeepSeek",
+      "region": "CN",
+      "role": "Leader / 深度推理 / 统计推断",
+      "context": 1048576,
+      "effort": "max"
+    },
+    {
+      "id": "cn-glm",
+      "alias": "GLM",
+      "model": "z-ai/glm-5.3-prime",
+      "vendor": "Z.ai（智谱）",
+      "region": "CN",
+      "role": "方法架构 / 中文综合",
+      "context": 1000000,
+      "effort": "max"
+    },
+    {
+      "id": "cn-kimi",
+      "alias": "Kimi",
+      "model": "moonshotai/kimi-k2.7-code",
+      "vendor": "Moonshot（月之暗面）",
+      "region": "CN",
+      "role": "代码实现 / 工程复现",
+      "context": 262144,
+      "effort": "max"
+    },
+    {
+      "id": "intl-mistral",
+      "alias": "Mistral Large 4",
+      "model": "mistralai/mistral-large-4-0",
+      "vendor": "Mistral AI（法国）",
+      "region": "INTL",
+      "role": "科学推理 / 方法审阅",
+      "context": 1048576,
+      "effort": "max"
+    },
+    {
+      "id": "intl-xai",
+      "alias": "Grok 4.7",
+      "model": "x-ai/grok-4.7",
+      "vendor": "xAI（美国）",
+      "region": "INTL",
+      "role": "红队 / 反方质证",
+      "context": 500000,
+      "effort": "max"
+    },
+    {
+      "id": "intl-nvidia",
+      "alias": "Nemotron 3.5 Super",
+      "model": "nvidia/nemotron-3.5-super-vl",
+      "vendor": "NVIDIA（美国）",
+      "region": "INTL",
+      "role": "数据分析 / 长上下文",
+      "context": 1048576,
+      "effort": "max"
+    }
+  ],
+  "chosen_mode": "independent",
+  "plan_source": "leader"
+}

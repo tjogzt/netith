@@ -199,9 +199,9 @@ correlations across that patient's cells (log-normalized expression; the
 same 24,943 cells as the primary analysis, verified identical per
 patient), and the von Neumann entropy of the TF-projected co-regulation
 Laplacian (W = AAᵀ; L = D − W) served as the patient-level score. All
-695 CollecTRI edges within the focused 266-gene set were used (the
-primary pipeline applied additional edge filtering; see Data Provenance
-in Online Methods). Analysis script:
+695 CollecTRI edges within the focused 266-gene set were used (695 edges
+within the 266-gene set; the primary per-patient pipeline retained 511
+edges after expression-coverage filtering, SI-N11). Analysis script:
 \texttt{scripts/04\_singlecell/run\_coexpr\_formulation\_validation.py}.
 
 \subsubsection{SI-M3 · Signaling entropy benchmark
@@ -874,10 +874,11 @@ within-system support for treatment-context dependence.
 supplementary detail (results summarized in main
 text)}\label{si-n7-irreducibility-analyses-methods-and-supplementary-detail-results-summarized-in-main-text}
 
-The four irreducibility results are reported in the main text (Genomic
-independence; Predictive insufficiency; Topology contribution; No single
-TF carries the drug association). This note supplies the analysis
-specifications and the numbers not shown there.
+The five lines of evidence are reported in the main text (Genomic
+independence; Predictive insufficiency; Topology and benchmark standing;
+Cell-line drivers do not transfer to tumours; No single TF carries the
+drug association). This note supplies the analysis specifications and
+the numbers not shown there.
 
 \textbf{Mutation independence.} Spearman ρ≈0 between NetITH and total
 mutation count and non-synonymous burden across 1,013 GDSC cell lines;
@@ -1438,13 +1439,14 @@ and JUN activity is not a proxy for NetITH (true-ulm ρ=0.034, n.s.; wm
 ρ=0.034, n.s.; mlm ρ=−0.167). Decisively, their drug associations do not
 reproduce NetITH's: across the same 286 GDSC compounds, the median
 Spearman ρ of activity-variance with ln(IC50) is −0.11 to −0.19
-(9--11/286 positive) for all estimators, versus median ρ=+0.232 with
-286/286 positive for NetITH; only JUN weighted-mean activity shows a
-concordant but weaker direction (median ρ=+0.183, 262/286 positive),
-consistent with the JUN/AP-1 module's dominance of NetITH yet far below
-NetITH's consistency. A per-TF activity aggregate therefore cannot
-reproduce the NetITH--drug association; the graph-level spectral
-quantity carries information that activity vectors do not
+(9--11/286 positive) across estimator variants, and −0.098 (7/286
+positive) for the primary weighted-mean variance aggregate, versus
+median ρ=+0.232 with 286/286 positive for NetITH; only JUN weighted-mean
+activity shows a concordant but weaker direction (median ρ=+0.183,
+262/286 positive), consistent with the JUN/AP-1 module's dominance of
+NetITH yet far below NetITH's consistency. A per-TF activity aggregate
+therefore cannot reproduce the NetITH--drug association; the graph-level
+spectral quantity carries information that activity vectors do not
 (\texttt{scripts/02\_controls/run\_tf\_activity\_baseline.py};
 \texttt{results/control/tf\_activity\_baseline.json},
 \texttt{tf\_activity\_baseline\_ext.json},
@@ -1723,10 +1725,10 @@ per-descriptor per-drug tables are provided as
 four-test checklist (gold-standard
 panel)}\label{si-n21-acceptance-direction-calibration-of-the-four-test-checklist-gold-standard-panel}
 
-\textbf{Design.} To move the protocol's acceptance-direction calibration
-from a qualitative statement to an empirical one, we scored a
-seven-member gold-standard panel through the scalar-applicable tests on
-the same arenas used by the census. Transfer-positive members carry
+\textbf{Design.} To move the checklist's acceptance-direction
+calibration from a qualitative statement to an empirical one, we scored
+a seven-member gold-standard panel through the scalar-applicable tests
+on the same arenas used by the census. Transfer-positive members carry
 literature-established cross-system associations for these arenas: the
 proliferation signature (mean of MKI67/PCNA/MCM2/TOP2A; Ki-67-family
 proliferation predicts chemotherapy response in breast cancer; positive
@@ -1768,11 +1770,11 @@ specificity), so this calibration is preliminary.
 
 \textbf{Interpretation.} Three consequences follow. (1) The transfer
 test (Test 4) is the empirically discriminating component of the
-protocol, and the calibration supports the checklist's requirement that
+checklist, and the calibration supports the checklist's requirement that
 descriptors be judged on external-system associations under frozen
 parameters or fixed-construction recomputation rather than on in-system
 association strength. (2) Fixed thresholds on in-system associations are
-not generalizable criteria for scalar signatures; the protocol's
+not generalizable criteria for scalar signatures; the checklist's
 in-system requirements (Test 1 null comparisons and Test 2
 dispersion-baseline increments computed on the same gene set) remain
 necessary to characterize association quality but should not be
@@ -1858,7 +1860,7 @@ two metrics were only weakly correlated (Spearman ρ=0.193, p=1.2×10⁻⁵;
 Supplementary Fig. 12), indicating that they capture largely distinct
 network properties. NetITH also showed 100\% directional consistency
 with drug sensitivity (all 286 drugs ρ≥0), a property shared with
-expression MAD among traditional metrics (Supplementary Table 11). This
+expression MAD among traditional metrics (Supplementary Table 13). This
 orthogonality suggests that CollecTRI-based TF-target co-expression and
 expression-correlation networks encode complementary information, and
 that von Neumann entropy applied to each captures different dimensions
@@ -2101,7 +2103,7 @@ Bonferroni over the five related constructions: p=0.086). Source:
 \caption{Supplementary Figure 5}
 \end{figure}
 
-\textbf{Supplementary Figure 6: Four-test descriptor census (protocol
+\textbf{Supplementary Figure 6: Four-test descriptor census (checklist
 calibration).} (A) Median Spearman ρ of each descriptor with GDSC
 ln(IC50) (filled) and AUC (open) across 286 compounds (NetITH included
 as reference). (B) Median ρ by per-drug ln(IC50) dynamic-range tertile.
@@ -2159,9 +2161,9 @@ but reversed 9/15 orientations (SI-N2).
 
 \textbf{Supplementary Fig. 8: CRISPR--NetITH correlation landscape
 (DepMap 26Q1 Chronos).} Volcano of per-gene Spearman correlations
-between NetITH and CRISPR gene effect (CERES) across 605 GDSC cell lines
-matched to DepMap: 17,931 genes with per-gene Spearman estimates (18,435
-genes tested in the differential-dependency analysis of Fig. 3b;
+between NetITH and CRISPR gene effect (Chronos) across 605 GDSC cell
+lines matched to DepMap: 17,931 genes with per-gene Spearman estimates
+(18,435 genes tested in the differential-dependency analysis of Fig. 3b;
 SI-N17); 21 genes exceed the Bonferroni threshold (p\textless2.8×10⁻⁶ =
 0.05/17,931; dashed line); ρ ranges from −0.35 to +0.28. Even the
 strongest single-gene dependencies leave NetITH largely unexplained
