@@ -122,3 +122,17 @@ Moran's I/block-permutation 等。每轮 final-report 与 transcript 入库;各�
 
 剩余非文本事项(不变):Zenodo DOI 需用户冻结存档后回填;acceptance 后按 OUP 模板重排
 `latex_final`;Fig. S1 图注可选择性标注 radial p 为 nominal(正文/SI-N12 已给 block-permutation 限定)。
+
+
+---
+
+## 审稿后修订(2026-11-29,按学术审稿建议执行)
+
+按 `review_package_2026-11-29/REVIEW_PACKAGE.md` 的三席意见与取证审计,已完成:
+- **R1-M5 lineage 校正分析**(新脚本 `scripts/02_controls/run_lineage_adjusted_gdsc.py`):raw median ρ=0.230(277/286 FDR<0.05)→lineage-adjusted median partial ρ=0.052(IQR 0.030–0.080),267/286 positive,仅 5/286 FDR<0.05;已写入 abstract/Results/Table 1/SI-N3/CL。
+- **构造 caveat**(R1-M1/R2-M3)写入 abstract/Intro/Limitations;清单降级为 **four-test audit list illustrated on one score**(标题/摘要/正文/CL),加入 ROC AUC=0.4 与"control panel 只校准方向检测"说明。
+- **可读性**(R3):Definition 增加操作化解释(谱分散;最大熵 log₂239≈7.9 bits;GDSC/TCGA 范围差异来源)与命名说明;摘要/引言重写并补齐引用(58/58 refs 全被引,引言不再零引用)。
+- **单细胞归属**(R1-M2)改为 NetITH_E 并标注 p/CI 口径;**复现重叠**(R1-M3)披露 GSE72056/GSE115978 为 compendium 成员;**null 标签**(R1-M6)改为 joint topology+sign null / rank-equalized (scale-free);benchmark/census caveat 加入。
+- **包装/合规**:S2/S10 正文引用;SI Contents 顺序与 SI-N21 位置修正;内部流程标签/过时句删除;IMvigor/Table 1/Fig 2B/900 子集/Hlog₂n 等 minor 修复;CL 长度声明改为 ~5,470 词(诚实口径),摘要 242 词。
+- **构建**:MS 21 页 / SI 43 页 / CL 3 页,0 缺字, justification 保留;consistency 23/23;SHA 清单 170 条。
+- **仍余**:[dataset] 引用与代码 Zenodo DOI 待格式/用户阶段;R1-M1 的 selection-adjusted null 与 Test-4 冻结参数校准等larger re-analysis未执行(已在 Limitations/清单中明示)。

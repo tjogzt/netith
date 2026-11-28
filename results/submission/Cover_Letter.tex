@@ -127,26 +127,29 @@
 Dear Editor,
 
 We submit our manuscript, ``NetITH: a characterized spectral-entropy
-descriptor of transcription-factor networks, and a four-test evaluation
-checklist for network-state scores,'' for consideration in
-\emph{Bioinformatics} as an \textbf{Original Paper}.
+descriptor of transcription-factor networks, with a four-test audit list
+for network-state scores,'' for consideration in \emph{Bioinformatics}
+as an \textbf{Original Paper}.
 
 \textbf{What we did.} We define NetITH as a clipped spectral entropy of
 a sample-specific Laplacian on a curated CollecTRI TF--target graph (239
 nodes; cohort-level expression weights), and characterize it --- rather
 than advocate it as a biomarker --- across 1,013 GDSC cell lines, 11,069
-TCGA samples, 31,777 single cells from two collections, and
-single-section spatial transcriptomics. Its mathematical properties,
-construct controls (degree-preserving rewired nulls, sign-permutation
-and amplitude-matched nulls, purity and depth covariates) and
-sensitivity boundaries are reported alongside its associations.
+TCGA samples, 31,777 single cells and single-section spatial
+transcriptomics (the single-cell and spatial analyses are
+secondary/exploratory). Its mathematical properties, construct controls
+(degree-preserving rewired nulls, sign-permutation and rank-equalized
+nulls, purity and depth covariates) and sensitivity boundaries are
+reported alongside its associations.
 
-\textbf{What we found, reported at full size.} NetITH passes the
-topology-null and confounding tests, is not stronger than a same-gene
-expression-dispersion baseline, and fails an external-system transfer
-test. Its one drug-response association (higher NetITH with higher
-ln(IC50) for all 286 GDSC compounds; 276 FDR\textless0.05) is
-readout-specific (absent for AUC) and does not replicate in the PRISM
+\textbf{What we found, reported at full size.} Under the adopted
+construction, NetITH passes a topology+sign null and confounding
+controls, is not stronger than a same-gene expression-dispersion
+baseline, and fails an external-system transfer test. Its one
+drug-response association (higher NetITH with higher ln(IC50) for all
+286 GDSC compounds; 276 FDR\textless0.05) is readout-specific (absent
+for AUC), is largely lineage-driven (lineage-adjusted median partial
+ρ=0.052; 5/286 FDR\textless0.05) and does not replicate in the PRISM
 screen (0/1,482 compounds FDR\textless0.05; median ρ=0.002). Clinical
 associations are context-dependent and inconclusive (TCGA HR=0.83,
 p=0.12; GSE25066 OR=0.86 under the fixed network; a previously reported
@@ -156,24 +159,26 @@ enrichment (p=0.75). We report these boundaries as the paper's content,
 not its appendix.
 
 \textbf{The transferable contribution.} From these analyses we distilled
-a four-test evaluation checklist (topology null, scalar baseline,
-confounding, external-system transfer), with the estimand, design,
-decision rule and status of each test tabulated in the manuscript (Table
-2). It is preliminarily calibrated: on a six-descriptor census it
-separates descriptors on construct-level tests where association
-strength does not, and a first seven-member panel gives sensitivity and
-specificity 1.0 for the external-system transfer test, with
-exact-binomial 95\% lower bounds of 0.16 and 0.48 --- so we position it
-as a provisional checklist, not a validated reporting standard, and
-state how to extend the calibration.
+a four-test audit list (topology+sign null, scalar baseline,
+confounding, external-system transfer), with the estimand, design, two
+provisional screening rules and two diagnostic tests tabulated in the
+manuscript (Table 2). It is illustrated, not validated: on a
+six-descriptor census it separates descriptors on construct-level tests
+where association strength does not, but summing pass/fail status does
+not separate the panel (ROC AUC 0.4), and the seven-member control panel
+scores literature-expected directions within one breast-cancer cohort
+(exact-binomial 95\% lower bounds 0.16/0.48) rather than testing
+frozen-parameter transfer. We therefore position it as a provisional
+audit list illustrated on this score, not a validated reporting
+standard, and state how to extend the calibration.
 
 \textbf{Why Bioinformatics.} The manuscript's shape --- a transparently
 bounded descriptor characterization, negative results reported at full
-rigor, a reusable evaluation checklist and complete reproducibility
-infrastructure (versioned code, checksums, reviewer archive) --- matches
-the journal's Methods scope, where characterization of a network-state
-score and evaluation guidance for the descriptor class are contributions
-in their own right.
+rigor, a four-test audit list illustrated on one score and complete
+reproducibility infrastructure (versioned code, checksums, reviewer
+archive) --- matches the journal's Methods scope, where characterization
+of a network-state score and evaluation guidance for the descriptor
+class are contributions in their own right.
 
 \textbf{Declarations.} This manuscript has not been published elsewhere,
 is not under consideration by another journal, and has not been posted
@@ -195,7 +200,7 @@ take full responsibility for the content.
 
 The initial submission follows the journal's format-free policy; a
 journal-formatted version can be supplied at the revision stage. The
-abstract is 218 words.
+abstract is 242 words.
 
 Sincerely,
 
@@ -231,10 +236,11 @@ office)}\label{manuscript-information-for-the-editorial-office}
 \item
   \textbf{Main text}: Introduction through Discussion, with an Online
   Methods summary; full computational details are in Supplementary
-  Methods SI-M4. Abstract: 218 words; main text (Introduction, Results,
-  Discussion and Methods summary) is under the journal's
-  \textasciitilde5,000-word guidance for Original Papers, excluding
-  figure legends and references.
+  Methods SI-M4. Abstract: 242 words; main text (Introduction, Results,
+  Discussion and Methods summary) is approximately 5,470 words excluding
+  declarations, figure legends and references, i.e.~about 9\% above the
+  journal's approximate 5,000-word guidance for Original Papers; we can
+  trim further if the editors prefer.
 \item
   \textbf{Display items}: 4 main figures and 2 main tables;
   Supplementary Information: 15 figures, 27 tables and Supplementary
