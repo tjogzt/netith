@@ -3,15 +3,17 @@
 
 ---
 
-**Authors**: Ting Hu¹,², Qingqing Mo¹,², Pingbo Chen¹,², Cheng Xu¹,², Ya Wang¹,², Qian Sun¹,², Tao Zhu¹,²,*
+**Authors**: Qingqing Mo¹,² (first author), Pingbo Chen¹,², Cheng Xu¹,², Ya Wang¹,², Ting Hu¹,², Qian Sun¹,², Tao Zhu¹,²,*
 
-**Correspondence**: zhutao@tjh.tjmu.edu.cn
+**Correspondence**: Tao Zhu, zhutao@tjh.tjmu.edu.cn
 
 **Affiliations**:
 1. Department of Obstetrics and Gynecology, National Clinical Research Center for Obstetrics and Gynecology, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China
 2. Key Laboratory of Cancer Invasion and Metastasis (Ministry of Education), Hubei Key Laboratory of Tumor Invasion and Metastasis, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China
 
-*Corresponding author. **ORCID** (Tao Zhu): 0009-0001-0779-2245
+**ORCIDs**: Qingqing Mo 0009-0000-2946-2362; Pingbo Chen 0009-0009-2520-1697; Cheng Xu 0009-0009-8304-5290; Ya Wang 0000-0002-8295-0784; Ting Hu 0000-0002-9693-4697; Qian Sun 0000-0002-9313-8986; Tao Zhu 0009-0001-0779-2245
+
+*Corresponding author.
 
 
 ---
@@ -172,7 +174,7 @@ All custom analysis code (Python; complete pipeline runs in ~3 h on a standard w
 
 ### Author Contributions
 
-T.Z. conceived and designed the study, performed the core analyses, interpreted the results, wrote the manuscript, and supervised the work. H.T. contributed substantially to data curation, secondary analyses, and figure preparation, and revised the manuscript. Q.M., P.C., C.X., Y.W. and Q.S. contributed to data curation, validation, and clinical interpretation. All authors reviewed and approved the final manuscript.
+T.Z. conceived and designed the study, interpreted the results, and supervised the work. Q.M. performed the core analyses, prepared the figures and drafted the manuscript. T.H. contributed to data curation, secondary analyses and figure preparation, and revised the manuscript. P.C., C.X., Y.W. and Q.S. contributed to data curation, validation and clinical interpretation. All authors reviewed and approved the final manuscript.
 
 ### Acknowledgements
 
@@ -184,7 +186,7 @@ The authors declare no competing interests.
 
 ### Funding
 
-This work was supported by the National Natural Science Foundation of China (grant numbers 82403759 to C.X. and 82403616 to Y.W.).
+This work was supported by the National Natural Science Foundation of China (grant numbers 82403759 to C.X., 82403616 to Y.W. and 82403469 to Q.S.).
 
 ---
 

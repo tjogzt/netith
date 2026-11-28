@@ -339,9 +339,10 @@ Mechanistically, the pattern can be understood through Waddington's epigenetic l
 
 # NetITH: a characterized spectral-entropy descriptor of transcription-factor networks, and a four-test evaluation checklist for network-state scores
 
-*Authors*: Ting Hu, Qingqing Mo, Pingbo Chen, Cheng Xu, Ya Wang, Qian Sun, Tao Zhu
+*Authors*: Qingqing Mo (first author), Pingbo Chen, Cheng Xu, Ya Wang, Ting Hu, Qian Sun, Tao Zhu
 *Affiliations*: Department of Obstetrics and Gynecology, National Clinical Research Center for Obstetrics and Gynecology, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China; and Key Laboratory of Cancer Invasion and Metastasis (Ministry of Education), Hubei Key Laboratory of Tumor Invasion and Metastasis, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China.
-*Corresponding author*: Tao Zhu, zhutao@tjh.tjmu.edu.cn; ORCID 0009-0001-0779-2245
+*ORCIDs*: Qingqing Mo 0009-0000-2946-2362; Pingbo Chen 0009-0009-2520-1697; Cheng Xu 0009-0009-8304-5290; Ya Wang 0000-0002-8295-0784; Ting Hu 0000-0002-9693-4697; Qian Sun 0000-0002-9313-8986; Tao Zhu 0009-0001-0779-2245
+*Corresponding author*: Tao Zhu, zhutao@tjh.tjmu.edu.cn
 
 Throughout this file, "von Neumann entropy" denotes the clipped spectral entropy of the signed construction defined in Online Methods (SI-N18). This file is self-contained: all supplementary notes, methods, figures (embedded), tables, and the code map are provided here. Large data matrices (CSV) and figures at publication resolution are additionally provided as separate files in the submission package (see DATA_PACKAGE_MANIFEST.md for checksums).
 

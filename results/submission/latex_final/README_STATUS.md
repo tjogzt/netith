@@ -7,7 +7,7 @@ abstract and Introduction revised, Tables 1-2 and figure citations added), the
 canonical PDFs are generated from the Markdown sources by
 `scripts/08_tests/build_submission_pdfs.py`:
 
-- `results/submission/MANUSCRIPT_DRAFT.pdf` (19 pp)
+- `results/submission/MANUSCRIPT_DRAFT.pdf` (20 pp)
 - `results/submission/Supplementary_Information.pdf` (43 pp)
 - `results/submission/Cover_Letter.pdf` (2 pp)
 
