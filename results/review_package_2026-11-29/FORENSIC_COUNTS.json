@@ -1,0 +1,19 @@
+{
+ "word_counts": {
+  "abstract_words": 218,
+  "intro": 272,
+  "results": 2547,
+  "discussion": 1796,
+  "methods": 883,
+  "legends": 714,
+  "references": 58,
+  "prose_no_decl": 4615,
+  "prose_with_methods": 5498
+ },
+ "pass": 25,
+ "fail": [
+  "prose under 5000 incl methods :: 5498",
+  "27 SI table files exist :: ['Supplementary_Table_27_']",
+  "all refs cited :: [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 20, 21, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 52, 53, 56, 57, 58]"
+ ]
+}
