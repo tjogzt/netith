@@ -610,10 +610,10 @@ enabling adaptation; proliferation mediates only a minority of the drug
 association (SI-D1), although the ln(IC50) readout itself is partly
 confounded by proliferation rate {[}18{]}. NetITH was uncorrelated with
 EMT (ρ=0.03, p=0.37, GDSC), weakly negatively with stemness {[}24{]}
-(ρ=−0.14, TCGA), and showed no enrichment for persister programs
-{[}18,19{]} (Fisher p=0.96; Supplementary Fig. 13) --- it captures
-regulatory-graph spectral dispersion rather than a plasticity pathway
-(SI-D1; Supplementary Table 15).
+(ρ=−0.14, TCGA), and showed no enrichment for persister programs (Fisher
+p=0.96; Supplementary Fig. 13) --- it captures regulatory-graph spectral
+dispersion rather than a plasticity pathway (SI-D1; Supplementary Table
+15).
 
 Relative to existing heterogeneity metrics, NetITH occupies a distinct
 axis --- orthogonal to genomic ITH and weakly correlated with
@@ -678,10 +678,10 @@ Context-Dependent Associations), so cross-dataset confirmation of the
 GDSC associations remains open. Future priorities are within-system
 clinical-trial validation, panel-compatible surrogate development, and
 experimental perturbation tests (SI-D3). The spatial gradient inversion
-(see Spatial Transcriptomics above) is a single-section observation;
-whether sampling strategy should account for it is an open question that
-would require paired core-and-margin sampling in prospective cohorts
-before any biopsy recommendation.
+(SI-N12) is a single-section observation; whether sampling strategy
+should account for it is an open question that would require paired
+core-and-margin sampling in prospective cohorts before any biopsy
+recommendation.
 
 The direction of the NetITH association is system- and context-dependent
 --- a descriptive, not mechanistic, characterization, since no
@@ -737,7 +737,7 @@ topology and carries directional uniformity (286/286). Third,
 single-section spatial and small single-cell cohorts provide no
 biological replication, so these gradients are hypothesis-generating.
 Fourth, the ln(IC50) association is confounded by proliferation rate
-{[}18{]}; recomputation on the AUC readout abolishes it (SI-N14),
+{[}18{]}; recomputation on the AUC readout abolishes it (SI-N16),
 GR-metric recomputation was impossible (GDSC GR values are not public),
 and the PRISM raw matrix was unavailable for re-analysis, so the
 cross-screen attribution uses archived results, a within-GDSC readout
@@ -816,7 +816,8 @@ higher directional consistency (286/286 vs 270/286) \\
 3. Confounding & Is the descriptor orthogonal to purity and depth? &
 Five purity estimates; sequencing-depth proxy & Screening rule
 (provisional): no abs(ρ)\textgreater0.3 with either covariate & Pass:
-max abs(ρ)=0.093; depth ρ=−0.114 \\
+max abs(ρ)=0.093; depth ρ=−0.114 (pooled; per-cancer EL exception,
+SI-N14) \\
 4. External-system transfer & Do fitted parameters or a fixed
 construction carry to an independent system? & Frozen parameters or
 fixed-construction recomputation in an independent system & Diagnostic

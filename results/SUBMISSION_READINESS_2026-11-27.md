@@ -99,3 +99,26 @@
 - SHA256 清单重生成(167 条)。
 
 **遗留需用户/后续处理**:①Zenodo 冻结存档并回填 DOI(数据+代码);②若期刊摘要硬限 150 词需再压缩(现 210 词);③acceptance 后按 OUP 模板重排 latex_final 并把数据集引用转为 [dataset] 条目;④建议用户通读压缩后的 Results/Discussion(约 −1,000 词),确认未损科学要点。
+
+---
+
+## BioHex 六合独立审查(2026-11-28,四轮收敛至 CONSISTENT)
+
+在压缩重构完成后,用 BioHex 六合团队(6 个 OpenRouter 模型 + leader,主 agent 最终裁决)对
+主文稿/SI/封面信做了四轮独立一致性审查,全部档案在 `results/biohex_runs/`:
+
+| 轮次 | 审查对象 | 出席 | 结论 | 费用 |
+|---|---|---|---|---|
+| 第 1 轮 | 重构后初版(D1–D27 为修复目标) | 5/6(nvidia TLS 失败) | 4×INCONSISTENT + 1×CONSISTENT WITH MINOR NOTES → 不通过 | $0.7606 |
+| 第 2 轮 | D1–D27 修复后 | 5/6(kimi 空输出) | 4×CONSISTENT WITH MINOR NOTES + 1×INCONSISTENT → 修复 R1–R16 | $0.6926 |
+| 第 3 轮 | R1–R16 修复后 | 5/6(glm 无结构输出) | 2×CONSISTENT + 3×CONSISTENT WITH MINOR NOTES,无 INCONSISTENT | $0.5906 |
+| 第 4 轮 | R17–R21 证据级修复后 | 3/3(deepseek/xai/mistral) | **3×CONSISTENT** | $0.2564 |
+
+合计 $2.3002 / 1,721,374 tokens。关键裁决(均先回源核验再采纳):符号分解、SR 头对头 0.217、
+MAD-800 277、SVD 熵误差 0.022 bits、SI-M4 旧文本(RNA-seq/4–7-bit/9-vs-7 癌种)、Test 4 口径、
+图编号/指针(S6C→S4D、Table 7=656、S8 CERES→Chronos)、TF-activity 三重数值标注、空间
+Moran's I/block-permutation 等。每轮 final-report 与 transcript 入库;各轮缺席均如实记录
+(未把缺席当同意)。最终第 4 轮全体 CONSISTENT:包内一致,可作 Original Paper 投稿。
+
+剩余非文本事项(不变):Zenodo DOI 需用户冻结存档后回填;acceptance 后按 OUP 模板重排
+`latex_final`;Fig. S1 图注可选择性标注 radial p 为 nominal(正文/SI-N12 已给 block-permutation 限定)。

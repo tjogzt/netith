@@ -1161,9 +1161,13 @@ expression) exhibited the \emph{lowest} NetITH (9.389 ± 0.082), while
 peripheral clusters (5, 4, 7) showed significantly higher NetITH
 (cluster 5: 9.512 ± 0.015; cluster 4: 9.506 ± 0.015; cluster 7: 9.501 ±
 0.014). Core vs.~margin comparison confirmed this inversion (Δ=--0.058,
-Mann-Whitney p=1.30×10⁻⁴²). The overall radial gradient was
-statistically significant: NetITH increased with distance from the
-tissue centroid (Spearman ρ=+0.152, p=8.61×10⁻¹⁹).
+Mann-Whitney p=1.30×10⁻⁴²). The radial association was nominally
+significant (Spearman ρ=+0.152, p=8.61×10⁻¹⁹), but NetITH is strongly
+spatially autocorrelated (Moran's I=0.975) and the association does not
+survive a spatial block-permutation correction over 100 blocks
+(empirical p=0.726;
+\texttt{results/depmap/spatial\_autocorrelation.json}), so the Visium
+gradient is descriptive at best (main text).
 
 \textbf{Immune microenvironmental associations.} NetITH showed the
 strongest negative correlation with B cell infiltration scores
