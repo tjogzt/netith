@@ -1,5 +1,3 @@
-# Supplementary Information
-
 **Supplementary Information for**
 
 # NetITH: a characterized spectral-entropy descriptor of transcription-factor networks, and a four-test evaluation checklist for network-state scores
