@@ -57,9 +57,9 @@ for s in SEP:                       # column separators, same height as band
 
 # ============================ COLUMN 1: construction =========================
 cx = COLC[0]
-ax.text(cx, TITLE_Y, "The score", ha="center", fontsize=20, fontweight="bold", color=INK)
+ax.text(cx, TITLE_Y, "The score", ha="center", fontsize=22, fontweight="bold", color=INK)
 ax.text(cx, SUB_Y, "spectral entropy of a sample-specific\nTF\u2013target network",
-        ha="center", fontsize=13.5, color=GREY)
+        ha="center", fontsize=14, color=GREY)
 
 # network icon, centred on cx: TFs (squares) left, targets (circles) right
 tf_x, tg_x = cx - 0.95, cx + 0.95
@@ -67,26 +67,26 @@ tf_pos = [(tf_x, 6.95), (tf_x, 6.35)]
 tg_pos = [(tg_x, 7.1), (tg_x, 6.62), (tg_x, 6.15)]
 for x, y in tf_pos:
     ax.add_patch(Rectangle((x - 0.26, y - 0.26), 0.52, 0.52, fc=BLUE_L, ec=BLUE, lw=1.4))
-    ax.text(x, y, "TF", ha="center", va="center", fontsize=11.5, fontweight="bold", color=BLUE)
+    ax.text(x, y, "TF", ha="center", va="center", fontsize=13, fontweight="bold", color=BLUE)
 for x, y in tg_pos:
     ax.add_patch(Circle((x, y), 0.24, fc="white", ec=GREY, lw=1.3))
 for i, j, sgn in [(0, 0, "+"), (0, 1, "+"), (1, 1, "\u2212"), (1, 2, "+")]:
     ax.add_patch(FancyArrowPatch(tf_pos[i], tg_pos[j], arrowstyle="-", lw=1.4,
                                  color=BLUE if sgn == "+" else RED, shrinkA=11, shrinkB=11))
     mx, my = (tf_pos[i][0] + tg_pos[j][0]) / 2, (tf_pos[i][1] + tg_pos[j][1]) / 2
-    ax.text(mx + 0.04, my + 0.1, sgn, fontsize=13.5, fontweight="bold",
+    ax.text(mx + 0.04, my + 0.1, sgn, fontsize=15, fontweight="bold",
             color=BLUE if sgn == "+" else RED)
 ax.text(cx, 7.6, "CollecTRI prior (239 genes, \u00b1 edges)", ha="center",
-        va="top", fontsize=12.5, color=GREY)
+        va="top", fontsize=13.5, color=GREY)
 
 BW = COL_W - 0.3                       # all column-1 boxes share this width
 bx = cx - BW / 2                       # boxes centred on cx
 arrow(cx, 5.85, 5.68)
 y = 4.95
-box(bx, y, BW, 0.72, "per-sample weighted graph\n$A = w\\cdot|z_{TF}|\\cdot|z_{target}|$", fs=14)
+box(bx, y, BW, 0.72, "per-sample weighted graph\n$A = w\\cdot|z_{TF}|\\cdot|z_{target}|$", fs=15.5)
 arrow(cx, y, y - 0.28)
 y = 4.05
-box(bx, y, BW, 0.62, "signed Laplacian  $L = D - A$", fs=14.5)
+box(bx, y, BW, 0.62, "signed Laplacian  $L = D - A$", fs=15.5)
 arrow(cx, y, y - 0.25)
 
 # eigenvalue spectrum, centred on cx, baseline 2.95
@@ -96,63 +96,70 @@ for k, h in enumerate(ev):
     ax.add_patch(Rectangle((cx - sw / 2 + 0.08 + k * (sw - 0.16) / 6 - 0.15, sb),
                            0.3, h * bh / 0.45, fc=BLUE_L, ec=BLUE, lw=1.0))
 ax.plot([cx - sw / 2, cx + sw / 2], [sb, sb], color=GREY, lw=1.2)
-ax.text(cx, sb - 0.35, "eigenvalue spectrum", ha="center", fontsize=12.5, color=GREY)
+ax.text(cx, sb - 0.35, "eigenvalue spectrum", ha="center", fontsize=13.5, color=GREY)
 
 arrow(cx, sb - 0.5, 2.32)
 box(bx, 1.1, BW, 1.15, "NetITH = $-\\sum\\tilde{\\lambda}_i\\log_2\\tilde{\\lambda}_i$\n(bits, clipped spectrum)",
-    fc=AMBER_L, ec=AMBER, fs=14.5)
+    fc=AMBER_L, ec=AMBER, fs=15.5)
 
 # ========================= COLUMN 2: the finding =============================
 cx = COLC[1]
-ax.text(cx, TITLE_Y, "The finding", ha="center", fontsize=20, fontweight="bold", color=INK)
+ax.text(cx, TITLE_Y, "The finding", ha="center", fontsize=22, fontweight="bold", color=INK)
 ax.text(cx, SUB_Y, "drug-response association recurs across panels\nbut sits largely between cell lineages",
-        ha="center", fontsize=13.5, color=GREY)
+        ha="center", fontsize=14, color=GREY)
 
-rows = [   # label, raw, adjusted (None = not computed)
-    ("GDSC   ln IC$_{50}$", 0.231, 0.051),
-    ("GDSC   AUC",          0.019, -0.015),
-    ("CTRPv2 ln IC$_{50}$", 0.194, 0.061),
-    ("CTRPv2 AAC",          0.133, 0.043),
-    ("CTRPv2 GR$_{AOC}$",   0.063, 0.026),
-    ("PRISM  log$_2$ AUC",  0.002, None),
+rows = [   # panel, readout, raw, adjusted (None = not computed)
+    ("GDSC",   "$\\ln\\,IC_{50}$", 0.231, 0.051),
+    ("GDSC",   "AUC",              0.019, -0.015),
+    ("CTRPv2", "$\\ln\\,IC_{50}$", 0.194, 0.061),
+    ("CTRPv2", "AAC",              0.133, 0.043),
+    ("CTRPv2", "$GR_{AOC}$",       0.063, 0.026),
+    ("PRISM",  "$\\log_2$ AUC",    0.002, None),
 ]
-lab_x = COLX[1] + 1.78                 # row labels right-aligned here
-x0 = lab_x + 0.15                      # bars start
+lab_x = COLX[1] + 1.55                 # row labels right-aligned here
+x0 = lab_x + 0.18                      # bars start
 bar_w = 2.42 / 0.24                    # units per rho unit
 y_top, rh, gap = 7.3, 0.44, 0.72
 ax.plot([x0, x0 + 2.42], [y_top + 0.02, y_top + 0.02], color=GREY, lw=1.4)
 ax.text(cx, y_top + 0.34, "median Spearman $\\rho$ (286\u20131,482 drugs)",
-        fontsize=12.5, color=GREY, ha="center")
-for k, (lab, raw, adj) in enumerate(rows):
+        fontsize=14, color=GREY, ha="center")
+for k, (panel, readout, raw, adj) in enumerate(rows):
     yy = y_top - (k + 1) * gap
-    ax.text(lab_x, yy + rh / 2, lab, ha="right", va="center",
-            fontsize=14, family="monospace", color=INK)
+    ymid = yy + rh / 2
+    ax.text(lab_x, ymid + 0.2, panel, ha="right", va="center",
+            fontsize=15.5, fontweight="bold", color=INK)
+    ax.text(lab_x, ymid - 0.19, readout, ha="right", va="center",
+            fontsize=14, color=GREY)
     ax.add_patch(Rectangle((x0, yy), raw * bar_w, rh, fc=BLUE, ec="none"))
     if adj is not None:
         ax.add_patch(Rectangle((x0, yy), max(adj, 0) * bar_w, rh, fc=AMBER, ec="none", alpha=0.95))
-        ax.text(x0 + 0.06, yy + rh / 2, f"{adj:.2f}" if adj >= 0 else f"$-${abs(adj):.2f}",
-                va="center", fontsize=11.5, color="white", fontweight="bold")
-    ax.text(x0 + raw * bar_w + 0.08, yy + rh / 2, f"{raw:.2f}" if raw >= 0.1 else f"{raw:.3f}",
-            va="center", fontsize=12.5, color=INK)
+        if adj > 0:
+            ax.text(x0 + 0.06, ymid, f"{adj:.2f}", va="center",
+                    fontsize=13, color="white", fontweight="bold")
+    ax.text(x0 + raw * bar_w + 0.08, ymid, f"{raw:.2f}" if raw >= 0.1 else f"{raw:.3f}",
+            va="center", fontsize=14, color=INK)
+    if adj is not None and adj <= 0:
+        ax.text(x0 + raw * bar_w + 0.68, ymid, f"$-${abs(adj):.3f}", va="center",
+                fontsize=13, color=AMBER, fontweight="bold")
     if adj is None:
-        ax.text(x0 + raw * bar_w + 0.68, yy + rh / 2, "(not computed)",
-                va="center", fontsize=11.5, color=GREY, style="italic")
+        ax.text(x0 + raw * bar_w + 0.78, ymid, "(not computed)",
+                va="center", fontsize=13, color=GREY, style="italic")
 
 # legend, centred on cx
-lx = cx - 2.05
+lx = cx - 2.15
 ax.add_patch(Rectangle((lx, BOT + 1.15), 0.42, 0.3, fc=BLUE))
-ax.text(lx + 0.55, BOT + 1.3, "raw", fontsize=13, va="center")
+ax.text(lx + 0.55, BOT + 1.3, "raw", fontsize=14.5, va="center")
 ax.add_patch(Rectangle((lx + 1.55, BOT + 1.15), 0.42, 0.3, fc=AMBER))
-ax.text(lx + 2.1, BOT + 1.3, "after lineage adjustment", fontsize=13, va="center")
+ax.text(lx + 2.1, BOT + 1.3, "after lineage adjustment", fontsize=14.5, va="center")
 ax.text(cx, BOT + 0.35, "orthogonality: doubling time $\\rho$=0.05, purity $|\\rho|\\leq$0.09\n"
                         "survival meta-analysis null (HR 0.95, p=0.12)",
-        ha="center", fontsize=13, color=GREY)
+        ha="center", fontsize=14, color=GREY)
 
 # ========================= COLUMN 3: the product =============================
 cx = COLC[2]
-ax.text(cx, TITLE_Y, "The product", ha="center", fontsize=20, fontweight="bold", color=INK)
+ax.text(cx, TITLE_Y, "The product", ha="center", fontsize=22, fontweight="bold", color=INK)
 ax.text(cx, SUB_Y, "a four-test audit list for\nnetwork-state descriptors",
-        ha="center", fontsize=13.5, color=GREY)
+        ha="center", fontsize=14, color=GREY)
 
 tests = [
     ("1", "topology+sign vs null",   "PASS",         "0.232 vs null 0.140", GREEN),
@@ -170,15 +177,15 @@ for n, name, verdict, num, col in tests:
                                 fc="white", ec=col, lw=1.8))
     ax.add_patch(Circle((tx + 0.45, ty - th / 2), 0.3, fc=col, ec="none"))
     ax.text(tx + 0.45, ty - th / 2, n, ha="center", va="center",
-            fontsize=15, fontweight="bold", color="white")
-    ax.text(tx + 0.95, ty - 0.33, name, fontsize=14, fontweight="bold", color=INK, va="center")
-    ax.text(tx + 0.95, ty - 0.74, num, fontsize=12.5, color=GREY, va="center")
-    ax.text(tx + tw - 0.18, ty - th / 2, verdict, fontsize=13, fontweight="bold",
+            fontsize=17, fontweight="bold", color="white")
+    ax.text(tx + 0.95, ty - 0.33, name, fontsize=15.5, fontweight="bold", color=INK, va="center")
+    ax.text(tx + 0.95, ty - 0.74, num, fontsize=14, color=GREY, va="center")
+    ax.text(tx + tw - 0.18, ty - 0.74, verdict, fontsize=14.5, fontweight="bold",
             color=col, ha="right", va="center")
     ty -= th + tgap
 
 box(tx, BOT, tw, 1.0, "run the audit on any proposed score\nbefore claiming transfer",
-    fc=BLUE_L, ec=BLUE, fs=14)
+    fc=BLUE_L, ec=BLUE, fs=15.5)
 
 fig.savefig(OUT / "graphical_abstract.png", dpi=300, facecolor="white")
 fig.savefig(OUT / "graphical_abstract.pdf", facecolor="white")
