@@ -151,9 +151,9 @@ ax.add_patch(Rectangle((lx, BOT + 1.15), 0.42, 0.3, fc=BLUE))
 ax.text(lx + 0.55, BOT + 1.3, "raw", fontsize=14.5, va="center")
 ax.add_patch(Rectangle((lx + 1.55, BOT + 1.15), 0.42, 0.3, fc=AMBER))
 ax.text(lx + 2.1, BOT + 1.3, "after lineage adjustment", fontsize=14.5, va="center")
-ax.text(cx, BOT + 0.35, "orthogonality: doubling time $\\rho$=0.05, purity $|\\rho|\\leq$0.09\n"
+ax.text(cx, BOT + 0.55, "orthogonality checks:\ndoubling time $\\rho$=0.05; purity $|\\rho|\\leq$0.09\n"
                         "survival meta-analysis null (HR 0.95, p=0.12)",
-        ha="center", fontsize=14, color=GREY)
+        ha="center", va="center", fontsize=14, color=GREY, linespacing=1.5)
 
 # ========================= COLUMN 3: the product =============================
 cx = COLC[2]
