@@ -24,3 +24,10 @@ data/gdsc/
 data/external/
 results/*.h5ad
 results/intermediate/*.h5ad
+.codegraph/
+
+# P01 supplement raw inputs (~16 GB; kept locally in results/, not in git)
+results/P01_supplement/**/*.parquet
+results/P01_supplement/**/*.h5ad
+results/P01_supplement/**/*.npz
+results/P01_supplement/**/*.gz

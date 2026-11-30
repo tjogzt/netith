@@ -1,6 +1,6 @@
 # P01_supplement 未复制的大文件清单
 
-本目录合并自 codex worktree（/Users/taozhu/.codex/worktrees/53e7/subject10）。以下文件因体积过大或为原始输入（gwps_full/、*.h5ad、*.parquet、*.npz、*.gz），未复制到本仓库，仍保留在 worktree 原路径。
+本目录合并自 codex worktree（/Users/taozhu/.codex/worktrees/53e7/subject10）。以下文件原仅存在于 worktree（/Users/taozhu/.codex/worktrees/53e7/subject10）；已于 2026-11-30 全部复制到本仓库的 results/P01_supplement/ 下（共 ~16 GB，worktree 副本保留，可随 worktree 一起清理）。
 
 | 相对路径 | 大小 (bytes) | worktree 绝对路径 |
 |---|---|---|

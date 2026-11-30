@@ -1,0 +1,27 @@
+{
+  "assay_duration_h": 72,
+  "formula": "GR(c) = 2^(1 + tau*log2(V)/T) - 1 (Hafner 2016); GR_AOC = -trapezoid(GR, log10 dose); higher GR_AOC = more sensitive, so resistance direction is negative rho.",
+  "n_experiments_integrated": 163406,
+  "n_lines_matched": 360,
+  "n_lineages": 22,
+  "n_lines_with_dt": 399,
+  "n_drugs_total": 544,
+  "gr_aoc_raw": {
+    "n_drugs": 537,
+    "median_n_lines": 331,
+    "median_rho": -0.06251,
+    "n_pos": 165,
+    "n_fdr05": 102,
+    "median_abs": 0.087737
+  },
+  "gr_aoc_lineage_adjusted": {
+    "n_drugs": 537,
+    "median_n_lines": 331,
+    "median_rho": -0.025552,
+    "n_pos": 181,
+    "n_fdr05": 0,
+    "median_abs": 0.050722
+  },
+  "median_doubling_time_h": 68.5,
+  "resistance_direction_note": "Reported rho is raw Spearman on GR_AOC (sensitivity-directed); multiply by -1 for resistance direction comparability with ln IC50."
+}

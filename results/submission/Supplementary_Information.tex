@@ -241,9 +241,16 @@ added together with their targets, and the 600-gene budget was not
 reached, giving 239 genes. The run summary
 (\texttt{results/summary\_collectri.json}) records 7,977 cells, 105
 patients, 239 genes, 62 TFs and 415 in-set edges in that dataset. The
-selection used no drug-response or outcome variable. This description is
-taken from the archived script and its run summary; the selection was
-not re-run for this revision.
+selection used no drug-response or outcome variable. The rule was re-run
+for this revision
+(\texttt{results/focused\_set\_check/check\_selection.py}): with the
+same input h5ad, QC, stratified subsample (7,977 cells) and 2,000-HVG
+selection, restricting to non-default-signed CollecTRI interactions
+reproduces the archived set exactly --- 239 identical genes, 415 in-set
+edges and 62 TFs, matching the archived run summary. Using all 42,990
+rows including default-annotated interactions would instead yield a
+384-gene superset; the manuscript network uses non-default interactions
+only.
 
 \subsubsection{SI-M2 · Co-expression formulation sensitivity analysis
 (corresponds to Supplementary Table
@@ -2160,8 +2167,9 @@ association (GDSC, CTRPv2, PRISM; doubling
 time)}\label{si-n25-readout-and-panel-robustness-of-the-drug-association-gdsc-ctrpv2-prism-doubling-time}
 
 \texttt{code/R/19\_readout\_panels.R},
-\texttt{code/R/22\_doubling\_time\_adjustment.R};
-\texttt{results/readout\_panels/},
+\texttt{code/R/22\_doubling\_time\_adjustment.R},
+\texttt{code/R/23\_ctrp\_gr\_metrics.R};
+\texttt{results/readout\_panels/}, \texttt{results/readout\_panels/gr/},
 \texttt{results/control/doubling\_time/}. NetITH is not recomputed: each
 cell line's GDSC NetITH value is carried to the response panel by
 normalised cell-line name (GDSC, CTRPv2) or name then DepMap ID (PRISM).
@@ -2210,6 +2218,8 @@ CTRPv2 ln(IC50) & 573 & 497 & 0.194 & 95\% & 357 (356 positive) & 0.061
 & 1 \\
 CTRPv2 AAC & 573 & 544 & 0.133 & 87\% & 322 (312 resistance direction) &
 0.043 & 1 \\
+CTRPv2 GR\_AOC (resistance direction) & 360 & 537 & 0.063 & 69\% & 102 &
+0.026 & 0 \\
 PRISM log2 AUC & 486 & 1,482 & 0.002 & 51\% & 0 & not computed & --- \\
 \end{longtable}
 }
@@ -2224,12 +2234,27 @@ doubling time in the CCLE annotation table; ρ(NetITH, doubling
 time)=0.045 (p=0.37). On these lines the ln(IC50) median ρ is 0.185
 (283/286 positive; 248 FDR\textless0.05) before and 0.181 (283/286; 245)
 after partialling out doubling time; AUC 0.042 → 0.041. Doubling time
-itself correlates with ln(IC50) (median ρ=0.133 across drugs). GR
-metrics were not computed (raw curves and assay durations unavailable).
-Reading: the raw association recurs in CTRPv2 for both readouts and is
-null on the median for GDSC AUC and PRISM; lineage adjustment removes
-most of it everywhere; proliferation rate does not explain it. The
-GDSC-AUC versus CTRPv2-AAC discrepancy is unexplained.
+itself correlates with ln(IC50) (median ρ=0.133 across drugs).
+\textbf{GR metrics (new in this revision).} CTRPv2 stores raw
+dose--response curves in the PharmacoSet (163,406 experiments on the 360
+NetITH-matched lines that also have a measured doubling time;
+\texttt{code/R/23\_ctrp\_gr\_metrics.R}). Viability fractions were
+converted to GR values by GR(c) = 2\^{}(1 + τ·log2(V)/T) − 1 (Hafner et
+al.~2016; τ = CCLE-measured doubling time, T = 72 h assay duration), and
+GR\_AOC was integrated per experiment as −trapezoid(GR, log10 dose) with
+≥4 finite dose points required. Higher GR\_AOC means more sensitive, so
+the resistance direction corresponds to negative raw ρ and is
+sign-flipped here. On GR\_AOC the association is median ρ=+0.063 (69\%
+positive; 102/537 drugs FDR\textless0.05), attenuated to +0.026 after
+lineage adjustment (0 FDR\textless0.05) --- weaker than either CTRPv2
+summary readout but in the same direction, so growth-rate correction
+removes part but not all of the CTRPv2 association. The GDSC2 release
+does not expose raw dose--response curves, so the equivalent GDSC
+computation is not possible from public data. Reading: the raw
+association recurs in CTRPv2 for both readouts and is null on the median
+for GDSC AUC and PRISM; lineage adjustment removes most of it
+everywhere; proliferation rate does not explain it. The GDSC-AUC versus
+CTRPv2-AAC discrepancy is unexplained.
 
 \subsubsection{SI-N26 · Random size-matched sub-network
 control}\label{si-n26-random-size-matched-sub-network-control}
@@ -2272,10 +2297,17 @@ tertile coding of the same data gives HR=0.923 {[}0.810--1.052{]}
 gives HR=0.953 {[}0.899--1.011{]}, p=0.108, I²=57.0\%; tertile DL
 HR=0.923 {[}0.819--1.041{]}, p=0.192, I²=39.2\%. 10,058 patients with
 one tumour sample and valid OS across 33 types enter before the
-≥50-event filter. The earlier 26-type specification (SI-M4) used a
-different sample definition and coding; its per-cancer archive holds 20
-rows. The I²=0\% reported for the penalised continuous models is a
-consequence of the penalty, not evidence of homogeneity.
+≥50-event filter. The earlier 26-type specification (SI-M4) differed in
+three ways: continuous per-unit NetITH coding (the ``high-versus-low''
+label used in earlier versions mis-described the continuous Cox fits;
+the per-cancer archive rows are continuous-coding estimates), a
+≥10-event threshold, and a multi-sample survival panel (26 cancer types,
+9,633 samples, 3,073 events; RE HR=0.827 {[}0.651--1.051{]}, I²=60.0\%).
+Re-running that specification on the deduplicated patient set admits 28
+cancer types and gives RE HR=0.801 {[}0.628--1.021{]} (p=0.072,
+I²=52.4\%) --- consistent direction and conclusion. The I²=0\% reported
+for the penalised continuous models is a consequence of the penalty, not
+evidence of homogeneity.
 
 \subsection{SI Discussion}\label{si-discussion}
 

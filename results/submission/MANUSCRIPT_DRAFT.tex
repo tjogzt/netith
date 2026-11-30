@@ -387,19 +387,23 @@ was HR=0.953 {[}0.896--1.013{]} (p=0.118; I²=56.5\%; prediction interval
 proportional-hazards test failed in two (BLCA, BRCA) (SI-N27;
 Supplementary Table 31). Top-versus-bottom tertile coding of the same
 data gave HR=0.923 {[}0.810--1.052{]} (p=0.215; I²=37.7\%). Under the
-original high-versus-low specification, a random-effects meta-analysis
-(DerSimonian-Laird {[}17{]}; Fig. 2a) across 26 TCGA cancer types (9,633
-patients, 3,073 events) estimated the high-vs-low NetITH hazard ratio at
-RE HR=0.827 {[}0.651--1.051{]} (p=0.121; I²=60.0\%) and FE HR=0.852
-{[}0.742--0.978{]} (p=0.023); direction was protective in 14/26 cancers
-(significant in KIRC, LAML, LGG, LUSC, KIRP; risk in OV, BRCA, PAAD).
-The estimate was stable under Hartung--Knapp correction (95\% CI
-0.645--1.062) and leave-one-cancer-out analysis (HR 0.79--0.89) ---
-directionally protective but inconclusive. Between-cancer heterogeneity
-was attributable to tissue lineage (subgroup meta-analysis, k=20
-archived cancers; Q=15.4, df=4, p=0.004): adenocarcinomas pooled toward
-risk (HR=1.27 {[}0.87--1.84{]}), whereas brain and other lineages pooled
-protective (HR=0.61 and 0.57; SI-N22).
+original specification --- continuous per-unit NetITH coding with a
+≥10-event inclusion threshold, run on the earlier multi-sample survival
+panel --- a random-effects meta-analysis (DerSimonian--Laird {[}17{]};
+Fig. 2a) across 26 TCGA cancer types (9,633 samples, 3,073 events)
+estimated the hazard ratio at RE HR=0.827 {[}0.651--1.051{]} (p=0.121;
+I²=60.0\%) and FE HR=0.852 {[}0.742--0.978{]} (p=0.023); direction was
+protective in 14/26 cancers (significant in KIRC, LAML, LGG, LUSC, KIRP;
+risk in OV, BRCA, PAAD) and the estimate was stable under Hartung--Knapp
+correction (95\% CI 0.645--1.062) and leave-one-cancer-out analysis (HR
+0.79--0.89). Re-running the same specification on the deduplicated
+patient set admits 28 cancer types and gives a consistent estimate (RE
+HR=0.801 {[}0.628--1.021{]}, p=0.072, I²=52.4\%; SI-N27) ---
+directionally protective but inconclusive in both panels. Between-cancer
+heterogeneity was attributable to tissue lineage (subgroup
+meta-analysis, k=20 archived cancers; Q=15.4, df=4, p=0.004):
+adenocarcinomas pooled toward risk (HR=1.27 {[}0.87--1.84{]}), whereas
+brain and other lineages pooled protective (HR=0.61 and 0.57; SI-N22).
 
 \textbf{NetITH vs.~TMB.} TMB (MC3 non-silent, 9,104 samples) and NetITH
 are orthogonal in tumours (ρ=0.026 in TCGA and ρ=−0.017 in GDSC, both
@@ -449,19 +453,25 @@ median ρ is 0.002 with 0/1,482 compounds at FDR\textless0.05, reproduced
 here from the input matrix. In CTRPv2 {[}55{]}, however, the association
 recurs for both readouts on 573 matched lines: ln(IC50) median ρ=0.194
 (474/497 positive; 357 FDR\textless0.05) and the area-based AAC median
-ρ=0.133 in the resistance direction (322/544 FDR\textless0.05). The same
-lineage adjustment reduces all four to median partial ρ between −0.015
-and 0.061 with at most 4 drugs at FDR\textless0.05 (GDSC ln(IC50) 0.051;
-GDSC AUC −0.015; CTRPv2 ln(IC50) 0.061; CTRPv2 AAC 0.043), so the
-feature shared by every panel is lineage dependence. Proliferation rate
-does not account for the association: measured doubling time (399 lines)
-is uncorrelated with NetITH (ρ=0.045, p=0.37), and partialling it out
-leaves the ln(IC50) association unchanged (median ρ 0.185→0.181). Why
-GDSC AUC and CTRPv2 AAC disagree is unresolved; cross-screen
-inconsistency of this kind is documented for large pharmacogenomic
-studies {[}54{]}. On the 97 compounds shared between GDSC and PRISM, the
-paired median ρ is 0.236 (GDSC ln(IC50)), 0.058 (GDSC AUC) and 0.031
-(PRISM) (SI-N19).
+ρ=0.133 in the resistance direction (322/544 FDR\textless0.05). CTRPv2
+also admits a growth-rate-corrected readout: converting its raw
+dose--response curves to GR values with measured doubling times and the
+72-hour assay window gives a GR\_AOC association of median ρ=+0.063 in
+the resistance direction on the 360 lines with measured doubling times
+(102/537 drugs FDR\textless0.05; SI-N25) --- attenuated relative to both
+summary readouts but in the same direction. The same lineage adjustment
+reduces every readout to median partial ρ between −0.015 and 0.061 with
+at most 4 drugs at FDR\textless0.05 (GDSC ln(IC50) 0.051; GDSC AUC
+−0.015; CTRPv2 ln(IC50) 0.061; CTRPv2 AAC 0.043; CTRPv2 GR\_AOC 0.026),
+so the feature shared by every panel is lineage dependence.
+Proliferation rate does not account for the association: measured
+doubling time (399 lines) is uncorrelated with NetITH (ρ=0.045, p=0.37),
+and partialling it out leaves the ln(IC50) association unchanged (median
+ρ 0.185→0.181). Why GDSC AUC and CTRPv2 AAC disagree is unresolved;
+cross-screen inconsistency of this kind is documented for large
+pharmacogenomic studies {[}54{]}. On the 97 compounds shared between
+GDSC and PRISM, the paired median ρ is 0.236 (GDSC ln(IC50)), 0.058
+(GDSC AUC) and 0.031 (PRISM) (SI-N19).
 
 \textbf{Within-system chemotherapy validation (GSE25066).} In the
 neoadjuvant cohort {[}19{]} (508 profiled; 306 with pCR annotation; Fig.
@@ -803,9 +813,10 @@ Cell lines (GDSC) & resistance (higher ln(IC50)); largely lineage-driven
 & 286/286 positive; 276 FDR\textless0.05; lineage-adjusted median
 partial ρ=0.052 (5/286 FDR\textless0.05); AUC median ρ=0.022 \\
 Cell lines (PRISM) & none & median ρ≈0; 0/1,482 FDR\textless0.05 \\
-Cell lines (CTRPv2) & resistance for ln(IC50) and AAC; largely
-lineage-driven & median ρ=0.194 and 0.133; lineage-adjusted 0.061 and
-0.043 (1 drug FDR\textless0.05 each) \\
+Cell lines (CTRPv2) & resistance for ln(IC50) and AAC, attenuated on
+growth-corrected GR\_AOC; largely lineage-driven & median ρ=0.194 and
+0.133; GR\_AOC 0.063; lineage-adjusted 0.061, 0.043 and 0.026 (≤1 drug
+FDR\textless0.05 each) \\
 Tumours, TCGA OS (treatment not uniformly recorded) & directionally
 protective (n.s.) & RE HR=0.83, p=0.12 \\
 Tumours, neoadjuvant chemo (GSE25066) & none (fixed network) & OR=0.86
@@ -840,17 +851,21 @@ biological replication, so these gradients are hypothesis-generating.
 Fourth, the raw drug association varies by readout and panel for reasons
 we could not resolve: it is present for ln(IC50) in GDSC and for both
 ln(IC50) and AAC in CTRPv2, but not for GDSC AUC or PRISM, and measured
-doubling time does not explain it (SI-N25). Growth-rate-inhibition
-metrics were not computed because they require raw dose--response curves
-and assay durations that are not in the GDSC2 summary table. In every
-response panel NetITH was carried over by cell-line identity, so these
-are readout-robustness checks rather than tests of the construction in
-an independent system. Fifth, the association is sensitive to the gene
-set: the focused set was fixed on single-cell data before the GDSC
-analysis (Experimental procedures), yet across 500 random size-matched
-CollecTRI sub-networks the median drug ρ ranged from −0.055 to 0.311
-(median 0.131), with the focused set at the 96th percentile (empirical
-p=0.042; SI-N26). Further limitations are in SI-D2.
+doubling time does not explain it (SI-N25). A growth-rate-corrected
+readout was computed for CTRPv2 from its raw dose--response curves and
+measured doubling times (360 lines; 72-hour assay window), and it
+attenuates the association further (GR\_AOC ρ=0.063 in the resistance
+direction, 102/537 FDR\textless0.05; lineage-adjusted 0.026, 0
+FDR\textless0.05; SI-N25); the GDSC2 release does not provide raw
+curves, so the GR readout is unavailable there. In every response panel
+NetITH was carried over by cell-line identity, so these are
+readout-robustness checks rather than tests of the construction in an
+independent system. Fifth, the association is sensitive to the gene set:
+the focused set was fixed on single-cell data before the GDSC analysis
+(Experimental procedures), yet across 500 random size-matched CollecTRI
+sub-networks the median drug ρ ranged from −0.055 to 0.311 (median
+0.131), with the focused set at the 96th percentile (empirical p=0.042;
+SI-N26). Further limitations are in SI-D2.
 
 \textbf{A four-test audit list (proposed).} The analyses above are
 organised as a four-test audit list for evaluating any network-state
@@ -1100,7 +1115,10 @@ multi-cancer single-cell compendium: the 2,000 most variable genes of an
 every gene taking part in a curated edge with both endpoints among those
 genes was retained (239 genes; SI-M1). It was therefore not selected on
 drug response, but it was selected on the compendium later used for the
-patient-level NetITH\_E comparison.
+patient-level NetITH\_E comparison. Re-running the documented rule on
+the same input data reproduces the set exactly --- 239 identical genes,
+415 non-default CollecTRI edges (\texttt{results/focused\_set\_check/};
+SI-M1).
 
 \textbf{Controls.} Degree-preserving rewired nulls (directed
 configuration model; canonical double-edge swap), signed-permutation and
