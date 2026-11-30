@@ -244,3 +244,10 @@
 | --- | --- |
 | Change | CTRPv2 GR_AOC computed from raw dose-response curves in PSet_CTRPv2.rds (`code/R/23_ctrp_gr_metrics.R`; 360 lines with measured doubling times; Hafner GR formula, 72 h assay): median ρ=0.063 resistance direction (102/537 FDR<0.05), 0.026 lineage-adjusted (0 FDR<0.05). Manuscript: GR row added to the readout paragraph and Table 1; limitations "not computed" clause replaced; "original high-versus-low" meta specification corrected to continuous per-unit coding on a multi-sample panel + deduplicated re-run (k=28, HR=0.801 [0.628–1.021], I²=52.4%). Focused set verified exactly reproducible on non-default-signed CollecTRI edges (239 genes, 415 edges, 62 TFs; `results/focused_set_check/`). SI: N25 (GR paragraph + table row + script), N27 (original-spec three differences + deduped re-run), M1 (exact reproduction). Supplementary Table 30 gained the GR_AOC row. ~16 GB P01 raw inputs copied from the codex worktree into results/P01_supplement/ (LARGE_INPUTS.md updated). |
 | Outputs | MANUSCRIPT_DRAFT 19 pages, Supplementary_Information 50 pages; 0 errors. SHA256_MANIFEST.txt regenerated (173 entries). |
+
+## 2026-11-30 graphical abstract (Patterns requirement)
+
+| Item | Content |
+| --- | --- |
+| Change | Produced `results/submission/graphical_abstract.png` (4800x2700 px, 300 dpi) and `.pdf` via `code/python/graphical_abstract.py`. Three-block layout: construction pipeline (CollecTRI prior -> weighted graph -> signed Laplacian -> spectrum -> NetITH), headline finding (per-readout median Spearman rho, raw vs lineage-adjusted, real SI-N25 values including CTRPv2 GR_AOC), and the four-test audit list with NetITH outcomes (PASS / not superior / PASS / FAIL). |
+| Outputs | graphical_abstract.png/pdf; SHA256_MANIFEST.txt regenerated. |
