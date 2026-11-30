@@ -251,3 +251,10 @@
 | --- | --- |
 | Change | Produced `results/submission/graphical_abstract.png` (4800x2700 px, 300 dpi) and `.pdf` via `code/python/graphical_abstract.py`. Three-block layout: construction pipeline (CollecTRI prior -> weighted graph -> signed Laplacian -> spectrum -> NetITH), headline finding (per-readout median Spearman rho, raw vs lineage-adjusted, real SI-N25 values including CTRPv2 GR_AOC), and the four-test audit list with NetITH outcomes (PASS / not superior / PASS / FAIL). |
 | Outputs | graphical_abstract.png/pdf; SHA256_MANIFEST.txt regenerated. |
+
+## 2026-11-30 graphical abstract layout revision (reviewer/user feedback)
+
+| Item | Content |
+| --- | --- |
+| Change | Rewrote `code/python/graphical_abstract.py` onto a strict three-column grid (equal column width 4.733 in, equal gutters 0.45 in, shared content band, all elements centred on the column axis; minimum font size 10 pt). Fixed overlaps: column-3 audit boxes vs the closing call-to-action box; column-1 network icon vs the caption and first pipeline box. Regenerated PNG/PDF. |
+| Outputs | graphical_abstract.png/pdf rebuilt; SHA256_MANIFEST.txt regenerated (173 entries; stale duplicate entries for MANUSCRIPT_DRAFT.md and Supplementary_Information.md removed). |
