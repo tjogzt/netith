@@ -6,12 +6,15 @@ Created : 2026-08-23
 Pipeline: control / test stage — see repository README
 
 Checks:
-  1. master_results.yaml values are reproducible from source files (re-extract + compare)
+  1. master_results.yaml values are reproducible from the archived source files
+     under results/submission/source_data/ and results/submission/tables/
+     (re-extract + compare)
   2. key numbers appearing in the manuscript/SI/cover letter match master values
   3. figure-legend sample sizes match source-data row counts (fixed mapping)
   4. every file referenced by DATA_PACKAGE_MANIFEST.md exists
+  5. GDSC BH-FDR recomputation from the archived drug-correlation CSV
 
-Usage: python3 scripts/verify_consistency.py
+Usage: python3 scripts/08_tests/verify_consistency.py
 Exit 0 = all checks pass; 1 = at least one inconsistency.
 """
 import yaml, json, pandas as pd, numpy as np, os, re, sys, glob
@@ -47,38 +50,57 @@ def reextract(kind, src, col=None, agg="median"):
         return round(float(v.median()), 3), None
     return len(v), None
 
-# manual mapping: result_id -> (source, col, agg, expected_kind)
+# manual mapping: result_id -> (source, col, agg)
+# Paths point at the archived submission artifacts so the script runs from a
+# clean checkout without the intermediate per-module result directories.
 manual = {
-    "gdsc_netith_median": ("results/gdsc/gdsc_netith_cell_lines.csv", "NetITH", "median"),
-    "tcga_netith_median": ("results/tcga/tcga_netith.csv", "netith_bulk", "median"),
-    "drugs_n": ("results/gdsc/gdsc_drug_netith_correlations.csv", None, "count"),
-    "imvigor_n": ("results/imvigor210/imvigor210_netith_results.csv", None, "count"),
-    "sc_patients": ("results/scrnaseq_validation/patient_netith.csv", None, "count"),
-    "vp_genes": ("results/depmap/perturbation/virtual_perturbation_genome_wide.csv", None, "count"),
-    "crispr_genes": ("results/depmap/depmap_differential_dependency.csv", None, "count"),
-    "gse25066_n": ("results/neoadjuvant/gse25066_summary.json", None, "json:n"),
-    "coexpr_rho": ("results/scrnaseq_validation/coexpr_formulation_summary.json", None, "json:rho_coexpr_vs_netith_e"),
+    "gdsc_netith_median": ("results/submission/source_data/gdsc__gdsc_netith_cell_lines.csv", "NetITH", "median"),
+    "tcga_netith_median": ("results/submission/source_data/tcga__tcga_netith.csv", "netith_bulk", "median"),
+    "drugs_n": ("results/submission/source_data/gdsc__gdsc_drug_netith_correlations.csv", None, "count"),
+    "imvigor_n": ("results/submission/tables/Supplementary_Table_21_imvigor210_netith_results.csv", None, "count"),
+    "sc_patients": ("results/submission/tables/Supplementary_Table_25_coexpr_formulation_patients.csv", None, "count"),
+    "vp_genes": ("results/submission/source_data/depmap__perturbation__virtual_perturbation_genome_wide.csv", None, "count"),
+    "crispr_genes": ("results/submission/tables/Supplementary_Table_04_crispr_dependency_netith.csv", None, "count"),
+    "gse25066_n": ("results/submission/tables/Supplementary_Table_26_gse25066_summary.json", None, "json:n"),
+    "coexpr_rho": ("results/submission/tables/Supplementary_Table_25_coexpr_formulation_summary.json", None, "json:rho_coexpr_vs_netith_e"),
 }
 for rid, (src, col, agg) in manual.items():
     if rid not in master:
         continue
-    if agg.startswith("json:"):
-        d = json.load(open(os.path.join(ROOT, src)))
-        val = d.get(agg.split(":", 1)[1])
-        val = round(float(val), 3) if isinstance(val, float) else val
-    elif agg == "count":
-        val = len(pd.read_csv(os.path.join(ROOT, src)))
-    else:
-        df = pd.read_csv(os.path.join(ROOT, src))
-        val = round(float(df[col].median()), 3)
-    exp = master[rid]["value"]
-    check(f"{rid} (master={exp}, re-extracted={val})", abs(float(exp) - float(val)) < 0.0015)
+    try:
+        p = os.path.join(ROOT, src)
+        if not os.path.exists(p):
+            raise FileNotFoundError(p)
+        if agg.startswith("json:"):
+            d = json.load(open(p))
+            val = d.get(agg.split(":", 1)[1])
+            val = round(float(val), 3) if isinstance(val, float) else val
+        elif agg == "count":
+            val = len(pd.read_csv(p))
+        else:
+            df = pd.read_csv(p)
+            val = round(float(df[col].median()), 3)
+        exp = master[rid]["value"]
+        check(f"{rid} (master={exp}, re-extracted={val})", abs(float(exp) - float(val)) < 0.0015)
+    except Exception as e:
+        check(rid, False, f"re-extraction failed: {e}")
 
 # ── 2) Manuscript/SI/cover key-number cross-check ─────────────────────
 print("== 2) Manuscript/SI/cover letter key numbers ==")
-ms = open(os.path.join(ROOT, "results/MANUSCRIPT_DRAFT.md")).read()
-si = open(os.path.join(ROOT, "results/submission/Supplementary_Information.md")).read()
-cl = open(os.path.join(ROOT, "docs/COVER_LETTER.md")).read()
+ms_p, si_p, cl_p = (
+    os.path.join(ROOT, "results/MANUSCRIPT_DRAFT.md"),
+    os.path.join(ROOT, "results/submission/Supplementary_Information.md"),
+    os.path.join(ROOT, "docs/COVER_LETTER.md"),
+)
+missing_text = [p for p in (ms_p, si_p, cl_p) if not os.path.exists(p)]
+if missing_text:
+    check("manuscript/SI/cover-letter files present", False, str(missing_text))
+    ms = si = cl = ""
+else:
+    ms = open(ms_p).read()
+    si = open(si_p).read()
+    cl = open(cl_p).read()
+    check("manuscript/SI/cover-letter files present", True)
 all_text = ms + si + cl
 pairs = [
     ("RE HR=0.827", "RE HR", "0.827"),
@@ -96,10 +118,10 @@ for name, needle, val in pairs:
 # ── 3) Figure-legend n vs source data ─────────────────────────────────
 print("== 3) Figure legend n vs source data ==")
 fig_map = [
-    ("Fig2B: 286 drugs", "results/gdsc/gdsc_drug_netith_correlations.csv", None, 286),
-    ("Fig2C: GSE25066 306", "results/neoadjuvant/gse25066_netith_pcr.csv", None, 306),
-    ("FigS12A: Visium 3,377", "results/depmap/spatial_visium_radial_profile.csv", "n_spots", 3377),
-    ("FigS12C: OV 4,205", "results/depmap/spatial_visium_OV_netith.csv", None, 4205),
+    ("Fig2B: 286 drugs", "results/submission/source_data/gdsc__gdsc_drug_netith_correlations.csv", None, 286),
+    ("Fig2C: GSE25066 306", "results/submission/tables/Supplementary_Table_26_gse25066_netith_pcr.csv", None, 306),
+    ("FigS12A: Visium 3,377", "results/submission/source_data/depmap__spatial_visium_radial_profile.csv", "n_spots", 3377),
+    ("TCGA NetITH n=11,069", "results/submission/source_data/tcga__tcga_netith.csv", None, 11069),
 ]
 for name, src, col, exp_n in fig_map:
     p = os.path.join(ROOT, src)
@@ -122,7 +144,7 @@ check(f"{len(exact)} exact manifest references, {len(missing)} missing", len(mis
 # ── 5) BH-FDR recomputation from source CSV (review-batch-A check 23) ────────
 print("== 5) GDSC BH-FDR recomputation (review-batch-A check 23) ==")
 try:
-    dc = pd.read_csv(os.path.join(ROOT, "results/gdsc/gdsc_drug_netith_correlations.csv"))
+    dc = pd.read_csv(os.path.join(ROOT, "results/submission/source_data/gdsc__gdsc_drug_netith_correlations.csv"))
     pv = dc["p_spearman"].values
     order = np.argsort(pv); ranks = np.argsort(order)
     n = len(pv)

@@ -299,3 +299,24 @@
 | D-79 | 图方法可追溯性收尾 + 真 DirectLiNGAM 敏感性 | ① **ED Fig 1/SI-N2 方法纠错**(P0):代码实为手写 PC 骨架(Fisher-z 偏相关,α=0.01,条件集≤3)+LiNGAM 风格残差方向规则,非 DirectLiNGAM;变量为 6 个预指定 AP-1/STAT TF + NetITH + 14-gene 增殖 metagene + 50 药 lnIC50 中位(n=572 complete cases),非 239 基因矩阵;15 边 = 7 TF–TF + 7 TF–score + 1 score–score(10/15 AP-1 源);"confidence"→directionality margin;NetITH 确定性函数入射边披露;图内标题(FigS7)/SI-N2 标题与正文/S7 图注全部改写。② **真 DirectLiNGAM 敏感性**(lingam 1.13.0,同 9 变量/n=572):23 条边,15 对骨架全部复现(undirected 15/15),但方向一致仅 6/15(9 条反向,如 JUN→FOS vs FOS→JUN),AP-1 源 10/23;写入 SI-N2 与 S7 图注,明确方向仅作规则依赖的探索性排序;结果 `results/depmap/ext_d1_directlingam_sensitivity.{json,md}`。验证 19/19 图通过;LaTeX(44/59 页)与 legacy(25/40 页)重建,0 缺字(legacy 保留 hyperref 书签警告) | ✓ |
 | D-78 | BioHex 六合六席裁决执行(4 项遗留取舍,用户批准) | ① **Fig3H 重画**(P0):面板改为 GDSC in-sample R²=0.28 vs TCGA 匹配定义泛癌 R²=0.126 + 33 癌种逐点(中位 0.173,虚线);撤 0.007 柱;数据源 `results/tcga/jun_transfer_fixed_network_summary.json`、`tcga_jun_activity_r2_per_cancer_fixed.csv`;图注改为"两柱均为队列内同定义重拟合、非跨队列迁移 R²;0.007 为定义不匹配并已不再展示";truth-table 更新(0.007 行退役,新增 MATCHED 0.126/PER_CANCER 0.173/EXPR_FIXED 0.028)。② **ED Fig 4B(今 S10)CI 标注**(P0):面板改为 "PAX5 · strongest of 45 TFs (selection-unadjusted) · 82.2% mediated (indirect 0.158/total 0.192) · bootstrap 95% CI [0.10,0.23] for the indirect effect, not the proportion";图注区分 57 TF×50 drug 药级筛选。③ **SI-N15** 补一句固定构造表达层中位 0.028,说明 40 倍对比主要是定义而非构造差异。④ 六席档案 `results/biohex/runs/20261126-225944-debate-…/{final-report,leader-brief,transcript}.md` 入库 | ✓ |
 | D-77 | ap-reviewer 正式5席面板审稿(Major Revision)+36条路线图全执行+null三件套1000抽+D-72复查 | ①面板(academic-paper-reviewer v1.11.1 full):5席独立+编辑合成(reviews/netith-review/ap_reviewer_20260913/,7文件);编辑决定Major Revision+期刊分流(GB转投/Bioinformatics大修);DA三CRITICAL裁决:C1标题partly transferable→validated、C2贡献空心化→adjudicated-and-rejected、C3协议校准循环→validated。②A类8项:A1裁剪谱归一化披露(ε=0于80.3%样本/条件中位1.97%/最大18.3%;重归一化变体0.232→0.157如实报告,SI-N18专段);A2三null全1000抽(重连0.140[−0.014,0.237] p=0.002;符号置换999/1000有效0.006 p=0.001 z=4.24;配置模型0.127±0.031[0.002,0.215] p=0.001 z=3.35,方向一致性p=0.08如实披露);A6全量286药ΔR²=0.0019(中位0.0011,286/286正,Wilcoxon p=1.2e-48;原30药抽样0.003全链替换);A8 R↔Python ρ=0.999999。③信息增益分解纠错58%/42%→25%/72%/3%(主稿+SI+FigS4图注+图件重出)。④B类10项(标题改characterized+four-test protocol/摘要负结果前置/有效维度降格spectral dispersion/构造伪影软化/协议为交付物/so-what段/临床ROI门槛/nomogram-DCA降格/单细胞NetITH_E限定/context-dependent描述性)。⑤C类9项(SI-D2 GSE25066矛盾修复/引用51-59逐条核验补入,Li未核验不加/compendium治疗状态/TCGA溯源统一Xena EB++ 11,069——正文旧写TOIL 10,535与实际管线不符已修/JUN图例复核已同步/Fig2B图注有效检验caveat/构造名标注/IMvigor MV入表/31,777两来源显式化)。⑥D类9项(封面信重写Bioinformatics/标题摘要协议价值句/arena限定/模块改名AP-1-Stress-immune-TF/cohort-referenced/命名错位标注/Laplacian自由度披露/SR correlation-scaffold正文标注/边界知识段)。⑦D-72复查:PRISM归因/E2/L94-95/FigS5/Discussion协议限定/种子修复六项完好;修复3处回归(README×2+release+submission四件套旧标题与新标题同步+BiB→Bioinformatics全链重定向,enquiry标记superseded;SHA256清单重生成145文件)。⑧验证:三文档重编译23/38/3页0缺字、verify 23/23、19图全过;Fig1D/FigS4重出(新null与新分解)。 | ✓ |
+
+---
+
+## 2026-11-28 — 审查报告 §4.1–4.3（P0/P1/P2）修改执行记录
+
+**P0（投稿前必须修复）**
+- P0-1 路径一致性：`scripts/08_tests/verify_consistency.py` 全部改为读取 `results/submission/source_data/` 与 `results/submission/tables/`；`results/master_results.yaml` 全部 source 字段更新为新归档路径；`results/submission/DATA_PACKAGE_MANIFEST.md` 的 66 个精确引用全部指向现存文件；`scripts/07_figures/generate_manuscript_figures_v2.py` 数据路径归档化（Fig1/Fig2 已从归档数据重新生成验证），对未归档的原始数据依赖（GRN ablation / Xenium / Visium OV）保持 fail-fast 并给出重生成指令。
+- P0-2 统一核心定义：`master_results.yaml` 新增 `primary_definition` 块（bulk 公式 w·|z|·|z′|、z-clip=3、未归一化 Laplacian、ln(IC50) 读出声、敏感性菜单）；`README.md` 新增 "Primary analysis definition (fixed a priori)" 表。
+- P0-3 恢复自动化核对：`verify_consistency.py` 24 项检查全部 PASS（含 BH-FDR 重算 276）；新增 `.github/workflows/ci.yml`（pytest + index-invariance 回归 + verify_consistency）；本地 `pytest tests/` 26 passed。
+
+**P1（统计与报告强化）**
+- P1-4 效应量透明：正文 Drug sensitivity/Discussion/Limitations 增加"286/286 方向一致 ≠ 临床效用"声明；SI-N5 注明未估计 time-dependent Brier/calibration slope 的原因（需统一治疗的外部随访队列）。
+- P1-5 敏感性统一报告：SI 新增 SI-N0 "Primary definition and pre-specified sensitivity menu"（归一化 Laplacian、AUC、activation-only、z-clip、TF 子集、co-expression 六项）。
+- P1-6 随机效应与异质性：Methods 补充 meta 亚组/meta 回归未执行的明确范围说明（治疗记录不完整），并交叉引用 SI-N6 同系统分层；现有 LOO/HK/Egger/I² 表述保持。
+- P1-7 免疫分析口径：Discussion 固定为 "resistance-direction trend reported for transparency, not interpreted as treatment benefit or harm"。
+- P1-8 图质量：`generate_manuscript_figures_v2.py` 统一 `figure.dpi=300`、`savefig.facecolor=white`；图注中的 n/CI/检验名已在此前版本补齐。
+
+**P2（扩展方向落文）**
+- 主文 Discussion 未来优先级更新：机制扰动验证（CRISPRa/CRISPRi JUN/FOS）、预注册独立队列（I-SPY2、GeparTrio、POPLAR/OAK）、面板代理、统一熵家族。
+- SI-D3 扩展：新增机制扰动验证（含 Replogle 2022 公共 Perturb-seq）、迁移失败分解（平台/纯度/组织异质性）、单细胞因果建模（L-R/velocity/多切片空间）、统一熵家族（vN/Shannon/Rényi/结构熵）四条未来方向。
+

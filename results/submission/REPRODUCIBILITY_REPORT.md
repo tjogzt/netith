@@ -44,7 +44,7 @@ results: `results_backup_rerun_20260817/`.
 | Teschendorff STRING entropy | ρ=0.067 p=0.13 (orthogonal) | **ρ=0.193 p=1.2e-5 (weakly correlated)** |
 | GRN rewiring | 413 edges; 94% conserved; 5 group-specific | **656 edges; 0 sign reversals; 10 group-specific (98.5% conserved)** |
 | EMT/stemness/DTP | −0.042 / −0.039 / Fisher 0.74 | **+0.03 (p=0.37) / −0.14 (p=2e-43) / Fisher 0.96** |
-| JUN-only R² (GDSC→TCGA) | 0.474→0.009 | **0.28→0.007** (tfcomb/rerun) |
+| JUN-only R² (GDSC→TCGA) | 0.474→0.009 | **0.28→0.007** (tfcomb/rerun) → fixed-network recomputation **0.28→0.126** (SI-N15; main text Fig. 3h) |
 | 4-TF in-sample R² | 0.74 (LASSO) / RF 0.89 | **0.05 LASSO / 0.71 RF** (nested-CV OOF 0.04 unchanged) |
 | 800-TF vs focused ρ | 0.181 | **0.205** |
 | AP-1 module variance (TCGA) | 52.5% | **~50%** (module R² / full-model R² median 0.496) |

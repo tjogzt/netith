@@ -6,6 +6,21 @@
 
 NetITH is the von Neumann entropy of a sample-specific Laplacian built on a curated, signed CollecTRI TF→target graph with cohort-level expression weights. This repository contains the complete analysis pipeline: from public transcriptomic data to the manuscript's figures, tables, and every reported statistic.
 
+## Primary analysis definition (fixed a priori)
+
+All headline numbers use one canonical construction, defined in `results/master_results.yaml` under `primary_definition` and in the manuscript Methods ("Definition" and "NetITH Computation"):
+
+| Choice | Primary definition | Sensitivity analyses (pre-specified) |
+|---|---|---|
+| Descriptor | NetITH_bulk — von Neumann entropy of the **non-normalized** graph Laplacian | Normalized Laplacian (SI-N18) |
+| Network | CollecTRI signed TF→target prior, focused 239-gene set | Random 50% TF subsets, 800-TF set (SI-M1) |
+| Edge weight | `A[tf,target] = w·\|z(tf)\|·\|z(target)\|`, `w ∈ {−1,+1}` | Activation-only variant (SI-N16) |
+| z-score | Per-gene z-score within the reference cohort, **z-clip = ±3** | z-clip ±2, ±4, none (SI-N14) |
+| Drug readout | GDSC **ln(IC50)**, 286 drugs | AUC readout (SI-N14) |
+| Spatial/single-cell | NetITH_coexpr (`W = AAᵀ`), NetITH_cell, NetITH_E | Co-expression vs. w·\|z\|·\|z′\| (SI-M2) |
+
+These choices were fixed before the primary analyses; every alternative construction is reported as a sensitivity analysis and none changes the main conclusions.
+
 ## What the paper shows
 
 - NetITH is mathematically well defined, computable per sample, and orthogonal to genomic ITH (mutation burden, CNV entropy, methylation entropy).
@@ -38,7 +53,7 @@ NetITH is the von Neumann entropy of a sample-specific Laplacian built on a cura
 ```
 
 `code/R/run_all.R` runs the full chain (R analyses + replication scripts + all figures);
-`scripts/08_tests/verify_consistency.py` runs 23 automated data-integrity checks.
+`scripts/08_tests/verify_consistency.py` runs 24 automated data-integrity checks against the archived submission artifacts (`results/submission/source_data/`, `results/submission/tables/`).
 
 R analysis chain: 17 scripts (00–16, sequentially numbered) + 20 figure scripts; Python pipeline: 59 scripts
 (each = one manuscript analysis); exploratory/legacy scripts are kept in `scripts/archive/` and are not
@@ -78,7 +93,12 @@ Large raw matrices are **not** redistributed in this repository; `data/README.md
 4. `scripts/03_drugs_ner/` — drug/CRISPR/NER analyses
 5. `scripts/04_singlecell/`, `scripts/05_spatial/`, `scripts/06_clinical/` — platform extensions
 6. `scripts/07_figures/generate_manuscript_figures_v2.py` — all manuscript figures
-7. `python3 scripts/08_tests/verify_consistency.py` — 23 automated checks (must pass)
+7. `python3 scripts/08_tests/verify_consistency.py` — 24 automated checks (must pass)
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs the unit test suite (`pytest tests/`) and the
+24 automated consistency checks on every push and pull request.
 
 ## Reproducibility
 

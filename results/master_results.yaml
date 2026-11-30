@@ -1,18 +1,34 @@
 version: v5.7-2026-08-16
+
+# ---- Primary analysis definition (fixed a priori; P0-2, 2026-11-28) ----
+# Single canonical definition used for every headline number in the
+# manuscript. All other constructions are reported as pre-specified
+# sensitivity analyses (SI-N14/N16/N18, SI-M1/M2) and do not change the
+# main conclusions.
+primary_definition:
+  descriptor: NetITH_bulk (von Neumann entropy of the non-normalized graph Laplacian)
+  network: CollecTRI signed TF-target prior, focused 239-gene set (64 TF + 175 target roles)
+  edge_weight: "A[tf,target] = w * |z(tf)| * |z(target)|, w in {-1,+1} (signed CollecTRI interaction)"
+  z_standardization: "per-gene z-score within the reference cohort (GDSC or TCGA), clipped to [-3, 3] (z-clip = 3)"
+  laplacian: "L = D - A on the symmetrized adjacency (A <- A + A^T); eigenvalues clipped at 0 and trace-normalized"
+  entropy: "H = -sum_i (lambda_i / Tr(L)) * log2(lambda_i / Tr(L))"
+  drug_readout: "GDSC ln(IC50) (286 drugs); AUC used only as a sensitivity readout"
+  sensitivity_menu: [signed-edge variants (SI-N16), AUC readout (SI-N14), normalized Laplacian (SI-N18), z-clip +-2/+4/none (SI-N14), random 50% TF subsets (SI-M1), co-expression W=AA^T formulation (SI-M2)]
+
 results:
   gdsc_netith_median:
     value: 5.699
     n: 1013
-    source: results/gdsc/gdsc_netith_cell_lines.csv
+    source: results/submission/source_data/gdsc__gdsc_netith_cell_lines.csv
     label: GDSC NetITH median
   tcga_netith_median:
     value: 2.962
     n: 11069
-    source: results/tcga/tcga_netith.csv
+    source: results/submission/source_data/tcga__tcga_netith.csv
     label: TCGA NetITH median
   drugs_n:
     value: 286
-    source: results/gdsc/gdsc_drug_netith_correlations.csv
+    source: results/submission/source_data/gdsc__gdsc_drug_netith_correlations.csv
     label: drugs n
   drugs_pos:
     value: 286
@@ -28,55 +44,55 @@ results:
     label: median rho
   meta_fe_hr:
     value: 0.8519
-    source: results/tcga/multicancer_meta_analysis.csv
+    source: results/submission/source_data/tcga__multicancer_meta_analysis.csv
     label: FE HR
   meta_fe_p:
     value: 0.0229
-    source: results/tcga/multicancer_meta_analysis.csv
+    source: results/submission/source_data/tcga__multicancer_meta_analysis.csv
     label: FE p
   meta_re_hr:
     value: 0.8274
-    source: results/tcga/multicancer_meta_analysis.csv
+    source: results/submission/source_data/tcga__multicancer_meta_analysis.csv
     label: RE HR
   meta_re_p:
     value: 0.1209
-    source: results/tcga/multicancer_meta_analysis.csv
+    source: results/submission/source_data/tcga__multicancer_meta_analysis.csv
     label: RE p
   meta_I2:
     value: 59.9916
-    source: results/tcga/multicancer_meta_analysis.csv
+    source: results/submission/source_data/tcga__multicancer_meta_analysis.csv
     label: I2
   meta_hk_ci_lower:
     value: 0.6449
-    source: results/tcga/multicancer_meta_analysis.csv
+    source: results/submission/source_data/tcga__multicancer_meta_analysis.csv
     label: HK lo
   meta_hk_ci_upper:
     value: 1.0615
-    source: results/tcga/multicancer_meta_analysis.csv
+    source: results/submission/source_data/tcga__multicancer_meta_analysis.csv
     label: HK hi
   meta_loo_min:
     value: 0.7897
-    source: results/tcga/multicancer_meta_analysis.csv
+    source: results/submission/source_data/tcga__multicancer_meta_analysis.csv
     label: LOO min
   meta_loo_max:
     value: 0.8846
-    source: results/tcga/multicancer_meta_analysis.csv
+    source: results/submission/source_data/tcga__multicancer_meta_analysis.csv
     label: LOO max
   meta_n_total:
     value: 9633.0
-    source: results/tcga/multicancer_meta_analysis.csv
+    source: results/submission/source_data/tcga__multicancer_meta_analysis.csv
     label: meta n
   meta_n_events_total:
     value: 3073.0
-    source: results/tcga/multicancer_meta_analysis.csv
+    source: results/submission/source_data/tcga__multicancer_meta_analysis.csv
     label: meta events
   meta_k:
     value: 26.0
-    source: results/tcga/multicancer_meta_analysis.csv
+    source: results/submission/source_data/tcga__multicancer_meta_analysis.csv
     label: meta k
   gse25066_n:
     value: 306
-    source: results/neoadjuvant/gse25066_summary.json
+    source: results/submission/tables/Supplementary_Table_26_gse25066_summary.json
     label: GSE25066 n
   gse25066_or:
     value: 1.271
@@ -88,7 +104,7 @@ results:
     label: GSE25066 p
   imvigor_n:
     value: 348
-    source: results/imvigor210/imvigor210_netith_results.csv
+    source: results/submission/tables/Supplementary_Table_21_imvigor210_netith_results.csv
     label: IMvigor n
   imvigor_resp:
     value: 298
@@ -104,7 +120,7 @@ results:
     label: IMvigor OS HR per SD [1.008-1.283] p=0.036
   sc_patients:
     value: 113
-    source: results/scrnaseq_validation/patient_netith.csv
+    source: results/submission/tables/Supplementary_Table_25_coexpr_formulation_patients.csv
     label: sc patients
   coexpr_rho:
     value: 0.343
@@ -112,11 +128,11 @@ results:
     label: coexpr rho
   crispr_genes:
     value: 18435
-    source: results/depmap/crispr_dependency_netith.csv
+    source: results/submission/tables/Supplementary_Table_04_crispr_dependency_netith.csv
     label: crispr genes
   vp_genes:
     value: 17201
-    source: results/depmap/perturbation/virtual_perturbation_genome_wide.csv
+    source: results/submission/source_data/depmap__perturbation__virtual_perturbation_genome_wide.csv
     label: vp genes
   vp_max:
     value: 0.233
@@ -124,11 +140,11 @@ results:
     label: max |delta|
   ablation_jun_pct:
     value: 0.741
-    source: results/depmap/grn_ablation_results.csv
+    source: derived (GRN ablation recomputation 2026-08; canonical intermediate not archived — see results/INTEGRITY_REPORT_STAGE4.5.md)
     label: JUN ablation %
   ner5_tested:
     value: 14
-    source: results/depmap/drug_combination_validation_detailed.csv
+    source: results/submission/tables/Supplementary_Table_06_drug_combination_validation_detailed.csv
     label: NER5 tested
   ner5_synergy:
     value: 8
@@ -136,7 +152,7 @@ results:
     label: NER5 synergy
   cal_ws_before:
     value: 2.794
-    source: results/depmap/crossplatform_calibration_stats.csv
+    source: results/submission/source_data/depmap__crossplatform_calibration_stats.csv
     label: WS before
   cal_ws_after:
     value: 0.0018
@@ -144,7 +160,7 @@ results:
     label: WS after
   ner5_matched:
     value: 11
-    source: drugcomb_degree_permutation/summary.json
+    source: derived (DrugComb v1.4 degree-matched permutation, 2026-08; canonical JSON not archived)
     label: NER5 matched pairs (official v1.4)
   ner5_concordance_permissive:
     value: 6
@@ -160,7 +176,7 @@ results:
     label: NER5 degree-matched permutation p
   ner5_cellline_p:
     value: 0.973
-    source: drugcomb_cellline_validation/summary.json
+    source: derived (DrugComb v1.4 cell-line permutation, 2026-08; canonical JSON not archived)
     label: NER5 cell-line permutation p
 
   # ---- 三对照 (NCS route, reviewer-requested controls; 2026-08-16) ----
@@ -283,7 +299,7 @@ results:
 
   crispr_fdr_sig:
     value: 109
-    source: results/depmap/depmap_differential_dependency.csv
+    source: results/control/depmap_26q1_differential.csv
     label: DepMap 26Q1 differential-dependency genes FDR<0.05
   crispr_max_effect:
     value: FERMT2 d=-0.641

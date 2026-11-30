@@ -1,0 +1,8 @@
+baseline,median_spearman_rho,directional_consistency,source
+Degree-preserving random-network null (mean over 50 rewires),0.130,281.7 of 286 (98.5%),SI-N14
+Sign-permutation null (mean over 50 draws),0.016,not applicable,SI-N14
+Unsigned weights |w| (signs dropped),0.174,not reported,SI-N14
+NetITH (signed curated topology),0.232,286 of 286 (100%),Results Construct Controls
+Focused-gene expression MAD,0.274,270 of 286 (94.4%),SI-N14
+TF-activity variance (multivariate estimator),-0.098,7 of 286 (2.4%),SI-N16
+Teschendorff signaling entropy (507 shared cell lines),0.158,per-drug calls not cached,SI-N14

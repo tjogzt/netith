@@ -1,0 +1,26 @@
+{
+ "n_gdsc_lines": 932,
+ "sr_gdsc_median": 0.0918019721697409,
+ "n_drugs": 295,
+ "median_drug_rho": 0.17284715771348083,
+ "pct_positive": 96.27118644067797,
+ "test1": {
+  "null_mean": 0.14242283315427165,
+  "null_range": [
+   0.075739283256686,
+   0.21323271712119127
+  ],
+  "empirical_p": 0.11764705882352941
+ },
+ "test2": {
+  "mad_median_rho": -0.23425645507568116,
+  "mad_pct_positive": 4.067796610169491
+ },
+ "test3": {
+  "tcga_n": 11069,
+  "sr_depth_rho": 0.18691119679877533,
+  "p": 1.4092119575489008e-87,
+  "genes": 705
+ },
+ "test4": "not assessable: PRISM expression matrix unavailable locally"
+}

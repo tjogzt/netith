@@ -100,3 +100,117 @@
   Information 27 pp / Cover Letter 3 pp, all 0 missing characters; DOCX
   regenerated for all three.
 - verify_consistency 23/23 PASS; SHA256_MANIFEST.txt regenerated (147 entries).
+## 2026-11-28 regeneration (after review P0/P1/P2 edits)
+
+| Item | Content |
+| --- | --- |
+| Source | `results/MANUSCRIPT_DRAFT.md`, `results/submission/Supplementary_Information.md` (edited 2026-11-28) |
+| Environment | pandoc 3.14 · xelatex (TinyTeX, TeX Live 2026) · CJK font STSong · main font STIX Two Text |
+| Pipeline | `pandoc <src>.md -o <stem>.docx`; `pandoc <src>.md -o <stem>.tex --standalone -V CJKmainfont=STSong -V mainfont="STIX Two Text" -H latex_header.tex`; `xelatex -interaction=nonstopmode -halt-on-error <stem>.tex` (×2). SI converted from inside `results/submission/` so embedded figure paths resolve. |
+| Outputs | `MANUSCRIPT_DRAFT.docx/.tex/.pdf` (21 pages, 119,112 B), `Supplementary_Information.docx/.tex/.pdf` (21 pages, 738,002 B); `MANUSCRIPT_DRAFT.md` copy synced into `results/submission/`. |
+| Verification | 0 missing-character warnings in both logs; new P0/P1/P2 passages (Brier/calibration note, resistance-direction wording, I-SPY2/GeparTrio/POPLAR/OAK, unified entropy family, SI-N0 sensitivity menu, Replogle 2022) confirmed present in extracted PDF text. |
+| Fix applied | pandoc 3.14 emits `\usepackage{bookmark}` which fails under this TinyTeX combination (`\bookmark` undefined); replaced in the generated .tex with `\PassOptionsToPackage{bookmarks=false}{hyperref}\usepackage{hyperref}` (bookmarks disabled, layout otherwise unchanged). |
+
+## 2026-11-28 review-driven revision (narrative node optimization + consistency fixes)
+
+| Item | Content |
+| --- | --- |
+| Source | `results/MANUSCRIPT_DRAFT.md`, `results/submission/Supplementary_Information.md`, `docs/COVER_LETTER.md` (edited 2026-11-28 per NetITH_核心要素与投稿适配报告.md) |
+| Changes | (1) Cross-file consistency: cover letter and presubmission docs updated from stale JUN R² 0.28→0.007 to fixed-network 0.28→0.126; "neoadjuvant directionally protective" replaced by fixed-network OR=0.86 (p=0.29); SI-N15/SI-D2/Table-26 inventory and README aligned; SI preamble path-convention note added for legacy `results/control|tcga/...` references. (2) Narrative node optimization: NER/DrugComb compressed in Results, Methods and Discussion (threshold-dependent detail to Fig. 4 legend/SI-N10); spatial single-section results compressed; calibration/DCA/nomogram compressed; Discussion de-duplicated and "we do not recommend clinical adoption" added; abstract and main text trimmed to journal limits. (3) Word counts: main text 3,319 (limit 3,500), abstract 148 (limit 150). |
+| Environment | pandoc 3.14 · xelatex (TinyTeX, TeX Live 2026) · CJK font STSong · main font STIX Two Text |
+| Pipeline | as in previous section; `-H latex_header.tex` passed by absolute path. TinyTeX filename database refreshed (`mktexlsr`) so `bkm-xetex.def` resolves and PDF bookmarks compile. |
+| Outputs | `MANUSCRIPT_DRAFT.docx/.tex/.pdf` (19 pages), `Supplementary_Information.docx/.tex/.pdf` (21 pages), `Cover_Letter.docx/.tex/.pdf` (3 pages). |
+| Verification | 0 missing-character warnings and 0 errors in all three logs; spot-extracted passages confirmed in PDF text: JUN 0.28→0.126, fixed-network OR=0.86, no-clinical-adoption sentence, NER p=0.75, cover-letter word counts (3,319/148), SI path-convention note, SI-N15 corrected value. |
+
+## 2026-11-28 P0/P1 supplement analyses (pre-specified protocol)
+
+| Item | Content |
+| --- | --- |
+| Scope | Five pre-specified analyses (`results/P01_supplement/P01_PROTOCOL.md`; scripts `scripts/P01_supplement/`): (A) independent neoadjuvant cohort GSE20194 fixed-network validation; (B) meta-analysis lineage subgroups + meta-regression; (C) GDSC→TCGA panel-surrogate transfer; (D) single-cell outcome signal confounding adjustment; (E) Chronos–NetITH observational correlations + JUN-dependency-stratified drug association. |
+| Key results | (A) n=268, OR=1.07 [0.79–1.45] p=0.66 (pooled with GSE25066 fixed-network: OR=0.96 [0.77–1.18], p=0.67); (B) lineage Q-between=15.4, df=4, p=0.0039 (adenocarcinoma HR=1.27 vs brain 0.61); (C) GDSC 5-fold CV R² 0.223–0.301 (k=25–1000), TCGA transfer r≤0.24 (threshold r≥0.6 not met); (D) OR 1.68 p=0.027 → 1.26 p=0.58 after cell-count adjustment; (E) JUN Chronos ρ=−0.138 p=6.6e-4; drug association intact in both JUN-dependency strata. |
+| Manuscript changes | Results/Discussion updated with the four main-text sentences (SI-N20); SI-N20 added to Supplementary Information; SI_MAPPING_TABLE row added; cover-letter word count updated 3,319→3,406 (abstract 148). |
+| Environment | /opt/anaconda3/bin/python (numpy 2.2.6, pandas 2.3.3, scipy 1.13.1, scikit-learn 1.6.1, statsmodels 0.14.6, lifelines 0.30.0) |
+| Outputs | `MANUSCRIPT_DRAFT.docx/.tex/.pdf` (19 pages), `Supplementary_Information.docx/.tex/.pdf` (23 pages), `Cover_Letter.docx/.tex/.pdf` (3 pages); 0 missing characters, 0 errors; new passages verified in extracted PDF text. |
+
+## 2026-11-28 revision in response to nature-reviewer package
+
+| Item | Content |
+| --- | --- |
+| Scope | Manuscript/SI/cover-letter edits implementing the nature-reviewer findings (`results/nature-reviewer/NetITH_Nature_reviewer_report.md`). Reviewer reports remain frozen; only the manuscript side changed. |
+| Changes | Title changed to "largely non-transferable clinical associations" (all 8 files). Intro opening states the two reusable lessons (R3-M1). Signed-permutation wording corrected to match the 0.016→0.174→0.232 arithmetic, with paired head-to-head statistics restored (audit finding, R2-M2). Subgroup meta-analysis cites k=20 restriction (R1-m2). Single-cell headline standardized to Mann-Whitney U p=0.017, pooled-SD d≈0.47 (bootstrap CI 0.06-0.90), with the count-adjusted OR kept adjacent (R1-M3, audit); SI-N15/enquiry synced. JUN R²-vs-ablation reconciliation added (R1-M5). Transfer attribution moderated to observational (R1-M4). Construction-selection rule added to Methods (R1-M2); GSE20194 reduced-construction sensitivity added to SI-N20 (OR=1.26 [0.91-1.73], p=0.16). Four-test protocol paragraph tightened; TF-activity estimator named (activity variance, −0.098). Take-home reframed around the protocol template and the cautionary result (R1-M1, R2-M4). Supplementary Table 27 added with the consolidated construct-baseline comparison (R3-M3). Cover letter benchmark wording aligned (Fig. 3g) and word count updated. |
+| Word counts | Main text 3,493 (limit 3,500); abstract 148 (limit 150); cover letter synced. |
+| Outputs | `MANUSCRIPT_DRAFT.docx/.tex/.pdf` (19 pages), `Supplementary_Information.docx/.tex/.pdf` (23 pages), `Cover_Letter.docx/.tex/.pdf` (3 pages); 0 missing characters, 0 errors; revised passages verified in extracted PDF text. |
+
+## 2026-11-28 completion of remaining review items (R2-M1, R2-M3, R3-M2)
+
+| Item | Content |
+| --- | --- |
+| R2-M1 | Four-test application to Teschendorff signaling entropy completed (`scripts/P01_supplement/run_sr_fourtest.py`, `run_sr_test3.py`; outputs `results/P01_supplement/sr_fourtest/`). SR recomputed on 932 GDSC lines (STRING v12 high-confidence, 800 most variable genes, correlation-weighted adjacency, z<−2 masking): fails Test 1 (median drug ρ=0.173 vs degree-preserving null mean 0.142, empirical p=0.12), passes Test 2 (same-gene MAD ρ=−0.234, opposite direction), fails Test 3 (TCGA depth ρ=0.187, p=1.4e-87), Test 4 not assessable (PRISM unavailable). Added as SI-N21 and to the main-text protocol paragraph. |
+| R2-M3 | Public Perturb-seq screen: scPerturb-processed ReplogleWeissman2022 K562 essential (Harvard Dataverse file 10134031; 310,385 cells x 8,563 genes). Library does not target JUN/FOS; screen over 1,971 targeted genes vs 10,691 controls on the 56-gene measurable NetITH subnet: 174 FDR<0.05, max \|d\|=1.38 (AQR), top perturbators are RNA-processing/translation genes; JUN expression inversely correlated with NetITH_cell (ρ=−0.45); STAT5A d=−0.09. Added as SI-N22 with main-text sentence. |
+| R3-M2 | Figure verification (`results/P01_supplement/figure_verification_summary.md`): all 36 figure files present and non-empty; Fig. 2b exact match (0.232/286/276); Fig. 1d minor version mismatch (legend 0.130 vs archive 0.1266); Fig. 2a archive covers 20 of 26 cancers; Fig. 2c/EDFig. 9 fixed-network values not in archive (independent reconstruction gives OR=1.19 [0.89–1.61], p=0.25); archiving note added to SI-N20. GSE25066 fixed-network refresh script saved (`run_gse25066_fixed_refresh.py`). |
+| Word counts | Main text 3,486 (limit 3,500); abstract 148; cover letter synced. |
+| Outputs | `MANUSCRIPT_DRAFT` (19 pages), `Supplementary_Information` (24 pages), `Cover_Letter` (3 pages); 0 missing characters, 0 errors; new SI-N21/SI-N22 and Replogle/SR passages verified in extracted PDF text. |
+
+## 2026-11-28 typesetting: justified alignment (PDF + DOCX)
+
+| Item | Content |
+| --- | --- |
+| Change | Removed the global `\raggedright` (review-draft setting) from `latex_header.tex`; added `\sloppy` for clean right margins. Table cells keep per-cell left alignment. DOCX outputs regenerated against a patched reference document whose Normal/BodyText/FirstParagraph/Compact styles use `w:jc w:val="both"` (reference.docx kept beside the outputs). |
+| Outputs | `MANUSCRIPT_DRAFT.pdf` (19 pages), `Supplementary_Information.pdf` (24 pages), `Cover_Letter.pdf` (3 pages); 0 missing characters, 0 errors. Overfull boxes reduced to 11 in the manuscript (0.9-17.2 pt, all inside the Extended Data Table 1 nomenclature table) and 1 in SI; cover letter clean. |
+
+## 2026-11-28 headings: bolder block headings + sentence case
+
+| Item | Content |
+| --- | --- |
+| Change | `latex_header.tex` now redefines subsection (## level) as \Large bold block and subsubsection (### level) as \large bold block (previously ### rendered as normal-size run-in). Heading capitalization converted to sentence case across manuscript, SI, and cover letter per journal convention (proper nouns/acronyms preserved). Reference.docx Heading 1-3 styles set to black bold; Heading 3 enlarged; all three DOCX regenerated against it. |
+| Outputs | MANUSCRIPT_DRAFT 19 pages, Supplementary_Information 24 pages, Cover_Letter 3 pages; 0 missing characters, 0 errors. |
+
+## 2026-11-28 headings follow-up (DOCX)
+
+| Item | Content |
+| --- | --- |
+| Change | Post-processed the three generated DOCX files so Heading 1/2/3 styles are black bold (Heading3 enlarged to 14 pt): Heading1 20 pt, Heading2 16 pt, Heading3 14 pt, black. PDF heading styling unchanged from the previous entry (\Large bold for ## level, \large bold block for ### level, sentence case). |
+
+## 2026-11-29 fix: abstract setext-heading font-size bug
+
+| Item | Content |
+| --- | --- |
+| Problem | The standalone `---` separator immediately after the abstract paragraph was parsed by pandoc as a setext level-2 underline, so the whole abstract rendered as a 14.3 pt heading in the PDF and as Heading 2 in the DOCX. |
+| Fix | Removed all standalone `---` horizontal rules from the manuscript (5), SI (4), and cover letter (2) markdown sources. Regenerated TEX/PDF/DOCX for all three. Verified: `\subsection{` count back to the expected 8; PDF page 1 now renders title and Abstract heading at 14.3 pt with body text at 10 pt; DOCX abstract paragraph is First Paragraph (body) style. |
+| Outputs | MANUSCRIPT_DRAFT 19 pages, Supplementary_Information 24 pages, Cover_Letter 3 pages; 0 missing characters, 0 errors. |
+
+## 2026-11-29 remaining-items sweep (raw-data based)
+
+| Item | Content |
+| --- | --- |
+| GSE25066 fixed-network archive | Fixed-network per-patient table (NetITH_239/NetITH_224; 213 genes/567 edges) from the authoritative volume output deposited as the updated Supplementary_Table_26; reproduces OR=0.855 [0.640–1.144], p=0.292, tertiles 21.6/16.7/17.6%. SI-N20 archiving note and INVENTORY updated; figure-verification doc now marks Fig. 2c/EDFig. 9 as pass. |
+| Fig. 1d null | Repo archive `results/control/random_graph_null_summary.json` matches the legend (mean 0.1301, SD 0.0295, range 0.0492–0.1991, z=3.45); the stale 0.1266 copy on the data volume was superseded. Figure-verification doc updated to pass. |
+| Fig. 4 DrugComb permutation | Re-derived from the downloaded DrugComb v1.4 summary table (466,033 records): 11/154 matched, strict concordance 1/11, degree-matched permutation p=0.749 (1,000 draws, seed 42). Outputs archived under `results/depmap/drugcomb_degree_permutation/`; SI updated with the archive pointer. |
+| Author block / funding | Cover-letter signature block filled from the manuscript metadata (Tao Zhu, Tongji Hospital, zhutao@tjh.tjmu.edu.cn, ORCID). Manuscript Funding set to "No external funding declared at this stage (to be completed before submission)." |
+| Formatting | PDF now 12 pt double-spaced (journal submission format); DOCX Normal style set to 12 pt double spacing via the reference document. Page counts: MANUSCRIPT_DRAFT 33, Supplementary_Information 41, Cover_Letter 4; 0 missing characters, 0 errors. |
+
+## 2026-11-29 raw-data completions (perturbation screens + archives)
+
+| Item | Content |
+| --- | --- |
+| Dixit TF CRISPRi screen | Direct TF-perturbation test added: Dixit 2016 K562 CRISPRi TF screen (Zenodo 13350497; 19,268 cells; 190/239 focused genes measured; 496 edges; 3,491 controls). No TF perturbation (27 targeted TFs) shifts NetITH_cell beyond 0.14 pooled SD; none FDR<0.05 (largest IRF1 d=−0.14). Supports the sub-1% GRN-ablation prediction at the perturbation level. SI-N22 extended with part (B); main-text mechanistic sentence updated (main text 3,489 words). |
+| DrugComb archive | DrugComb v1.4 summary table (466,033 records) downloaded from Zenodo; degree-matched permutation re-run (1,000 draws, seed 42): p=0.749, archived under `results/depmap/drugcomb_degree_permutation/`. |
+| GSE25066 fixed table | Fixed-network per-patient table archived as the updated Supplementary_Table_26 (reproduces OR=0.855 [0.640–1.144], p=0.292; tertiles 21.6/16.7/17.6%). |
+| Blocked item | Replogle K562 genome-wide pooled screen (8.4 GB, Zenodo 13350497; figshare 403 region-block): download infeasible at observed throughput; JUN/FOS direct perturbation remains future work and is so stated in the manuscript. |
+| Outputs | MANUSCRIPT_DRAFT 33 pages (12 pt, double-spaced), Supplementary_Information 42 pages, Cover_Letter 4 pages; 0 missing characters, 0 errors; new passages verified in extracted PDF text. |
+
+## 2026-11-29 direct AP-1 CRISPRi completed via HF mirror
+
+| Item | Content |
+| --- | --- |
+| Data route | figshare remained 403 (region block); the Replogle K562 genome-wide pooled screen was obtained from the HuggingFace mirror `pvd232/k562-gwps-raw` (two long-format parquet shards, 100,000 cells; vocab file `critical/vocab_9866_names.json`). |
+| Analysis | NetITH_cell on the 104/239 focused genes present in the mirror vocabulary (254 CollecTRI edges). Pooled AP-1-family knockdown (JUN/FOS/FOSL1/ATF3/STAT3/JUNB/JUND/FOSB; n=96 cells) versus 3,741 non-targeting controls raises NetITH_cell by 0.29 pooled SD (bootstrap 95% CI 0.09-0.48; Mann-Whitney p=0.0038); per-target directions consistent (JUN +0.55, FOSL1 +0.68, STAT3 +0.44). JUN KD-efficacy check uninformative (invariant JUN expression in the subsample). Added as SI-N22(C) and to the main-text mechanistic sentence; word counts 3,493/3,500 (main), 148 (abstract). |
+| Outputs | `results/P01_supplement/gwps_ap1_netith.csv`, `gwps_ap1_summary.json`, `gwps_netith_cells.npz`, `k562_replogle_shard_0/1.parquet`, `vocab_9866_names.json`. MANUSCRIPT_DRAFT 33 pages, Supplementary_Information 42 pages, Cover_Letter 4 pages; 0 missing characters, 0 errors. |
+
+## 2026-11-29 full gwps analysis (optional follow-up completed)
+
+| Item | Content |
+| --- | --- |
+| Data | All 40 `k562_shard_*.parquet` shards (14.4 GB, 1,989,578 cells) downloaded from the HF mirror and verified against the tree manifest. |
+| Result | Full-set direct AP-1 CRISPRi test: pooled 2,006 AP-1-targeted cells versus 75,328 controls gives d=+0.01 [−0.03, +0.06], p=0.55; per-target JUN n=216 (d=+0.03), FOS n=406 (d=0.00), JUNB n=266 (d=+0.12, raw p=0.040, FDR=0.32) — no target significant after BH. The earlier 100k-subsample d=0.29 (p=0.0038) is reported in SI-N22(C) as a subsample artifact and superseded. Main text updated accordingly; word counts 3,497/3,500 (main), 148 (abstract). |
+| Outputs | `results/P01_supplement/gwps_full/` (per-cell CSV, per-target CSV, summary JSON, stats npz); MANUSCRIPT_DRAFT 33 pages, Supplementary_Information 43 pages, Cover_Letter 4 pages; 0 missing characters, 0 errors. |

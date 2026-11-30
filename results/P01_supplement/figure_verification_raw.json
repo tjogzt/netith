@@ -1,0 +1,132 @@
+{
+ "figures_present": [
+  "EDFig10_calibration_dca_nomogram.pdf",
+  "EDFig10_calibration_dca_nomogram.png",
+  "EDFig1_causal_graph.pdf",
+  "EDFig1_causal_graph.png",
+  "EDFig2_crispr_volcano.pdf",
+  "EDFig2_crispr_volcano.png",
+  "EDFig3_proliferation_mediation.pdf",
+  "EDFig3_proliferation_mediation.png",
+  "EDFig4_perturb_seq.pdf",
+  "EDFig4_perturb_seq.png",
+  "EDFig5_phospho_netith.pdf",
+  "EDFig5_phospho_netith.png",
+  "EDFig6_teschendorff_benchmark.pdf",
+  "EDFig6_teschendorff_benchmark.png",
+  "EDFig7_emt_stemness_dtp.pdf",
+  "EDFig7_emt_stemness_dtp.png",
+  "EDFig8_treatment_stratified.pdf",
+  "EDFig8_treatment_stratified.png",
+  "EDFig9_neoadjuvant_pcr.pdf",
+  "EDFig9_neoadjuvant_pcr.png",
+  "Fig1_netith_definition_distribution.pdf",
+  "Fig1_netith_definition_distribution.png",
+  "Fig2_drug_response_clinical.pdf",
+  "Fig2_drug_response_clinical.png",
+  "Fig3_robustness_construct_validity.pdf",
+  "Fig3_robustness_construct_validity.png",
+  "Fig4_ner_hypothesis_generation.pdf",
+  "Fig4_ner_hypothesis_generation.png",
+  "FigS1_spatial_transcriptomics.pdf",
+  "FigS1_spatial_transcriptomics.png",
+  "FigS2_sample_flow.pdf",
+  "FigS2_sample_flow.png",
+  "FigS3_tf_subset_50pct.pdf",
+  "FigS3_tf_subset_50pct.png",
+  "FigS4_signed_vs_unsigned.pdf",
+  "FigS4_signed_vs_unsigned.png"
+ ],
+ "figures_empty": [],
+ "fig1d_null_files": [
+  "random_graph_null_per_rewire.csv",
+  "random_graph_null_summary.csv",
+  "random_graph_null_summary.json"
+ ],
+ "fig2b_cols": [
+  "drug",
+  "target",
+  "pathway",
+  "n_cells",
+  "rho",
+  "p_spearman",
+  "p_mannwhitney",
+  "cohens_d",
+  "mean_IC50",
+  "fdr",
+  "neg_log10_p"
+ ],
+ "fig2b": {
+  "median_rho": NaN,
+  "pct_positive": NaN,
+  "n": 0
+ },
+ "fig2a": {
+  "archive_k": 20,
+  "re_hr": 0.832,
+  "re_ci": [
+   0.64,
+   1.08
+  ],
+  "re_p": 0.168,
+  "manuscript_hr": 0.827,
+  "manuscript_k": 26
+ },
+ "fig2c": {
+  "cols": [
+   "accession",
+   "title",
+   "NetITH",
+   "sample id",
+   "source",
+   "age_years",
+   "er_status_ihc",
+   "pr_status_ihc",
+   "her2_status",
+   "er_status_ihc_esr1_for indeterminate",
+   "clinical_t_stage",
+   "clinical_nodal_status",
+   "clinical_ajcc_stage",
+   "grade",
+   "pathologic_response_pcr_rd",
+   "pathologic_response_rcb_class",
+   "drfs_1_event_0_censored",
+   "drfs_even_time_years",
+   "esr1_status",
+   "erbb2_status",
+   "set_class",
+   "chemosensitivity_prediction",
+   "ggi_class",
+   "pam50_class",
+   "dlda30_prediction",
+   "rcb_0_i_prediction",
+   "tissue",
+   "pcr_bin",
+   "netith_z",
+   "er_pos"
+  ],
+  "n": 306
+ },
+ "fig4": {
+  "cols": [
+   "drugcombdb_available",
+   "n_known_pairs",
+   "n_predicted",
+   "n_matched",
+   "match_rate"
+  ],
+  "head": [
+   {
+    "drugcombdb_available": false,
+    "n_known_pairs": 0,
+    "n_predicted": 154,
+    "n_matched": 0,
+    "match_rate": 0
+   }
+  ]
+ },
+ "fig3h_files": {
+  "tcga/module_conservation_summary.csv": true,
+  "tcga/module_conservation_tf_coefs.csv": true
+ }
+}

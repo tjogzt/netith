@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: environment.yml
+          cache-environment: true
+      - name: Unit tests
+        run: python -m pytest tests/ -q
+      - name: Index-invariance regression test
+        run: python scripts/08_tests/test_index_invariance.py
+      - name: Data-integrity consistency checks
+        run: python scripts/08_tests/verify_consistency.py
