@@ -24,7 +24,7 @@ These choices were fixed before the primary analyses; every alternative construc
 ## What the paper shows
 
 - NetITH is mathematically well defined, computable per sample, and orthogonal to genomic ITH (mutation burden, CNV entropy, methylation entropy).
-- Its drug-sensitivity association (286/286 GDSC compounds directionally positive; 276 FDR<0.05) is robust to a degree-preserving network null model, an expression-dispersion (MAD) baseline, and purity/depth confounders — but the increment over simple baselines is modest (ΔR²=0.003).
+- Its drug-sensitivity association (286/286 GDSC compounds directionally positive; 276 FDR<0.05) is robust to a degree-preserving network null model, an expression-dispersion (MAD) baseline, and purity/depth confounders — but the increment over simple baselines is modest (mean ΔR²=0.0019, median 0.0011).
 - The association is **context-dependent**: inconclusive protective trends in TCGA survival, no neoadjuvant association under the fixed network, resistance-consistent in cell lines, null in PRISM and DrugComb validation (reported as negative results).
 - Regulatory determinants learned in cell lines **attenuate in tumours** under the fixed network (*JUN*-only R² 0.28→0.126; median 0.173 across 33 TCGA cancer types).
 - The paper distills a four-test reporting protocol (null model, scalar baseline, confounding check, fixed-network cross-platform recomputation) for network-state descriptors.
@@ -92,7 +92,7 @@ Large raw matrices are **not** redistributed in this repository; `data/README.md
 3. `scripts/02_controls/` — all construct controls (run in any order; each writes to `results/control/`)
 4. `scripts/03_drugs_ner/` — drug/CRISPR/NER analyses
 5. `scripts/04_singlecell/`, `scripts/05_spatial/`, `scripts/06_clinical/` — platform extensions
-6. `scripts/07_figures/generate_manuscript_figures_v2.py` — all manuscript figures
+6. `code/R/run_all.R` (figure scripts under `code/R/figures/`) — all manuscript figures (the former Python figure script `scripts/07_figures/generate_manuscript_figures_v2.py` is archived in `scripts/archive/`)
 7. `python3 scripts/08_tests/verify_consistency.py` — 24 automated checks (must pass)
 
 ## Continuous integration

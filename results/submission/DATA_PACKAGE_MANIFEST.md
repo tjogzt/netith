@@ -38,14 +38,14 @@ Regeneration: `python3 scripts/07_figures/generate_manuscript_figures_v2.py` (fa
 | Supplementary Fig. 13 | EMT / stemness / DTP biological anchoring | `results/submission/figures/FigS13_emt_stemness_dtp.pdf` |
 | Supplementary Fig. 14 | TCGA treatment-stratified survival (within-system validation) | `results/submission/figures/FigS14_treatment_stratified.pdf` |
 
-## 3. Supplementary Tables (27: S1–S27) — File Mapping
+## 3. Supplementary Tables (S1–S29 data files; S27–S28 are narrative tables) — File Mapping
 
 | Table | Description (per manuscript) | Primary source file(s) |
 |-------|------------------------------|------------------------|
-| S1 | NetITH values, 1,420 GDSC cell lines | `results/submission/tables/Supplementary_Table_01_gdsc_netith_cell_lines.csv` |
-| S2 | NetITH values, 8,384 TCGA samples | `results/submission/tables/Supplementary_Table_02_tcga_netith.csv` |
+| S1 | NetITH values, 1,013 GDSC cell lines | `results/submission/tables/Supplementary_Table_01_gdsc_netith_cell_lines.csv` |
+| S2 | NetITH values, 11,069 TCGA samples | `results/submission/tables/Supplementary_Table_02_tcga_netith.csv` |
 | S3 | Drug sensitivity threshold analysis (286 drugs) | `results/submission/tables/Supplementary_Table_03_netith_drug_thresholds.csv` |
-| S4 | CRISPR differential dependency (18,530 genes) | `results/submission/tables/Supplementary_Table_04_crispr_dependency_netith.csv`（`depmap_differential_dependency.csv` 已弃用，见 DATA_VERSION_NOTES D-7） |
+| S4 | CRISPR differential dependency (18,435 genes) | `results/submission/tables/Supplementary_Table_04_crispr_dependency_netith.csv`（`depmap_differential_dependency.csv` 已弃用，见 DATA_VERSION_NOTES D-7） |
 | S5 | Drug combination predictions (154 combinations) | `results/submission/tables/Supplementary_Table_05_drug_combination_predictions.csv` |
 | S6 | DrugComb external validation (14 tested pairs) | `results/submission/tables/Supplementary_Table_06_drug_combination_validation_summary.csv`; `results/submission/tables/Supplementary_Table_06_drug_combination_validation_detailed.csv` |
 | S7 | GRN rewiring edge statistics (413 edges) | `results/submission/tables/Supplementary_Table_07_network_rewiring_edges.csv`; `results/submission/tables/Supplementary_Table_07_network_rewiring_tf_summary.csv`; `results/submission/tables/Supplementary_Table_07_rewiring_edge_delta.csv`; `results/submission/tables/Supplementary_Table_07_rewiring_consensus.csv` |
@@ -62,13 +62,13 @@ Regeneration: `python3 scripts/07_figures/generate_manuscript_figures_v2.py` (fa
 | S18 | Multi-cancer meta-analysis (26 cancers) | `results/submission/tables/Supplementary_Table_18_multicancer_meta_analysis.csv` |
 | S19 | Cross-platform calibration statistics | `results/submission/tables/Supplementary_Table_19_crossplatform_calibration_stats.csv` |
 | S20 | DCA net benefit summary (7 cancers) | `results/submission/tables/Supplementary_Table_20_dca_summary.csv`; `results/submission/tables/Supplementary_Table_20_dca_net_benefit.csv` |
-| S21 | IMvigor210 multivariable logistic regression (n=298) | `results/submission/tables/Supplementary_Table_21_imvigor210_netith_results.csv` |
+| S21 | IMvigor210 multivariable logistic regression (n=348; 298 with response annotation) | `results/submission/tables/Supplementary_Table_21_imvigor210_netith_results.csv` |
 | S22 | Instrumental variable analysis (top 50 drug-gene pairs) | `results/submission/tables/Supplementary_Table_22_ext_d1_iv_analysis.csv` |
 | S23 | Combinatorial TF interaction screening (190 pairs) | `results/submission/tables/Supplementary_Table_23_ext_d5_combinatorial_screen.csv` |
 | S24 | Phospho-NetITH drug comparison (286 drugs) | `results/submission/tables/Supplementary_Table_24_ext_d6_drug_comparison.csv`; `results/submission/tables/Supplementary_Table_24_ext_d6_phospho_netith.csv` |
 | S25 | Co-expression formulation sensitivity analysis (113 patients) | `results/submission/tables/Supplementary_Table_25_coexpr_formulation_patients.csv`; `results/submission/tables/Supplementary_Table_25_coexpr_formulation_per_cancer.csv`; `results/submission/tables/Supplementary_Table_25_coexpr_formulation_summary.json` |
-| S26 | Within-system chemotherapy validation (GSE25066, 306 pCR-annotated) | `results/submission/tables/Supplementary_Table_26_gse25066_netith_pcr.csv`; `results/submission/tables/Supplementary_Table_26_gse25066_summary.json` |
-| S27 | Construct-baseline comparison (null models, MAD, TF-activity, signaling entropy; median drug Spearman rho and directional consistency) | `results/submission/tables/Supplementary_Table_27_construct_baselines.csv` |
+| S26 | Within-system chemotherapy validation (GSE25066, 306 pCR-annotated; fixed-network NetITH_239 primary column, NetITH_reduced300 sensitivity column) | `results/submission/tables/Supplementary_Table_26_gse25066_netith_pcr.csv`; `results/submission/tables/Supplementary_Table_26_gse25066_summary.json` |
+| S29 | Construct-baseline comparison (null models, MAD, TF-activity, signaling entropy; median drug Spearman rho and directional consistency) | `results/submission/tables/Supplementary_Table_29_construct_baselines.csv` |
 | (former Supp. Fig. 15) | Neoadjuvant GSE25066 panels consolidated into main Fig. 2C; script `code/R/figures/fig02_drug_response.R` |
 
 **New this revision**: treatment-stratified analysis files — `results/submission/source_data/chemo_subset__chemo_results.json` (JSON format needed by `scripts/07_figures/generate_manuscript_figures_v2.py`); `results/chemo_subset/tcga_treatment_classified.csv` and `results/chemo_subset/chemo_per_cancer_results.csv` remain in `results/chemo_subset/`.
@@ -108,9 +108,9 @@ These three files + the 24 table files above constitute the minimum reproducible
 | Directory | Content | Count |
 |-----------|---------|-------|
 | `results/submission/figures/` | Main Fig1–4 + Supplementary Fig. 7–10 + Supplementary Fig1–3, vector PDF + 300-dpi PNG each | 34 files |
-| `results/submission/tables/` | Supplementary Tables S1–S26 data files, prefixed `Supplementary_Table_NN_` | 44 files |
+| `results/submission/tables/` | Supplementary Tables S1–S29 data files, prefixed `Supplementary_Table_NN_` | 45 files |
 | `results/submission/source_data/` | Figure source data (all CSV/JSON inputs of `scripts/07_figures/generate_manuscript_figures_v2.py`, flattened with `__` path separators) — satisfies Nature Portfolio figure source-data policy | 31 files |
-| `results/submission/MANUSCRIPT_DRAFT.md`, `.docx`, `.tex`, `.pdf` | Main manuscript (v5.7) | 4 files |
+| `results/MANUSCRIPT_DRAFT.md`; `results/submission/MANUSCRIPT_DRAFT.docx`, `.tex`, `.pdf` | Main manuscript (v5.7) | 4 files |
 | `results/submission/Supplementary_Information.md`, `.tex`, `.pdf` | Supplementary Information | 3 files |
 | `results/submission/Cover_Letter.tex`, `.pdf` | Cover letter | 2 files |
 

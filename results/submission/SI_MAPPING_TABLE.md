@@ -1,12 +1,13 @@
 # SI–Main Text Mapping Table
 
-**Purpose**: one-to-one correspondence between every Supplementary Information item and the main-text sentence(s) that cite it (main text = Results + Online Methods). Every SI item is cited at least once (verified programmatically: all 26 items SI-M1–SI-M3, SI-N1–SI-N21, SI-D1–SI-D3 have ≥1 citation).
+**Purpose**: one-to-one correspondence between every Supplementary Information item and the main-text sentence(s) that cite it (main text = Results + Online Methods). Every SI item is cited at least once (verified programmatically: all citable items SI-M1–SI-M3, SI-N1–SI-N24, SI-D1–SI-D3 have ≥1 citation (SI-N0 is a navigation menu, not cited)).
 
 | SI item | Title | Cited in main text |
 |---------|-------|--------------------|
 | SI-M1 | Robustness of NetITH computation (details) | A focused set of 239 CollecTRI genes (64 TF-role and 175 target-role genes; present and variably expressed in the assayed transcriptomes) was used for primary analyses; the full 800-TF set is weakly correlated with it (ρ=0.205) — different network definitions capture distinct constructs rather than serving as interchangeable … |
 | SI-M2 | Co-expression formulation sensitivity analysis (corresponds to Supplementary Table 25) | SI-M2). |
 | SI-M3 | Signaling entropy benchmark computation | Signaling entropy computed on the 800 most variable GDSC genes with a correlation-derived adjacency matrix (|Pearson r| thresholded at the 97th percentile of |r|; correlation-weighted; SI-M3). |
+| SI-N0 | Primary definition and pre-specified sensitivity menu | Navigation menu; no main-text citation required. |
 | SI-N1 | Phospho-NetITH signaling-layer extension (details) | Phospho-NetITH correlates moderately with expression NetITH (ρ=0.52) but does not improve drug-sensitivity prediction (SI-N1).   ### Context-dependent associations with survival and treatment response To address question (ii), we asked whether NetITH is associated with drug response and clinical outcome, and whether the … |
 | SI-N2 | Exploratory directional analyses (DirectLiNGAM and instrumental variables, details) | These associations are heterogeneous and built on cross-platform comparisons; uniform-treatment cohorts are needed to resolve them (directional analyses under strong assumptions are in SI-N2).   ### Limited cross-context reconstructability from individual genes or panels To address question (iii), we asked whether NetITH can be … |
 | SI-N3 | Proliferation mediation analysis (Sobel, details) | Proliferation controls attenuate but do not abolish the drug-sensitivity association (SI-N3; |
@@ -27,6 +28,10 @@
 | SI-N18 | Laplacian normalization comparison | SI-N18). |
 | SI-N19 | PRISM Repurposing secondary validation | SI-N19) — together suggesting the GDSC resistance association is cell-line- and assay-specific. |
 | SI-N20 | Four-test descriptor census (protocol calibration panel; six descriptors × four tests; Supplementary Fig. 6) |
+| SI-N21 | Acceptance-direction illustration of the four-test audit list (control panel) | a nine-descriptor control panel (two literature-positive, five negative; SI-N21) reports agreement with the sign of reported associations in only 3/7 externally assessable pairs … (main-text checklist-census paragraph). |
+| SI-N22 | Post-review supplement analyses (independent cohort GSE20194; meta subgroup/regression; panel surrogate; single-cell confounding; CRISPR observational) | GSE20194 no fixed-network pCR association (SI-N22); lineage subgroup heterogeneity (SI-N22); single-cell count adjustment (SI-N22); surrogate transfer (SI-N22). |
+| SI-N23 | Four-test application to Teschendorff signaling entropy (completed) | Teschendorff signaling entropy, recomputed on 932 cell lines (SI-N23), fails Test 1 … not assessable (main-text four-test protocol paragraph). |
+| SI-N24 | Public Perturb-seq screen (Replogle K562 essential) | a Perturb-seq screen (Replogle K562 essential; 310,385 cells; SI-N24) … (main-text Discussion). |
 | SI-D1 | Waddington landscape and mechanistic discussion (extended) | Mechanistically, high-NetITH tumours may preserve differentiation while enabling adaptation; proliferation mediates only a minority of the drug association (SI-D1). |
 | SI-D2 | Limitations (extended) | The CollecTRI-based implementation is deliberately simple and transparent; the trade-offs are curation bias and network-completeness dependence, documented in SI-D2. |
 | SI-D3 | Future directions (extended) | Future priorities are within-system clinical-trial validation, panel-compatible surrogate development, and experimental perturbation tests (SI-D3). |

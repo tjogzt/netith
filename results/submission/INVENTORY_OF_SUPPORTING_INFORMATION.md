@@ -104,8 +104,8 @@ This inventory lists every display item and supporting item in the submission, i
 | Supplementary Table 23 | Combinatorial TF interaction screening (190 TF pairs; 7 significant) |
 | Supplementary Table 24 | Phospho-NetITH drug prediction comparison (286 drugs; ρ=0.52 with expression NetITH; 1/286 improved) |
 | Supplementary Table 25 | Co-expression formulation sensitivity analysis (113 patients; ρ=0.343 with NetITH_E; outcome d=0.22, p=0.37) |
-| Supplementary Table 26 | Within-system chemotherapy validation (GSE25066, 306 patients with pCR; fixed-network per-patient NetITH; OR=0.86 per SD [0.64–1.14], p=0.29; earlier reduced-construction variant OR=1.27, p=0.13, a construction artefact) |
-| Supplementary Table 27 | Construct-baseline comparison (null models, MAD, TF-activity, signaling entropy; median drug Spearman rho and directional consistency) |
+| Supplementary Table 26 | Within-system chemotherapy validation (GSE25066, 306 patients with pCR; primary column is the fixed-network NetITH (NetITH_239; OR=0.86 per SD [0.64–1.14], p=0.29); NetITH_reduced300 is the reduced-construction sensitivity variant (OR=1.27, p=0.13, a construction artefact)) |
+| Supplementary Table 29 | Construct-baseline comparison (null models, MAD, TF-activity, signaling entropy; median drug Spearman rho and directional consistency) |
 
 ## Supplementary Data files
 

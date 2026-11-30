@@ -2,24 +2,44 @@
  "cohort": "GSE25066",
  "n": 306,
  "n_pcr": 57,
- "netith_median": 4.198656846954371,
- "or_per_sd": 1.2712696236546965,
- "ci": [
-  0.9310780877967061,
-  1.7357582325361556
- ],
- "p": 0.13090723376078117,
- "mw_p": 0.108181181274866,
- "pcr_rate_high_vs_low_tertile": 0.08823529411764705,
- "n_edges": 62,
- "n_genes": 300,
- "drfs_hr_per_sd": 1.170959,
- "drfs_ci": [
-  0.906,
-  1.513
- ],
- "drfs_p": 0.2272,
- "drfs_n": 306,
- "drfs_events": 64,
- "drfs_note": "univariable Cox on drfs_even_time_years ~ z-scored NetITH (per SD); recomputed 2026-08-23 from gse25066_netith_pcr.csv"
+ "primary_fixed_network": {
+  "column": "NetITH_239",
+  "n_genes": 213,
+  "n_edges": 567,
+  "or_per_sd": 0.8553175740602175,
+  "ci": [
+   0.6396836842505492,
+   1.1436404749846916
+  ],
+  "p": 0.29169068417311916,
+  "pcr_rate_tertiles_low_mid_high": [
+   0.216,
+   0.167,
+   0.176
+  ]
+ },
+ "sensitivity_reduced_construction": {
+  "column": "NetITH_reduced300",
+  "n_genes": 300,
+  "n_edges": 62,
+  "or_per_sd": 1.2712696236546965,
+  "ci": [
+   0.9310780877967061,
+   1.7357582325361556
+  ],
+  "p": 0.13090723376078117,
+  "note": "top-300-variable-gene construction; not comparable to the fixed network"
+ },
+ "drfs": {
+  "drfs_hr_per_sd": 1.170959,
+  "drfs_ci": [
+   0.906,
+   1.513
+  ],
+  "drfs_p": 0.2272,
+  "drfs_n": 306,
+  "drfs_events": 64,
+  "drfs_note": "univariable Cox on drfs_even_time_years ~ z-scored NetITH (per SD); recomputed 2026-08-23 from gse25066_netith_pcr.csv"
+ },
+ "note": "Recomputed 2026-11-30 from this table: logistic regression of pcr_bin on z-scored NetITH_239 (statsmodels Logit, Wald CI)."
 }
