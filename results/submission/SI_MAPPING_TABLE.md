@@ -1,6 +1,6 @@
 # SI–Main Text Mapping Table
 
-**Purpose**: one-to-one correspondence between every Supplementary Information item and the main-text sentence(s) that cite it (main text = Results + Online Methods). Every SI item is cited at least once (verified programmatically: all citable items SI-M1–SI-M3, SI-N1–SI-N27, SI-D1–SI-D3 have ≥1 citation (SI-N0 is a navigation menu, not cited)).
+**Purpose**: one-to-one correspondence between every Supplementary Information item and the main-text sentence(s) that cite it (main text = Results + Experimental procedures). Every SI item is cited at least once (verified programmatically: all citable items SI-M1–SI-M3, SI-N1–SI-N27, SI-D1–SI-D3 have ≥1 citation (SI-N0 is a navigation menu, not cited)).
 
 | SI item | Title | Cited in main text |
 |---------|-------|--------------------|

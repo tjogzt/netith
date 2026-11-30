@@ -18,20 +18,28 @@
 
 ---
 
-## ABSTRACT
+## The bigger picture
 
-**Motivation:** Network-state scores summarize how transcription factors are wired to their targets, but most are proposed as biomarkers before their behaviour is characterized. We ask whether NetITH, a spectral entropy of a transcription-factor network, measures a regulatory property rather than expression dispersion, and we report what it does and does not predict.
+Computational biology is full of scores that promise to summarize the state of a cell's regulatory wiring in a single number, and such scores are often adopted as biomarkers before anyone has checked what they actually measure. This study takes one such score — the entropy of a transcription-factor network — and puts it through a systematic audit across drug-response screens, tumour cohorts, single-cell and spatial data.
 
-**Results:** NetITH is defined on a curated CollecTRI TF–target network (239 nodes) and computed for 1,013 GDSC cell lines, 11,069 TCGA samples (9,702 primary tumours, 737 matched normals and ≈630 other) and 31,777 single cells. Higher values indicate entropy spread across many TF–target pairs rather than a few dominant regulatory modes. Under the adopted construction, NetITH passes a topology+sign null and purity/depth controls, but does not beat a same-gene dispersion baseline (median ρ 0.232 vs 0.274); its drug association (GDSC ln(IC50) median ρ=0.232; 276/286 FDR<0.05) recurs in an independent panel (CTRPv2: ln(IC50) median ρ=0.19; area-based AAC 0.13 in the resistance direction) but lies largely between lineages (lineage-adjusted median partial ρ≤0.06 for every panel and readout, with at most 5 drugs at FDR<0.05), is not seen for GDSC AUC or in PRISM, is unchanged by adjustment for measured doubling time, adds little incremental prediction (ΔR²=0.0019) and shows no DrugComb enrichment (p=0.75). TCGA survival is inconclusive (HR=0.95 per SD, p=0.12); the neoadjuvant cohort shows no fixed-network association (OR=0.86, p=0.29). NetITH is a characterized regulatory-graph descriptor, not an intratumoural-heterogeneity biomarker; its transferable contribution is a four-test audit list (topology+sign null, scalar baseline, confounding, external-system transfer), illustrated on this score and calibrated on a seven-member control panel — a provisional audit list, not a validated reporting standard.
+The results are a cautionary tale. The score looks impressive at first, correlating with drug resistance for every drug in one screening panel. But the correlation largely comes from which tissue a cell line happens to be from, disappears when the response is read differently, transfers inconsistently to other panels, and does not beat a much simpler baseline. Its clinical associations are similarly weak. The useful product of the study is the audit itself: a four-test checklist (network-null model, scalar baseline, confounding control, and external-system transfer) that can be run on any proposed network-state score. The broader message for data-heavy biology is that a well-documented negative result — knowing exactly where a score works and where it fails — is as valuable as a positive one.
 
-**Availability and implementation:** Code (R and Python): https://github.com/tjogzt/netith; data accessions and processed matrices are listed in Data Availability.
+## Highlights
 
-**Contact:** zhutao@tjh.tjmu.edu.cn
+- A transcription-factor network entropy associates with drug response in two panels
+- The association is largely between lineages and absent on other readouts
+- Neither proliferation rate nor expression dispersion explains the score
+- A provisional four-test audit list is proposed for network-state scores
 
-**Supplementary information:** Supplementary data are available at *Bioinformatics* online.
+## Summary
 
+Network-state scores summarize how transcription factors are wired to their targets, but most are proposed as biomarkers before their behaviour is characterized. NetITH is a spectral entropy of a curated transcription-factor network, computed for each sample. Across pharmacogenomic panels its drug-response association recurs (median Spearman rho=0.23 in GDSC; 0.19 in CTRPv2) yet lies largely between cell lineages, is absent for GDSC AUC and PRISM readouts, does not exceed same-gene expression dispersion, and is unchanged by doubling-time adjustment. Its TCGA survival, neoadjuvant and single-cell associations are weak and construction-dependent. The transferable contribution of this study is a provisional four-test audit list — topology+sign null, scalar baseline, confounding control, external-system transfer — for evaluating any network-state descriptor before cross-system use.
 
-## INTRODUCTION
+## Data science maturity
+
+DSML 3 — Development/pre-production: the descriptor and the audit list have been evaluated across multiple datasets and problem domains (pharmacogenomic panels, pan-cancer survival, neoadjuvant and immunotherapy cohorts, single-cell and spatial data), with open code and archived inputs.
+
+## Introduction
 
 Tumour transcriptomes differ not only in the abundance of individual genes but in how transcription factors (TFs) are wired to their targets. Genetic and non-genetic tumour heterogeneity [1,3] and clone-to-clone rewiring of regulatory programs can change that wiring, yet standard expression summaries collapse it into a few genes or pathways. Network-state descriptors — spectral entropies of regulatory graphs — were proposed to capture this dimension: signalling entropy and differential network entropy derive a system-level entropy from expression-derived graphs [4–7], single-cell entropy estimates differentiation potency from a cell's transcriptome [8], and network-inference and TF-activity frameworks reconstruct regulatory states from expression [9–11]. The field has expanded faster than the mathematical characterization of these scores: a descriptor intended for cross-system use should be defined unambiguously, tested against explicit null expectations, and have its associations reported with their boundaries of validity; without such characterization a score can appear predictive for reasons unrelated to the biology it claims to summarize.
 
@@ -40,7 +48,7 @@ We introduce NetITH, the clipped spectral entropy of a sample-specific signed La
 From these analyses we distilled a four-test audit list (topology+sign null, scalar baseline, confounding, external-system transfer) and illustrate it on this score; the list is provisional and calibrated on a seven-member control panel, and we position it as an audit list rather than a validated reporting standard. Three questions are pre-specified: (i) is NetITH a well-defined, stable graph-spectral quantity that is irreducible to single genes or small panels? (ii) do its drug-response and clinical associations depend on lineage, readout, panel and construction? and (iii) do its regulatory determinants transfer across systems? The Results follow this order; NER-based hypothesis generation and spatial transcriptomics are secondary extensions, presented as hypotheses rather than core claims. Because the non-normalized construction was adopted after observing its drug association, all headline statistics are conditional on that choice; we report this as a limitation rather than correct for it.
 
 
-## RESULTS
+## Results
 Results are organized by the three pre-specified questions above: construct validity (first section), associations with drug response and outcome (second), and transferability (third); hypothesis generation and spatial extensions follow. In brief, NetITH is mathematically well defined but its associations depend on lineage, readout, panel and construction: its regulatory determinants and clinical associations do not transfer across systems, no single gene or small panel reconstructs it, and it adds only modest signal over simple dispersion baselines.
 
 ### A Regulatory-Network Entropy Score
@@ -93,7 +101,7 @@ Bulk NetITH conflates cell types; single-cell data resolve its regulatory archit
 Spatially, on a BRCA Visium section (3,377 spots; Supplementary Fig. 1a), spot-level NetITH is lowest in the tumour core and peaks at the invasive margin (ρ=+0.152, p=8.6×10⁻¹⁹), inversely correlated with B-cell and CAF scores; at Xenium single-cell resolution the tumour-intrinsic gradient is inverted (Supplementary Fig. 1b; core→margin ρ=−0.091), indicating that spot-level signal is dominated by interface microenvironmental cells (SI-N12). Spot-level NetITH is strongly spatially autocorrelated (Moran's I≈0.98), and the nominal radial-gradient p does not survive a spatial block-permutation correction (empirical p=0.73), so the Visium gradient is descriptive at best (SI-N12). These are single-section/single-compendium exploratory observations; the ovarian negative control (Supplementary Fig. 1c) and CRC/LUAD coverage failure (0–3 edges) delimit the assay's domain, and the gradient inversion is a hypothesis for multi-section validation.
 
 
-## DISCUSSION
+## Discussion
 The central observation is that the association depends on lineage, on readout and panel, and on construction, rather than on a transferable biological context: NetITH trends protective for survival in some cancer types, is resistance-associated in cell lines, and is neutral in the neoadjuvant context and neutral-to-resistance-consistent in immunotherapy; the evidence spans platforms: under the fixed-network construction GSE25066 shows no association with pCR (OR=0.86 per SD, p=0.29; the previously reported opposite-direction trend reflected the construction change), while patient-level single-cell NetITH_E (a Shannon entropy, not the von Neumann score) shows better outcome with higher values (d=0.62, p=0.017; exploratory). IMvigor210 showed a resistance-consistent OS trend (HR=1.14 per SD [1.01–1.28], p=0.036) reported for transparency, not interpreted as treatment benefit or harm, with a non-significant response association (OR=0.88 per SD, p=0.36), and an independent PRISM screen showed no NetITH–sensitivity association (median ρ=0.002; 0/1,482 compounds FDR<0.05; SI-N19) ; in CTRPv2 the association recurs but, as in GDSC, lies largely between lineages (SI-N25). Proliferation does not account for the drug association: an expression metagene mediates a minority of it (SI-D1) and measured doubling time is uncorrelated with NetITH (SI-N25). NetITH was uncorrelated with EMT (ρ=0.03, p=0.37, GDSC), weakly negatively with stemness [24] (ρ=−0.14, TCGA), and showed no enrichment for persister programs (Fisher p=0.96; Supplementary Fig. 13) — it captures regulatory-graph spectral dispersion rather than a plasticity pathway (SI-D1; Supplementary Table 15).
 
 Relative to existing heterogeneity metrics, NetITH occupies a distinct axis — orthogonal to genomic ITH and weakly correlated with Teschendorff signaling entropy (Construct Controls) — and its pooled survival association is null (per-SD HR=0.953, p=0.118; I²=56.5%). The curated topology adds a statistical increment over degree-preserving rewiring (0.232 versus a null mean of 0.140), but the score does not exceed same-gene-set dispersion, either on the focused set (0.232 versus 0.274) or on random size-matched CollecTRI sub-networks, where NetITH exceeds the same-set MAD in 13% of 500 draws (SI-N26). A parsimonious alternative reading — that NetITH merely re-encodes the activation of well-studied, proliferation-linked regulons on a curated prior — is tempered by three observations: the score's purity robustness contrasts with the purity-sensitive scalar baselines (|ρ|≤0.093 versus 0.19–0.62; SI-N14), its *JUN* association resides in network context rather than *JUN* abundance (ρ=0.037), and, unlike scalar baselines, its topology contribution is directly testable against a curated regulatory structure (Test 1). The reader-facing takeaway is boundary knowledge: which descriptor properties hold under which construction, readout, and system — and which do not — documented across four platforms and multiple cohorts.
@@ -121,7 +129,7 @@ The NetITH association varies by system, lineage, readout and panel — a descri
 
 Cross-system comparisons do not establish within-person causal effects; the GDSC-to-GSE25066 direction is concordant under the fixed network, and the PRISM null alongside the CTRPv2 recurrence shows that the raw association varies by panel.
 
-**Limitations.** All headline statistics are conditional on the adopted (outcome-chosen) construction; selection-adjusted inference was not performed. Five limitations merit emphasis. First, cross-platform and cross-network comparability: NetITH scales differ ~1.9-fold between GDSC and TCGA, and different network definitions (focused versus 800-TF; expression versus co-expression) capture related but distinct constructs; we report normalized entropy and construction-specific results, but no common scale exists (SI-D2). Second, the increment over simple dispersion metrics is modest: drug associations are comparable in strength to expression MAD and incremental prediction beyond lineage and expression is small (mean ΔR²=0.0019), though the network prior is testable against a curated topology and carries directional uniformity (286/286). Third, single-section spatial and small single-cell cohorts provide no biological replication, so these gradients are hypothesis-generating. Fourth, the raw drug association varies by readout and panel for reasons we could not resolve: it is present for ln(IC50) in GDSC and for both ln(IC50) and AAC in CTRPv2, but not for GDSC AUC or PRISM, and measured doubling time does not explain it (SI-N25). Growth-rate-inhibition metrics were not computed because they require raw dose–response curves and assay durations that are not in the GDSC2 summary table. In every response panel NetITH was carried over by cell-line identity, so these are readout-robustness checks rather than tests of the construction in an independent system. Fifth, the association is sensitive to the gene set: the focused set was fixed on single-cell data before the GDSC analysis (Online Methods), yet across 500 random size-matched CollecTRI sub-networks the median drug ρ ranged from −0.055 to 0.311 (median 0.131), with the focused set at the 96th percentile (empirical p=0.042; SI-N26). Further limitations are in SI-D2.
+**Limitations.** All headline statistics are conditional on the adopted (outcome-chosen) construction; selection-adjusted inference was not performed. Five limitations merit emphasis. First, cross-platform and cross-network comparability: NetITH scales differ ~1.9-fold between GDSC and TCGA, and different network definitions (focused versus 800-TF; expression versus co-expression) capture related but distinct constructs; we report normalized entropy and construction-specific results, but no common scale exists (SI-D2). Second, the increment over simple dispersion metrics is modest: drug associations are comparable in strength to expression MAD and incremental prediction beyond lineage and expression is small (mean ΔR²=0.0019), though the network prior is testable against a curated topology and carries directional uniformity (286/286). Third, single-section spatial and small single-cell cohorts provide no biological replication, so these gradients are hypothesis-generating. Fourth, the raw drug association varies by readout and panel for reasons we could not resolve: it is present for ln(IC50) in GDSC and for both ln(IC50) and AAC in CTRPv2, but not for GDSC AUC or PRISM, and measured doubling time does not explain it (SI-N25). Growth-rate-inhibition metrics were not computed because they require raw dose–response curves and assay durations that are not in the GDSC2 summary table. In every response panel NetITH was carried over by cell-line identity, so these are readout-robustness checks rather than tests of the construction in an independent system. Fifth, the association is sensitive to the gene set: the focused set was fixed on single-cell data before the GDSC analysis (Experimental procedures), yet across 500 random size-matched CollecTRI sub-networks the median drug ρ ranged from −0.055 to 0.311 (median 0.131), with the focused set at the 96th percentile (empirical p=0.042; SI-N26). Further limitations are in SI-D2.
 
 **A four-test audit list (proposed).** The analyses above are organised as a four-test audit list for evaluating any network-state descriptor before cross-system use, with an explicit rule where one is available and a stated status otherwise (Table 2). **Test 1, topology+sign versus null.** Screening rule (provisional): exceed a degree-preserving random-network null (canonical design: undirected double-edge swap with shuffled weights, 1,000 draws, empirical p<0.05); because the null permutes signed weights onto rewired topologies, it is a joint topology+sign null. NetITH: real median ρ=0.232 versus null mean 0.140 (range −0.014 to 0.237; empirical p=0.002); the directed configuration-model design gives mean 0.127 and empirical p=0.001 (SI-N14), and the canonical census design gives mean 0.140 (SI-N20). **Test 2, scalar baseline (diagnostic).** NetITH median ρ=0.232 versus focused-gene MAD 0.274, with higher directional consistency (286/286 versus 270/286), so it is not stronger than the scalar baseline. **Test 3, confounding.** Screening rule (provisional): no |ρ|>0.3 with purity or depth. NetITH: |ρ|≤0.093 across five purity estimates and ρ=−0.114 with a depth proxy (one cancer type, EL, reaches ρ=−0.422 at the per-cancer level; SI-N14). **Test 4, external-system transfer (diagnostic).** Fitted parameters or a fixed construction are applied to an independent system. NetITH: GDSC-trained 4-TF coefficients give ρ=−0.06 in GSE25066 (no transfer), and the fixed construction recomputed in two neoadjuvant cohorts shows no association (pooled OR=0.96 [0.77–1.18], p=0.67; SI-N22); response panels scored with carried-over GDSC NetITH values (GDSC AUC, PRISM, CTRPv2; SI-N25) and refits in new cohorts (*JUN*-only R² 0.28→0.126 under the matched definition) are sensitivity analyses, not Test 4 results (Fig. 3h; SI-D2). The multiplicity unit is the drug panel (≈19 effective tests; SI-N3). Application to existing descriptors: TF-activity aggregates fail Test 2 (median ρ=−0.098 for the primary weighted-mean aggregate, 7/286 positive; SI-N16/SI-N20), and signaling entropy is construct-orthogonal (ρ=0.193; Supplementary Fig. 12); full census outcomes are in SI-N20, and an alternative STRING-scaffold recomputation in SI-N23. NetITH passes Tests 1 and 3, does not beat the scalar-baseline comparison in raw strength (diagnostic) and fails the external-system transfer test, which is the basis for the conclusion that its associations do not transfer.
 
@@ -139,7 +147,29 @@ Cross-system comparisons do not establish within-person causal effects; the GDSC
 **Take-home message.** This study establishes a well-defined, mathematically characterizable network-state descriptor — under the adopted construction — together with its sensitivity boundaries; it rules out single-gene reconstruction, cross-system coefficient transfer, and independent prognostic value for NetITH. Its raw drug association recurs in a second panel but lies largely between lineages. The general lesson is the four-test audit list above, which we propose as a provisional audit list for network-state descriptors before cross-system use, illustrated on this score; it is preliminary because its acceptance-direction calibration rests on seven expression signatures in one pharmacogenomic arena (SI-N21).
 
 
-## Online Methods
+## Experimental procedures
+
+**Resource availability.**
+
+- **Lead contact.** Requests for further information should be directed to and will be fulfilled by the lead contact, Tao Zhu (zhutao@tjh.tjmu.edu.cn).
+- **Materials availability.** This study did not generate new unique reagents or datasets beyond the processed matrices released publicly.
+- **Data and code availability.** All datasets are public and are cited below with their accessions or identifiers, in the format requested by the journal for data citations; the corresponding [dataset] entries will be finalised in the reference list at the formatting stage.
+  - GDSC2 pharmacogenomic screen (gene expression, IC50): https://www.cancerrxgene.org (GDSC2 release; data downloaded 2026-07-27)
+  - TCGA pan-cancer RNA-seq, MC3 mutations (Synapse syn7824274), GISTIC2 copy number and Illumina 450K methylation: UCSC Xena / GDC (EB++AdjustPANCAN matrix, 11,069 samples)
+  - DepMap 26Q1 CRISPR (Chronos) dependency: https://depmap.org
+  - GSE25066 (GEO), GSE20194 (GEO), GSE131907 (GEO), GSE120575 (GEO), GSE72056 (GEO), GSE123139 (GEO), GSE115978 (GEO)
+  - IMvigor210 (NCT02108652 companion RNA-seq data)
+  - DrugComb v1.4 (Zenodo DOI 10.5281/zenodo.11102665)
+  - CZ CELLxGENE Discover collection 61e422dd (dataset 134d34af)
+  - CollecTRI signed network (data/collectri_network.csv snapshot; published collection [12])
+  - CTRPv2 (PharmacoDB/ORCESTRA PharmacoSet)
+  - PRISM 19Q4 (DepMap)
+  - CCLE cell-line annotations (https://data.broadinstitute.org/ccle/Cell_lines_annotations_20181226.txt)
+  - 10x Visium (BRCA, OV) and Xenium (breast IDC) public sections
+
+  Processed NetITH matrices (Supplementary Tables 1–2) and calibrated values are provided as Supplementary Data and will be deposited with the final article; the frozen reviewer archive contains the same matrices.
+
+  All custom analysis code (Python; complete pipeline runs in ~3 h on a standard workstation) is available in a public GitHub repository (github.com/tjogzt/netith, tagged release v5.7.1), with the environment locked in `environment.yml`. A reviewer-accessible private archive containing the tagged code, processed data and expected-output checksums is provided to editors and reviewers, in line with journal policy that code central to the conclusions be available during review. The repository will additionally be archived at Zenodo and the DOI inserted in the availability statement at the formatting stage; reproducibility from raw data to every figure is documented in the repository README with per-figure commands and source-data files. The revision analyses added for this round (CTRPv2/PRISM readout panels, random size-matched sub-network control, per-SD TCGA meta-analysis, doubling-time adjustment) are implemented in `code/R/19_readout_panels.R`, `20_random_subnetwork_control.R`, `21_tcga_continuous_meta.R` and `22_doubling_time_adjustment.R`.
 
 **Summary.** Full computational protocols, software versions and per-analysis parameters are provided in SI-M4; the main text summarises the design.
 
@@ -155,29 +185,6 @@ Cross-system comparisons do not establish within-person causal effects; the GDSC
 
 **Ethics.** All analyses used publicly available, de-identified data from their source consortia under their respective data-use agreements; no new human or animal data were generated.
 
-### Data Availability
-
-All datasets are public and are cited below with their accessions or identifiers, in the format requested by the journal for data citations; the corresponding [dataset] entries will be finalised in the reference list at the formatting stage.
-
-- GDSC2 pharmacogenomic screen (gene expression, IC50): https://www.cancerrxgene.org (GDSC2 release; data downloaded 2026-07-27)
-- TCGA pan-cancer RNA-seq, MC3 mutations (Synapse syn7824274), GISTIC2 copy number and Illumina 450K methylation: UCSC Xena / GDC (EB++AdjustPANCAN matrix, 11,069 samples)
-- DepMap 26Q1 CRISPR (Chronos) dependency: https://depmap.org
-- GSE25066 (GEO), GSE20194 (GEO), GSE131907 (GEO), GSE120575 (GEO), GSE72056 (GEO), GSE123139 (GEO), GSE115978 (GEO)
-- IMvigor210 (NCT02108652 companion RNA-seq data)
-- DrugComb v1.4 (Zenodo DOI 10.5281/zenodo.11102665)
-- CZ CELLxGENE Discover collection 61e422dd (dataset 134d34af)
-- CollecTRI signed network (data/collectri_network.csv snapshot; published collection [12])
-- CTRPv2 (PharmacoDB/ORCESTRA PharmacoSet)
-- PRISM 19Q4 (DepMap)
-- CCLE cell-line annotations (https://data.broadinstitute.org/ccle/Cell_lines_annotations_20181226.txt)
-- 10x Visium (BRCA, OV) and Xenium (breast IDC) public sections
-
-Processed NetITH matrices (Supplementary Tables 1–2) and calibrated values are provided as Supplementary Data and will be deposited with the final article; the frozen reviewer archive contains the same matrices.
-
-### Code Availability
-
-All custom analysis code (Python; complete pipeline runs in ~3 h on a standard workstation) is available in a public GitHub repository (github.com/tjogzt/netith, tagged release v5.7.1), with the environment locked in `environment.yml`. A reviewer-accessible private archive containing the tagged code, processed data and expected-output checksums is provided to editors and reviewers, in line with journal policy that code central to the conclusions be available during review. The repository will additionally be archived at Zenodo and the DOI inserted in the availability statement at the formatting stage; reproducibility from raw data to every figure is documented in the repository README with per-figure commands and source-data files. The revision analyses added for this round (CTRPv2/PRISM readout panels, random size-matched sub-network control, per-SD TCGA meta-analysis, doubling-time adjustment) are implemented in `code/R/19_readout_panels.R`, `20_random_subnetwork_control.R`, `21_tcga_continuous_meta.R` and `22_doubling_time_adjustment.R`.
-
 ### Author Contributions
 
 T.Z. conceived and designed the study, interpreted the results, and supervised the work. Q.M. performed the core analyses, prepared the figures and drafted the manuscript. T.H. contributed to data curation, secondary analyses and figure preparation, and revised the manuscript. P.C., C.X., Y.W. and Q.S. contributed to data curation, validation and clinical interpretation. All authors reviewed and approved the final manuscript.
@@ -186,9 +193,13 @@ T.Z. conceived and designed the study, interpreted the results, and supervised t
 
 We thank the GDSC, TCGA, DepMap, DrugComb, GEO and CollecTRI teams for the public resources on which this study depends. Generative AI (large language model) assistance was used for language editing, code drafting and internal consistency checking; all analyses, numerical results, interpretations and the final text were verified by the authors, who take full responsibility for the content.
 
-### Competing Interests
+### Declaration of interests
 
 The authors declare no competing interests.
+
+### Declaration of generative AI
+
+During the preparation of this work, the authors used large-language-model-based tools for internal consistency checking and language review. The authors reviewed and edited all content and take full responsibility for the content of the publication.
 
 ### Funding
 
@@ -196,7 +207,7 @@ This work was supported by the National Natural Science Foundation of China (gra
 
 ---
 
-## FIGURE LEGENDS
+## Figure legends
 
 **Figure 1: NetITH: definition, distributions, and construct controls.**
 (A) Schematic of von Neumann entropy computation from the CollecTRI TF–target weighted graph (bulk: edge weights w·|z|·|z′| with w ∈ {−1,+1}; spatial: |ρ| co-expression). Boxes and arrows illustrate the pipeline; no data plotted.
@@ -228,9 +239,9 @@ This work was supported by the National Natural Science Foundation of China (gra
 
 ---
 
-## SUPPLEMENTARY INFORMATION
+## Supplemental information
 
-Supplementary Figures S1–S15 (embedded with full legends), Supplementary Tables S1–S31, Supplementary Notes (SI-N1–SI-N27), Supplementary Methods (SI-M1–SI-M4), Supplementary Discussion (SI-D1–SI-D3), and the code map are provided in the self-contained Supplementary Information file. Large data matrices are additionally provided as Supplementary Data (CSV) with checksums in DATA_PACKAGE_MANIFEST.md.
+Supplemental information (27 notes, 31 tables, 15 figures) can be found online alongside this article.
 
 ## REFERENCES
 

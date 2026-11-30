@@ -2,7 +2,7 @@
 
 **Repository**: `github.com/tjogzt/netith`
 
-**Manuscript**: *NetITH: a transcription-factor network entropy with lineage-dependent, readout- and panel-variable drug associations, and a provisional four-test audit list* (Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T; target: *Bioinformatics* (Oxford University Press); submission in preparation).
+**Manuscript**: *NetITH: a transcription-factor network entropy with lineage-dependent, readout- and panel-variable drug associations, and a provisional four-test audit list* (Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T; target: *Patterns* (Cell Press); submission in preparation).
 
 NetITH is the von Neumann entropy of a sample-specific Laplacian built on a curated, signed CollecTRI TF→target graph with cohort-level expression weights. This repository contains the complete analysis pipeline: from public transcriptomic data to the manuscript's figures, tables, and every reported statistic.
 
@@ -70,7 +70,7 @@ Tested with Python 3.12 (see `results/submission/ENVIRONMENT.txt` for the exact 
 
 ## Data
 
-All primary data are public from their source consortia (accessions listed in the manuscript's Online Methods, Data Provenance):
+All primary data are public from their source consortia (accessions listed in the manuscript's Experimental procedures, Resource availability):
 
 | Dataset | Source | Used for |
 |---|---|---|
@@ -111,4 +111,4 @@ MIT — see [LICENSE](LICENSE).
 
 ## Citation
 
-Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T. NetITH: a transcription-factor network entropy with lineage-dependent, readout- and panel-variable drug associations, and a provisional four-test audit list. *Bioinformatics* (Oxford University Press; submission in preparation). DOI to be added upon acceptance.
+Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T. NetITH: a transcription-factor network entropy with lineage-dependent, readout- and panel-variable drug associations, and a provisional four-test audit list. *Patterns* (Cell Press; submission in preparation). DOI to be added upon acceptance.

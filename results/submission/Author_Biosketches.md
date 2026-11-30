@@ -2,7 +2,7 @@
 
 Manuscript: **NetITH: a transcription-factor network entropy with lineage-dependent, readout- and panel-variable drug associations, and a provisional four-test audit list**
 
-Target journal: *Bioinformatics* (Oxford University Press), Original Paper.
+Target journal: *Patterns* (Cell Press), research article.
 
 ## Author information (submission-system record)
 
@@ -129,5 +129,5 @@ ORCID are given in the table above.
 ---
 
 *Note: an author photograph link supplied in the source message was not embedded in this
-document; photographs are not required for the Bioinformatics submission and the link is not
+document; photographs are not required for the Patterns submission and the link is not
 guaranteed to persist.*

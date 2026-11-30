@@ -159,49 +159,72 @@ Huazhong University of Science and Technology, Wuhan, China
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{ABSTRACT}\label{abstract}
+\subsection{The bigger picture}\label{the-bigger-picture}
 
-\textbf{Motivation:} Network-state scores summarize how transcription
-factors are wired to their targets, but most are proposed as biomarkers
-before their behaviour is characterized. We ask whether NetITH, a
-spectral entropy of a transcription-factor network, measures a
-regulatory property rather than expression dispersion, and we report
-what it does and does not predict.
+Computational biology is full of scores that promise to summarize the
+state of a cell's regulatory wiring in a single number, and such scores
+are often adopted as biomarkers before anyone has checked what they
+actually measure. This study takes one such score --- the entropy of a
+transcription-factor network --- and puts it through a systematic audit
+across drug-response screens, tumour cohorts, single-cell and spatial
+data.
 
-\textbf{Results:} NetITH is defined on a curated CollecTRI TF--target
-network (239 nodes) and computed for 1,013 GDSC cell lines, 11,069 TCGA
-samples (9,702 primary tumours, 737 matched normals and ≈630 other) and
-31,777 single cells. Higher values indicate entropy spread across many
-TF--target pairs rather than a few dominant regulatory modes. Under the
-adopted construction, NetITH passes a topology+sign null and
-purity/depth controls, but does not beat a same-gene dispersion baseline
-(median ρ 0.232 vs 0.274); its drug association (GDSC ln(IC50) median
-ρ=0.232; 276/286 FDR\textless0.05) recurs in an independent panel
-(CTRPv2: ln(IC50) median ρ=0.19; area-based AAC 0.13 in the resistance
-direction) but lies largely between lineages (lineage-adjusted median
-partial ρ≤0.06 for every panel and readout, with at most 5 drugs at
-FDR\textless0.05), is not seen for GDSC AUC or in PRISM, is unchanged by
-adjustment for measured doubling time, adds little incremental
-prediction (ΔR²=0.0019) and shows no DrugComb enrichment (p=0.75). TCGA
-survival is inconclusive (HR=0.95 per SD, p=0.12); the neoadjuvant
-cohort shows no fixed-network association (OR=0.86, p=0.29). NetITH is a
-characterized regulatory-graph descriptor, not an
-intratumoural-heterogeneity biomarker; its transferable contribution is
-a four-test audit list (topology+sign null, scalar baseline,
-confounding, external-system transfer), illustrated on this score and
-calibrated on a seven-member control panel --- a provisional audit list,
-not a validated reporting standard.
+The results are a cautionary tale. The score looks impressive at first,
+correlating with drug resistance for every drug in one screening panel.
+But the correlation largely comes from which tissue a cell line happens
+to be from, disappears when the response is read differently, transfers
+inconsistently to other panels, and does not beat a much simpler
+baseline. Its clinical associations are similarly weak. The useful
+product of the study is the audit itself: a four-test checklist
+(network-null model, scalar baseline, confounding control, and
+external-system transfer) that can be run on any proposed network-state
+score. The broader message for data-heavy biology is that a
+well-documented negative result --- knowing exactly where a score works
+and where it fails --- is as valuable as a positive one.
 
-\textbf{Availability and implementation:} Code (R and Python):
-https://github.com/tjogzt/netith; data accessions and processed matrices
-are listed in Data Availability.
+\subsection{Highlights}\label{highlights}
 
-\textbf{Contact:} zhutao@tjh.tjmu.edu.cn
+\begin{itemize}
+\tightlist
+\item
+  A transcription-factor network entropy associates with drug response
+  in two panels
+\item
+  The association is largely between lineages and absent on other
+  readouts
+\item
+  Neither proliferation rate nor expression dispersion explains the
+  score
+\item
+  A provisional four-test audit list is proposed for network-state
+  scores
+\end{itemize}
 
-\textbf{Supplementary information:} Supplementary data are available at
-\emph{Bioinformatics} online.
+\subsection{Summary}\label{summary}
 
-\subsection{INTRODUCTION}\label{introduction}
+Network-state scores summarize how transcription factors are wired to
+their targets, but most are proposed as biomarkers before their
+behaviour is characterized. NetITH is a spectral entropy of a curated
+transcription-factor network, computed for each sample. Across
+pharmacogenomic panels its drug-response association recurs (median
+Spearman rho=0.23 in GDSC; 0.19 in CTRPv2) yet lies largely between cell
+lineages, is absent for GDSC AUC and PRISM readouts, does not exceed
+same-gene expression dispersion, and is unchanged by doubling-time
+adjustment. Its TCGA survival, neoadjuvant and single-cell associations
+are weak and construction-dependent. The transferable contribution of
+this study is a provisional four-test audit list --- topology+sign null,
+scalar baseline, confounding control, external-system transfer --- for
+evaluating any network-state descriptor before cross-system use.
+
+\subsection{Data science maturity}\label{data-science-maturity}
+
+DSML 3 --- Development/pre-production: the descriptor and the audit list
+have been evaluated across multiple datasets and problem domains
+(pharmacogenomic panels, pan-cancer survival, neoadjuvant and
+immunotherapy cohorts, single-cell and spatial data), with open code and
+archived inputs.
+
+\subsection{Introduction}\label{introduction}
 
 Tumour transcriptomes differ not only in the abundance of individual
 genes but in how transcription factors (TFs) are wired to their targets.
@@ -251,7 +274,7 @@ construction was adopted after observing its drug association, all
 headline statistics are conditional on that choice; we report this as a
 limitation rather than correct for it.
 
-\subsection{RESULTS}\label{results}
+\subsection{Results}\label{results}
 
 Results are organized by the three pre-specified questions above:
 construct validity (first section), associations with drug response and
@@ -641,7 +664,7 @@ observations; the ovarian negative control (Supplementary Fig. 1c) and
 CRC/LUAD coverage failure (0--3 edges) delimit the assay's domain, and
 the gradient inversion is a hypothesis for multi-section validation.
 
-\subsection{DISCUSSION}\label{discussion}
+\subsection{Discussion}\label{discussion}
 
 The central observation is that the association depends on lineage, on
 readout and panel, and on construction, rather than on a transferable
@@ -824,10 +847,10 @@ response panel NetITH was carried over by cell-line identity, so these
 are readout-robustness checks rather than tests of the construction in
 an independent system. Fifth, the association is sensitive to the gene
 set: the focused set was fixed on single-cell data before the GDSC
-analysis (Online Methods), yet across 500 random size-matched CollecTRI
-sub-networks the median drug ρ ranged from −0.055 to 0.311 (median
-0.131), with the focused set at the 96th percentile (empirical p=0.042;
-SI-N26). Further limitations are in SI-D2.
+analysis (Experimental procedures), yet across 500 random size-matched
+CollecTRI sub-networks the median drug ρ ranged from −0.055 to 0.311
+(median 0.131), with the focused set at the 96th percentile (empirical
+p=0.042; SI-N26). Further limitations are in SI-D2.
 
 \textbf{A four-test audit list (proposed).} The analyses above are
 organised as a four-test audit list for evaluating any network-state
@@ -956,7 +979,85 @@ use, illustrated on this score; it is preliminary because its
 acceptance-direction calibration rests on seven expression signatures in
 one pharmacogenomic arena (SI-N21).
 
-\subsection{Online Methods}\label{online-methods}
+\subsection{Experimental procedures}\label{experimental-procedures}
+
+\textbf{Resource availability.}
+
+\begin{itemize}
+\item
+  \textbf{Lead contact.} Requests for further information should be
+  directed to and will be fulfilled by the lead contact, Tao Zhu
+  (zhutao@tjh.tjmu.edu.cn).
+\item
+  \textbf{Materials availability.} This study did not generate new
+  unique reagents or datasets beyond the processed matrices released
+  publicly.
+\item
+  \textbf{Data and code availability.} All datasets are public and are
+  cited below with their accessions or identifiers, in the format
+  requested by the journal for data citations; the corresponding
+  {[}dataset{]} entries will be finalised in the reference list at the
+  formatting stage.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    GDSC2 pharmacogenomic screen (gene expression, IC50):
+    https://www.cancerrxgene.org (GDSC2 release; data downloaded
+    2026-07-27)
+  \item
+    TCGA pan-cancer RNA-seq, MC3 mutations (Synapse syn7824274), GISTIC2
+    copy number and Illumina 450K methylation: UCSC Xena / GDC
+    (EB++AdjustPANCAN matrix, 11,069 samples)
+  \item
+    DepMap 26Q1 CRISPR (Chronos) dependency: https://depmap.org
+  \item
+    GSE25066 (GEO), GSE20194 (GEO), GSE131907 (GEO), GSE120575 (GEO),
+    GSE72056 (GEO), GSE123139 (GEO), GSE115978 (GEO)
+  \item
+    IMvigor210 (NCT02108652 companion RNA-seq data)
+  \item
+    DrugComb v1.4 (Zenodo DOI 10.5281/zenodo.11102665)
+  \item
+    CZ CELLxGENE Discover collection 61e422dd (dataset 134d34af)
+  \item
+    CollecTRI signed network (data/collectri\_network.csv snapshot;
+    published collection {[}12{]})
+  \item
+    CTRPv2 (PharmacoDB/ORCESTRA PharmacoSet)
+  \item
+    PRISM 19Q4 (DepMap)
+  \item
+    CCLE cell-line annotations
+    (https://data.broadinstitute.org/ccle/Cell\_lines\_annotations\_20181226.txt)
+  \item
+    10x Visium (BRCA, OV) and Xenium (breast IDC) public sections
+  \end{itemize}
+
+  Processed NetITH matrices (Supplementary Tables 1--2) and calibrated
+  values are provided as Supplementary Data and will be deposited with
+  the final article; the frozen reviewer archive contains the same
+  matrices.
+
+  All custom analysis code (Python; complete pipeline runs in
+  \textasciitilde3 h on a standard workstation) is available in a public
+  GitHub repository (github.com/tjogzt/netith, tagged release v5.7.1),
+  with the environment locked in \texttt{environment.yml}. A
+  reviewer-accessible private archive containing the tagged code,
+  processed data and expected-output checksums is provided to editors
+  and reviewers, in line with journal policy that code central to the
+  conclusions be available during review. The repository will
+  additionally be archived at Zenodo and the DOI inserted in the
+  availability statement at the formatting stage; reproducibility from
+  raw data to every figure is documented in the repository README with
+  per-figure commands and source-data files. The revision analyses added
+  for this round (CTRPv2/PRISM readout panels, random size-matched
+  sub-network control, per-SD TCGA meta-analysis, doubling-time
+  adjustment) are implemented in \texttt{code/R/19\_readout\_panels.R},
+  \texttt{20\_random\_subnetwork\_control.R},
+  \texttt{21\_tcga\_continuous\_meta.R} and
+  \texttt{22\_doubling\_time\_adjustment.R}.
+\end{itemize}
 
 \textbf{Summary.} Full computational protocols, software versions and
 per-analysis parameters are provided in SI-M4; the main text summarises
@@ -1046,73 +1147,6 @@ cell lines.
 data from their source consortia under their respective data-use
 agreements; no new human or animal data were generated.
 
-\subsubsection{Data Availability}\label{data-availability}
-
-All datasets are public and are cited below with their accessions or
-identifiers, in the format requested by the journal for data citations;
-the corresponding {[}dataset{]} entries will be finalised in the
-reference list at the formatting stage.
-
-\begin{itemize}
-\tightlist
-\item
-  GDSC2 pharmacogenomic screen (gene expression, IC50):
-  https://www.cancerrxgene.org (GDSC2 release; data downloaded
-  2026-07-27)
-\item
-  TCGA pan-cancer RNA-seq, MC3 mutations (Synapse syn7824274), GISTIC2
-  copy number and Illumina 450K methylation: UCSC Xena / GDC
-  (EB++AdjustPANCAN matrix, 11,069 samples)
-\item
-  DepMap 26Q1 CRISPR (Chronos) dependency: https://depmap.org
-\item
-  GSE25066 (GEO), GSE20194 (GEO), GSE131907 (GEO), GSE120575 (GEO),
-  GSE72056 (GEO), GSE123139 (GEO), GSE115978 (GEO)
-\item
-  IMvigor210 (NCT02108652 companion RNA-seq data)
-\item
-  DrugComb v1.4 (Zenodo DOI 10.5281/zenodo.11102665)
-\item
-  CZ CELLxGENE Discover collection 61e422dd (dataset 134d34af)
-\item
-  CollecTRI signed network (data/collectri\_network.csv snapshot;
-  published collection {[}12{]})
-\item
-  CTRPv2 (PharmacoDB/ORCESTRA PharmacoSet)
-\item
-  PRISM 19Q4 (DepMap)
-\item
-  CCLE cell-line annotations
-  (https://data.broadinstitute.org/ccle/Cell\_lines\_annotations\_20181226.txt)
-\item
-  10x Visium (BRCA, OV) and Xenium (breast IDC) public sections
-\end{itemize}
-
-Processed NetITH matrices (Supplementary Tables 1--2) and calibrated
-values are provided as Supplementary Data and will be deposited with the
-final article; the frozen reviewer archive contains the same matrices.
-
-\subsubsection{Code Availability}\label{code-availability}
-
-All custom analysis code (Python; complete pipeline runs in
-\textasciitilde3 h on a standard workstation) is available in a public
-GitHub repository (github.com/tjogzt/netith, tagged release v5.7.1),
-with the environment locked in \texttt{environment.yml}. A
-reviewer-accessible private archive containing the tagged code,
-processed data and expected-output checksums is provided to editors and
-reviewers, in line with journal policy that code central to the
-conclusions be available during review. The repository will additionally
-be archived at Zenodo and the DOI inserted in the availability statement
-at the formatting stage; reproducibility from raw data to every figure
-is documented in the repository README with per-figure commands and
-source-data files. The revision analyses added for this round
-(CTRPv2/PRISM readout panels, random size-matched sub-network control,
-per-SD TCGA meta-analysis, doubling-time adjustment) are implemented in
-\texttt{code/R/19\_readout\_panels.R},
-\texttt{20\_random\_subnetwork\_control.R},
-\texttt{21\_tcga\_continuous\_meta.R} and
-\texttt{22\_doubling\_time\_adjustment.R}.
-
 \subsubsection{Author Contributions}\label{author-contributions}
 
 T.Z. conceived and designed the study, interpreted the results, and
@@ -1132,9 +1166,17 @@ and internal consistency checking; all analyses, numerical results,
 interpretations and the final text were verified by the authors, who
 take full responsibility for the content.
 
-\subsubsection{Competing Interests}\label{competing-interests}
+\subsubsection{Declaration of interests}\label{declaration-of-interests}
 
 The authors declare no competing interests.
+
+\subsubsection{Declaration of generative
+AI}\label{declaration-of-generative-ai}
+
+During the preparation of this work, the authors used
+large-language-model-based tools for internal consistency checking and
+language review. The authors reviewed and edited all content and take
+full responsibility for the content of the publication.
 
 \subsubsection{Funding}\label{funding}
 
@@ -1144,7 +1186,7 @@ Q.S.).
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{FIGURE LEGENDS}\label{figure-legends}
+\subsection{Figure legends}\label{figure-legends}
 
 \textbf{Figure 1: NetITH: definition, distributions, and construct
 controls.} (A) Schematic of von Neumann entropy computation from the
@@ -1233,15 +1275,10 @@ permutation p=0.75; 93\% of 154 predictions are novel to DrugComb.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{SUPPLEMENTARY INFORMATION}\label{supplementary-information}
+\subsection{Supplemental information}\label{supplemental-information}
 
-Supplementary Figures S1--S15 (embedded with full legends),
-Supplementary Tables S1--S31, Supplementary Notes (SI-N1--SI-N27),
-Supplementary Methods (SI-M1--SI-M4), Supplementary Discussion
-(SI-D1--SI-D3), and the code map are provided in the self-contained
-Supplementary Information file. Large data matrices are additionally
-provided as Supplementary Data (CSV) with checksums in
-DATA\_PACKAGE\_MANIFEST.md.
+Supplemental information (27 notes, 31 tables, 15 figures) can be found
+online alongside this article.
 
 \subsection{REFERENCES}\label{references}
 

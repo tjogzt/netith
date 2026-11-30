@@ -167,14 +167,14 @@ Chen 0009-0009-2520-1697; Cheng Xu 0009-0009-8304-5290; Ya Wang
 author}: Tao Zhu, zhutao@tjh.tjmu.edu.cn
 
 Throughout this file, ``von Neumann entropy'' denotes the clipped
-spectral entropy of the signed construction defined in Online Methods
-(SI-N18). This file is self-contained for the supplementary notes,
-methods, embedded figures, rendered tables and the code map; the large
-Supplementary Tables 1--26 are provided as separate Supplementary Data
-files with the checksums listed below. Large data matrices (CSV) and
-figures at publication resolution are additionally provided as separate
-files in the submission package (see DATA\_PACKAGE\_MANIFEST.md for
-checksums).
+spectral entropy of the signed construction defined in Experimental
+procedures (SI-N18). This file is self-contained for the supplementary
+notes, methods, embedded figures, rendered tables and the code map; the
+large Supplementary Tables 1--26 are provided as separate Supplementary
+Data files with the checksums listed below. Large data matrices (CSV)
+and figures at publication resolution are additionally provided as
+separate files in the submission package (see DATA\_PACKAGE\_MANIFEST.md
+for checksums).
 
 \begin{quote}
 This Supplementary Information file carries the detailed content moved
@@ -287,8 +287,8 @@ STRING v12 high-confidence scaffold was originally intended, but its
 protein-to-gene-symbol mapping did not yield a usable gene universe and
 the correlation scaffold was used instead.
 
-\subsubsection{SI-M4 · Detailed Online
-Methods}\label{si-m4-detailed-online-methods}
+\subsubsection{SI-M4 · Detailed experimental
+procedures}\label{si-m4-detailed-experimental-procedures}
 
 \paragraph{Data Sources}\label{data-sources}
 
@@ -749,14 +749,15 @@ focused 239-gene CollecTRI set, edge weights
 w·\textbar z(tf)\textbar·\textbar z(target)\textbar{} with signed w ∈
 \{−1,+1\}, cohort z-scores clipped to {[}−3, 3{]}, the non-normalized
 Laplacian with eigenvalue clipping and trace normalization, and the GDSC
-ln(IC50) readout (Online Methods; \texttt{results/master\_results.yaml},
-\texttt{primary\_definition}). The following construction alternatives
-were specified in advance and are reported as sensitivity analyses; none
-of them changes the main conclusions: (i) normalized Laplacian (SI-N18);
-(ii) AUC readout (SI-N14); (iii) activation-only edge subset (SI-N16);
-(iv) z-clip thresholds ±2, ±4 and no clipping (SI-N14); (v) random 50\%
-TF subsets and the 800-TF set (SI-M1); (vi) co-expression formulation
-W=AAᵀ (SI-M2). Each subsection reports the direction, magnitude and
+ln(IC50) readout (Experimental procedures;
+\texttt{results/master\_results.yaml}, \texttt{primary\_definition}).
+The following construction alternatives were specified in advance and
+are reported as sensitivity analyses; none of them changes the main
+conclusions: (i) normalized Laplacian (SI-N18); (ii) AUC readout
+(SI-N14); (iii) activation-only edge subset (SI-N16); (iv) z-clip
+thresholds ±2, ±4 and no clipping (SI-N14); (v) random 50\% TF subsets
+and the 800-TF set (SI-M1); (vi) co-expression formulation W=AAᵀ
+(SI-M2). Each subsection reports the direction, magnitude and
 significance under the alternative so that definition dependence can be
 assessed without post-hoc selection.
 
@@ -1517,9 +1518,9 @@ edge set --- neither alone generates the descriptor.
 
 \textbf{(d) z-clip threshold sensitivity (GDSC).} The primary pipeline
 clips cohort-level z-scores to {[}−3, 3{]} before computing edge weights
-(Online Methods). To test sensitivity to this choice, NetITH was
-recomputed on the same 1,013 GDSC cell lines with z-clip thresholds of
-±2, ±4, and no clipping, and the 286-drug ln(IC50) correlations were
+(Experimental procedures). To test sensitivity to this choice, NetITH
+was recomputed on the same 1,013 GDSC cell lines with z-clip thresholds
+of ±2, ±4, and no clipping, and the 286-drug ln(IC50) correlations were
 recomputed with the identical R pipeline
 (\texttt{code/R/figures/figS\_zclip\_sensitivity.R};
 \texttt{results/control/zclip\_sensitivity\_median\_rho.csv},
@@ -1736,15 +1737,16 @@ GDSC, ε = 0 in 80.3\% of samples (n=1,013); among the 19.7\% with
 negative eigenvalues (n=200), median ε = 1.97\% (IQR 0.83--3.31\%; max
 18.26\%; \texttt{results/control/clip\_mass\_gdsc.csv}). H is therefore
 a clipped spectral entropy on a near-normalized spectrum, not a von
-Neumann entropy in the strict density-matrix sense (Online Methods). A
-fully renormalized variant (dividing by the clipped-spectrum sum) shifts
-H by median +0.11 bits in affected samples (range −0.80 to +0.72) and
-reorders those samples (Spearman ρ=0.70 between variants), so the two
-normalizations are treated as distinct constructions; the published
-construction (unclipped-trace normalization) is the one used throughout.
-On the 286-drug panel, the renormalized variant retains the association
-direction (285/286 positive) but reduces the median association from
-0.232 to 0.157 (per-drug ρ correlation between variants 0.74;
+Neumann entropy in the strict density-matrix sense (Experimental
+procedures). A fully renormalized variant (dividing by the
+clipped-spectrum sum) shifts H by median +0.11 bits in affected samples
+(range −0.80 to +0.72) and reorders those samples (Spearman ρ=0.70
+between variants), so the two normalizations are treated as distinct
+constructions; the published construction (unclipped-trace
+normalization) is the one used throughout. On the 286-drug panel, the
+renormalized variant retains the association direction (285/286
+positive) but reduces the median association from 0.232 to 0.157
+(per-drug ρ correlation between variants 0.74;
 \texttt{results/control/clip\_mass\_drug\_rho\_comparison.csv}) --- the
 unclipped-trace construction is therefore the stronger but
 mathematically approximate one, and the paper reports it as its defining
@@ -2518,8 +2520,8 @@ gradient (negative control).
 Figure 2}]{figures/FigS2_sample_flow.png}} Per-dataset funnel of sample
 numbers from raw profiling to final analysis (GDSC, TCGA, GSE25066,
 IMvigor210, single-cell compendium); each stage labeled with the actual
-number of samples/cells retained and the filtering rationale (Online
-Methods, Data Provenance).
+number of samples/cells retained and the filtering rationale
+(Experimental procedures, data sources).
 
 \clearpage
 

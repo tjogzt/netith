@@ -1,4 +1,4 @@
-# Reporting Summary (Briefings in Bioinformatics, Oxford University Press)
+# Reporting Summary (Patterns, Cell Press)
 
 **Corresponding author**: Tao Zhu (zhutao@tjh.tjmu.edu.cn; ORCID 0009-0001-0779-2245)
 **Authors**: Ting Hu, Qingqing Mo, Pingbo Chen, Cheng Xu, Ya Wang, Qian Sun, Tao Zhu — Department of Obstetrics and Gynecology, National Clinical Research Center for Obstetrics and Gynecology, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China; Key Laboratory of Cancer Invasion and Metastasis (Ministry of Education), Hubei Key Laboratory of Tumor Invasion and Metastasis, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China.
@@ -42,7 +42,7 @@ No.
 
 **Pseudoreplication.** Single-cell and spatial p-values are labelled descriptive where cells/spots within a sample are not independent; patient-level aggregation used for outcome analyses; spatial radial-gradient tests reported with the caveat of within-section autocorrelation.
 
-**Data availability.** All primary data public (accessions in Online Methods, Data Provenance): GDSC2 portal, TCGA (GDC), MC3 (Synapse syn7824274), DepMap 26Q1 portal, DrugComb v1.4 Zenodo, IMvigor210 (NCT02108652 companion), GSE25066/GSE131907 (GEO), 10x Visium/Xenium public sections, CELLxGENE collection 61e422dd (dataset 134d34af).
+**Data availability.** All primary data public (accessions in Experimental procedures, Resource availability): GDSC2 portal, TCGA (GDC), MC3 (Synapse syn7824274), DepMap 26Q1 portal, DrugComb v1.4 Zenodo, IMvigor210 (NCT02108652 companion), GSE25066/GSE131907 (GEO), 10x Visium/Xenium public sections, CELLxGENE collection 61e422dd (dataset 134d34af).
 
 **Code availability.** Full pipeline (~3 h on a standard workstation); Code Ocean capsule for review; GitHub + Zenodo DOI on acceptance; reviewer-accessible private archive; full rerun verification report (REPRODUCIBILITY_REPORT.md).
 
@@ -54,7 +54,7 @@ No.
 - [ ] Human research participants (not applicable — no new participant recruitment)
 - [ ] Laboratory animals (not applicable)
 - [ ] Field work (not applicable)
-- [ ] Sequencing data (public single-cell/RNA-seq re-analysis — QC described in Online Methods, Data Provenance)
+- [ ] Sequencing data (public single-cell/RNA-seq re-analysis — QC described in Experimental procedures, data sources)
 - [ ] Cell lines (public cell-line panels GDSC/DepMap; no new lines established)
 - [ ] Other (specify): —
 
@@ -62,6 +62,6 @@ No.
 
 ## Notes for the authors (internal)
 
-- 以上为要点草稿:填写时请按 Briefings in Bioinformatics 投稿系统的要求逐字段勾选/填入(期刊对 Reporting Summary 的表单要求以其投稿系统为准)。
+- 以上为要点草稿:填写时请按 Patterns (Cell Press) 投稿系统的要求逐字段勾选/填入(期刊对 Reporting Summary 的表单要求以其投稿系统为准)。
 - 若走 double-anonymized review,Reporting Summary 单独文件提交(不含作者信息?以系统提示为准)。
-- 样本量/排除/重复三栏是审稿人最常核对处——与 Online Methods Data Provenance 完全一致。
+- 样本量/排除/重复三栏是审稿人最常核对处——与 Experimental procedures 数据资源段完全一致。

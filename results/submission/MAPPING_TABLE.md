@@ -16,7 +16,7 @@
 | Results · Calibration/DCA/nomogram | 分布协调/净获益/C-index | SI-N4–N5, N13, Table S19–S20, S9 | run_crossplatform_calibration.py, run_dca_analysis.py, run_nomogram.py | crossplatform_calibration_stats.csv, dca_summary.csv, nomogram_cox_results.csv |
 | Results · Single-cell | 伪时间/NetITH_E/共表达公式化 | SI-N11, Table S25 | run_gse131907_validation_v3.py, run_scrnaseq_netith_validation.py, run_coexpr_formulation_validation.py | patient_netith.csv, coexpr_formulation_summary.json |
 | Results · Spatial (case studies) | Visium/Xenium/OV 单切片 | SI-N12, Fig S12 | run_spatial_visium_netith.py, run_xenium_spatial_netith.py | spatial_visium_radial_profile.csv, spatial_xenium_netith.csv, spatial_visium_OV_netith.csv |
-| Online Methods | 构造/统计/样本流 | SI-Methods, Table S2, Fig S14 | scripts/ (82 modules) | master_results.yaml, SHA256_MANIFEST.txt |
+| Experimental procedures | 构造/统计/样本流 | SI-Methods, Table S2, Fig S14 | scripts/ (82 modules) | master_results.yaml, SHA256_MANIFEST.txt |
 
 ## Verification
 

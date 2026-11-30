@@ -1,7 +1,7 @@
 # NetITH Submission Data Package Manifest
 
 **Manuscript**: NetITH: a transcription-factor network entropy with lineage-dependent, readout- and panel-variable drug associations, and a provisional four-test audit list
-**Target journal**: *Bioinformatics* (Oxford University Press)
+**Target journal**: *Patterns* (Cell Press)
 **Status**: Deposition-ready mapping. All files listed below exist under `results/` in the project repository `/Volumes/thinkplus/network/subject10`. Paths updated 2026-11-28 to the archived submission artifacts (`results/submission/source_data/`, `results/submission/tables/`) so the automated consistency check runs from a clean checkout.
 
 ---
