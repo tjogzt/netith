@@ -126,9 +126,9 @@ ax.text(cx, y_top + 0.34, "median Spearman $\\rho$ (286\u20131,482 drugs)",
 for k, (panel, readout, raw, adj) in enumerate(rows):
     yy = y_top - (k + 1) * gap
     ymid = yy + rh / 2
-    ax.text(lab_x, ymid + 0.2, panel, ha="right", va="center",
+    ax.text(lab_x, ymid + 0.15, panel, ha="right", va="center",
             fontsize=15.5, fontweight="bold", color=INK)
-    ax.text(lab_x, ymid - 0.19, readout, ha="right", va="center",
+    ax.text(lab_x, ymid - 0.14, readout, ha="right", va="center",
             fontsize=14, color=GREY)
     ax.add_patch(Rectangle((x0, yy), raw * bar_w, rh, fc=BLUE, ec="none"))
     if adj is not None:
