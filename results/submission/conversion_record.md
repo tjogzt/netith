@@ -221,3 +221,10 @@
 | --- | --- |
 | Change | Rebuilt all three documents after the revision-spec edits (new title; SI-N25–N27, Supplementary Tables 30–31 added). Pipeline unchanged: `pandoc <src>.md -o <stem>.docx`; `pandoc <src>.md -o <stem>.tex --standalone -V CJKmainfont=STSong -V mainfont="STIX Two Text" -H latex_header.tex`; `xelatex -interaction=nonstopmode -halt-on-error <stem>.tex` (×2). SI converted from inside `results/submission/`; cover-letter source `docs/COVER_LETTER.md`. DOCX generated with plain pandoc (no reference.docx present in the repository; heading/double-space styling from the previous post-processing round not applied). |
 | Outputs | MANUSCRIPT_DRAFT 19 pages, Supplementary_Information 50 pages, Cover_Letter 3 pages; 0 missing characters, 0 errors. SHA256_MANIFEST.txt regenerated (172 entries). |
+
+## 2026-11-30 revision rebuild (residual context-dependence wording + stale CTRP clause)
+
+| Item | Content |
+| --- | --- |
+| Change | Rebuilt manuscript and SI after removing residual "context-dependent" wording (section retitled "Associations with Survival and Treatment Response"), the stale tail of the SI-N25 clause, the SI-D2 I²=0% claim, and adding the random-subnetwork empirical-p consistency check. Same pandoc + xelatex (×2) pipeline. Cover letter untouched. |
+| Outputs | MANUSCRIPT_DRAFT 19 pages, Supplementary_Information 50 pages; 0 missing characters, 0 errors. SHA256_MANIFEST.txt regenerated (171 entries; dropped the stale SHA256_MANIFEST.txt.new line). |

@@ -241,25 +241,26 @@ illustrate it on this score; the list is provisional and calibrated on a
 seven-member control panel, and we position it as an audit list rather
 than a validated reporting standard. Three questions are pre-specified:
 (i) is NetITH a well-defined, stable graph-spectral quantity that is
-irreducible to single genes or small panels? (ii) are its drug-response
-and clinical associations context-dependent? and (iii) do its regulatory
-determinants transfer across systems? The Results follow this order;
-NER-based hypothesis generation and spatial transcriptomics are
-secondary extensions, presented as hypotheses rather than core claims.
-Because the non-normalized construction was adopted after observing its
-drug association, all headline statistics are conditional on that
-choice; we report this as a limitation rather than correct for it.
+irreducible to single genes or small panels? (ii) do its drug-response
+and clinical associations depend on lineage, readout, panel and
+construction? and (iii) do its regulatory determinants transfer across
+systems? The Results follow this order; NER-based hypothesis generation
+and spatial transcriptomics are secondary extensions, presented as
+hypotheses rather than core claims. Because the non-normalized
+construction was adopted after observing its drug association, all
+headline statistics are conditional on that choice; we report this as a
+limitation rather than correct for it.
 
 \subsection{RESULTS}\label{results}
 
 Results are organized by the three pre-specified questions above:
-construct validity (first section), context-dependent associations
-(second), and transferability (third); hypothesis generation and spatial
-extensions follow. In brief, NetITH is mathematically well defined but
-context-dependent: its regulatory determinants and clinical associations
-do not transfer across systems, no single gene or small panel
-reconstructs it, and it adds only modest signal over simple dispersion
-baselines.
+construct validity (first section), associations with drug response and
+outcome (second), and transferability (third); hypothesis generation and
+spatial extensions follow. In brief, NetITH is mathematically well
+defined but its associations depend on lineage, readout, panel and
+construction: its regulatory determinants and clinical associations do
+not transfer across systems, no single gene or small panel reconstructs
+it, and it adds only modest signal over simple dispersion baselines.
 
 \subsubsection{A Regulatory-Network Entropy
 Score}\label{a-regulatory-network-entropy-score}
@@ -348,9 +349,8 @@ NetITH shows the higher median drug association on 507 shared cell lines
 (0.217 versus 0.158; paired Wilcoxon p=1.3×10⁻³¹; permutation p=0.001;
 SI-M3/SI-N16).
 
-\subsubsection{Context-Dependent Associations with Survival and
-Treatment
-Response}\label{context-dependent-associations-with-survival-and-treatment-response}
+\subsubsection{Associations with Survival and Treatment
+Response}\label{associations-with-survival-and-treatment-response}
 
 To address question (ii), we asked whether NetITH is associated with
 drug response and clinical outcome, and whether the direction of
@@ -733,29 +733,28 @@ slopes were not estimated because they require a uniformly treated
 external time-to-event cohort (SI-N5); accordingly, we do not recommend
 clinical adoption of NetITH for prognostication or treatment selection
 at this stage; the CTRPv2 {[}55{]} and PRISM {[}51{]} panels are
-analysed in SI-N25, so cross-dataset confirmation of the GDSC
-associations remains open. Mechanistic validation now has three
-public-data steps (SI-N24): an essential-gene Perturb-seq screen
-(Replogle K562) shifts a 56-gene NetITH subnet (max
-\textbar d\textbar=1.38; JUN--NetITH ρ=−0.45), a CRISPRi screen of 27
-TFs (Dixit 2016 K562) leaves NetITH\_cell within 0.14 SD of controls for
-every TF, and direct CRISPRi of JUN/FOS-family genes in the K562
-genome-wide screen (1,989,578 cells) leaves NetITH\_cell unchanged
-(pooled d=0.01 {[}−0.03, 0.06{]}, p=0.55; 2,006 AP-1 vs 75,328 controls;
-SI-N24), consistent with the descriptor's robustness to single-regulon
-perturbation. Future priorities are within-system clinical-trial
-validation, panel-compatible surrogate development, and experimental
-perturbation tests --- including larger per-target cell counts,
-independent-cohort re-analysis (I-SPY2, GeparTrio, POPLAR/OAK), panel
-surrogates (r≤0.24; SI-N22), and a unified entropy-family theory
-(SI-D3). The spatial gradient inversion (SI-N12) is a single-section
-observation; whether sampling strategy should account for it is an open
-question that would require paired core-and-margin sampling in
-prospective cohorts before any biopsy recommendation.
+analysed in SI-N25. Mechanistic validation now has three public-data
+steps (SI-N24): an essential-gene Perturb-seq screen (Replogle K562)
+shifts a 56-gene NetITH subnet (max \textbar d\textbar=1.38; JUN--NetITH
+ρ=−0.45), a CRISPRi screen of 27 TFs (Dixit 2016 K562) leaves
+NetITH\_cell within 0.14 SD of controls for every TF, and direct CRISPRi
+of JUN/FOS-family genes in the K562 genome-wide screen (1,989,578 cells)
+leaves NetITH\_cell unchanged (pooled d=0.01 {[}−0.03, 0.06{]}, p=0.55;
+2,006 AP-1 vs 75,328 controls; SI-N24), consistent with the descriptor's
+robustness to single-regulon perturbation. Future priorities are
+within-system clinical-trial validation, panel-compatible surrogate
+development, and experimental perturbation tests --- including larger
+per-target cell counts, independent-cohort re-analysis (I-SPY2,
+GeparTrio, POPLAR/OAK), panel surrogates (r≤0.24; SI-N22), and a unified
+entropy-family theory (SI-D3). The spatial gradient inversion (SI-N12)
+is a single-section observation; whether sampling strategy should
+account for it is an open question that would require paired
+core-and-margin sampling in prospective cohorts before any biopsy
+recommendation.
 
-The direction of the NetITH association is system- and context-dependent
---- a descriptive, not mechanistic, characterization, since no
-pre-specified rule predicts which contexts reverse the sign (Table 1):
+The NetITH association varies by system, lineage, readout and panel ---
+a descriptive, not mechanistic, characterization, since no pre-specified
+rule predicts which contexts reverse the sign (Table 1):
 
 \textbf{Table 1. Boundary matrix: where the NetITH association appears,
 by system and context.}

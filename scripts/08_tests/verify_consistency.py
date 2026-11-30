@@ -182,6 +182,7 @@ new_vals = [
     ("netith_vs_doubling 0.045", round(dt["rho_netith_vs_doubling_time"], 3), 0.045),
     ("random_subnet median 0.131", round(rn["random_netith_median_rho"]["50%"], 3), 0.131),
     ("gdsc_auc_doubling 0.042", round(dt["auc"]["median_rho_raw"], 3), 0.042),
+    ("random_subnet empirical_p 0.042", round(rn["empirical_p_focused_netith_ge_random"], 3), 0.042),
 ]
 for name, got, want in new_vals:
     check(name, got == want, f"json={got} spec={want}")
