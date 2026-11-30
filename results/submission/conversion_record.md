@@ -214,3 +214,10 @@
 | Data | All 40 `k562_shard_*.parquet` shards (14.4 GB, 1,989,578 cells) downloaded from the HF mirror and verified against the tree manifest. |
 | Result | Full-set direct AP-1 CRISPRi test: pooled 2,006 AP-1-targeted cells versus 75,328 controls gives d=+0.01 [−0.03, +0.06], p=0.55; per-target JUN n=216 (d=+0.03), FOS n=406 (d=0.00), JUNB n=266 (d=+0.12, raw p=0.040, FDR=0.32) — no target significant after BH. The earlier 100k-subsample d=0.29 (p=0.0038) is reported in SI-N22(C) as a subsample artifact and superseded. Main text updated accordingly; word counts 3,497/3,500 (main), 148 (abstract). |
 | Outputs | `results/P01_supplement/gwps_full/` (per-cell CSV, per-target CSV, summary JSON, stats npz); MANUSCRIPT_DRAFT 33 pages, Supplementary_Information 43 pages, Cover_Letter 4 pages; 0 missing characters, 0 errors. |
+
+## 2026-11-30 revision rebuild (retitle + CTRPv2/doubling-time/random-subnetwork/per-SD meta analyses)
+
+| Item | Content |
+| --- | --- |
+| Change | Rebuilt all three documents after the revision-spec edits (new title; SI-N25–N27, Supplementary Tables 30–31 added). Pipeline unchanged: `pandoc <src>.md -o <stem>.docx`; `pandoc <src>.md -o <stem>.tex --standalone -V CJKmainfont=STSong -V mainfont="STIX Two Text" -H latex_header.tex`; `xelatex -interaction=nonstopmode -halt-on-error <stem>.tex` (×2). SI converted from inside `results/submission/`; cover-letter source `docs/COVER_LETTER.md`. DOCX generated with plain pandoc (no reference.docx present in the repository; heading/double-space styling from the previous post-processing round not applied). |
+| Outputs | MANUSCRIPT_DRAFT 19 pages, Supplementary_Information 50 pages, Cover_Letter 3 pages; 0 missing characters, 0 errors. SHA256_MANIFEST.txt regenerated (172 entries). |

@@ -39,6 +39,10 @@ core entropy values and ρ = 0.999993 on drug associations (see
 | `14_xue2022_hcc_convert.R` | Xue2022 HCC Seurat RDS → expression cache conversion | ✓ |
 | `15_recompute_abs_weight.R` | \|w\| vs. signed-w NetITH recomputation (GDSC, 286 drugs) | ✓ |
 | `16_recompute_tcga_meta.R` | TCGA meta-analysis recomputation | ✓ |
+| `19_readout_panels.R` | Readout/panel robustness: CTRPv2 (IC50/AAC/EC50) and PRISM 19Q4 reproduction, lineage-adjusted | ✓ |
+| `20_random_subnetwork_control.R` | 500 random size-matched CollecTRI sub-network control | ✓ |
+| `21_tcga_continuous_meta.R` | TCGA per-SD unpenalised Cox + REML/HK meta-analysis | ✓ |
+| `22_doubling_time_adjustment.R` | Measured doubling-time partial-correlation adjustment | ✓ |
 | `run_all.R` | Master runner: full chain (R + Python stages + figures) with per-step logging to `results/pipeline_run_log.csv`; failures do not abort remaining steps | ✓ |
 | `figures/fig01_definition.R` | Fig. 1: definition, distributions, tumour-vs-normal, null contrast (4 panels) | ✓ |
 | `figures/fig02_drug_response.R` | Fig. 2: survival forest, GDSC drugs, GSE25066, IMvigor210 (4 panels) | ✓ |

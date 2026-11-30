@@ -17,7 +17,10 @@ before running the pipeline (sizes in the tens of GB):
 - **DrugComb v1.4**: Zenodo DOI 10.5281/zenodo.11102665 (`summary_table_v1.4.csv`);
 - **GSE25066 / GSE131907**: GEO;
 - **IMvigor210**: NCT02108652 companion RNA-seq;
-- **10x Visium (BRCA, OV) and Xenium (breast IDC)**: public 10x sections.
+- **10x Visium (BRCA, OV) and Xenium (breast IDC)**: public 10x sections;
+- **PRISM Repurposing 19Q4 secondary screen**: `data/external/prism/PRISM_log2AUC.csv` (log2 AUC matrix; DepMap 19Q4; md5 `998fb61f79c81ac0558fb99d84841dc7`);
+- **CCLE cell-line annotations**: `data/external/ccle/Cell_lines_annotations_20181226.txt` (measured doubling times, `Doubling.Time.Calculated.hrs`; Broad Institute CCLE portal; md5 `4135a80259211b6cbb2a405be8d3fc87`);
+- **CTRPv2 PharmacoSet**: `PSet_CTRPv2.rds` on the external data disk (`$NETITH_DATA_DISK/data/PSet_CTRPv2.rds`; PharmacoDB/ORCESTRA PharmacoGx PharmacoSet; AAC and IC50; 887 cell lines, 544 compounds).
 
 The exact file names, accessions, and download dates are recorded in
 `results/submission/ENVIRONMENT.txt` and in the manuscript's Online Methods

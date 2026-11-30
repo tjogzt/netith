@@ -1,6 +1,6 @@
 # Inventory of Supporting Information
 
-**Manuscript**: NetITH: a characterized spectral-entropy descriptor of transcription-factor networks, with a four-test reporting protocol for network-state scores.
+**Manuscript**: NetITH: a transcription-factor network entropy with lineage-dependent, readout- and panel-variable drug associations, and a provisional four-test audit list.
 
 This inventory lists every display item and supporting item in the submission, its legend/title, and its location. The full legends are in the manuscript (Figure Legends) and in the Supplementary Information file (Supplementary Figure Legends, Figs S1–S16).
 
@@ -106,6 +106,8 @@ This inventory lists every display item and supporting item in the submission, i
 | Supplementary Table 25 | Co-expression formulation sensitivity analysis (113 patients; ρ=0.343 with NetITH_E; outcome d=0.22, p=0.37) |
 | Supplementary Table 26 | Within-system chemotherapy validation (GSE25066, 306 patients with pCR; primary column is the fixed-network NetITH (NetITH_239; OR=0.86 per SD [0.64–1.14], p=0.29); NetITH_reduced300 is the reduced-construction sensitivity variant (OR=1.27, p=0.13, a construction artefact)) |
 | Supplementary Table 29 | Construct-baseline comparison (null models, MAD, TF-activity, signaling entropy; median drug Spearman rho and directional consistency) |
+| Supplementary Table 30 | Readout/panel robustness of the drug association (GDSC, CTRPv2, PRISM; raw and lineage-adjusted medians) |
+| Supplementary Table 31 | TCGA per-SD survival meta-analysis per-cancer estimates (20 cancer types) |
 
 ## Supplementary Data files
 

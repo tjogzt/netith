@@ -1,7 +1,6 @@
 # Author information and biosketches
 
-Manuscript: **NetITH: a characterized spectral-entropy descriptor of transcription-factor
-networks, and a four-test evaluation checklist for network-state scores**
+Manuscript: **NetITH: a transcription-factor network entropy with lineage-dependent, readout- and panel-variable drug associations, and a provisional four-test audit list**
 
 Target journal: *Bioinformatics* (Oxford University Press), Original Paper.
 

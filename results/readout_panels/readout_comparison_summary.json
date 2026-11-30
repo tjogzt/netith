@@ -1,0 +1,83 @@
+{
+  "note": "Sign convention: GDSC AUC and ln IC50 higher = more resistant; CTRP AAC higher = more sensitive (sign flipped below so that positive = resistance direction for every row).",
+  "gdsc": {
+    "n_lines": 918,
+    "n_lineages": 42,
+    "ln_ic50_raw": {
+      "n_drugs": 286,
+      "median_rho": 0.230608,
+      "iqr_rho": [0.173922, 0.258663],
+      "n_rho_pos": 285,
+      "frac_rho_pos": 0.996503,
+      "n_fdr05": 274,
+      "median_n_lines": 849
+    },
+    "auc_raw": {
+      "n_drugs": 286,
+      "median_rho": 0.019055,
+      "iqr_rho": [-0.083097, 0.153614],
+      "n_rho_pos": 158,
+      "frac_rho_pos": 0.552448,
+      "n_fdr05": 185,
+      "median_n_lines": 849
+    },
+    "ln_ic50_lineage_adj": {
+      "n_drugs": 286,
+      "median_rho": 0.05097,
+      "iqr_rho": [0.028051, 0.077294],
+      "n_rho_pos": 267,
+      "frac_rho_pos": 0.933566,
+      "n_fdr05": 4,
+      "median_n_lines": 849
+    },
+    "auc_lineage_adj": {
+      "n_drugs": 286,
+      "median_rho": -0.014628,
+      "iqr_rho": [-0.041382, 0.013393],
+      "n_rho_pos": 100,
+      "frac_rho_pos": 0.34965,
+      "n_fdr05": 0,
+      "median_n_lines": 849
+    }
+  },
+  "ctrp": {
+    "n_lines": 573,
+    "n_lineages": 23,
+    "ln_ic50_raw": {
+      "n_drugs": 497,
+      "median_rho": 0.193596,
+      "iqr_rho": [0.123061, 0.259829],
+      "n_rho_pos": 474,
+      "frac_rho_pos": 0.953722,
+      "n_fdr05": 357,
+      "median_n_lines": 347
+    },
+    "aac_raw_sign_flipped": {
+      "n_drugs": 544,
+      "median_rho": 0.132959,
+      "iqr_rho": [0.041246, 0.208898],
+      "n_rho_pos": 471,
+      "frac_rho_pos": 0.865809,
+      "n_fdr05": 322,
+      "median_n_lines": 508
+    },
+    "ln_ic50_lineage_adj": {
+      "n_drugs": 497,
+      "median_rho": 0.060993,
+      "iqr_rho": [0.019473, 0.106712],
+      "n_rho_pos": 416,
+      "frac_rho_pos": 0.837022,
+      "n_fdr05": 1,
+      "median_n_lines": 347
+    },
+    "aac_lineage_adj_sign_flipped": {
+      "n_drugs": 544,
+      "median_rho": 0.043207,
+      "iqr_rho": [0.006485, 0.08029],
+      "n_rho_pos": 427,
+      "frac_rho_pos": 0.784926,
+      "n_fdr05": 1,
+      "median_n_lines": 508
+    }
+  }
+}

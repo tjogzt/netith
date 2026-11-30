@@ -1,3 +1,5 @@
+> **Note (2026-11-30).** The single-cell compendium outcome effect size is **d=0.62 (bootstrap CI 0.37–0.86, n=40 favourable vs 73 unfavourable)**, recomputed from `results/scrnaseq_validation/patient_netith.csv` (pooled-SD d=0.621); it supersedes the d=0.69/0.687 rows quoted below, which used an earlier estimator definition.
+
 # Full-Rerun Verification Report (2026-08-17)
 
 Scope: every analysis script underlying manuscript numbers was re-executed on the current data

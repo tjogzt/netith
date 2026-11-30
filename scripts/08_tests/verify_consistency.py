@@ -163,6 +163,29 @@ try:
 except Exception as e:
     check("BH FDR recomputation", False, str(e))
 
+# ── 6) Revision-analyses headline numbers vs JSON sources ─────────────
+print("== 6) Revision analyses headline numbers ==")
+
+def _j(path):
+    return json.load(open(os.path.join(ROOT, path)))
+
+rp = _j("results/readout_panels/readout_comparison_summary.json")
+mt = _j("results/meta_analysis/continuous/summary.json")
+dt = _j("results/control/doubling_time/summary.json")
+rn = _j("results/control/random_subnetwork/summary.json")
+
+new_vals = [
+    ("ctrpv2_ln_ic50 0.194", round(rp["ctrp"]["ln_ic50_raw"]["median_rho"], 3), 0.194),
+    ("ctrpv2_aac 0.133", round(rp["ctrp"]["aac_raw_sign_flipped"]["median_rho"], 3), 0.133),
+    ("tcga_perSD HR 0.953", round(mt["primary_per_sd_REML_HK"]["hr"], 3), 0.953),
+    ("tcga_perSD I2 56.5", round(mt["primary_per_sd_REML_HK"]["I2"], 1), 56.5),
+    ("netith_vs_doubling 0.045", round(dt["rho_netith_vs_doubling_time"], 3), 0.045),
+    ("random_subnet median 0.131", round(rn["random_netith_median_rho"]["50%"], 3), 0.131),
+    ("gdsc_auc_doubling 0.042", round(dt["auc"]["median_rho_raw"], 3), 0.042),
+]
+for name, got, want in new_vals:
+    check(name, got == want, f"json={got} spec={want}")
+
 print(f"\n{checks} checks, {len(problems)} problems")
 if problems:
     for name, d in problems:

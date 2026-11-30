@@ -1,0 +1,42 @@
+{
+  "design": "500 random CollecTRI sub-networks: 64 TFs + 175 non-TF targets of those TFs, among genes measured in GDSC; identical NetITH formula; 911 cell lines, 286 drugs",
+  "focused": {
+    "n_genes": 224,
+    "n_edges": 613,
+    "frac_repressive": 0.161501,
+    "netith_median_rho": 0.234671,
+    "netith_n_pos": 286,
+    "mad_median_rho": 0.273614,
+    "mad_n_pos": 270,
+    "rho_netith_vs_mad": 0.213738
+  },
+  "random_netith_median_rho": {
+    "0%": -0.05539,
+    "2.5%": -0.00302,
+    "25%": 0.080654,
+    "50%": 0.130837,
+    "75%": 0.169667,
+    "97.5%": 0.242994,
+    "100%": 0.311128
+  },
+  "random_mad_median_rho": {
+    "0%": -0.11589,
+    "2.5%": 0.076104,
+    "25%": 0.205267,
+    "50%": 0.248811,
+    "75%": 0.284254,
+    "97.5%": 0.334707,
+    "100%": 0.354223
+  },
+  "random_n_edges": {
+    "0%": 369,
+    "50%": 562.5,
+    "100%": 931
+  },
+  "frac_random_with_all_drugs_positive": 0.002,
+  "empirical_p_focused_netith_ge_random": 0.041916,
+  "frac_draws_netith_exceeds_same_set_mad": 0.132,
+  "median_paired_difference_netith_minus_mad": -0.125429,
+  "focused_difference_netith_minus_mad": -0.038943,
+  "spearman_n_edges_vs_netith_median_rho": 0.083945
+}

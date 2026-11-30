@@ -28,9 +28,9 @@ d_cohorts <- data.frame(
   cohort = c("Compendium\n(7 cancers, 113 patients)", "GSE115978\n(31 patients)",
              "GSE120575\n(immune, 48 points)", "GSE123139\n(IT vs N, 19 patients)",
              "GSE72056\n(tumour vs immune cells)"),
-  d      = c(0.687, -0.503, 0.091, -0.196, 0.571),
+  d      = c(0.62, -0.503, 0.091, -0.196, 0.571),
   lo     = c(0.37, -1.367, -0.453, -1.219, NA),   # GSE72056 CI computed below
-  hi     = c(0.87, 0.187, 0.684, 0.901, NA),
+  hi     = c(0.86, 0.187, 0.684, 0.901, NA),
   p      = c(0.017, 0.198, 0.714, 0.778, 2.6e-47),
   n      = c("n=113", "n=29", "n=48", "n=19", "n=4,645 cells"),
   class  = c("discovery", "replication", "replication", "replication", "localisation")

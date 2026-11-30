@@ -1,6 +1,6 @@
 # NetITH Submission Data Package Manifest
 
-**Manuscript**: NetITH: a characterized spectral-entropy descriptor of transcription-factor networks, with a four-test reporting protocol for network-state scores
+**Manuscript**: NetITH: a transcription-factor network entropy with lineage-dependent, readout- and panel-variable drug associations, and a provisional four-test audit list
 **Target journal**: *Bioinformatics* (Oxford University Press)
 **Status**: Deposition-ready mapping. All files listed below exist under `results/` in the project repository `/Volumes/thinkplus/network/subject10`. Paths updated 2026-11-28 to the archived submission artifacts (`results/submission/source_data/`, `results/submission/tables/`) so the automated consistency check runs from a clean checkout.
 
@@ -38,7 +38,7 @@ Regeneration: `python3 scripts/07_figures/generate_manuscript_figures_v2.py` (fa
 | Supplementary Fig. 13 | EMT / stemness / DTP biological anchoring | `results/submission/figures/FigS13_emt_stemness_dtp.pdf` |
 | Supplementary Fig. 14 | TCGA treatment-stratified survival (within-system validation) | `results/submission/figures/FigS14_treatment_stratified.pdf` |
 
-## 3. Supplementary Tables (S1–S29 data files; S27–S28 are narrative tables) — File Mapping
+## 3. Supplementary Tables (S1–S31 data files; S27–S28 are narrative tables) — File Mapping
 
 | Table | Description (per manuscript) | Primary source file(s) |
 |-------|------------------------------|------------------------|
@@ -69,6 +69,8 @@ Regeneration: `python3 scripts/07_figures/generate_manuscript_figures_v2.py` (fa
 | S25 | Co-expression formulation sensitivity analysis (113 patients) | `results/submission/tables/Supplementary_Table_25_coexpr_formulation_patients.csv`; `results/submission/tables/Supplementary_Table_25_coexpr_formulation_per_cancer.csv`; `results/submission/tables/Supplementary_Table_25_coexpr_formulation_summary.json` |
 | S26 | Within-system chemotherapy validation (GSE25066, 306 pCR-annotated; fixed-network NetITH_239 primary column, NetITH_reduced300 sensitivity column) | `results/submission/tables/Supplementary_Table_26_gse25066_netith_pcr.csv`; `results/submission/tables/Supplementary_Table_26_gse25066_summary.json` |
 | S29 | Construct-baseline comparison (null models, MAD, TF-activity, signaling entropy; median drug Spearman rho and directional consistency) | `results/submission/tables/Supplementary_Table_29_construct_baselines.csv` |
+| S30 | Readout/panel robustness of the drug association (GDSC, CTRPv2, PRISM; raw and lineage-adjusted) | `results/submission/tables/Supplementary_Table_30_readout_panels.csv` |
+| S31 | TCGA per-SD survival meta-analysis per-cancer estimates | `results/submission/tables/Supplementary_Table_31_tcga_per_sd_meta.csv` |
 | (former Supp. Fig. 15) | Neoadjuvant GSE25066 panels consolidated into main Fig. 2C; script `code/R/figures/fig02_drug_response.R` |
 
 **New this revision**: treatment-stratified analysis files — `results/submission/source_data/chemo_subset__chemo_results.json` (JSON format needed by `scripts/07_figures/generate_manuscript_figures_v2.py`); `results/chemo_subset/tcga_treatment_classified.csv` and `results/chemo_subset/chemo_per_cancer_results.csv` remain in `results/chemo_subset/`.
@@ -108,7 +110,7 @@ These three files + the 24 table files above constitute the minimum reproducible
 | Directory | Content | Count |
 |-----------|---------|-------|
 | `results/submission/figures/` | Main Fig1–4 + Supplementary Fig. 7–10 + Supplementary Fig1–3, vector PDF + 300-dpi PNG each | 34 files |
-| `results/submission/tables/` | Supplementary Tables S1–S29 data files, prefixed `Supplementary_Table_NN_` | 45 files |
+| `results/submission/tables/` | Supplementary Tables S1–S31 data files, prefixed `Supplementary_Table_NN_` | 47 files |
 | `results/submission/source_data/` | Figure source data (all CSV/JSON inputs of `scripts/07_figures/generate_manuscript_figures_v2.py`, flattened with `__` path separators) — satisfies Nature Portfolio figure source-data policy | 31 files |
 | `results/MANUSCRIPT_DRAFT.md`; `results/submission/MANUSCRIPT_DRAFT.docx`, `.tex`, `.pdf` | Main manuscript (v5.7) | 4 files |
 | `results/submission/Supplementary_Information.md`, `.tex`, `.pdf` | Supplementary Information | 3 files |

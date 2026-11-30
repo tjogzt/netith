@@ -1,0 +1,6 @@
+panel_readout,lines,drugs,raw_median_rho,positive,fdr05,lineage_adjusted_median_rho,adjusted_fdr05
+GDSC2 ln(IC50),918,286,0.231,100%,274,0.051,4
+GDSC2 AUC,918,286,0.019,55%,185 (110 positive; 75 negative),−0.015,0
+CTRPv2 ln(IC50),573,497,0.194,95%,357 (356 positive),0.061,1
+CTRPv2 AAC,573,544,0.133,87%,322 (312 resistance direction),0.043,1
+PRISM log2 AUC,486,1482,0.002,51%,0,not computed,—

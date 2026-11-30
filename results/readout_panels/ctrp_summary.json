@@ -1,0 +1,33 @@
+{
+  "n_matched_lines": 573,
+  "n_drugs_total": 544,
+  "frac_pairs_finite_ic50": 0.646884,
+  "note": "AAC: higher = more sensitive, so resistance-direction corresponds to negative rho; ln IC50/EC50: higher = more resistant.",
+  "aac": {
+    "n_drugs": 544,
+    "median_rho": -0.132959,
+    "iqr_rho": [-0.208898, -0.041246],
+    "n_rho_pos": 73,
+    "frac_rho_pos": 0.134191,
+    "n_fdr05": 322,
+    "median_n_lines": 508
+  },
+  "ln_ic50_recomputed": {
+    "n_drugs": 497,
+    "median_rho": 0.193596,
+    "iqr_rho": [0.123061, 0.259829],
+    "n_rho_pos": 474,
+    "frac_rho_pos": 0.953722,
+    "n_fdr05": 357,
+    "median_n_lines": 347
+  },
+  "ln_ec50_published": {
+    "n_drugs": 544,
+    "median_rho": 0.063319,
+    "iqr_rho": [-0.004657, 0.141807],
+    "n_rho_pos": 399,
+    "frac_rho_pos": 0.733456,
+    "n_fdr05": 199,
+    "median_n_lines": 491
+  }
+}

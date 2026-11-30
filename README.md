@@ -2,7 +2,7 @@
 
 **Repository**: `github.com/tjogzt/netith`
 
-**Manuscript**: *NetITH: a characterized spectral-entropy descriptor of transcription-factor networks, with a four-test reporting protocol for network-state scores* (Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T; target: *Bioinformatics* (Oxford University Press); submission in preparation).
+**Manuscript**: *NetITH: a transcription-factor network entropy with lineage-dependent, readout- and panel-variable drug associations, and a provisional four-test audit list* (Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T; target: *Bioinformatics* (Oxford University Press); submission in preparation).
 
 NetITH is the von Neumann entropy of a sample-specific Laplacian built on a curated, signed CollecTRI TF→target graph with cohort-level expression weights. This repository contains the complete analysis pipeline: from public transcriptomic data to the manuscript's figures, tables, and every reported statistic.
 
@@ -32,7 +32,7 @@ These choices were fixed before the primary analyses; every alternative construc
 ## Repository layout
 
 ```
-├── code/R/           R analysis chain (00–16, sequentially numbered) + run_all.R
+├── code/R/           R analysis chain (00–16, 19–22, sequentially numbered) + run_all.R
 │   └── figures/      All 20 manuscript figures (Fig 1–4, EDFig 1–10, Fig S1–S6)
 ├── scripts/
 │   ├── 00_data/          Data preparation (expression preprocessing; download script)
@@ -93,6 +93,7 @@ Large raw matrices are **not** redistributed in this repository; `data/README.md
 4. `scripts/03_drugs_ner/` — drug/CRISPR/NER analyses
 5. `scripts/04_singlecell/`, `scripts/05_spatial/`, `scripts/06_clinical/` — platform extensions
 6. `code/R/run_all.R` (figure scripts under `code/R/figures/`) — all manuscript figures (the former Python figure script `scripts/07_figures/generate_manuscript_figures_v2.py` is archived in `scripts/archive/`)
+7. Revision analyses: `code/R/19_readout_panels.R` (CTRPv2/PRISM readout panels), `code/R/20_random_subnetwork_control.R` (random size-matched sub-network control), `code/R/21_tcga_continuous_meta.R` (per-SD TCGA meta-analysis), `code/R/22_doubling_time_adjustment.R` (doubling-time adjustment)
 7. `python3 scripts/08_tests/verify_consistency.py` — 24 automated checks (must pass)
 
 ## Continuous integration
@@ -110,4 +111,4 @@ MIT — see [LICENSE](LICENSE).
 
 ## Citation
 
-Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T. NetITH: a characterized spectral-entropy descriptor of transcription-factor networks, with a four-test reporting protocol for network-state scores. *Bioinformatics* (Oxford University Press; submission in preparation). DOI to be added upon acceptance.
+Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T. NetITH: a transcription-factor network entropy with lineage-dependent, readout- and panel-variable drug associations, and a provisional four-test audit list. *Bioinformatics* (Oxford University Press; submission in preparation). DOI to be added upon acceptance.

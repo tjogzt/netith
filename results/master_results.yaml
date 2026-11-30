@@ -337,3 +337,31 @@ results:
     value: 285
     source: same
     label: amplitude-equalized drugs rho>0
+  ctrpv2_ln_ic50_median_rho:
+    value: 0.194
+    source: results/readout_panels/readout_comparison_summary.json
+    label: CTRPv2 ln(IC50) median drug Spearman rho (573 matched lines)
+  ctrpv2_aac_median_rho:
+    value: 0.133
+    source: results/readout_panels/readout_comparison_summary.json
+    label: CTRPv2 AAC median drug rho, sign-flipped to resistance direction
+  tcga_per_sd_reml_hk_hr:
+    value: 0.953
+    source: results/meta_analysis/continuous/summary.json
+    label: TCGA per-SD unpenalised REML+HK pooled HR (20 cancers)
+  tcga_per_sd_reml_hk_i2:
+    value: 56.5
+    source: results/meta_analysis/continuous/summary.json
+    label: TCGA per-SD REML+HK I-squared (%)
+  doubling_time_netith_rho:
+    value: 0.045
+    source: results/control/doubling_time/summary.json
+    label: Spearman rho of NetITH vs measured doubling time (399 lines)
+  random_subnetwork_median_rho:
+    value: 0.131
+    source: results/control/random_subnetwork/summary.json
+    label: median drug rho across 500 random size-matched CollecTRI sub-networks
+  gdsc_auc_partial_dt_median_rho:
+    value: 0.042
+    source: results/control/doubling_time/summary.json
+    label: GDSC AUC median drug rho on doubling-time lines before partialling

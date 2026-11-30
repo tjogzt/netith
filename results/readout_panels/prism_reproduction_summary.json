@@ -1,0 +1,16 @@
+{
+  "n_drugs": 1482,
+  "median_rho": 0.00219,
+  "iqr_rho": [-0.043383, 0.043527],
+  "n_rho_pos": 760,
+  "frac_rho_pos": 0.512821,
+  "n_fdr05": 0,
+  "median_n_lines": 328,
+  "input": "PRISM 19Q4 secondary log2 AUC (lower = more sensitive)",
+  "input_md5": "998fb61f79c81ac0558fb99d84841dc7",
+  "prism_dim": [486, 1482],
+  "n_matched_lines": 486,
+  "n_drugs_shared_with_cached": 1482,
+  "spearman_vs_cached_per_drug_rho": 0.999744,
+  "max_abs_diff_vs_cached": 0.006663
+}

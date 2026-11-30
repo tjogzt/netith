@@ -1,0 +1,28 @@
+{
+  "n_lines": 399,
+  "rho_netith_vs_doubling_time": 0.044666,
+  "p_netith_vs_doubling_time": 0.37355,
+  "doubling_time_source": "CCLE Cell_lines_annotations_20181226.txt, Doubling.Time.Calculated.hrs",
+  "ln_ic50": {
+    "n_drugs": 286,
+    "median_n_lines": 350,
+    "median_rho_raw": 0.185391,
+    "n_pos_raw": 283,
+    "n_fdr05_raw": 248,
+    "median_rho_partial_dt": 0.18124,
+    "n_pos_partial_dt": 283,
+    "n_fdr05_partial_dt": 245,
+    "median_rho_doubling_time_vs_response": 0.133372
+  },
+  "auc": {
+    "n_drugs": 286,
+    "median_n_lines": 350,
+    "median_rho_raw": 0.042496,
+    "n_pos_raw": 180,
+    "n_fdr05_raw": 90,
+    "median_rho_partial_dt": 0.04056,
+    "n_pos_partial_dt": 180,
+    "n_fdr05_partial_dt": 89,
+    "median_rho_doubling_time_vs_response": 0.050383
+  }
+}

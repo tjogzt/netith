@@ -68,8 +68,8 @@ def main():
         t1_txt = "N/A (no graph topology)" if nm in ("shannon", "mad800", "cytotrace") else None
         t1_p = None
         if nm == "netith":
-            t1_txt = ("real 0.232 vs amplitude-matched null 0.130 (z=3.45, p=5.7e-4; "
-                      "manuscript cached)")
+            t1_txt = ("real 0.232 vs degree-preserving null mean 0.140 (1,000 draws; "
+                      "empirical p=0.002; manuscript cached)")
         elif t1 is not None:
             draws = t1.get("draws")
             if draws and len(draws) > 2:
