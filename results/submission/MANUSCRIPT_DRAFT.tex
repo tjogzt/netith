@@ -426,12 +426,12 @@ NetITH, so the I²=0\% figure should not be read as evidence of
 homogeneity.
 
 \textbf{Drug sensitivity (GDSC).} Higher NetITH was associated with
-higher ln(IC50) across all 286 compounds (median ρ=0.232; 276
-FDR\textless0.05; Fig. 2b), the largest single-drug effect sizes being
-for DNA-replication (temozolomide, d=0.85 under the NER-1 effect-size
-definition; SI-N10), mitotic and chromatin-modifying agents. Direction
-was lineage-dependent (median ρ positive in 13 of the 25 lineages with
-≥15 lines; range −0.26 to +0.26). After within-lineage
+higher ln(IC50) across all 286 compounds in the primary pipeline (median
+ρ=0.232; 276 FDR\textless0.05; Fig. 2b), the largest single-drug effect
+sizes being for DNA-replication (temozolomide, d=0.85 under the NER-1
+effect-size definition; SI-N10), mitotic and chromatin-modifying agents.
+Direction was lineage-dependent (median ρ positive in 13 of the 25
+lineages with ≥15 lines; range −0.26 to +0.26). After within-lineage
 rank-residualization (cancer type; 286/286 raw, 267/286 adjusted
 positive), the association weakened substantially: median partial
 ρ=0.052 (IQR 0.030--0.080), with only 5/286 drugs retaining
@@ -448,30 +448,33 @@ values to other response data by cell-line identity ---
 readout-robustness checks, not tests of the network in an independent
 system (SI-N25; Supplementary Table 30). Within GDSC the AUC readout
 gives median ρ=0.022 (160/286 positive), with significant drugs in both
-directions. In the PRISM Repurposing screen {[}51{]} (log2 AUC) the
-median ρ is 0.002 with 0/1,482 compounds at FDR\textless0.05, reproduced
-here from the input matrix. In CTRPv2 {[}55{]}, however, the association
-recurs for both readouts on 573 matched lines: ln(IC50) median ρ=0.194
-(474/497 positive; 357 FDR\textless0.05) and the area-based AAC median
-ρ=0.133 in the resistance direction (322/544 FDR\textless0.05). CTRPv2
-also admits a growth-rate-corrected readout: converting its raw
-dose--response curves to GR values with measured doubling times and the
-72-hour assay window gives a GR\_AOC association of median ρ=+0.063 in
-the resistance direction on the 360 lines with measured doubling times
-(102/537 drugs FDR\textless0.05; SI-N25) --- attenuated relative to both
-summary readouts but in the same direction. The same lineage adjustment
-reduces every readout to median partial ρ between −0.015 and 0.061 with
-at most 4 drugs at FDR\textless0.05 (GDSC ln(IC50) 0.051; GDSC AUC
-−0.015; CTRPv2 ln(IC50) 0.061; CTRPv2 AAC 0.043; CTRPv2 GR\_AOC 0.026),
-so the feature shared by every panel is lineage dependence.
-Proliferation rate does not account for the association: measured
-doubling time (399 lines) is uncorrelated with NetITH (ρ=0.045, p=0.37),
-and partialling it out leaves the ln(IC50) association unchanged (median
-ρ 0.185→0.181). Why GDSC AUC and CTRPv2 AAC disagree is unresolved;
-cross-screen inconsistency of this kind is documented for large
-pharmacogenomic studies {[}54{]}. On the 97 compounds shared between
-GDSC and PRISM, the paired median ρ is 0.236 (GDSC ln(IC50)), 0.058
-(GDSC AUC) and 0.031 (PRISM) (SI-N19).
+directions; on the harmonised 918-line set of Supplementary Table 30 the
+corresponding values are 285/286 positive and median ρ=0.231 for
+ln(IC50), and median ρ=0.019 for AUC. In the PRISM Repurposing screen
+{[}51{]} (log2 AUC) the median ρ is 0.002 with 0/1,482 compounds at
+FDR\textless0.05, reproduced here from the input matrix. In CTRPv2
+{[}55{]}, however, the association recurs for both readouts on 573
+matched lines: ln(IC50) median ρ=0.194 (474/497 positive; 357
+FDR\textless0.05) and the area-based AAC median ρ=0.133 in the
+resistance direction (322/544 FDR\textless0.05). CTRPv2 also admits a
+growth-rate-corrected readout: converting its raw dose--response curves
+to GR values with measured doubling times and the 72-hour assay window
+gives a GR\_AOC association of median ρ=+0.063 in the resistance
+direction on the 360 lines with measured doubling times (102/537 drugs
+FDR\textless0.05; SI-N25) --- attenuated relative to both summary
+readouts but in the same direction. The same lineage adjustment reduces
+every readout to median partial ρ between −0.015 and 0.061 with at most
+4 drugs at FDR\textless0.05 (GDSC ln(IC50) 0.051; GDSC AUC −0.015;
+CTRPv2 ln(IC50) 0.061; CTRPv2 AAC 0.043; CTRPv2 GR\_AOC 0.026), so the
+feature shared by every panel is lineage dependence. Proliferation rate
+does not account for the association: measured doubling time (399 lines)
+is uncorrelated with NetITH (ρ=0.045, p=0.37), and partialling it out
+leaves the ln(IC50) association unchanged (median ρ 0.185→0.181). Why
+GDSC AUC and CTRPv2 AAC disagree is unresolved; cross-screen
+inconsistency of this kind is documented for large pharmacogenomic
+studies {[}54{]}. On the 97 compounds shared between GDSC and PRISM, the
+paired median ρ is 0.236 (GDSC ln(IC50)), 0.058 (GDSC AUC) and 0.031
+(PRISM) (SI-N19).
 
 \textbf{Within-system chemotherapy validation (GSE25066).} In the
 neoadjuvant cohort {[}19{]} (508 profiled; 306 with pCR annotation; Fig.

@@ -258,3 +258,12 @@
 | --- | --- |
 | Change | Rewrote `code/python/graphical_abstract.py` onto a strict three-column grid (equal column width 4.733 in, equal gutters 0.45 in, shared content band, all elements centred on the column axis; minimum font size 10 pt). Fixed overlaps: column-3 audit boxes vs the closing call-to-action box; column-1 network icon vs the caption and first pipeline box. Regenerated PNG/PDF. |
 | Outputs | graphical_abstract.png/pdf rebuilt; SHA256_MANIFEST.txt regenerated (173 entries; stale duplicate entries for MANUSCRIPT_DRAFT.md and Supplementary_Information.md removed). |
+
+### 2026-12-01 — Dual-track disclosure of GDSC estimand differences (BioHex debate 20261201-091723)
+
+| Field | Value |
+|---|---|
+| Trigger | BioHex six-seat debate on two manuscript-internal value pairs (GDSC ln(IC50) 0.232 vs 0.231; AUC 0.022 vs 0.019). Consensus: disclose both estimands rather than unify; fix Table 30 "100%" cell (actual fill error; own JSON shows 285/286 = 99.7%). |
+| Change | `Supplementary_Table_30_readout_panels.csv` + embedded copy in `Supplementary_Information.md`: positive column → count format (285/286 (99.7%), 158/286, 474/497, 471/544, 372/537, 760/1,482). SI-N25 disclosure paragraph extended naming both estimands and both causes (918-line name-matched set; Python vs R NetITH input table, Spearman 0.99999915) without magnitude attribution. `results/MANUSCRIPT_DRAFT.md` line 69: "across all 286 compounds" → "in the primary pipeline"; harmonised-set values stated at the readout-divergence sentence. |
+| Outputs | `MANUSCRIPT_DRAFT.docx/.tex/.pdf` (19 pages), `Supplementary_Information.docx/.tex/.pdf` (50 pages); 32/32 consistency checks pass; manifest regenerated (173 entries). |
+| Note | Third estimand found during implementation (SI-N3 lineage pipeline raw: 0.230, 277 FDR) — internally consistent per pipeline, left documented. Unresolved from debate: whether a Python-side AUC output exists (would decide if 0.022 can be called "primary-pipeline"); Grok's request to name the single non-positive 918-set drug (non-blocking). |
