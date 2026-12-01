@@ -135,7 +135,7 @@ glin <- g[, .(lin = CANCER_TYPE[1]), by = key]; glin <- glin$lin[match(gl, glin$
 gw <- function(v) { w <- dcast(g, key ~ DRUG_NAME, value.var = v, fun.aggregate = mean); as.matrix(w[match(gl, key), -1]) }
 g_ic50 <- per_drug(gw("LN_IC50"), gnt); g_auc <- per_drug(gw("AUC"), gnt)
 gp_ic50 <- partial_per_drug(gw("LN_IC50"), gnt, glin); gp_auc <- partial_per_drug(gw("AUC"), gnt, glin)
-fwrite(g_auc, file.path(OUT, "gdsc_auc_drugs.csv")); fwrite(gp_ic50, file.path(OUT, "gdsc_ic50_lineage_adjusted.csv")); fwrite(gp_auc, file.path(OUT, "gdsc_auc_lineage_adjusted.csv"))
+fwrite(g_ic50, file.path(OUT, "gdsc_ic50_drugs.csv")); fwrite(g_auc, file.path(OUT, "gdsc_auc_drugs.csv")); fwrite(gp_ic50, file.path(OUT, "gdsc_ic50_lineage_adjusted.csv")); fwrite(gp_auc, file.path(OUT, "gdsc_auc_lineage_adjusted.csv"))
 s_cmp <- list(
   note = "Sign convention: GDSC AUC and ln IC50 higher = more resistant; CTRP AAC higher = more sensitive (sign flipped below so that positive = resistance direction for every row).",
   gdsc = list(n_lines = length(gl), n_lineages = uniqueN(glin),

@@ -267,3 +267,12 @@
 | Change | `Supplementary_Table_30_readout_panels.csv` + embedded copy in `Supplementary_Information.md`: positive column → count format (285/286 (99.7%), 158/286, 474/497, 471/544, 372/537, 760/1,482). SI-N25 disclosure paragraph extended naming both estimands and both causes (918-line name-matched set; Python vs R NetITH input table, Spearman 0.99999915) without magnitude attribution. `results/MANUSCRIPT_DRAFT.md` line 69: "across all 286 compounds" → "in the primary pipeline"; harmonised-set values stated at the readout-divergence sentence. |
 | Outputs | `MANUSCRIPT_DRAFT.docx/.tex/.pdf` (19 pages), `Supplementary_Information.docx/.tex/.pdf` (50 pages); 32/32 consistency checks pass; manifest regenerated (173 entries). |
 | Note | Third estimand found during implementation (SI-N3 lineage pipeline raw: 0.230, 277 FDR) — internally consistent per pipeline, left documented. Unresolved from debate: whether a Python-side AUC output exists (would decide if 0.022 can be called "primary-pipeline"); Grok's request to name the single non-positive 918-set drug (non-blocking). |
+
+### 2026-12-01 — Debate loose ends: named non-positive drug, AUC provenance, checklist
+
+| Field | Value |
+|---|---|
+| Trigger | BioHex debate 20261201-091723 residual items: name the single non-positive 918-set drug (Grok); confirm whether a Python-side AUC output exists (naming of "primary-pipeline" 0.022). |
+| Finding | Python-side AUC exists: `scripts/02_controls/run_descriptor_census.py` → `results/control/census/descriptor_census.json` gives NetITH median ρ=0.022 on the primary set, matching `code/R/09_auc_sensitivity.R` (0.0222) — 0.022 confirmed as the primary-pipeline value. 918-set sole non-positive drug: **Sepantronium bromide** (ρ=−0.003, p=0.93), recovered by re-running the GDSC branch of `code/R/19_readout_panels.R`; per-drug table `results/readout_panels/gdsc_ic50_drugs.csv` is new (the script computed but never wrote it; `fwrite` added). Third estimand (SI-N3 lineage raw 0.230/277) logged. |
+| Change | SI-N25 paragraph extended (Sepantronium bromide + census cross-confirmation); `code/R/19_readout_panels.R` now writes `gdsc_ic50_drugs.csv`; new `results/readout_panels/gdsc_ic50_drugs.csv`; new checklist `reviews/biohex_ga_review_20261130/estimand_disclosures.md`. |
+| Outputs | `Supplementary_Information.docx/.tex/.pdf` (50 pages); 32/32 consistency checks pass; manifest regenerated. |
