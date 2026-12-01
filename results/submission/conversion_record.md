@@ -284,3 +284,11 @@
 | Trigger | BioHex six-seat review of manuscript lines 1–45 (Patterns front matter). Consensus: "every drug" and "absent on other readouts" were over-broad; audit-list naming inconsistent between blocks. |
 | Change | bigger picture: "correlating positively… all 286 drugs… statistically significant for 276"; "largely disappears or weakens"; product renamed to "a provisional four-test audit list (topology+sign null…)". Highlights #2 → "weak or absent on other readouts" (80 chars). Summary: ρ values labelled "for ln(IC50)"; "is absent for GDSC AUC" → "is near-null for the GDSC AUC and PRISM readouts". Author line "(first author)" removed. Verified-as-supported and unchanged: doubling-time (0.185→0.181), dispersion baseline, DSML domain list incl. immunotherapy (IMvigor210), open-code claim; [1,3] citation is correct (refs 2, 20–21, 25–47 cited in SI only — shared bibliography). |
 | Outputs | `MANUSCRIPT_DRAFT.docx/.tex/.pdf` (19 pages); limits re-verified (Summary 123 w, bigger picture 211 w, highlights ≤85); 32/32 consistency checks pass; manifest regenerated. |
+
+### 2026-12-02 — Results lines 46–78 accuracy pass (BioHex independent review 20261202-031652)
+
+| Field | Value |
+|---|---|
+| Trigger | BioHex six-seat review of manuscript lines 46–78 (Results first half). Consensus fixes plus verified-numbers audit. |
+| Change | 17 edits: primary-pipeline qualifier at first 0.232 mention (Definition); Construct Controls opening rewritten with explicit Tests 1–3 mapping + "survive" removed; harmonised-set label added to the 0.051 estimand; I²=0% flagged in-line as ridge-shrinkage artefact ("homogeneous" deleted); COSMIC FDR phrasing disambiguated; metagene vs measured-doubling-time proliferation controls distinguished; EL −0.422 disclosed in purity sentence; Wilcoxon demoted behind permutation p; TMB "trivial in magnitude"; GSE25066 OR→0.855 + pooled 0.96 added + Fig. 2c case fixed; IMvigor210 MV OR=0.91 inline; Results structure sentence corrected; heading "Failed Transfer"→"Inconsistent Transfer". Verified-correct rejections: ρ=−0.127 sign (laplacian_comparison.json), 399 vs 360 denominators, census null 0.140, 0.127 joint-null description. |
+| Outputs | `MANUSCRIPT_DRAFT.docx/.tex/.pdf` (20 pages — front-matter + disclosure additions); 32/32 consistency checks pass; manifest regenerated. |
