@@ -276,3 +276,11 @@
 | Finding | Python-side AUC exists: `scripts/02_controls/run_descriptor_census.py` → `results/control/census/descriptor_census.json` gives NetITH median ρ=0.022 on the primary set, matching `code/R/09_auc_sensitivity.R` (0.0222) — 0.022 confirmed as the primary-pipeline value. 918-set sole non-positive drug: **Sepantronium bromide** (ρ=−0.003, p=0.93), recovered by re-running the GDSC branch of `code/R/19_readout_panels.R`; per-drug table `results/readout_panels/gdsc_ic50_drugs.csv` is new (the script computed but never wrote it; `fwrite` added). Third estimand (SI-N3 lineage raw 0.230/277) logged. |
 | Change | SI-N25 paragraph extended (Sepantronium bromide + census cross-confirmation); `code/R/19_readout_panels.R` now writes `gdsc_ic50_drugs.csv`; new `results/readout_panels/gdsc_ic50_drugs.csv`; new checklist `reviews/biohex_ga_review_20261130/estimand_disclosures.md`. |
 | Outputs | `Supplementary_Information.docx/.tex/.pdf` (50 pages); 32/32 consistency checks pass; manifest regenerated. |
+
+### 2026-12-02 — Front-matter accuracy pass (BioHex independent review 20261202-010253)
+
+| Field | Value |
+|---|---|
+| Trigger | BioHex six-seat review of manuscript lines 1–45 (Patterns front matter). Consensus: "every drug" and "absent on other readouts" were over-broad; audit-list naming inconsistent between blocks. |
+| Change | bigger picture: "correlating positively… all 286 drugs… statistically significant for 276"; "largely disappears or weakens"; product renamed to "a provisional four-test audit list (topology+sign null…)". Highlights #2 → "weak or absent on other readouts" (80 chars). Summary: ρ values labelled "for ln(IC50)"; "is absent for GDSC AUC" → "is near-null for the GDSC AUC and PRISM readouts". Author line "(first author)" removed. Verified-as-supported and unchanged: doubling-time (0.185→0.181), dispersion baseline, DSML domain list incl. immunotherapy (IMvigor210), open-code claim; [1,3] citation is correct (refs 2, 20–21, 25–47 cited in SI only — shared bibliography). |
+| Outputs | `MANUSCRIPT_DRAFT.docx/.tex/.pdf` (19 pages); limits re-verified (Summary 123 w, bigger picture 211 w, highlights ≤85); 32/32 consistency checks pass; manifest regenerated. |

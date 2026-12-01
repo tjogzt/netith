@@ -137,8 +137,8 @@ list}\label{netith-a-transcription-factor-network-entropy-with-lineage-dependent
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\textbf{Authors}: Qingqing Mo¹,² (first author), Pingbo Chen¹,², Cheng
-Xu¹,², Ya Wang¹,², Ting Hu¹,², Qian Sun¹,², Tao Zhu¹,²,*
+\textbf{Authors}: Qingqing Mo¹,², Pingbo Chen¹,², Cheng Xu¹,², Ya
+Wang¹,², Ting Hu¹,², Qian Sun¹,², Tao Zhu¹,²,*
 
 \textbf{Correspondence}: Tao Zhu, zhutao@tjh.tjmu.edu.cn
 
@@ -170,17 +170,18 @@ across drug-response screens, tumour cohorts, single-cell and spatial
 data.
 
 The results are a cautionary tale. The score looks impressive at first,
-correlating with drug resistance for every drug in one screening panel.
-But the correlation largely comes from which tissue a cell line happens
-to be from, disappears when the response is read differently, transfers
-inconsistently to other panels, and does not beat a much simpler
-baseline. Its clinical associations are similarly weak. The useful
-product of the study is the audit itself: a four-test checklist
-(network-null model, scalar baseline, confounding control, and
-external-system transfer) that can be run on any proposed network-state
-score. The broader message for data-heavy biology is that a
-well-documented negative result --- knowing exactly where a score works
-and where it fails --- is as valuable as a positive one.
+correlating positively with drug resistance for all 286 drugs in one
+screening panel --- statistically significant for 276 of them. But the
+correlation largely comes from which tissue a cell line happens to be
+from, largely disappears or weakens when the response is read
+differently, transfers inconsistently to other panels, and does not beat
+a much simpler baseline. Its clinical associations are similarly weak.
+The useful product of the study is the audit itself: a provisional
+four-test audit list (topology+sign null, scalar baseline, confounding
+control, and external-system transfer) that can be run on any proposed
+network-state score. The broader message for data-heavy biology is that
+a well-documented negative result --- knowing exactly where a score
+works and where it fails --- is as valuable as a positive one.
 
 \subsection{Highlights}\label{highlights}
 
@@ -190,8 +191,8 @@ and where it fails --- is as valuable as a positive one.
   A transcription-factor network entropy associates with drug response
   in two panels
 \item
-  The association is largely between lineages and absent on other
-  readouts
+  The association is largely between lineages and weak or absent on
+  other readouts
 \item
   Neither proliferation rate nor expression dispersion explains the
   score
@@ -207,14 +208,15 @@ their targets, but most are proposed as biomarkers before their
 behaviour is characterized. NetITH is a spectral entropy of a curated
 transcription-factor network, computed for each sample. Across
 pharmacogenomic panels its drug-response association recurs (median
-Spearman rho=0.23 in GDSC; 0.19 in CTRPv2) yet lies largely between cell
-lineages, is absent for GDSC AUC and PRISM readouts, does not exceed
-same-gene expression dispersion, and is unchanged by doubling-time
-adjustment. Its TCGA survival, neoadjuvant and single-cell associations
-are weak and construction-dependent. The transferable contribution of
-this study is a provisional four-test audit list --- topology+sign null,
-scalar baseline, confounding control, external-system transfer --- for
-evaluating any network-state descriptor before cross-system use.
+Spearman rho=0.23 for ln(IC50) in GDSC; 0.19 in CTRPv2) yet lies largely
+between cell lineages, is near-null for the GDSC AUC and PRISM readouts,
+does not exceed same-gene expression dispersion, and is unchanged by
+doubling-time adjustment. Its TCGA survival, neoadjuvant and single-cell
+associations are weak and construction-dependent. The transferable
+contribution of this study is a provisional four-test audit list ---
+topology+sign null, scalar baseline, confounding control,
+external-system transfer --- for evaluating any network-state descriptor
+before cross-system use.
 
 \subsection{Data science maturity}\label{data-science-maturity}
 

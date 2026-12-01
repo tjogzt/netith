@@ -3,7 +3,7 @@
 
 ---
 
-**Authors**: Qingqing Mo¹,² (first author), Pingbo Chen¹,², Cheng Xu¹,², Ya Wang¹,², Ting Hu¹,², Qian Sun¹,², Tao Zhu¹,²,*
+**Authors**: Qingqing Mo¹,², Pingbo Chen¹,², Cheng Xu¹,², Ya Wang¹,², Ting Hu¹,², Qian Sun¹,², Tao Zhu¹,²,*
 
 **Correspondence**: Tao Zhu, zhutao@tjh.tjmu.edu.cn
 
@@ -22,18 +22,18 @@
 
 Computational biology is full of scores that promise to summarize the state of a cell's regulatory wiring in a single number, and such scores are often adopted as biomarkers before anyone has checked what they actually measure. This study takes one such score — the entropy of a transcription-factor network — and puts it through a systematic audit across drug-response screens, tumour cohorts, single-cell and spatial data.
 
-The results are a cautionary tale. The score looks impressive at first, correlating with drug resistance for every drug in one screening panel. But the correlation largely comes from which tissue a cell line happens to be from, disappears when the response is read differently, transfers inconsistently to other panels, and does not beat a much simpler baseline. Its clinical associations are similarly weak. The useful product of the study is the audit itself: a four-test checklist (network-null model, scalar baseline, confounding control, and external-system transfer) that can be run on any proposed network-state score. The broader message for data-heavy biology is that a well-documented negative result — knowing exactly where a score works and where it fails — is as valuable as a positive one.
+The results are a cautionary tale. The score looks impressive at first, correlating positively with drug resistance for all 286 drugs in one screening panel — statistically significant for 276 of them. But the correlation largely comes from which tissue a cell line happens to be from, largely disappears or weakens when the response is read differently, transfers inconsistently to other panels, and does not beat a much simpler baseline. Its clinical associations are similarly weak. The useful product of the study is the audit itself: a provisional four-test audit list (topology+sign null, scalar baseline, confounding control, and external-system transfer) that can be run on any proposed network-state score. The broader message for data-heavy biology is that a well-documented negative result — knowing exactly where a score works and where it fails — is as valuable as a positive one.
 
 ## Highlights
 
 - A transcription-factor network entropy associates with drug response in two panels
-- The association is largely between lineages and absent on other readouts
+- The association is largely between lineages and weak or absent on other readouts
 - Neither proliferation rate nor expression dispersion explains the score
 - A provisional four-test audit list is proposed for network-state scores
 
 ## Summary
 
-Network-state scores summarize how transcription factors are wired to their targets, but most are proposed as biomarkers before their behaviour is characterized. NetITH is a spectral entropy of a curated transcription-factor network, computed for each sample. Across pharmacogenomic panels its drug-response association recurs (median Spearman rho=0.23 in GDSC; 0.19 in CTRPv2) yet lies largely between cell lineages, is absent for GDSC AUC and PRISM readouts, does not exceed same-gene expression dispersion, and is unchanged by doubling-time adjustment. Its TCGA survival, neoadjuvant and single-cell associations are weak and construction-dependent. The transferable contribution of this study is a provisional four-test audit list — topology+sign null, scalar baseline, confounding control, external-system transfer — for evaluating any network-state descriptor before cross-system use.
+Network-state scores summarize how transcription factors are wired to their targets, but most are proposed as biomarkers before their behaviour is characterized. NetITH is a spectral entropy of a curated transcription-factor network, computed for each sample. Across pharmacogenomic panels its drug-response association recurs (median Spearman rho=0.23 for ln(IC50) in GDSC; 0.19 in CTRPv2) yet lies largely between cell lineages, is near-null for the GDSC AUC and PRISM readouts, does not exceed same-gene expression dispersion, and is unchanged by doubling-time adjustment. Its TCGA survival, neoadjuvant and single-cell associations are weak and construction-dependent. The transferable contribution of this study is a provisional four-test audit list — topology+sign null, scalar baseline, confounding control, external-system transfer — for evaluating any network-state descriptor before cross-system use.
 
 ## Data science maturity
 
