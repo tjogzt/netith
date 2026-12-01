@@ -1,0 +1,19 @@
+<<<ANSWER>>>
+[结论] CONSISTENT WITH MINOR NOTES. The NetITH submission package is internally consistent across MS_final.md, SI_final.md, and CL_final.md; all R1–R16 round-2 residual items are resolved, the remaining observations are negligible counting/rounding conventions, and the positioning avoids any validated-reporting-standard overclaim.
+
+[理由]
+- R1–R16 all resolved against the supplied files: R1 (temozolomide d=0.85 in main text and SI-N10), R2 (TF-activity aggregate −0.098/7 positive, with −0.11 to −0.238 across estimators in SI-N16/SI-N20), R3 (Fig. S8 legend now "(Chronos)"), R4 (Fig. 1B legend now includes "primary tumours, matched normals and other"), R5 (Discussion now "neutral-to-resistance-consistent in immunotherapy"), R6 (null designs correctly split between SI-N14 directed configuration model and SI-N20 census canonical design), R7 (AUC now cited to SI-N16 with ρ=0.02 vs SI-N16 0.022), R8 (DrugComb DOI given inline), R9 (SI-N7 now lists five lines of evidence), R10 (SI-D2 cites Supplementary Table 13), R11 (Discussion uses "Screening rule (provisional):"), R12 (Fig. S6 "(checklist calibration)"), R13 (SI-N21 uses "checklist" throughout), R14 (abstract ΔR² wording matches SI-N3 definition), R15 (Test 3 notes EL per-cancer depth ρ=−0.422), R16 (SI-M2 reconciles 695 edges in 266-gene set with 511 retained after coverage filtering).
+- Spot-checks of earlier D1–D27 fixes are consistent: the 239-gene focused set is defined uniformly across main text, SI-M1, and SI-M4; the signed-permutation null statistics in SI-N16 (mean 0.006, SD 0.053, p=0.001, z=4.24) match the main-text summary; and the quantile-normalization result (Wasserstein 2.79→0.002, KS p=1.0) is repeated consistently across abstract, Results, SI-N4, and Fig. S15A.
+- Cross-place numeric consistency holds for headline counts: 1,013 GDSC cell lines, 11,069 TCGA samples, 31,777 single cells (6,834 + 24,943), 286 GDSC compounds, 276 FDR<0.05, HR=0.83/p=0.12, OR=0.86/p=0.29, ΔR²=0.0019, JUN R² 0.28→0.126, and DrugComb p=0.75. Table numbering (Table 1–2; Supplementary Tables S1–S27), figure citations (Figs 1–4, S1–S15), equation 1, and display-item counts (4 main figures, 2 main tables, 15 supplementary figures, 27 supplementary tables) match the cover letter.
+
+[风险与不确定]
+- Two negligible observations: (i) the cover letter states the abstract is 218 words excluding structured headings, but manual counts vary between ~216 and ~235 depending on whether hyphenated compounds (e.g., "transcription-factor–target", "four-test") and symbols are tokenized as one or multiple words; (ii) the main text rounds the AUC readout association to ρ=0.02 while SI-N16 reports 0.022. Neither affects scientific consistency.
+- No validated reporting-standard overclaim is present. The manuscript, SI, and cover letter consistently call the four-test checklist "provisional", "preliminary", and "not a validated reporting standard", and the calibration is explicitly limited by the two-member positive arm (exact-binomial 95% lower bounds 0.16 and 0.48).
+- The principal residual uncertainty is execution-level: the empirical claims depend on the deposited code and data reproducing the reported checksums, which cannot be verified from the text files alone.
+
+[建议]
+1. Run the repository's automated consistency checker (`scripts/08_tests/verify_consistency.py`) on the tagged v5.7.1 release and confirm all 23 checks pass before submission.
+2. Verify the abstract word count with the journal's own tool; if it differs materially from 218, update the cover-letter statement.
+3. Confirm that the GitHub tag v5.7.1, the Zenodo DOI placeholder, and the reviewer-archive checksums in DATA_PACKAGE_MANIFEST.md are identical in the final submission system.
+4. Keep the "provisional checklist" framing visible in the cover letter and abstract so editors/reviewers immediately see the bounded positioning.
+<<<END>>>

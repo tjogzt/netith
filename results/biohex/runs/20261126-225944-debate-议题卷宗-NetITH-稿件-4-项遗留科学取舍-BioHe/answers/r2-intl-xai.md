@@ -1,0 +1,15 @@
+<<<ANSWER>>>
+[立场] 修正：核验 0.126 是投稿硬门槛，但不可复现时只能撤 TCGA 柱并重算或撤回正文该数字，不能 relabel 保柱；SI-N16 仅在复现后采用合并主句；SI-N2 必须改写假句，且不得把三个评分节点写成同一类构造依赖。
+[理由] 图面主张优先于脚注。现 3H 的视觉命题就是正文已称为 artifact 的 0.28 vs 0.007；results/ 未命中缓存只证明逐癌文件不在已搜路径，不证明脚本不存在，也不证明 0.126 为真。决策只能是：定位生成 L64 的脚本并复现标量 0.126（耗时不可从事实包估计，不采用任何“分钟/小时”断言）。复现成功才允许方案 B：只画匹配定义的 GDSC in-sample 0.28 vs TCGA 0.126；0.173/33 型分布仅当逐癌值同样复现才可叠加，并注明 in-sample 与跨队列不是同一估计。复现失败则 0.126/0.173/33 不得入图、不得留在正文或 SI；退路是 C（撤 TCGA 柱），不是加粗图注，也不是把柱标题改成 artifact 后继续展示。relabel 保柱失败，因为审稿人引用的是柱，不是标题。
+EDFig4B 维持 A，且必须去掉百分号：面板把 indirect CI 0.1017–0.2252 渲染成 [10.2%, 22.5%]，与 82.2% 并列；图注虽写 “CI on the indirect effect”，面板单位仍错。点估计 0.158/0.192 与 0.8224 一致，错误是标注不是计算。不得把区间端点除以 0.192 当成比例 CI。未跑比例 bootstrap 前，不得在稿中写“比值不稳定”。同一处注明：82.2% 是 45 个 TF 中未做选择校正的最大值点估计，且不同于 57×50 药级筛选（median 0.18，无一 >58%）。这是消歧，不是把 45/57/572 对齐成同一个分母。
+SI-N16：补限定句不够，因为主句仍把 ~40 倍写成发现。复现成功后用合并主句，把 artifact 定性放进主句、匹配定义紧随为所用估计。复现失败则删 ~40 倍断言，且不把未复核的 0.126 写进 SI。引用主文已有标量不需要逐癌表；Kimi 把“引用标量”和“发表逐癌表”绑在一起是错的。
+SI-N2：现句 “applied to the 239-gene expression matrix … 15 directed causal edges” 与 CSV/已改图注（9 节点含 3 个评分）事实不符。追加 caveat 而保留该句仍是假句，必须改写原句。NetITH 是同一样本表达的确定性函数，入射 NetITH 的边不是 LiNGAM 可识别因果效应。Proliferation 与 DrugSensitivity 在事实包中是评分/表型，不是已证实的确定性函数，不得与 NetITH 合并写成 construction-dependent。AP-1 主导不能靠叙事维持：ext_d1 已在仓库，投稿前只需点计 15 条边中基因–基因 vs 评分入射各多少，再决定 “dominated by the AP-1 family” 是否加分母；这不是重跑。去评分节点重跑仅在脚本可运行时做，且为 P1；不重拟合就删节点（方案 C）是伪造子图。ρ 与 “directional confidence” 在事实包中未定义，只要求对照脚本补一个定义，不猜测其含义。
+“~2 倍衰减”另有未决口径：事实包未证明 0.126 是 GDSC 模型在 TCGA 上的转移 R²，还是 TCGA 内部 in-sample R²。在该句写明之前，不得把两个队列的 R² 差称为 attenuation。32 vs 33 癌种也未解释，两套分母不能写成同一总体。
+可落稿句（2 与 4 不依赖复现；1 与 3 仅在 0.126 复现后使用）：
+(2) “PAX5, strongest of 45 TFs (selection-unadjusted point estimate): 82.2% mediated (indirect 0.158 / total 0.192). The bootstrap 95% CI [0.10, 0.23] is for the indirect effect, not the proportion, and is distinct from the 57 TF × 50 drug screen.”
+(4) “DirectLiNGAM was fit to the 239-gene matrix plus three score nodes, giving 15 edges among nine nodes; it was not applied to the gene matrix alone. Edges incident to NetITH are construction-dependent because NetITH is a deterministic function of that matrix; proliferation and drug-sensitivity edges remain exploratory under the already stated LiNGAM violations.”
+优先级：P0 = EDFig4B 去百分号改注；以及“不核验仍印刷 0.126，或保留 0.007 柱投稿”。P1 必须做、零新模型 = SI-N16 主句、SI-N2 改写、32/33 与 in-sample/转移口径、边类型计数、ρ 定义。P2 = 比例 bootstrap、33 癌分布图、去评分节点敏感性（脚本不可运行则不做）。
+[异议] DeepSeek 把撤 0.007 柱说成“隐藏 TCGA 结果”不成立：被撤的是正文已否定的表达层柱，匹配定义的 0.126 本来就不在图上。其“标待复核”不能进入投稿稿。GLM 的合并句在复现后可用，但 relabel 与 C 不等价；把三个评分节点都写成 construction-dependent 超出事实包。Kimi 的核验门槛正确，但用缓存缺失来保住 SI 的 ~40 倍主句，是用一个风险掩盖另一个已证实的矛盾。Mistral 对函数依赖和“缓存缺失≠可重画”的方向正确，但把 results/ 未命中直接升成“正文数字已假”的 P0 过早；“比例 CI 不稳定”也是未计算的推断，不能写入图注。Nemotron 反对凭空估计工时是对的，但“加强图注即可保留 0.007 柱”“C 损失信息”“SI 补一句即足够”“SI-N2 只需披露不必改原句”都不成立：最小字符改动不是最小充分修正，披露不能覆盖一个假的输入句。各席把 45/57/572 “对齐”也错：它们可以是不同分析，要消歧，不要捏成一个分母。
+[修正] [改立] 放弃“正文 0.126 标待复核”；不可复现则重算或撤回，不带病投稿。[改立] 议题 3、4 的文字修正由 P0 降为 P1，行动不变；P0 只保留单位错误和“未核验仍使用该数字/该柱”。[改立] 在 0.126 复现的前提下接受 GLM 合并主句，替代纯 B；不接受 relabel 保柱。新增：NetITH 与另外两个评分必须拆开写；15 边先做 CSV 点计；“衰减”在转移/内部 R² 未写明前不得使用。
+[收敛] NO
+<<<END>>>

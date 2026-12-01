@@ -1,0 +1,4 @@
+<<<ANSWER>>>
+[结论] INCONSISTENT — the revision preserves most core numbers, but supplied files contain several major internal mismatches (SI table count S28 vs S27, GDSC modality, compendium 9-vs-7 cancer types, Zenodo DOI placeholder, uncited Fig. 3f/3g) plus a small set of missing/altered pretrim claims.
+
+[理由] I used only the supplied MS_pretrim/MS_current/SI_current/CL_current/DEFECT_LIST files; CHANGE_SUMMARY and VERIFICATION were not treated as evidence. Preservation: all major pretrim Results/Discussion effect estimates I checked are unchanged in MS_current or present in SI_current (e.g., RE HR=0.827 [0.651–1.051] p=0.121 I²=60.0%; FE HR=0.852 [0.742–0.978] p=0.023; median ρ=0.232, 276/286 FDR, 264/286 lineage-adjusted, PRISM 0/1,482 median ρ=0.002, AUC 160/286, GSE25066 OR=0.86 [0.64–1.14] p=0.29 vs OR=1.27 [0.93–1.74] p=0.13, IMv

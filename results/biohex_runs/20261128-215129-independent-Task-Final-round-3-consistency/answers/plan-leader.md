@@ -1,0 +1,1 @@
+{"mode": "independent", "reason": "用户显式指定 independent 模式", "rounds": 1, "focus": ["Verify R1-R16 from ROUND2_RESIDUAL.md", "Final consistency sweep across MS, SI, CL", "Positioning check for overclaim", "Final verdict on internal consistency"], "groups": [["cn-deepseek"], ["cn-glm"], ["cn-kimi"], ["intl-mistral"], ["intl-xai"], ["intl-nvidia"]], "producer": null}

@@ -1,0 +1,54 @@
+{
+  "id": "gen-1795872176-DsxXg0RRzvTNvb4l0tt8",
+  "object": "chat.completion",
+  "created": 1795872176,
+  "model": "deepseek/deepseek-v4-pro",
+  "provider": "Baidu",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"mode\": \"independent\",\n  \"reason\": \"用户显式指定 independent 模式，且最终审计需多方独立视角交叉验证，无需多轮质证。\",\n  \"rounds\": 1,\n  \"focus\": [\n    \"数值与声明的保留情况（对比 MS_pretrim 与 MS_current）\",\n    \"缺陷列表 A1-A21 的修复验证\",\n    \"跨文件一致性（摘要、正文、SI、CL 的 OR/HR/CI、样本数、基因数、百分比等）\",\n    \"定位一致性（是否仍存在“报告标准” overclaim）\",\n    \"压缩过程中可能被弱化的科学限定语\"\n  ],\n  \"groups\": [],\n  \"producer\": null\n}",
+        "refusal": null,
+        "reasoning": "我们被要求选择协作模式。用户明确指定了\"independent\"模式（在\"模式候选\"部分说\"用户显式指定: independent\"）。所以必须用independent。任务是一个一致性审计，六个成员独立作答。这样我们可以从不同角度独立检查，然后综合。输出JSON，说明理由、轮次（independent默认1轮？但模板有rounds字段，可能是1），focus列出重点检查项，groups可以都是null因为independent没有分组，producer也是null。\n\n让我们构建JSON。",
+        "reasoning_details": [
+          {
+            "type": "reasoning.text",
+            "text": "我们被要求选择协作模式。用户明确指定了\"independent\"模式（在\"模式候选\"部分说\"用户显式指定: independent\"）。所以必须用independent。任务是一个一致性审计，六个成员独立作答。这样我们可以从不同角度独立检查，然后综合。输出JSON，说明理由、轮次（independent默认1轮？但模板有rounds字段，可能是1），focus列出重点检查项，groups可以都是null因为independent没有分组，producer也是null。\n\n让我们构建JSON。",
+            "format": "unknown",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 70397,
+    "completion_tokens": 266,
+    "total_tokens": 70663,
+    "cost": 0.01474401123,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.01474401123,
+      "upstream_inference_prompt_cost": 0.01463342439,
+      "upstream_inference_completions_cost": 0.00011058684
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 105,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}
