@@ -302,11 +302,11 @@ to {[}−3, 3{]}; NetITH is therefore reference-cohort-normalized, not an
 absolute biological quantity). With \textbf{L} = \textbf{D} −
 \textbf{A}, negative eigenvalues arising from the signed weights are
 clipped to zero, the spectrum is trace-normalised, and H = −Σ λ̃ᵢ log₂ λ̃ᵢ
-(equation 1; SI-M4). Both Laplacian normalizations are reported: the
-non-normalized form has the higher cross-sample coefficient of variation
-(0.039 vs 0.019) despite its narrower absolute range (5.05--6.73 vs
-3.80--7.44 bits), and it is the form that carries a drug association
-(median ρ=+0.232 in the primary pipeline; 286/286 positive), whereas the
+(SI-M4). Both Laplacian normalizations are reported: the non-normalized
+form has the higher cross-sample coefficient of variation (0.039 vs
+0.019) despite its narrower absolute range (5.05--6.73 vs 3.80--7.44
+bits), and it is the form that carries a drug association (median
+ρ=+0.232 in the primary pipeline; 286/286 positive), whereas the
 normalized form gives ρ=−0.127 with 4/286 positive (SI-N18). The
 non-normalized form was adopted as the primary construction after
 observing that contrast --- a researcher degree of freedom disclosed
@@ -357,29 +357,33 @@ gives a null median ρ distribution of mean 0.127 versus 0.232 for the
 curated topology (empirical p=0.001; Fig. 1d); a signed-permutation null
 (1,000 draws) reduces the median to 0.006 (empirical p=0.001), showing
 that curated signs, not topology and weight magnitudes alone, are
-required (SI-N14). The three nested constructions give median ρ of 0.006
-(random signs), 0.174 (all-positive \textbar w\textbar) and 0.232
-(curated signed weights; Supplementary Fig. 4): the curated sign pattern
-adds 0.058 (25\%) over the all-positive construction, whereas coherent
-signing accounts for 0.168 (72\%); these are descriptive nested
-contrasts, not additive channels (SI-N14e). Second, a same-gene
-dispersion baseline is comparable in raw strength (median ρ=0.274 for
-focused-gene MAD versus 0.232; 264 versus 276 FDR\textless0.05) with
-lower directional consistency (270/286 versus 286/286), and a
-rank-equalized construction (scale-free; preserves cross-node rank order
-rather than amplitude) retains 0.158 (285/286 positive), exceeding a
-degree-preserving rewired null on the same construction (0.102;
-empirical p=0.02; SI-N14). Third, NetITH is orthogonal to five purity
-estimates {[}53{]} (\textbar ρ\textbar≤0.093) and nearly orthogonal to a
-depth proxy (ρ=−0.114; one cancer type, EL, reaches ρ=−0.422 at the
-per-cancer level; SI-N14). Fourth, it is only weakly correlated with
-signaling entropy {[}7{]} (ρ=0.193, n=507 GDSC lines) and with the
-800-TF formulation (ρ=0.205). Against a correlation-scaffold
-implementation of Teschendorff signaling entropy, NetITH shows the
-higher median drug association on 507 shared cell lines (0.217 versus
-0.158; permutation p=0.001 (the interpretable test given ≈19 effective
-drug tests; paired Wilcoxon p=1.3×10⁻³¹ reported descriptively);
-SI-M3/SI-N16).
+required (SI-N14). The null networks themselves average 281/286 (98.3\%)
+directionally positive and 8\% reach 286/286, so directional consistency
+is substantially a property of the shared expression-and-degree scaffold
+rather than of the curated edge set; the discriminating quantity is
+association strength, not direction. The three nested constructions give
+median ρ of 0.006 (random signs), 0.174 (all-positive
+\textbar w\textbar) and 0.232 (curated signed weights; Supplementary
+Fig. 4): the curated sign pattern adds 0.058 (25\%) over the
+all-positive construction, whereas coherent signing accounts for 0.168
+(72\%); these are descriptive nested contrasts, not additive channels
+(SI-N14e). Second, a same-gene dispersion baseline is comparable in raw
+strength (median ρ=0.274 for focused-gene MAD versus 0.232; 264 versus
+276 FDR\textless0.05) with lower directional consistency (270/286 versus
+286/286), and a rank-equalized construction (scale-free; preserves
+cross-node rank order rather than amplitude) retains 0.158 (285/286
+positive), exceeding a degree-preserving rewired null on the same
+construction (0.102; empirical p=0.02; SI-N14). Third, NetITH is
+orthogonal to five purity estimates {[}53{]} (\textbar ρ\textbar≤0.093)
+and nearly orthogonal to a depth proxy (ρ=−0.114; one cancer type, EL,
+reaches ρ=−0.422 at the per-cancer level; SI-N14). Fourth, it is only
+weakly correlated with signaling entropy {[}7{]} (ρ=0.193, n=507 GDSC
+lines) and with the 800-TF formulation (ρ=0.205). Against a
+correlation-scaffold implementation of Teschendorff signaling entropy,
+NetITH shows the higher median drug association on 507 shared cell lines
+(0.217 versus 0.158; permutation p=0.001 (the interpretable test given
+≈19 effective drug tests; paired Wilcoxon p=1.3×10⁻³¹ reported
+descriptively); SI-M3/SI-N16).
 
 \subsubsection{Associations with Survival and Treatment
 Response}\label{associations-with-survival-and-treatment-response}
@@ -436,52 +440,54 @@ These continuous models carry a ridge penalty (penalizer=0.1).
 higher ln(IC50) across all 286 compounds in the primary pipeline (median
 ρ=0.232; 276 FDR\textless0.05; Fig. 2b), the largest single-drug effect
 sizes being for DNA-replication (temozolomide, d=0.85 under the NER-1
-effect-size definition; SI-N10), mitotic and chromatin-modifying agents.
-Direction was lineage-dependent (median ρ positive in 13 of the 25
-lineages with ≥15 lines; range −0.26 to +0.26). After within-lineage
-rank-residualization (cancer type; 286/286 raw, 267/286 adjusted
-positive), the association weakened substantially: median partial
-ρ=0.052 (IQR 0.030--0.080), with only 5/286 drugs retaining
-FDR\textless0.05 (raw: 276/286), so lineage identity accounts for much
-of the association and residual within-lineage confounding cannot be
-excluded {[}18{]} (SI-N3). Drugs were highly inter-correlated (median
-\textbar ρ\textbar=0.43; ≈19 effective independent tests {[}48,49{]}),
-so the FDR calls reflect drug classes (SI-N3); the 100\% directional
-consistency does not by itself imply clinical usefulness (mean
-ΔR²=0.0019; discrimination and decision-curve metrics are cancer-type
-dependent; Supplementary Fig. 15). The raw association is not uniform
-across readouts and panels. We carried the same GDSC-derived NetITH
-values to other response data by cell-line identity ---
-readout-robustness checks, not tests of the network in an independent
-system (SI-N25; Supplementary Table 30). Within GDSC the AUC readout
-gives median ρ=0.022 (160/286 positive), with significant drugs in both
-directions; on the harmonised 918-line set of Supplementary Table 30 the
-corresponding values are 285/286 positive and median ρ=0.231 for
-ln(IC50), and median ρ=0.019 for AUC. In the PRISM Repurposing screen
-{[}51{]} (log2 AUC) the median ρ is 0.002 with 0/1,482 compounds at
-FDR\textless0.05, reproduced here from the input matrix. In CTRPv2
-{[}55{]}, however, the association recurs for both readouts on 573
-matched lines: ln(IC50) median ρ=0.194 (474/497 positive; 357
-FDR\textless0.05) and the area-based AAC median ρ=0.133 in the
-resistance direction (322/544 FDR\textless0.05). CTRPv2 also admits a
-growth-rate-corrected readout: converting its raw dose--response curves
-to GR values with measured doubling times and the 72-hour assay window
-gives a GR\_AOC association of median ρ=+0.063 in the resistance
-direction on the 360 lines with measured doubling times (102/537 drugs
-FDR\textless0.05; SI-N25) --- attenuated relative to both summary
-readouts but in the same direction. The same lineage adjustment reduces
-every readout to median partial ρ between −0.015 and 0.061 with at most
-4 drugs at FDR\textless0.05 (GDSC ln(IC50) 0.051 on the harmonised
-918-line set; GDSC AUC −0.015; CTRPv2 ln(IC50) 0.061; CTRPv2 AAC 0.043;
-CTRPv2 GR\_AOC 0.026), so the feature shared by every panel is lineage
-dependence. Proliferation rate does not account for the association:
-measured doubling time (399 lines) is uncorrelated with NetITH (ρ=0.045,
-p=0.37), and partialling it out leaves the ln(IC50) association
-unchanged (median ρ 0.185→0.181). Why GDSC AUC and CTRPv2 AAC disagree
-is unresolved; cross-screen inconsistency of this kind is documented for
-large pharmacogenomic studies {[}54{]}. On the 97 compounds shared
-between GDSC and PRISM, the paired median ρ is 0.236 (GDSC ln(IC50)),
-0.058 (GDSC AUC) and 0.031 (PRISM) (SI-N19).
+effect-size definition, defined in the hypothesis-generation section
+below; SI-N10), mitotic and chromatin-modifying agents. Direction was
+lineage-dependent (median ρ positive in 13 of the 25 lineages with ≥15
+lines; range −0.26 to +0.26). After within-lineage rank-residualization
+(cancer type; 286/286 raw, 267/286 adjusted positive), the association
+weakened substantially: median partial ρ=0.052 (IQR 0.030--0.080), with
+only 5/286 drugs retaining FDR\textless0.05 (raw: 276/286), so lineage
+identity accounts for much of the association and residual
+within-lineage confounding cannot be excluded {[}18{]} (SI-N3). Drugs
+were highly inter-correlated (median \textbar ρ\textbar=0.43; ≈19
+effective independent tests {[}48,49{]}), so the FDR calls reflect drug
+classes (SI-N3); the 100\% directional consistency does not by itself
+imply clinical usefulness (mean ΔR²=0.0019; discrimination and
+decision-curve metrics are cancer-type dependent; Supplementary Fig.
+15). The raw association is not uniform across readouts and panels. We
+carried the same GDSC-derived NetITH values to other response data by
+cell-line identity --- readout-robustness checks, not tests of the
+network in an independent system (SI-N25; Supplementary Table 30).
+Within GDSC the AUC readout gives median ρ=0.022 (160/286 positive),
+with significant drugs in both directions; on the harmonised 918-line
+set of Supplementary Table 30 the corresponding values are 285/286
+positive and median ρ=0.231 for ln(IC50), and median ρ=0.019 for AUC. In
+the PRISM Repurposing screen {[}51{]} (log2 AUC) the median ρ is 0.002
+with 0/1,482 compounds at FDR\textless0.05, reproduced here from the
+input matrix. In CTRPv2 {[}55{]}, however, the association recurs for
+both readouts on 573 matched lines: recomputed ln(IC50) median ρ=0.194
+(474/497 positive; 357 FDR\textless0.05; the IC50 grid is 35\%
+right-censored, and the published EC50 gives median ρ=0.063; SI-N25) and
+the area-based AAC median ρ=0.133 in the resistance direction (322/544
+FDR\textless0.05). CTRPv2 also admits a growth-rate-corrected readout:
+converting its raw dose--response curves to GR values with measured
+doubling times and the 72-hour assay window gives a GR\_AOC association
+of median ρ=+0.063 in the resistance direction on the 360 lines with
+measured doubling times (102/537 drugs FDR\textless0.05; SI-N25) ---
+attenuated relative to both summary readouts but in the same direction.
+The same lineage adjustment reduces every readout to median partial ρ
+between −0.015 and 0.061 with at most 4 drugs at FDR\textless0.05 (GDSC
+ln(IC50) 0.051 on the harmonised 918-line set; GDSC AUC −0.015; CTRPv2
+ln(IC50) 0.061; CTRPv2 AAC 0.043; CTRPv2 GR\_AOC 0.026), so the feature
+shared by every panel is lineage dependence. Proliferation rate does not
+account for the association: measured doubling time (399 lines) is
+uncorrelated with NetITH (ρ=0.045, p=0.37), and partialling it out
+leaves the ln(IC50) association unchanged (median ρ 0.185→0.181). Why
+GDSC AUC and CTRPv2 AAC disagree is unresolved; cross-screen
+inconsistency of this kind is documented for large pharmacogenomic
+studies {[}54{]}. On the 97 compounds shared between GDSC and PRISM, the
+paired median ρ is 0.236 (GDSC ln(IC50)), 0.058 (GDSC AUC) and 0.031
+(PRISM) (SI-N19).
 
 \textbf{Within-system chemotherapy validation (GSE25066).} In the
 neoadjuvant cohort {[}19{]} (508 profiled; 306 with pCR annotation; Fig.
@@ -707,14 +713,17 @@ non-significant response association (OR=0.88 per SD, p=0.36), and an
 independent PRISM screen showed no NetITH--sensitivity association
 (median ρ=0.002; 0/1,482 compounds FDR\textless0.05; SI-N19) ; in CTRPv2
 the association recurs but, as in GDSC, lies largely between lineages
-(SI-N25). Proliferation does not account for the drug association: an
-expression metagene mediates a minority of it (SI-D1) and measured
-doubling time is uncorrelated with NetITH (SI-N25). NetITH was
-uncorrelated with EMT (ρ=0.03, p=0.37, GDSC), weakly negatively with
-stemness {[}24{]} (ρ=−0.14, TCGA), and showed no enrichment for
-persister programs (Fisher p=0.96; Supplementary Fig. 13) --- it
-captures regulatory-graph spectral dispersion rather than a plasticity
-pathway (SI-D1; Supplementary Table 15).
+(SI-N25). Proliferation does not fully account for the drug association
+at the score level --- an expression metagene mediates a minority of it
+(SI-D1) and measured doubling time is uncorrelated with NetITH (SI-N25)
+--- although the attenuation under the growth-rate-corrected GR\_AOC
+readout (CTRPv2, ρ=0.063) is consistent with the ln(IC50) readout itself
+carrying a proliferation component (SI-N19/N25). NetITH was uncorrelated
+with EMT (ρ=0.03, p=0.37, GDSC), weakly negatively with stemness
+{[}24{]} (ρ=−0.14, TCGA), and showed no enrichment for persister
+programs (Fisher p=0.96; Supplementary Fig. 13) --- it captures
+regulatory-graph spectral dispersion rather than a plasticity pathway
+(SI-D1; Supplementary Table 15).
 
 Relative to existing heterogeneity metrics, NetITH occupies a distinct
 axis --- orthogonal to genomic ITH and weakly correlated with
@@ -1132,8 +1141,8 @@ interactions contribute edge weights
 w·\textbar z(TF)\textbar·\textbar z(target)\textbar{} with w ∈
 \{−1,+1\}; the non-normalized signed Laplacian L = D − A is formed,
 negative eigenvalues are clipped and the spectrum trace-normalised, and
-H = −Σᵢ λ̃ᵢ log₂ λ̃ᵢ over the focused 239-gene CollecTRI network (equation
-1; SI-M4). Variants (normalized Laplacian, unsigned/amplitude-equalized,
+H = −Σᵢ λ̃ᵢ log₂ λ̃ᵢ over the focused 239-gene CollecTRI network (SI-M4).
+Variants (normalized Laplacian, unsigned/amplitude-equalized,
 co-expression, Shannon per-cell, phospho) are defined in SI-N18/SI-M1/M2
 and labelled throughout. The fixed 239-gene focused-set construction is
 the pre-specified primary construction for all external cohorts;

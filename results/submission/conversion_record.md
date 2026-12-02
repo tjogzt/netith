@@ -313,3 +313,20 @@
 | Change | 4 edits (seats' conditional flags mapped to text by main agent): "practical irreducibility"/"cannot be reduced" → scoped "limited reconstructability under the feature sets and models tested"; 4-TF RF R²=0.71 gains "in-sample" tag; "clinical panels" → "current clinical panels"; "62 genes" → "62 of the 3,106 tested genes"; Visium naive p labelled "nominal…unadjusted for spatial autocorrelation" at first occurrence. |
 | Verified-already-correct rejections | NetITH_E reporting already compliant (patient-level MW unit, Bonferroni p=0.086 + adjustment chain disclosed in-paragraph); spatial caveats already in-paragraph (emp p=0.73, Xenium inversion, negative control, "descriptive at best"); JUN chain verified against tf_combinatorial_model_comparison.csv; no "significant"/"trend" softening found in range. |
 | Outputs | `MANUSCRIPT_DRAFT.docx/.tex/.pdf` (20 pages); 32/32 consistency checks pass; manifest regenerated. |
+
+## 2026-12-02 academic-paper-reviewer session
+
+Three mutually-blind mock reviews (subagents; R1 technical→major revision,
+R2 originality→reject, R3 readability→major revision) + forensic audit.
+Review package archived at reviews/academic_review_20261202/ (3 reports +
+synthesis/audit/compliance file). Fixes applied to MANUSCRIPT_DRAFT.md:
+dangling "(equation 1)" refs removed (×2 → SI-M4); null directional-
+consistency scaffold disclosure added at Test-1 paragraph (281/286 mean,
+98.3%, 8% reach 286/286); CTRPv2 IC50 35% right-censoring + published-EC50
+ρ=0.063 disclosed; GR_AOC caveat added to Discussion proliferation sentence;
+NER-1 forward-reference glossed. Superseded Nature-Computational-Science
+cover letter moved results/COVER_LETTER.md →
+docs/archive/COVER_Letter_SUPERSEDED_NatComputSci_20260801.md (submitted
+Cover_Letter.pdf was already the correct Patterns version — hygiene only).
+Manuscript rebuilt (docx/tex/pdf, xelatex×2); verify_consistency.py 32/32
+PASS.
