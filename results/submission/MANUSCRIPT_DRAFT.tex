@@ -519,25 +519,26 @@ Transfer}\label{limited-reconstructability-and-inconsistent-transfer}
 
 To address question (iii), we asked whether NetITH can be reconstructed
 from single genes or small panels, and whether its regulatory
-determinants transfer across platforms. NetITH is a network-level
-property that cannot be reduced to any single molecular determinant;
-five lines of evidence support this practical irreducibility: -
-\textbf{Genomic independence.} (Fig. 3a) NetITH is uncorrelated with
-mutation burden (0/170 COSMIC Cancer Gene Census genes
-FDR\textless0.05), CNV entropy, and methylation entropy, and shows no
-single-gene CRISPR or expression dependency: 109/18,435 genes differ
-between high- and low-NetITH lines (largest \emph{FERMT2} d=−0.64; Fig.
-3b; per-gene NetITH--CRISPR correlation volcano in Supplementary Fig.
-8), no gene changes NetITH by \textbar Δ\textbar\textgreater0.5 under
-expression stratification (Fig. 3c), and 62 genes are concordant across
-both perturbation modalities, 11 of which are immune- or B-cell-lineage
-genes (Fig. 3d; specifications in SI-N7). - \textbf{Predictive
-insufficiency.} (Fig. 3e) A top-1,000-gene Lasso reaches R²≈0.34
-in-sample (CV 0.21; the 1,000 genes were selected on the full matrix, so
-this CV is optimistic) and a 4-TF random forest 0.71, but the 4-TF LASSO
-under nested cross-validation gives out-of-fold R²=0.04, and
-GDSC-trained coefficients do not transfer to GSE25066 (ρ=−0.06); ≥5,000
-genes are required for stable estimation, so clinical panels cannot
+determinants transfer across platforms. NetITH behaved as a
+network-level property that was not reduced to any single molecular
+determinant under the feature sets and models tested; five lines of
+evidence support this limited reconstructability: - \textbf{Genomic
+independence.} (Fig. 3a) NetITH is uncorrelated with mutation burden
+(0/170 COSMIC Cancer Gene Census genes FDR\textless0.05), CNV entropy,
+and methylation entropy, and shows no single-gene CRISPR or expression
+dependency: 109/18,435 genes differ between high- and low-NetITH lines
+(largest \emph{FERMT2} d=−0.64; Fig. 3b; per-gene NetITH--CRISPR
+correlation volcano in Supplementary Fig. 8), no gene changes NetITH by
+\textbar Δ\textbar\textgreater0.5 under expression stratification (Fig.
+3c), and 62 of the 3,106 tested genes are concordant across both
+perturbation modalities, 11 of which are immune- or B-cell-lineage genes
+(Fig. 3d; specifications in SI-N7). - \textbf{Predictive insufficiency.}
+(Fig. 3e) A top-1,000-gene Lasso reaches R²≈0.34 in-sample (CV 0.21; the
+1,000 genes were selected on the full matrix, so this CV is optimistic)
+and a 4-TF random forest 0.71 in-sample, but the 4-TF LASSO under nested
+cross-validation gives out-of-fold R²=0.04, and GDSC-trained
+coefficients do not transfer to GSE25066 (ρ=−0.06); ≥5,000 genes are
+required for stable estimation, so current clinical panels cannot
 support NetITH (SI-N8).
 
 \begin{itemize}
@@ -672,18 +673,19 @@ additional cancer-type adjustment (SI-N22).
 
 Spatially, on a BRCA Visium section (3,377 spots; Supplementary Fig.
 1a), spot-level NetITH is lowest in the tumour core and peaks at the
-invasive margin (ρ=+0.152, p=8.6×10⁻¹⁹), inversely correlated with
-B-cell and CAF scores; at Xenium single-cell resolution the
-tumour-intrinsic gradient is inverted (Supplementary Fig. 1b;
-core→margin ρ=−0.091), indicating that spot-level signal is dominated by
-interface microenvironmental cells (SI-N12). Spot-level NetITH is
-strongly spatially autocorrelated (Moran's I≈0.98), and the nominal
-radial-gradient p does not survive a spatial block-permutation
-correction (empirical p=0.73), so the Visium gradient is descriptive at
-best (SI-N12). These are single-section/single-compendium exploratory
-observations; the ovarian negative control (Supplementary Fig. 1c) and
-CRC/LUAD coverage failure (0--3 edges) delimit the assay's domain, and
-the gradient inversion is a hypothesis for multi-section validation.
+invasive margin (ρ=+0.152, nominal p=8.6×10⁻¹⁹ unadjusted for spatial
+autocorrelation), inversely correlated with B-cell and CAF scores; at
+Xenium single-cell resolution the tumour-intrinsic gradient is inverted
+(Supplementary Fig. 1b; core→margin ρ=−0.091), indicating that
+spot-level signal is dominated by interface microenvironmental cells
+(SI-N12). Spot-level NetITH is strongly spatially autocorrelated
+(Moran's I≈0.98), and the nominal radial-gradient p does not survive a
+spatial block-permutation correction (empirical p=0.73), so the Visium
+gradient is descriptive at best (SI-N12). These are
+single-section/single-compendium exploratory observations; the ovarian
+negative control (Supplementary Fig. 1c) and CRC/LUAD coverage failure
+(0--3 edges) delimit the assay's domain, and the gradient inversion is a
+hypothesis for multi-section validation.
 
 \subsection{Discussion}\label{discussion}
 
