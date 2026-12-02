@@ -1030,8 +1030,8 @@ signatures in one pharmacogenomic arena (SI-N21).
   (zhutao@tjh.tjmu.edu.cn).
 \item
   \textbf{Materials availability.} This study did not generate new
-  unique reagents or datasets beyond the processed matrices released
-  publicly.
+  unique reagents; the processed data matrices are listed under Data and
+  code availability.
 \item
   \textbf{Data and code availability.} All datasets are public and are
   cited below with their accessions or identifiers, in the format
@@ -1055,16 +1055,17 @@ signatures in one pharmacogenomic arena (SI-N21).
     GSE25066 (GEO), GSE20194 (GEO), GSE131907 (GEO), GSE120575 (GEO),
     GSE72056 (GEO), GSE123139 (GEO), GSE115978 (GEO)
   \item
-    IMvigor210 (NCT02108652 companion RNA-seq data)
+    IMvigor210 (NCT02108652; companion RNA-seq via the
+    IMvigor210CoreBiologies R package)
   \item
     DrugComb v1.4 (Zenodo DOI 10.5281/zenodo.11102665)
   \item
     CZ CELLxGENE Discover collection 61e422dd (dataset 134d34af)
   \item
-    CollecTRI signed network (data/collectri\_network.csv snapshot;
-    published collection {[}12{]})
+    CollecTRI signed network (published collection {[}12{]}; snapshot of
+    42,990 interactions archived in the code repository)
   \item
-    CTRPv2 (PharmacoDB/ORCESTRA PharmacoSet)
+    CTRPv2 (PharmacoGx PharmacoSet, accessed via ORCESTRA/PharmacoDB)
   \item
     PRISM 19Q4 (DepMap)
   \item
@@ -1081,8 +1082,8 @@ signatures in one pharmacogenomic arena (SI-N21).
 
   All custom analysis code (Python; complete pipeline runs in
   \textasciitilde3 h on a standard workstation) is available in a public
-  GitHub repository (github.com/tjogzt/netith, tagged release v5.7.1),
-  with the environment locked in \texttt{environment.yml}. A
+  GitHub repository (https://github.com/tjogzt/netith, tagged release
+  v5.7.1), with the environment locked in \texttt{environment.yml}. A
   reviewer-accessible private archive containing the tagged code,
   processed data and expected-output checksums is provided to editors
   and reviewers, in line with journal policy that code central to the
@@ -1090,13 +1091,14 @@ signatures in one pharmacogenomic arena (SI-N21).
   additionally be archived at Zenodo and the DOI inserted in the
   availability statement at the formatting stage; reproducibility from
   raw data to every figure is documented in the repository README with
-  per-figure commands and source-data files. The revision analyses added
-  for this round (CTRPv2/PRISM readout panels, random size-matched
-  sub-network control, per-SD TCGA meta-analysis, doubling-time
-  adjustment) are implemented in \texttt{code/R/19\_readout\_panels.R},
+  per-figure commands and source-data files. The readout-panel,
+  random-sub-network, per-SD TCGA meta-analysis,
+  doubling-time-adjustment and growth-rate-metric analyses are
+  implemented in \texttt{code/R/19\_readout\_panels.R},
   \texttt{20\_random\_subnetwork\_control.R},
-  \texttt{21\_tcga\_continuous\_meta.R} and
-  \texttt{22\_doubling\_time\_adjustment.R}.
+  \texttt{21\_tcga\_continuous\_meta.R},
+  \texttt{22\_doubling\_time\_adjustment.R} and
+  \texttt{23\_ctrp\_gr\_metrics.R}.
 \end{itemize}
 
 \textbf{Summary.} Full computational protocols, software versions and
@@ -1148,9 +1150,9 @@ SI-M1).
 \textbf{Controls.} Degree-preserving rewired nulls (directed
 configuration model; canonical double-edge swap), signed-permutation and
 amplitude-equalized nulls, five tumour-purity estimates and a
-sequencing-depth proxy, random TF subsets and correlation thresholds
-define the construct-control suite (full designs and draw counts in
-SI-N14).
+sequencing-depth proxy, random TF subsets, 500 size-matched random
+sub-networks and correlation thresholds define the construct-control
+suite (full designs and draw counts in SI-N14).
 
 \textbf{Association analyses.} Drug associations are Spearman
 correlations of NetITH with ln(IC50) across 286 GDSC compounds with
@@ -1159,18 +1161,30 @@ cancer-type dummies, and random-effects meta-analysis across cancers
 (primary: per-SD coding, unpenalised Cox, REML with Hartung--Knapp
 adjustment; original specification: DerSimonian--Laird); survival
 analysis uses Cox models with Schoenfeld-residual proportional-hazards
-checks; A pre-specified subgroup meta-analysis by tissue lineage was
+checks; a pre-specified subgroup meta-analysis by tissue lineage was
 performed on the 20 cancers with archived per-cancer results (SI-N22);
 meta-regression on treatment strata was not attempted because per-cancer
 treatment records are incomplete and tissue-level immune-context
-annotations are unavailable for all 26 cancers, and the within-system
-treated/untreated stratification (SI-N6) is reported as the closest
-feasible subgroup contrast. Neoadjuvant and immunotherapy analyses use
-logistic and Cox regression per SD; single-cell pseudotime, outcome and
-spatial analyses are labelled descriptive where cells within a sample
-are not independent. NER, mediation, LiNGAM-ordering and
-instrumental-variable analyses are described in full in
-SI-N2/SI-N10/SI-D1.
+annotations are unavailable across the evaluable cancer types, and the
+within-system treated/untreated stratification (SI-N6) is reported as
+the closest feasible subgroup contrast. Neoadjuvant and immunotherapy
+analyses use logistic and Cox regression per SD; single-cell pseudotime,
+outcome and spatial analyses are labelled descriptive because cells
+within a sample are not independent. Natural-experiment regression
+(NER), mediation, LiNGAM-ordering and instrumental-variable analyses are
+described in full in SI-N2/SI-N10/SI-D1. Readout-panel analyses
+projected the frozen NetITH construction onto CTRPv2 (AAC and ln(IC50))
+and PRISM 19Q4 (log2 AUC) on the 918-cell-line name-harmonised
+intersection, with estimand differences from the primary pipeline
+disclosed in SI-N25 and Supplementary Table 30
+(\texttt{code/R/19\_readout\_panels.R}); the growth-rate-adjusted area
+over the curve (GR\_AOC) was computed for the 360 CTRP-matched cell
+lines with measured doubling times (72 h exposure, ≥4 dose points;
+\texttt{code/R/23\_ctrp\_gr\_metrics.R}), doubling-time adjustment used
+CCLE Doubling.Time.Calculated.hrs as a covariate
+(\texttt{code/R/22\_doubling\_time\_adjustment.R}), and a six-descriptor
+census across the pharmacogenomic datasets benchmarks specificity
+(SI-N20).
 
 \textbf{Statistical analysis and machine-learning reporting.} All
 p-values are two-sided unless stated; Welch tests and Spearman
@@ -1217,9 +1231,9 @@ The authors declare no competing interests.
 AI}\label{declaration-of-generative-ai}
 
 During the preparation of this work, the authors used
-large-language-model-based tools for internal consistency checking and
-language review. The authors reviewed and edited all content and take
-full responsibility for the content of the publication.
+large-language-model-based tools for language review, code drafting and
+internal consistency checking. The authors reviewed and edited all
+content and take full responsibility for the content of the publication.
 
 \subsubsection{Funding}\label{funding}
 
@@ -1238,38 +1252,42 @@ w·\textbar z\textbar·\textbar z′\textbar{} with w ∈ \{−1,+1\}; spatial:
 \textbar ρ\textbar{} co-expression). Boxes and arrows illustrate the
 pipeline; no data plotted. (B) NetITH distributions: GDSC (n=1,013 cell
 lines) vs.~TCGA (n=11,069 samples: primary tumours, matched normals and
-other). Kernel density estimates with medians labeled; n as indicated.
-(C) TCGA tumour (n=9,702 primary tumours) vs.~matched-normal (n=737)
-NetITH distributions (Mann-Whitney two-sided). Primary tumours and
-matched normals show overlapping distributions (median 2.95 vs 2.96;
-p=0.41 (matched normals are predominantly blood-derived; this contrast
-tests sensitivity to sample type, not tumour-vs-normal biology)); NetITH
-does not separate the two sample types. (D) Drug-association strength of
-the curated network vs.~1,000 degree-preserving rewired networks (median
-Spearman ρ across 286 GDSC drugs; bars: mean; error bar: SD across
-rewires; empirical p=0.001; z=3.35).
+other sample types). Kernel density estimates with medians labelled; n
+as indicated. (C) TCGA tumour (n=9,702 primary tumours)
+vs.~matched-normal (n=737) NetITH distributions (Mann-Whitney
+two-sided). Primary tumours and matched normals show overlapping
+distributions (median 2.95 vs 2.96; p=0.41 (matched normals are
+predominantly blood-derived; this contrast tests sensitivity to sample
+type, not tumour-vs-normal biology)); NetITH does not separate the two
+sample types. (D) Drug-association strength of the curated network
+vs.~1,000 degree-preserving rewired networks (median Spearman ρ across
+286 GDSC drugs; bars: mean; error bar: SD across rewires; empirical
+p=0.001; z=3.35).
 
 \textbf{Figure 2: Drug response and clinical associations.} (A) TCGA
-pan-cancer survival meta-analysis: per-cancer Cox hazard ratios (top
-vs.~bottom NetITH tertile; n=9,633 patients, 3,073 events across 26
-cancer types; one point per cancer type, ≥50 events per type). Bars:
-95\% CIs; dark points: p\textless0.05 (two-sided Wald); diamonds: pooled
-RE (HR=0.827, p=0.121, I²=60.0\%) and FE (HR=0.852, p=0.023) estimates.
-(B) GDSC pan-drug resistance: Spearman ρ between NetITH and ln(IC50) for
-286 drugs (one bar per drug; per-drug correlations use all available
-matched cell lines, totalling 1,013 lines across the panel). 276/286
-drugs FDR\textless0.05 (Benjamini--Hochberg; ≈19 effective independent
-tests, drug-class level; SI-N3). All bars positive: 100\% directional
-consistency. (C) GSE25066 neoadjuvant chemotherapy (n=306 patients with
-pCR annotation from 508 profiled): pCR rate by NetITH tertile
-(Low/Mid/High; one bar per tertile, n per bar labeled). Text annotation:
-fixed-network logistic-regression OR=0.86 per SD {[}0.64--1.14{]},
-p=0.29 (two-sided Wald); an earlier top-300-gene/62-edge variant gave
-OR=1.27 (p=0.13), a construction change (see Results). Error bars not
-shown (tertile rates are proportions with labeled n). (D) IMvigor210
-anti-PD-L1 (n=298 with response annotation): response rate (CR/PR) by
-NetITH tertile; annotation: univariable OR=0.88 per SD {[}0.66--1.16{]},
-p=0.36 (two-sided Wald). Bars show proportions with labeled n.
+pan-cancer survival meta-analysis: per-cancer Cox hazard ratios
+(continuous per-unit NetITH coding, original specification; n=9,633
+samples, 3,073 events across 26 cancer types; one point per cancer type,
+≥10 events per type). Bars: 95\% CIs; dark points: p\textless0.05
+(two-sided Wald); diamonds: pooled RE (HR=0.827, p=0.121, I²=60.0\%) and
+FE (HR=0.852, p=0.023) estimates. The primary per-SD specification (20
+cancer types, ≥50 events, one tumour per patient) gives pooled RE
+HR=0.953 (Results; Table 1; SI-N27). (B) GDSC pan-drug resistance:
+Spearman ρ between NetITH and ln(IC50) for 286 drugs (one bar per drug;
+per-drug correlations use all available matched cell lines, totalling
+1,013 lines across the panel). 276/286 drugs FDR\textless0.05
+(Benjamini--Hochberg; ≈19 effective independent tests, drug-class level;
+SI-N3). All bars positive: 100\% directional consistency. (C) GSE25066
+neoadjuvant chemotherapy (n=306 patients with pCR annotation from 508
+profiled): pCR rate by NetITH tertile (Low/Mid/High; one bar per
+tertile, n per bar labelled). Text annotation: fixed-network
+logistic-regression OR=0.86 per SD {[}0.64--1.14{]}, p=0.29 (two-sided
+Wald); an earlier top-300-gene/62-edge variant gave OR=1.27 (p=0.13), a
+construction change (see Results). Error bars not shown (tertile rates
+are proportions with labeled n). (D) IMvigor210 anti-PD-L1 (n=298 with
+response annotation): response rate (CR/PR) by NetITH tertile;
+annotation: univariable OR=0.88 per SD {[}0.66--1.16{]}, p=0.36
+(two-sided Wald). Bars show proportions with labelled n.
 
 \textbf{Figure 3: Robustness, construct validity, and cross-platform
 drivers.} (A) Genomic ITH vs.~NetITH: Spearman correlations (n=681 TCGA
