@@ -20,3 +20,10 @@ Data versions: GDSC2 (GDSC2_IC50_all.csv), TCGA (TOIL RSEM TPM / MC3 v0.2.8), De
 # DepMap 26Q1 Chronos matrix (version audit, 2026-08-17):
 # SHA-256 = e610a4cefb13a82b5b256b47eb08b63ff14843f8dbd0fb164bc0a32688e5b89e
 # (identical file used by paralog_sl project manifest labelled DepMap 26Q1; earlier annotation "23Q4" corrected)
+
+# Typesetting (canonical PDF build)
+# TeX Live 2025 installed at /Users/taozhu/texlive/2025; xelatex is exposed on the default
+# PATH via /usr/local/bin/xelatex (wrapper installed 2026-12-05). newunicodechar.sty is
+# vendored in scripts/08_tests/tex and build_submission_pdfs.py prepends that directory to
+# TEXINPUTS, so no system-wide package install is required.
+# Canonical build: /opt/anaconda3/bin/python scripts/08_tests/build_submission_pdfs.py

@@ -21,7 +21,7 @@ HEADER = SUB / "latex_header.tex"
 XELATEX = (shutil.which("xelatex")
            or "/Users/taozhu/texlive/2025/bin/universal-darwin/xelatex")
 import os as _os
-_os.environ["TEXINPUTS"] = str(ROOT.parent / "scripts" / "08_tests" / "tex") + ":" + _os.environ.get("TEXINPUTS", "")
+_os.environ["TEXINPUTS"] = str(ROOT / "scripts" / "08_tests" / "tex") + ":" + _os.environ.get("TEXINPUTS", "")
 
 FIG_FILES = {1: "Fig1_netith_definition_distribution.pdf",
              2: "Fig2_drug_response_clinical.pdf",
