@@ -1,0 +1,26 @@
+{
+ "n_genes": 234,
+ "n_edges": 639,
+ "n_lines": 1076,
+ "netith_range": [
+  5.032259184542461,
+  6.67638287013493
+ ],
+ "log10_IC50": {
+  "n_compounds": 24,
+  "median_rho": 0.06511009419591707,
+  "n_positive": 17,
+  "n_fdr05": 8
+ },
+ "ActArea": {
+  "n_compounds": 24,
+  "median_rho": -0.06116408108781188,
+  "n_positive": 5,
+  "n_fdr05": 8
+ },
+ "gdsc_overlap": {
+  "n": 632,
+  "spearman": 0.43425533737479605
+ },
+ "readout_direction_note": "higher log10(IC50) and lower ActArea both denote resistance; median within-compound Spearman(IC50, ActArea) = -0.702"
+}

@@ -571,15 +571,20 @@ d) were computed between top/bottom quartile cell lines. For 154
 predicted drug combinations, concordant dual-resistance
 vs.~dual-sensitivity stratification was used.
 
-\textbf{NER-2} (Fig. 4b): LASSO coefficients from the GDSC 4-TF model (α
-selected by 5-fold CV; in-sample LASSO R²=0.05, random-forest R²=0.71,
-nested-CV out-of-fold R²=0.04) capture observational associations
-between TF expression and NetITH, not causal effects (the GRN ablation
-analysis reveals that causal TF-NetITH relationships can differ from
-observational correlations). ΔNetITH was predicted for all 6,175
-combinations of 20 key TFs as Σ βᵢ × ΔTFᵢ × sgn(corrected), where ΔTFᵢ
-is the expression change and βᵢ is the LASSO coefficient. These
-predictions are hypotheses for experimental testing, not validated
+\textbf{NER-2} (Fig. 4b): LASSO coefficients from a 60-TF model of
+NetITH on the per-cell-line CollecTRI TF-activity matrix (61 non-zero
+coefficients; α selected by five-fold CV; in-sample R²=0.600, five-fold
+CV R²=0.525; \texttt{scripts/03\_drugs\_ner/run\_tf\_combinatorial.py};
+\texttt{results/depmap/tf\_lasso\_coefficients.csv}) capture
+observational associations between TF activity and NetITH, not causal
+effects (the GRN ablation analysis reveals that causal TF-NetITH
+relationships can differ from observational correlations). ΔNetITH was
+predicted for all 6,175 combinations of the 20 TFs with the most
+negative LASSO coefficients, as Σ βᵢ × ΔTFᵢ, where ΔTFᵢ is ±1 SD of that
+TF's GDSC expression (sign chosen to reduce NetITH); 6,175 = C(20,2) +
+C(20,3) + C(20,4). The top predicted combination was
+JUN+FOS+STAT1+ZBTB20 (ΔNetITH ≈ −1.45 bits in observational space).
+These predictions are hypotheses for experimental testing, not validated
 therapeutic targets.
 
 \textbf{NER-3}: For each drug, the slope of IC50 regressed on NetITH was
@@ -720,8 +725,10 @@ proportional-hazards assumption tested via scaled Schoenfeld residuals
 (lifelines proportional\_hazard\_test). The primary per-SD unpenalised
 models violate PH in 2 of 20 cancer types (BLCA, BRCA); the earlier
 penalised 26-type models (penalizer=0.1) had one violation (BLCA). LASSO
-α selected by 5-fold CV; nested cross-validation of the 4-TF model
-(outer 5-fold, inner α selection) gives out-of-fold R²=0.04, and
+α selected by five-fold CV; nested cross-validation of the
+expression-based four-TF model (outer five-fold, inner α selection)
+gives out-of-fold R²=0.04, whereas the archived TF-activity models give
+higher five-fold CV values (JUN only 0.27; all-TF linear 0.52; SI-N7);
 GDSC-trained coefficients do not transfer to GSE25066 (Spearman ρ=−0.06)
 --- small-model R² values are reported with this caveat. Lineage
 adjustment: partial correlations residualized on cancer-type dummies
@@ -1077,13 +1084,26 @@ transcription factors. The immune enrichment is consistent with a minor
 cell-lineage-identity component rather than tumour-intrinsic regulation
 (see purity controls, SI-N14).
 
-\textbf{Predictive-insufficiency specifications.} Top-1,000
-variable-gene Lasso: in-sample R²=0.34, 3-fold CV 0.21. 4-TF model (JUN,
-ATF4, FOS, STAT1; LASSO β from GDSC): in-sample Lasso R²=0.05,
-random-forest R²=0.71; under nested cross-validation (outer 5-fold,
-inner α selection) out-of-fold R²=0.041. GDSC-trained 4-TF coefficients
-applied to GSE25066: Spearman ρ=−0.057, p=0.32. Stable estimation
-requires ≥5,000 expressed genes with CollecTRI overlap (SI-N8).
+\textbf{Predictive-insufficiency specifications.} Reconstructability is
+feature-space dependent, so the models are reported under one common
+metric (five-fold CV; expression models share identical splits, seed 42;
+activity models are the archived five-fold comparison). Expression
+features: JUN alone, in-sample R²=0.037, out-of-fold 0.030; four-TF
+panel (JUN, ATF4, FOS, STAT1), 0.052 and 0.039; all 224 focused genes,
+0.569 and 0.263; top-200 variable genes with LassoCV, 0.278 and 0.185;
+top-1,000 variable genes with LassoCV, 0.361 and 0.237 (gene ranking
+done on the full matrix, so this CV is optimistic;
+\texttt{scripts/02\_controls/run\_reconstructability\_common\_cv.py};
+\texttt{results/control/reconstructability\_common\_cv.json}).
+TF-activity features (archived five-fold comparison;
+\texttt{results/depmap/tf\_combinatorial\_model\_comparison.csv}): JUN
+only 0.280 and 0.270; all-TF linear 0.602 and 0.521; 56-TF LASSO 0.600
+and 0.525; random forest 0.825 and 0.470. No model reaches faithful
+reconstruction (r\textgreater0.95); modest predictive signal exists,
+mainly for activity and large expression panels. GDSC-trained
+coefficients applied to GSE25066: Spearman ρ=−0.057, p=0.32. Stable
+estimation requires ≥5,000 expressed genes with CollecTRI overlap
+(SI-N8).
 
 \textbf{GRN ablation specifications.} Rows/columns of each TF zeroed in
 the Laplacian, NetITH recomputed per cell line, change tested with a
@@ -1164,13 +1184,14 @@ single-drug NetITH effect sizes, suggesting these pathways are
 especially sensitive to network entropy states.
 
 \textbf{NER-2: TF perturbation brute-force search.} We systematically
-explored the association space between TF expression and NetITH by
+explored the association space between TF activity and NetITH by
 predicting ΔNetITH for all 6,175 combinations of 20 key TFs using LASSO
-β-coefficients from the GDSC 4-TF model (in-sample R²=0.05; nested-CV
-out-of-fold R²=0.04; random-forest in-sample R²=0.71). The most strongly
+β-coefficients from the 60-TF TF-activity model (61 non-zero
+coefficients; in-sample R²=0.600; five-fold CV R²=0.525;
+\texttt{results/depmap/tf\_lasso\_coefficients.csv}). The most strongly
 NetITH-lowering combination was JUN+FOS+STAT1+ZBTB20 (predicted ΔNetITH
-≈ −30\% of the dynamic range in observational space); GRN ablation shows
-causal directions can differ from observational associations (SI-N7).
+≈ −1.45 bits in observational space); GRN ablation shows causal
+directions can differ from observational associations (SI-N7).
 Critically, these coefficients capture observational associations, not
 causal effects --- the GRN ablation experiment (see Limited
 cross-context reconstructability in the main text) demonstrates that the
@@ -1908,9 +1929,27 @@ The census is reported as Supplementary Fig. 6 and in
 per-descriptor per-drug tables are provided as
 \texttt{results/control/census/drug\_assoc\_*.csv}.
 
-\subsubsection{SI-N21 · Acceptance-direction illustration of the
-four-test audit list (control
-panel)}\label{si-n21-acceptance-direction-illustration-of-the-four-test-audit-list-control-panel}
+\textbf{(F) Matched-graph functional comparator.} To test whether the
+drug association is specific to the spectral functional rather than
+generic to graph entropy on the same scaffold, a signaling-entropy-style
+random-walk entropy was computed on the identical per-sample weighted
+graph (absolute edge weights required for the Markov chain;
+\texttt{scripts/02\_controls/run\_matched\_graph\_entropy.py};
+\texttt{results/control/matched\_graph\_entropy.json}). For each cell
+line, strengths dᵢ = Σⱼ\textbar Aᵢⱼ\textbar, transition probabilities
+Pᵢⱼ = \textbar Aᵢⱼ\textbar/dᵢ, stationary distribution πᵢ = dᵢ/Σⱼdⱼ and
+entropy rate H = −ΣᵢπᵢΣⱼPᵢⱼlog₂Pᵢⱼ were computed on 224 genes and 613
+edges (911 cell lines with matched IC50). Against the same 286 drugs
+this matched functional gives median Spearman ρ=−0.092 (11/286 positive;
+180/286 FDR\textless0.05 in the negative direction), whereas NetITH
+gives +0.232 (286/286 positive; 276 FDR\textless0.05); the two scores
+correlate at Spearman ρ=−0.31. The positive association is therefore not
+a generic property of graph entropy on this scaffold and depends on the
+spectral functional and on sign handling. This is a same-graph
+functional comparator, not a reimplementation of any specific published
+signaling-entropy algorithm; a full matched implementation of an
+external prior score remains open. \#\#\# SI-N21 · Acceptance-direction
+illustration of the four-test audit list (control panel)
 
 \textbf{Design.} To move the checklist's acceptance-direction
 calibration from a qualitative statement to an empirical one, we scored
@@ -2339,8 +2378,30 @@ for GDSC AUC and PRISM; lineage adjustment removes most of it
 everywhere; proliferation rate does not explain it. The GDSC-AUC versus
 CTRPv2-AAC discrepancy is unexplained.
 
-\subsubsection{SI-N26 · Random size-matched sub-network
-control}\label{si-n26-random-size-matched-sub-network-control}
+\textbf{Independent CCLE NP24 expression-response panel.} Because the
+PRISM input matrix was not available on this workstation, we performed
+an additional independent-panel check using the CCLE RNA-seq matrix
+(DepMap 18Q2 RPKM) and the CCLE NP24 drug-response panel (24 compounds,
+2009 release), both independent of GDSC. NetITH was recomputed from CCLE
+expression under the frozen 239-gene CollecTRI construction with the
+identical formula (log2(RPKM+1) expression, per-gene z-scores across
+1,076 cell lines clipped to ±3; 234 focused genes detected, 639 edges;
+\texttt{scripts/02\_controls/run\_ccle\_independent\_panel.py};
+\texttt{results/control/ccle\_independent\_panel.json},
+\texttt{ccle\_independent\_panel\_drugs.csv}). Higher log10(IC50) and
+lower ActArea both denote greater resistance (median within-compound
+Spearman between the two readouts −0.70). Across compounds with ≥30
+matched lines (n=475-476), the association was weak but directionally
+consistent with the GDSC resistance direction: median ρ=0.065 for
+log10(IC50) (17/24 compounds positive; 8/24 at FDR\textless0.05) and
+median ρ=−0.061 for ActArea (5/24 positive, in the resistance direction;
+8/24 at FDR\textless0.05). The recomputed CCLE NetITH correlated with
+GDSC NetITH at Spearman ρ=0.43 on 632 name-matched cell lines, as
+expected for different expression platforms and processing. The panel is
+small and old and is reported as a direction-consistency check, not as
+independent confirmation; the PRISM null remains the stronger
+independent test. \#\#\# SI-N26 · Random size-matched sub-network
+control
 
 \texttt{code/R/20\_random\_subnetwork\_control.R};
 \texttt{results/control/random\_subnetwork/}. Each of 500 draws samples

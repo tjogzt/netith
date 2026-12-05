@@ -202,3 +202,37 @@ reconstructability common-metric analysis, nominal-result exploratory labelling,
 figure-specific form if a journal checklist requires it. Remaining P2 items: independent-system
 evaluation, audit-list recalibration or matched comparison, adoption-premise positioning and the
 target-venue decision.
+
+## Execution log addendum 2 (remaining P1 and P2, 2026-12-05)
+
+- P1 reconstructability common metric: `scripts/02_controls/run_reconstructability_common_cv.py`;
+  output `results/control/reconstructability_common_cv.json`. On identical five-fold splits,
+  expression-based models explain little out-of-fold variance (JUN alone 0.030, four-TF panel
+  0.039, top-200 genes 0.185, top-1,000 genes 0.237) whereas the archived TF-activity models
+  explain more (JUN only 0.270, all-TF linear 0.521, 56-TF LASSO 0.525, random forest 0.470).
+  SI-N7, the Results predictive-insufficiency bullet and the statistical-assumptions text were
+  updated to distinguish faithful reconstruction from modest predictive signal.
+- P1 NER provenance: SI-N10 and SI-N7 now describe the 60-TF TF-activity LASSO model
+  (`scripts/03_drugs_ner/run_tf_combinatorial.py`; `results/depmap/tf_lasso_coefficients.csv`),
+  the 20-TF search and the 6,175 = C(20,2)+C(20,3)+C(20,4) combinations. The earlier "4-TF model"
+  attribution was corrected.
+- P1 exploratory labels: IMvigor210 overall-survival result labelled nominal and exploratory in
+  the Results.
+- P2 independent expression/response panel: `scripts/02_controls/run_ccle_independent_panel.py`;
+  `results/control/ccle_independent_panel.json`. CCLE RNA-seq (DepMap 18Q2 RPKM) and CCLE NP24
+  response panel; 234 genes, 639 edges, 1,076 lines. Higher log10(IC50) and lower ActArea denote
+  resistance. Results: median rho=0.065 for log10(IC50) (17/24 positive; 8/24 FDR<0.05) and
+  median rho=-0.061 for ActArea (5/24 positive in the resistance direction; 8/24 FDR<0.05);
+  CCLE-recomputed NetITH correlates with GDSC NetITH at rho=0.43 on 632 matched lines. Reported in
+  Results and SI-N25 as a small, old, direction-consistency panel, not as independent confirmation.
+- P2 matched-graph functional comparator: `scripts/02_controls/run_matched_graph_entropy.py`;
+  `results/control/matched_graph_entropy.json`. A signaling-entropy-style random-walk entropy on
+  the same absolute-weight graph gives median rho=-0.092 (11/286 positive; 180/286 FDR<0.05 in
+  the negative direction) versus +0.232 (286/286) for NetITH, with construct Spearman -0.31. This
+  is a same-graph functional comparator, not an external algorithm reimplementation. Reported in
+  Construct Controls and SI-N20F.
+- Adoption premise softened in The bigger picture from "often adopted" to "often proposed", with
+  an explicit statement that documented adoption cases are not assembled.
+- Remaining decisions and non-executable items are recorded in `POST_REVIEW_DECISIONS.md`:
+  PRISM re-estimation (input matrix unavailable), audit-list calibration expansion, adoption
+  literature search, venue choice and exact external prior-score reimplementation.

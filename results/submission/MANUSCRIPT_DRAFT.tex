@@ -159,8 +159,9 @@ Huazhong University of Science and Technology, Wuhan, China
 
 Computational biology is full of scores that promise to summarize the
 state of a cell's regulatory wiring in a single number, and such scores
-are often adopted as biomarkers before anyone has checked what they
-actually measure. This study takes one such score --- the entropy of a
+are often proposed as biomarkers before anyone has checked what they
+actually measure; documented cases of adoption are not assembled here.
+This study takes one such score --- the entropy of a
 transcription-factor network --- and puts it through a systematic audit
 across drug-response screens, tumour cohorts, single-cell and spatial
 data.
@@ -404,7 +405,12 @@ correlation-scaffold implementation of Teschendorff signaling entropy,
 NetITH shows the higher median drug association on 507 shared cell lines
 (0.217 versus 0.158; permutation p=0.001 (the interpretable test given
 ≈19 effective drug tests; paired Wilcoxon p=1.3×10⁻³¹ reported
-descriptively); SI-M3/SI-N16).
+descriptively); SI-M3/SI-N16). A signaling-entropy-style random-walk
+functional computed on the same absolute-weight graph gives median
+ρ=−0.092 (11/286 positive; 180/286 FDR\textless0.05 in the negative
+direction), opposite in sign to NetITH's +0.232, so the positive
+association is specific to the spectral functional and sign handling
+rather than generic graph entropy on this scaffold (SI-N20).
 
 
 
@@ -527,30 +533,37 @@ set of Supplementary Table 30 the corresponding values are 285/286
 positive and median ρ=0.231 for ln(IC50), and median ρ=0.019 for AUC. In
 the PRISM Repurposing screen {[}51{]} (log2 AUC) the median ρ is 0.002
 with 0/1,482 compounds at FDR\textless0.05, reproduced here from the
-input matrix. In CTRPv2 {[}55{]}, however, the association recurs for
-both readouts on 573 matched lines: recomputed ln(IC50) median ρ=0.194
-(474/497 positive; 357 FDR\textless0.05; the IC50 grid is 35\%
-right-censored, and the published EC50 gives median ρ=0.063; SI-N25) and
-the area-based AAC median ρ=0.133 in the resistance direction (322/544
-FDR\textless0.05). CTRPv2 also admits a growth-rate-corrected readout:
-converting its raw dose--response curves to GR values with measured
-doubling times and the 72-hour assay window gives a GR\_AOC association
-of median ρ=+0.063 in the resistance direction on the 360 lines with
-measured doubling times (102/537 drugs FDR\textless0.05; SI-N25) ---
-attenuated relative to both summary readouts but in the same direction.
-The same lineage adjustment reduces every readout to median partial ρ
-between −0.015 and 0.061 with at most 4 drugs at FDR\textless0.05 (GDSC
-ln(IC50) 0.051 on the harmonised 918-line set; GDSC AUC −0.015; CTRPv2
-ln(IC50) 0.061; CTRPv2 AAC 0.043; CTRPv2 GR\_AOC 0.026), so the feature
-shared by every panel is lineage dependence. Proliferation rate does not
-account for the association: measured doubling time (399 lines) is
-uncorrelated with NetITH (ρ=0.045, p=0.37), and partialling it out
-leaves the ln(IC50) association unchanged (median ρ 0.185→0.181). Why
-GDSC AUC and CTRPv2 AAC disagree is unresolved; cross-screen
-inconsistency of this kind is documented for large pharmacogenomic
-studies {[}54{]}. On the 97 compounds shared between GDSC and PRISM, the
-paired median ρ is 0.236 (GDSC ln(IC50)), 0.058 (GDSC AUC) and 0.031
-(PRISM) (SI-N19).
+input matrix. In an independent CCLE NP24 panel (24 compounds; CCLE
+RNA-seq expression and NP24 response data, both independent of GDSC),
+the frozen construction showed a weak resistance-consistent association
+(median ρ=0.065 for log10(IC50), 17/24 compounds positive; median
+ρ=−0.061 for ActArea, where lower values denote greater resistance; 8/24
+compounds at FDR\textless0.05 in each readout; SI-N25). This panel is
+small and old, so it is a direction-consistency check rather than
+independent confirmation. In CTRPv2 {[}55{]}, however, the association
+recurs for both readouts on 573 matched lines: recomputed ln(IC50)
+median ρ=0.194 (474/497 positive; 357 FDR\textless0.05; the IC50 grid is
+35\% right-censored, and the published EC50 gives median ρ=0.063;
+SI-N25) and the area-based AAC median ρ=0.133 in the resistance
+direction (322/544 FDR\textless0.05). CTRPv2 also admits a
+growth-rate-corrected readout: converting its raw dose--response curves
+to GR values with measured doubling times and the 72-hour assay window
+gives a GR\_AOC association of median ρ=+0.063 in the resistance
+direction on the 360 lines with measured doubling times (102/537 drugs
+FDR\textless0.05; SI-N25) --- attenuated relative to both summary
+readouts but in the same direction. The same lineage adjustment reduces
+every readout to median partial ρ between −0.015 and 0.061 with at most
+4 drugs at FDR\textless0.05 (GDSC ln(IC50) 0.051 on the harmonised
+918-line set; GDSC AUC −0.015; CTRPv2 ln(IC50) 0.061; CTRPv2 AAC 0.043;
+CTRPv2 GR\_AOC 0.026), so the feature shared by every panel is lineage
+dependence. Proliferation rate does not account for the association:
+measured doubling time (399 lines) is uncorrelated with NetITH (ρ=0.045,
+p=0.37), and partialling it out leaves the ln(IC50) association
+unchanged (median ρ 0.185→0.181). Why GDSC AUC and CTRPv2 AAC disagree
+is unresolved; cross-screen inconsistency of this kind is documented for
+large pharmacogenomic studies {[}54{]}. On the 97 compounds shared
+between GDSC and PRISM, the paired median ρ is 0.236 (GDSC ln(IC50)),
+0.058 (GDSC AUC) and 0.031 (PRISM) (SI-N19).
 
 \textbf{Within-system chemotherapy validation (GSE25066).} In the
 neoadjuvant cohort {[}19{]} (508 profiled; 306 with pCR annotation; Fig.
@@ -578,10 +591,11 @@ two cohorts gives OR=0.96 {[}0.77--1.18{]}, p=0.67; SI-N22).
 \textbf{Immunotherapy (IMvigor210).} Among 298 patients with response
 annotation (Fig. 2d), NetITH trended toward worse anti-PD-L1 response
 (univariable OR=0.88 per SD {[}0.66--1.16{]}, p=0.36) and worse OS
-(univariable Cox HR=1.14 per SD {[}1.01--1.28{]}, p=0.036; n=348);
-NetITH was null for response in the multivariable logistic model (MV
-OR=0.91, p=0.62) while TMB dominated; the OS hazard ratio is univariable
-(Supplementary Table 21).
+(univariable Cox HR=1.14 per SD {[}1.01--1.28{]}, nominal p=0.036;
+n=348; exploratory and not multiplicity-controlled); NetITH was null for
+response in the multivariable logistic model (MV OR=0.91, p=0.62) while
+TMB dominated; the OS hazard ratio is univariable (Supplementary Table
+21).
 
 \subsubsection{Limited Reconstructability and Inconsistent
 Transfer}\label{limited-reconstructability-and-inconsistent-transfer}
@@ -602,13 +616,16 @@ correlation volcano in Supplementary Fig. 8), no gene changes NetITH by
 3c), and 62 of the 3,106 tested genes are concordant across both
 perturbation modalities, 11 of which are immune- or B-cell-lineage genes
 (Fig. 3d; specifications in SI-N7). - \textbf{Predictive insufficiency.}
-(Fig. 3e) A top-1,000-gene Lasso reaches R²≈0.34 in-sample (CV 0.21; the
-1,000 genes were selected on the full matrix, so this CV is optimistic)
-and a 4-TF random forest 0.71 in-sample, but the 4-TF LASSO under nested
-cross-validation gives out-of-fold R²=0.04, and GDSC-trained
+(Fig. 3e) On identical five-fold splits, expression-based models explain
+little out-of-fold variance (JUN alone R²=0.03; four-TF panel 0.04;
+top-1,000 genes 0.24), whereas TF-activity models explain more (JUN
+activity 0.27; all-TF activity linear 0.52; SI-N7). No model reaches
+faithful reconstruction (r\textgreater0.95), and GDSC-trained
 coefficients do not transfer to GSE25066 (ρ=−0.06); ≥5,000 genes are
 required for stable estimation, so current clinical panels cannot
-support NetITH (SI-N8).
+support NetITH (SI-N8). This is a statement about faithful
+reconstruction and input coverage, not about the complete absence of
+predictive signal.
 
 \begin{itemize}
 \item
@@ -1291,8 +1308,8 @@ census across the pharmacogenomic datasets benchmarks specificity
 \textbf{Statistical analysis and machine-learning reporting.} All
 p-values are two-sided unless stated; Welch tests and Spearman
 correlations are used for group comparisons and monotone associations.
-Regression models (4-TF LASSO/random forest; top-1,000-gene Lasso) were
-trained with fixed hyperparameters and evaluated by nested
+Regression models (expression-based four-TF LASSO; top-1,000-gene Lasso)
+were trained with fixed hyperparameters and evaluated by nested
 cross-validation (outer 5-fold, inner α selection); out-of-fold R²=0.04
 is reported with in-sample values to show optimism, no independent test
 set was constructed, and these models are negative controls rather than

@@ -370,3 +370,16 @@ summed ROC AUC 0.4）；原创性缺乏 matched-construction 对照；广泛读�
 - 文本同步：Results construction-selection 段、Summary、Limitations、Table 2 Test 1、SI-N28（六候选结果与文件指针）、SI-N18、SI-M4、Cover Letter。
 - 重建：MS 26 页 / SI 52 页 / CL 3 页，0 missing glyphs，verify_consistency 32/32，SHA-256 manifest 更新。
 - 仍未做（需新数据/决策）：独立系统验证、audit-list 扩校准/matched comparison、adoption-premise 文献定位与目标刊决策、NER 系数溯源、reconstructability 统一 CV 指标、GL 全量逐图注版本。
+
+---
+
+## 2026-12-05 — Nature 审稿后 P1 剩余项与 P2 扩展分析
+
+- P1 reconstructability 统一 CV：新增 `scripts/02_controls/run_reconstructability_common_cv.py`，同一 5-fold split 下 expression 模型 OOF R²：JUN 0.030、4-TF 0.039、top-200 0.185、top-1,000 0.237；archived TF-activity 模型：JUN 0.270、all-TF linear 0.521、LASSO 0.525、RF 0.470。SI-N7、Results predictive-insufficiency bullet、statistical-assumptions 文本更新（区分 faithful reconstruction 与 modest predictive signal）。
+- P1 NER 溯源：修正 SI-N10/SI-N7，说明为 60-TF TF-activity LASSO（61 非零系数；α 5-fold CV；in-sample R²=0.600、CV 0.525；`results/depmap/tf_lasso_coefficients.csv`），20 个最负系数 TF 的 6,175=C(20,2)+C(20,3)+C(20,4) 组合，ΔNetITH=Σβᵢ·ΔTFᵢ（±1 SD GDSC 表达）；top combo JUN+FOS+STAT1+ZBTB20。
+- P1 exploratory 标注：IMvigor210 OS 标 nominal/exploratory；GSE20194 ER+ 已在 SI-N22 标注 nominal。
+- P2 独立表达/响应 panel：`scripts/02_controls/run_ccle_independent_panel.py`（CCLE 18Q2 RPKM + NP24 24 compounds；234 genes/639 edges/1,076 lines）。log10(IC50) median ρ=0.065（17/24 正；8/24 FDR<0.05）；ActArea median ρ=−0.061（5/24 抵抗方向；8/24 FDR<0.05）；CCLE 重算 NetITH 与 GDSC NetITH 相关 ρ=0.43（632 lines）。已加入 Results 与 SI-N25，注明小样本/旧 panel 仅方向一致性。
+- P2 matched-graph functional comparator：`scripts/02_controls/run_matched_graph_entropy.py`；同权重图上的 signaling-entropy 风格 random-walk entropy median ρ=−0.092（11/286 正；180/286 FDR<0.05 负方向），NetITH +0.232（286/286），构造相关 ρ=−0.31。加入 Construct Controls 与 SI-N20F，说明为同图 functional 比较而非外部算法重实现。
+- Bigger picture adoption premise 由 "often adopted" 改为 "often proposed"，并声明未整理 documented adoption cases。
+- 决策备忘录 `POST_REVIEW_DECISIONS.md`：PRISM 矩阵本机为 403 placeholder（无法重估）；audit-list 扩校准、adoption 文献检索、venue 选择、外部 prior-score 精确重实现为待决策项。
+- 重建 canonical PDF：MS/SI/CL 页数与 0 missing glyphs、consistency、manifest 见构建日志。

@@ -1,0 +1,62 @@
+{
+ "expression_features": {
+  "JUN_expression_OLS": {
+   "n_features": 1,
+   "r2_in_sample": 0.0372878592797814,
+   "r2_out_of_fold": 0.030168085442386583,
+   "r2_cv_mean_sklearn": 0.030168085442386583
+  },
+  "four_TF_panel_OLS": {
+   "n_features": 4,
+   "r2_in_sample": 0.05247391801224277,
+   "r2_out_of_fold": 0.039164714643312726,
+   "r2_cv_mean_sklearn": 0.039164714643312726
+  },
+  "all_focused_TF_OLS": {
+   "n_features": 224,
+   "r2_in_sample": 0.5691766934962775,
+   "r2_out_of_fold": 0.2626047442354823,
+   "r2_cv_mean_sklearn": 0.2626047442354823
+  },
+  "top_200_variable_genes_LassoCV": {
+   "n_features": 200,
+   "r2_in_sample": 0.27825739634151603,
+   "r2_out_of_fold": 0.18476844992021446,
+   "r2_cv_mean_sklearn": 0.18476844992021446
+  },
+  "top_1000_variable_genes_LassoCV": {
+   "n_features": 1000,
+   "r2_in_sample": 0.36061055289669697,
+   "r2_out_of_fold": 0.23737616994010347,
+   "r2_cv_mean_sklearn": 0.23737616994010347
+  }
+ },
+ "activity_features_archived": {
+  "Mean (null)": {
+   "n_features": 0,
+   "r2_in_sample": 0.0,
+   "r2_out_of_fold": -0.0109977128795685
+  },
+  "JUN only": {
+   "n_features": 1,
+   "r2_in_sample": 0.279744427497574,
+   "r2_out_of_fold": 0.2697452297539969
+  },
+  "Linear (all TFs)": {
+   "n_features": 60,
+   "r2_in_sample": 0.6020347948828624,
+   "r2_out_of_fold": 0.5209775872006615
+  },
+  "LASSO (56 TFs)": {
+   "n_features": 56,
+   "r2_in_sample": 0.5996576109623712,
+   "r2_out_of_fold": 0.5250751517481357
+  },
+  "Random Forest": {
+   "n_features": 60,
+   "r2_in_sample": 0.8248805762288421,
+   "r2_out_of_fold": 0.4697558219718848
+  }
+ },
+ "note": "Expression models use identical 5-fold splits (seed 42) on GDSC expression z-scores. Activity models are the archived 5-fold CV results (results/depmap/tf_combinatorial_model_comparison.csv) on the CollecTRI TF-activity matrix; the splits are not shared with the expression models."
+}
