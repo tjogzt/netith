@@ -22,8 +22,16 @@ Data versions: GDSC2 (GDSC2_IC50_all.csv), TCGA (TOIL RSEM TPM / MC3 v0.2.8), De
 # (identical file used by paralog_sl project manifest labelled DepMap 26Q1; earlier annotation "23Q4" corrected)
 
 # Typesetting (canonical PDF build)
-# TeX Live 2025 installed at /Users/taozhu/texlive/2025; xelatex is exposed on the default
-# PATH via /usr/local/bin/xelatex (wrapper installed 2026-12-05). newunicodechar.sty is
-# vendored in scripts/08_tests/tex and build_submission_pdfs.py prepends that directory to
-# TEXINPUTS, so no system-wide package install is required.
+# TeX Live 2025 installed at /Users/taozhu/texlive/2025. Its common binaries are exposed on the
+# default PATH through /usr/local/bin/texlive-wrapper (installed 2026-12-05): tex, latex,
+# pdflatex, lualatex, xelatex, xetex, luatex, pdftex, latexmk, bibtex, makeindex, xdvipdfmx,
+# dvipdfmx, kpsewhich, mktexlsr, tlmgr, fmtutil, updmap. Each name is a symlink to the wrapper,
+# which prepends TeX Live's bin/universal-darwin directory so auxiliary binaries resolve.
+# Verified: pdflatex/lualatex compile a test document, latexmk -xelatex builds the manuscript,
+# kpsewhich resolves the vendored newunicodechar.sty.
+# Caveats: biber is not exposed because the TeX Live universal binary needs /usr/bin/lipo from
+# Xcode Command Line Tools to unpack itself and fails on this workstation; dvisvgm is not part
+# of this TeX Live installation.
+# newunicodechar.sty is vendored in scripts/08_tests/tex (also installed in ~/texmf) and
+# build_submission_pdfs.py prepends that directory to TEXINPUTS.
 # Canonical build: /opt/anaconda3/bin/python scripts/08_tests/build_submission_pdfs.py
