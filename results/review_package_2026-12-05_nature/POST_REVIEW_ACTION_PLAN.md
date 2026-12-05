@@ -1,0 +1,162 @@
+# Nature-style review, point-by-point revision plan
+
+Date 2026-12-05. Source review: `REVIEW_PACKAGE.md` (R1 to R3 plus synthesis). This plan maps
+each frozen concern to a concrete action, a target file and section, an evidence requirement and a
+priority. It does not itself change the scientific claims. Status values are:
+
+- `done now` for consistency, wording or packaging fixes that can be made without new data or a
+  scientific choice.
+- `needs user decision` for changes that alter the paper's claims, scope or target-journal
+  positioning.
+- `needs new analysis` for items that require computation or a new dataset before the text can be
+  changed.
+
+## P0, consistency and accuracy fixes (done now)
+
+1. **Package counts and SI ordering.**
+   - Concern IDs: R1-m6, R2-m1, R3-m3.
+   - Action: state 28 Supplementary Notes and 30 rendered Supplementary Tables in the main
+     manuscript, SI Contents and cover letter; record that Table 28 is not used; move SI-N21 back
+     into the SI-N1 to SI-N28 numerical sequence.
+   - Targets: `results/MANUSCRIPT_DRAFT.md` "Supplemental information" paragraph;
+     `results/submission/Supplementary_Information.md` Contents, SI Methods block and Notes
+     sequence; `docs/COVER_LETTER.md` display-items line.
+
+2. **Cover letter internal consistency and claim precision.**
+   - Concern IDs: R1-M1, R2-m2, R2-m3, R3-m4.
+   - Action: use one summary length (127 words); cite the primary per-SD survival estimate
+     HR=0.953 [0.896 to 1.013], p=0.118 and label the 0.83 estimate as the earlier specification;
+     qualify "survives split-sample selection" to the z-clip and sign-handling variants and state
+     that the normalization choice lies outside the selection set; describe the CTRPv2 panel as a
+     carry-over of GDSC-derived scores.
+   - Targets: `docs/COVER_LETTER.md` "What we found", "Why Patterns", closing paragraph and
+     Manuscript Information.
+
+3. **Front matter wording aligned with the measured boundaries.**
+   - Concern IDs: R1-M1, R1-m1, R2-M5, R3-M3.
+   - Action: replace the Highlight claim that neither proliferation nor dispersion explains the
+     score with the measured statement (does not exceed the dispersion baseline; attenuated by
+     growth-rate correction); add the normalization-dependence clause to the Summary sentence on
+     split-sample selection; state that the CTRPv2 panel uses carried-over scores.
+   - Targets: `results/MANUSCRIPT_DRAFT.md` Highlights and Summary.
+
+4. **Data science maturity statement scoped correctly.**
+   - Concern IDs: R3-m5.
+   - Action: separate the cross-domain evaluation claim for the descriptor from the single-arena
+     illustration of the audit list.
+   - Target: `results/MANUSCRIPT_DRAFT.md` "Data science maturity".
+
+5. **Table 1 and Table 2 precision.**
+   - Concern IDs: R2-m6, R3-m1.
+   - Action: add the n.s. definition under Table 1; split the Test 1 cell in Table 2 into its
+     null-test estimand and its z-clip/sign selection-adjusted estimand, and state which one the
+     decision rule refers to.
+   - Target: `results/MANUSCRIPT_DRAFT.md` Table 1 and Table 2.
+
+6. **Survival specification consistency.**
+   - Concern IDs: R1-M5, R3-m2.
+   - Action: update SI-M4 to describe the primary per-SD unpenalised specification (20 cancer
+     types, 7,822 patients, HR=0.953, two proportional-hazards violations) and retain the earlier
+     26-type specification explicitly as a sensitivity analysis; align the statistical-assumption
+     paragraph.
+   - Target: `results/submission/Supplementary_Information.md` SI-M4 "Multi-Cancer Meta-Analysis"
+     and "Statistical assumptions".
+
+7. **Pre-specification timeline.**
+   - Concern IDs: R3-m6.
+   - Action: state in SI-N0 which choices were fixed before outcome inspection (the sensitivity
+     menu and the analysis protocol) and which were made after observing the drug association
+     (the choice of the non-normalized primary construction), cross-referencing the disclosure in
+     the Definition and SI-N28.
+   - Target: `results/submission/Supplementary_Information.md` SI-N0.
+
+8. **Single-cell package wording.**
+   - Concern IDs: R1-m4, R3-M6, R3-m8.
+   - Action: replace the "abstract" cross-reference and the "two independent cohorts" wording;
+     describe GSE120575 as external to the discovery compendium and GSE72056 as a constituent
+     study, consistent with the main text.
+   - Target: `results/submission/Supplementary_Information.md` SI-N11.
+
+## P1, wording and navigation fixes that need light judgment (done now where safe, else flagged)
+
+9. **Definitions and glossary.** R3-M2, R1-m7, R2-m7. Add an ITH and CollecTRI definition at first
+   use, define construction, readout and panel once, gloss abbreviations in figure legends and
+   define n.s. in Table 1. Status: the Table 1 n.s. definition is done now; the full glossary and
+   legend rewrite is `needs user decision` because it changes the main text substantially.
+10. **Focused-set node and edge table.** R1-m3. Add one reconciliation table of nodes and edges per
+    dataset and construction variant. Status: `needs new analysis` (recount from the archived
+    matrices) plus a short SI table.
+11. **NER coefficient provenance.** R1-m2. Report the TF model and coefficients used for the NER-2
+    ranking or restrict the ranking to TFs with defined coefficients. Status: `needs new analysis`
+    (trace the archived model file).
+12. **Nominal clinical results labelled exploratory.** R1-m5, R3-m4. Add exploratory labels and the
+    number of outcomes tested for IMvigor210 OS and GSE20194 ER-positive. Status: `done now` if
+    the labels are already in the body; otherwise `needs user decision` on interpretation.
+13. **Reconstructability scope.** R1-M4. Report one common cross-validated metric for the single-TF,
+    small-panel and expression-panel models on the same splits, and separate input coverage from
+    explained variance. Status: `needs new analysis` (recompute metrics on shared splits).
+14. **Audit-list calibration.** R1-M3, R2-M2, R3-M4. Either expand the positive arm, pre-specify
+    the gates, apply the list to an independent score and a non-pharmacogenomic arena, or
+    reposition the list as a byproduct. Status: `needs user decision` (scope and contribution).
+
+## P2, scientific and positioning decisions
+
+15. **Normalization inside the selection-aware analysis.** R1-M1, R2-M4, R3-M5. Rerun the
+    split-sample procedure with the normalized Laplacian and the other structure-defining choices
+    in the candidate set, or state in the title, Summary and cover letter that the association is
+    construction-conditional and absent under the normalized construction. Status: `needs new
+    analysis` for the rerun; text conditionalization can be done now (see P0 item 3).
+16. **Independent-system evaluation of the drug association.** R1-M1. Evaluate the frozen score
+    against a response panel that is independent of GDSC, or withdraw the "recurs" language and
+    describe CTRPv2 as a carry-over. Status: `needs new analysis` for the panel; the wording fix is
+    in P0 item 3.
+17. **Matched-construction originality comparison.** R2-M1. Compare NetITH against at least one
+    prior network-state descriptor on identical nodes, edges, weights and outcomes. Status: `needs
+    new analysis`.
+18. **Adoption-premise evidence.** R3-M1, R2-M3. Cite documented cases of network-state scores
+    being adopted without characterization, or restrict the stated audience to descriptor
+    developers and negative-results methodologists. Status: `needs user decision` (literature
+    position and audience).
+19. **Broad-readership framing.** R2-M3, R3-M1, R3-M2. Decide whether the submission targets
+    *Patterns* as a data-science and reproducibility case study or a broader venue, and align the
+    bigger-picture text, cover letter and claim strength accordingly. Status: `needs user
+    decision`.
+
+## Verified in this pass
+
+- The four facts behind the consistency concerns were checked against the working files before
+  editing: 27-note and 31-table counts in the main text and cover letter, the three summary word
+  counts in the cover letter, the missing Table 28, and the SI-N11 abstract and independence
+  wording.
+
+## Execution log (2026-12-05)
+
+The P0 consistency and accuracy fixes listed above were executed in the working files after the
+review was frozen. The frozen snapshots and reports were not edited.
+
+- Main manuscript: Highlight 3 replaced with the measured dispersion and growth-rate statement;
+  Summary now reports the split-sample selection scope (z-clip and sign variants) and the
+  normalization dependence, and labels the CTRPv2 panel as scored with the same GDSC-derived
+  values; Data science maturity separates the descriptor evaluation from the single-arena audit
+  list; Supplemental information counts corrected to 28 notes and 30 rendered tables; Table 1
+  gains the n.s. definition; Table 2 Test 1 separates the null-test and selection-adjusted
+  estimands; the transferable-contribution wording in the Summary is moderated to methodological
+  contribution.
+- Cover letter: one summary length (127 words) in all three places; primary per-SD survival
+  estimate HR=0.953 [0.896 to 1.013], p=0.118, with the 26-type specification labelled as the
+  earlier specification; split-sample statement qualified to z-clip and sign variants with the
+  normalization choice explicitly outside the selection set; CTRPv2 described as scored with the
+  same GDSC-derived values; counts corrected to 15 figures, 30 rendered tables and 28 notes; the
+  proposed-contribution framing softened.
+- Supplementary Information: SI-N21 moved back into the SI-N1 to SI-N28 sequence; SI Contents
+  records the 30 rendered tables and the SI-N0 navigation note; SI-N0 now distinguishes the
+  pre-specified sensitivity menu from the outcome-dependent choice of the primary construction;
+  SI-M4 describes the primary per-SD unpenalised survival specification and retains the earlier
+  26-type analysis as a sensitivity analysis; SI-N11 replaces the abstract cross-reference and the
+  "two independent cohorts" wording with the compendium-constituent description.
+- Rebuilt canonical PDFs after the edits: manuscript 24 pages, SI 51 pages, cover letter 3 pages,
+  zero missing glyphs, consistency verifier 32/32, SHA-256 manifest regenerated (175 entries).
+
+Remaining items P1 and P2 are unchanged and require new analysis or a user decision, as listed
+above. The full Nature-style review remains in REVIEW_PACKAGE.md; this plan maps the frozen
+concerns to the actions and their status.

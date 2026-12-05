@@ -146,32 +146,36 @@ reported alongside its associations.
 construction, NetITH passes a topology+sign null and confounding
 controls, is not stronger than a same-gene expression-dispersion
 baseline, and fails an external-system transfer test, although the drug
-association survives split-sample construction selection
-(selection-adjusted p=0.002). Its one drug-response association (higher
-NetITH with higher ln(IC50) for all 286 GDSC compounds; 276
-FDR\textless0.05) recurs in a second panel (CTRPv2: ln(IC50) median
-ρ=0.194; AAC 0.133 in the resistance direction), is null for the GDSC
-AUC readout and in the PRISM screen (0/1,482 compounds FDR\textless0.05;
-median ρ=0.002), lies largely between lineages (lineage-adjusted median
-ρ≤0.06 in every panel), and is not explained by measured doubling time.
-Clinical associations are lineage-, readout- and construction-dependent
-and inconclusive (TCGA HR=0.83, p=0.12; GSE25066 OR=0.86 under the fixed
-network; a previously reported opposite-direction trend reflects a
-construction change --- both estimates are null), and predicted drug
-combinations show no DrugComb enrichment (p=0.75), and cell-line
-regulatory determinants attenuate substantially in tumours under the
-fixed network (\emph{JUN}-only R² 0.28→0.126). We report these
-boundaries as the paper's content, not its appendix.
+association survives split-sample selection among z-clip and
+sign-handling variants (selection-adjusted p=0.002); the normalization
+choice was made after observing the association and lies outside that
+selection set. Its one drug-response association (higher NetITH with
+higher ln(IC50) for all 286 GDSC compounds; 276 FDR\textless0.05) recurs
+in a second panel scored with the same GDSC-derived NetITH values
+(CTRPv2: ln(IC50) median ρ=0.194; AAC 0.133 in the resistance
+direction), is null for the GDSC AUC readout and in the PRISM screen
+(0/1,482 compounds FDR\textless0.05; median ρ=0.002), lies largely
+between lineages (lineage-adjusted median ρ≤0.06 in every panel), and is
+not explained by measured doubling time. Clinical associations are
+lineage-, readout- and construction-dependent and inconclusive (TCGA
+primary per-SD HR=0.953 {[}0.896--1.013{]}, p=0.118; original 26-type
+specification HR=0.83, p=0.12; GSE25066 OR=0.86 under the fixed network;
+a previously reported opposite-direction trend reflects a construction
+change --- both estimates are null), and predicted drug combinations
+show no DrugComb enrichment (p=0.75), and cell-line regulatory
+determinants attenuate substantially in tumours under the fixed network
+(\emph{JUN}-only R² 0.28→0.126). We report these boundaries as the
+paper's content, not its appendix.
 
-\textbf{The transferable contribution.} From these analyses we distilled
-a four-test audit list (topology+sign null, scalar baseline,
-confounding, external-system transfer), with the estimand, design, two
-provisional screening rules and two diagnostic tests tabulated in the
-manuscript (Table 2). It is illustrated, not validated: on a
-six-descriptor census it separates descriptors on construct-level tests
-where association strength does not, but summing pass/fail status does
-not separate the panel (ROC AUC 0.4), and the seven-member control panel
-scores literature-expected directions within one breast-cancer cohort
+\textbf{The proposed contribution.} From these analyses we distilled a
+four-test audit list (topology+sign null, scalar baseline, confounding,
+external-system transfer), with the estimand, design, two provisional
+screening rules and two diagnostic tests tabulated in the manuscript
+(Table 2). It is illustrated, not validated: on a six-descriptor census
+it separates descriptors on construct-level tests where association
+strength does not, but summing pass/fail status does not separate the
+panel (ROC AUC 0.4), and the seven-member control panel scores
+literature-expected directions within one breast-cancer cohort
 (exact-binomial 95\% lower bounds 0.16/0.48) rather than testing
 frozen-parameter transfer. We therefore position it as a provisional
 audit list illustrated on this score, not a validated reporting
@@ -180,16 +184,16 @@ standard, and state how to extend the calibration.
 \textbf{Why Patterns.} The manuscript's shape --- a transparently
 bounded descriptor characterization, negative and limited results
 reported at full rigor as a deliberately documented case study, a
-transferable four-test audit list illustrated on one score and complete
+provisional four-test audit list illustrated on one score and complete
 reproducibility infrastructure (versioned code, checksums, reviewer
 archive) --- fits \emph{Patterns}' data-science-and-reproducibility
 audience, where characterizing what a network-state score measures and
-where it fails, and giving the community an evaluation protocol for the
-descriptor class, are contributions in their own right. The manuscript
-uses the \emph{Patterns} front-matter framing --- a bigger-picture
-statement for the broad data-science reader, highlights, a 150-word
-summary and a Data Science Maturity Level declaration (DSML 3,
-development/pre-production).
+where it fails, and proposing an evaluation protocol for the descriptor
+class, are contributions in their own right. The manuscript uses the
+\emph{Patterns} front-matter framing --- a bigger-picture statement for
+the broad data-science reader, highlights, a 127-word summary (within
+the journal limit) and a Data Science Maturity Level declaration (DSML
+3, development/pre-production).
 
 \textbf{Declarations.} This manuscript has not been published elsewhere,
 is not under consideration by another journal, and has not been posted
@@ -248,15 +252,15 @@ office)}\label{manuscript-information-for-the-editorial-office}
   \textbf{Main text}: Introduction through Discussion, with an
   Experimental procedures section including the Resource availability
   block; full computational details are in Supplementary Methods SI-M4.
-  Front matter: bigger-picture statement, 4 highlights, 118-word
+  Front matter: bigger-picture statement, 4 highlights, 127-word
   summary, DSML-3 declaration. Main text (Introduction, Results,
   Discussion and Experimental procedures) is approximately 5,470 words
   excluding declarations, figure legends and references; we can trim
   further if the editors prefer.
 \item
   \textbf{Display items}: 4 main figures and 2 main tables; Supplemental
-  information: 15 figures, 31 tables, 27 notes and Supplementary Data
-  files (CSV).
+  information: 15 figures, 30 rendered tables, 28 notes and
+  Supplementary Data files (CSV).
 \item
   \textbf{Suggested reviewers} (names/affiliations to be verified by the
   corresponding author in the submission system). These recommended

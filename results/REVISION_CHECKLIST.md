@@ -341,3 +341,17 @@ SHA-256 锁）、`R1_report.md` / `R2_report.md` / `R3_report.md`（三席独立
 summed ROC AUC 0.4）；原创性缺乏 matched-construction 对照；广泛读者前提缺证据；非专业可读性
 最弱；SI/CL 计数与生存分析口径多处不一致。详细修改清单与 risk/unsupported claims 见
 `REVIEW_PACKAGE.md` 与 `REVIEW_SUMMARY.md`。
+
+---
+
+## 2026-12-05 — Nature-style 审稿后 P0 一致性修复
+
+按 `results/review_package_2026-12-05_nature/POST_REVIEW_ACTION_PLAN.md` 执行 P0（不需要新数据/不改变科学结论的）修复：
+- 计数与导航：正文/CL 改为 28 notes、30 rendered tables；SI Contents 注明 30 张渲染表与 Table 28 未使用、SI-N0 为导航注；SI-N21 移回 Notes 数字序列（N20→N21→N22）。
+- 生存分析口径：SI-M4 改为描述主分析（per-SD、unpenalised、20 癌种、7,822 患者，HR=0.953 [0.896–1.013], p=0.118，PH 违反 2 个 BLCA/BRCA），26-type 旧规范降为敏感性分析；SI-M4 统计假设段同步。
+- 预注册时间线：SI-N0 明确 sensitivity menu 先于结果固定，非归一化主构造选择为事后（见 Definition 与 SI-N28）。
+- 单细胞措辞：SI-N11 的 "abstract" 交叉引用与 "two independent cohorts" 改为 GSE120575 外部、GSE72056 为 compendium 成员。
+- 前场/CL 校准：Summary 补 "survives split-sample selection among z-clip/sign variants … absent under normalized Laplacian" 与 CTRPv2 carry-over 措辞；Highlight 改为 dispersion baseline + growth-rate correction；DSML 拆分 descriptor 与 audit list；CL 统一 127-word summary、改用主分析 HR=0.953、补 normalization 选择在 selection set 之外；CL "transferable contribution" 改为 "proposed contribution"。
+- 表格：Table 1 增 n.s. 定义；Table 2 Test 1 拆分 null 与 selection-adjusted 两个 estimand。
+- 重建 canonical PDF：MS 24 页 / SI 51 页 / CL 3 页，0 缺字；verify_consistency 32/32；SHA-256 manifest 175 条。
+- 未执行（需新分析或用户决策）：normalization 纳入 selection-aware 分析、独立系统验证、audit-list 扩校准/matched comparison、glossary/legend 全量改写、focused-set 计数表、NER 系数、reconstructability 统一 CV、adoption-premise 文献定位与目标刊策略（见 action plan P1/P2）。

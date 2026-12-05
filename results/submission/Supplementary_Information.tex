@@ -166,11 +166,10 @@ Throughout this file, ``von Neumann entropy'' denotes the clipped
 spectral entropy of the signed construction defined in Experimental
 procedures (SI-N18). This file is self-contained for the supplementary
 notes, methods, embedded figures, rendered tables and the code map; the
-large Supplementary Tables 1--26 are provided as separate Supplementary
-Data files with the checksums listed below. Large data matrices (CSV)
-and figures at publication resolution are additionally provided as
-separate files in the submission package (see DATA\_PACKAGE\_MANIFEST.md
-for checksums).
+large Supplementary Data tables are provided as separate files with the
+checksums listed below. Large data matrices (CSV) and figures at
+publication resolution are additionally provided as separate files in
+the submission package (see DATA\_PACKAGE\_MANIFEST.md for checksums).
 
 \begin{quote}
 This Supplementary Information file carries the detailed content moved
@@ -438,23 +437,23 @@ Fig. 2C).
 
 \paragraph{Multi-Cancer Meta-Analysis}\label{multi-cancer-meta-analysis}
 
-\textbf{TCGA survival analysis.} For each of 26 TCGA cancer types with
-≥50 events{[}37{]} , Cox proportional hazards models (lifelines 0.30.0,
-penalizer=0.1) estimated the log hazard ratio for NetITH (top vs.~bottom
-tertile). Standard errors were taken directly from the Cox model
-(\texttt{se(coef)} from lifelines {[}38{]}); random-effects
-meta-analysis (DerSimonian-Laird {[}17{]}) was conducted with I² and τ²
-estimates {[}39{]}, plus a Hartung--Knapp corrected confidence interval
-(RE HR=0.827, HK 95\% CI 0.645--1.062, p=0.130) and leave-one-cancer-out
-sensitivity (pooled RE HR range 0.79--0.89, all protective in
-direction). Egger's regression test {[}40{]} assessed publication bias
-(egger\_p = 0.898). Note on effect coding: the tertile-based 26-cancer
-meta-analysis (Associations with Survival and Treatment Response) and
-the continuous-NetITH meta-analysis (TMB comparison) use different
-effect codings and Z-scoring, which accounts for their different
-heterogeneity estimates (I²=60.0\% vs.~0\%): continuous Z-scored coding
-reduces between-cancer heterogeneity relative to top-vs-bottom tertile
-contrasts.
+\textbf{TCGA survival analysis.} The primary specification scales NetITH
+per SD within cancer type and fits unpenalised Cox proportional-hazards
+models (lifelines 0.30.0) for each of the 20 TCGA cancer types with ≥50
+events (one tumour sample per patient; 7,822 patients, 2,742 events);
+random-effects meta-analysis uses REML with the Hartung--Knapp
+adjustment (RE HR=0.953, 95\% CI 0.896--1.013, p=0.118; I²=56.5\%; 13/20
+cancers directionally protective; proportional-hazards test fails in
+BLCA and BRCA; SI-N27; Supplementary Table 31). An earlier 26-cancer
+specification, continuous per-unit coding with a ≥10-event threshold and
+a multi-sample panel (9,633 samples, 3,073 events), is retained as a
+sensitivity analysis (DerSimonian--Laird {[}17{]}; RE HR=0.827, HK 95\%
+CI 0.645--1.062, p=0.130; Fig. 2a); re-running it on the deduplicated
+patient set gives RE HR=0.801 {[}0.628--1.021{]}, p=0.072 (SI-N27).
+Egger's regression test {[}40{]} for the earlier specification gives
+egger\_p=0.898, and leave-one-cancer-out estimates fall between 0.79 and
+0.89. The I²=0\% reported in the penalised continuous models reflects
+the ridge penalty, not evidence of homogeneity.
 
 \textbf{TMB computation.} Per-sample tumour mutation burden was computed
 as the count of non-silent mutations from the TCGA MC3 v0.2.8
@@ -651,10 +650,11 @@ unless stated. Effect size d denotes Cohen's d for group comparisons
 CI where estimated. Welch's t-test (unequal variance) used for group
 comparisons; Spearman correlations for monotone associations. Cox PH:
 proportional-hazards assumption tested via scaled Schoenfeld residuals
-(lifelines proportional\_hazard\_test): 1 of 23 testable cancer types
-violated PH at p\textless0.05 (BLCA); penalized Cox (penalizer=0.1)
-used. LASSO α selected by 5-fold CV; nested cross-validation of the 4-TF
-model (outer 5-fold, inner α selection) gives out-of-fold R²=0.04, and
+(lifelines proportional\_hazard\_test). The primary per-SD unpenalised
+models violate PH in 2 of 20 cancer types (BLCA, BRCA); the earlier
+penalised 26-type models (penalizer=0.1) had one violation (BLCA). LASSO
+α selected by 5-fold CV; nested cross-validation of the 4-TF model
+(outer 5-fold, inner α selection) gives out-of-fold R²=0.04, and
 GDSC-trained coefficients do not transfer to GSE25066 (Spearman ρ=−0.06)
 --- small-model R² values are reported with this caveat. Lineage
 adjustment: partial correlations residualized on cancer-type dummies
@@ -674,76 +674,6 @@ spectrum).
 data from their source consortia under their respective data-use
 agreements; no new human or animal data were generated.
 
-\subsubsection{SI-N21 · Acceptance-direction illustration of the
-four-test audit list (control
-panel)}\label{si-n21-acceptance-direction-illustration-of-the-four-test-audit-list-control-panel}
-
-\textbf{Design.} To move the checklist's acceptance-direction
-calibration from a qualitative statement to an empirical one, we scored
-a seven-member control panel through the scalar-applicable tests on the
-same arenas used by the census. Transfer-positive members carry
-literature-established cross-system associations for these arenas: the
-proliferation signature (mean of MKI67/PCNA/MCM2/TOP2A; Ki-67-family
-proliferation predicts chemotherapy response in breast cancer; positive
-direction) and the ER signature (ESR1/PGR/GATA3/FOXA1/TFF1/AGR3/XBP1;
-ER-positivity predicts lower pCR; negative direction). Transfer-negative
-members have no documented cross-context transfer: melanocyte
-(MLANA/PMEL/TYR/DCT/MITF) and hepatocyte (ALB/AFP/TTR/FGA/APOA1) lineage
-signatures and three random 20-gene sets (seed 42). The Buffa hypoxia
-metagene was evaluated and excluded: its published direction is
-prognostic (survival) rather than pCR-specific, and the measured
-GSE25066 association was opposite to the assumed resistance direction
-(OR 1.86, p\textless0.001), so a label for it would have been circular
-(\texttt{scripts/02\_controls/run\_acceptance\_calibration.py} documents
-this).
-
-\textbf{Results} (\texttt{results/control/acceptance\_calibration/}).
-Test 4 (external-system transfer judged against the
-literature-established direction) separated the panel perfectly: both
-transfer-positive members were significant in the expected directions on
-GSE25066 (proliferation OR 2.87 per SD {[}95\% CI 1.87--4.39{]},
-p\textless0.001; ER OR 0.34 per SD, p\textless0.001; n=306), and all
-five transfer-negative members were null (OR 0.75--1.16, p≥0.05) ---
-sensitivity 1.0, specificity 1.0. By contrast, fixed-threshold in-system
-criteria did not discriminate in this panel: the Test-2 strength
-criterion (\textbar median drug ρ\textbar≥0.10 with ≥1 FDR-significant
-drug) showed specificity 0.4, because mean-z signatures inherit global
-cell-line-level expression signal --- the random 20-gene sets reached
-46--273 FDR-significant drug associations and the lineage signatures
-120--244, reflecting the shared cell-line-level signal across correlated
-drugs (≈19 effective independent tests). The Test-3 purity criterion
-(max \textbar ρ\textbar≤0.30) showed specificity 0.2, with one random
-set reaching 0.43 and proliferation 0.40 (Ki-67-family expression is
-genuinely purity-correlated), while ER (0.22) and hepatocyte (0.10)
-passed. A simple sum of passed tests therefore did not separate the
-panel (ROC AUC 0.4); the checklist's acceptance-direction discrimination
-resides in its external-system transfer test; with two positive members
-the exact-binomial 95\% lower bound on sensitivity is 0.16 (and 0.48 on
-specificity), so this calibration is preliminary.
-
-\textbf{Interpretation.} Three consequences follow. (1) The transfer
-test (Test 4) is the empirically discriminating component of the
-checklist, and the calibration supports the checklist's requirement that
-descriptors be judged on external-system associations under frozen
-parameters or fixed-construction recomputation rather than on in-system
-association strength. (2) Fixed thresholds on in-system associations are
-not generalizable criteria for scalar signatures; the checklist's
-in-system requirements (Test 1 null comparisons and Test 2
-dispersion-baseline increments computed on the same gene set) remain
-necessary to characterize association quality but should not be
-interpreted as acceptance gates. (3) The census's central observation
---- association strength alone does not separate descriptors --- extends
-to gold-standard signatures: in-system strength was equally inflated for
-random sets, which is why the census used construct-level null tests
-rather than strength ranking. The calibration is a first, seven-member
-pass with a two-member positive arm; it scores literature-expected
-directions within GSE25066 and therefore illustrates direction detection
-rather than frozen-parameter transfer. Expanding the positive arm (e.g.,
-immune and hypoxia metagenes validated on cohorts where their transfer
-direction is literature-established) is the immediate next step.
-
-\subsection{SI Results / Notes}\label{si-results-notes}
-
 \subsubsection{SI-N0 · Primary definition and pre-specified sensitivity
 menu}\label{si-n0-primary-definition-and-pre-specified-sensitivity-menu}
 
@@ -754,15 +684,17 @@ w·\textbar z(tf)\textbar·\textbar z(target)\textbar{} with signed w ∈
 Laplacian with eigenvalue clipping and trace normalization, and the GDSC
 ln(IC50) readout (Experimental procedures;
 \texttt{results/master\_results.yaml}, \texttt{primary\_definition}).
-The following construction alternatives were specified in advance and
-are reported as sensitivity analyses; none of them changes the main
-conclusions: (i) normalized Laplacian (SI-N18); (ii) AUC readout
-(SI-N14); (iii) activation-only edge subset (SI-N16); (iv) z-clip
-thresholds ±2, ±4 and no clipping (SI-N14); (v) random 50\% TF subsets
-and the 800-TF set (SI-M1); (vi) co-expression formulation W=AAᵀ
-(SI-M2). Each subsection reports the direction, magnitude and
-significance under the alternative so that definition dependence can be
-assessed without post-hoc selection.
+The sensitivity menu below was fixed before the drug association was
+inspected and is reported as sensitivity analyses; none of the
+alternatives changes the main conclusions: (i) normalized Laplacian
+(SI-N18); (ii) AUC readout (SI-N14); (iii) activation-only edge subset
+(SI-N16); (iv) z-clip thresholds ±2, ±4 and no clipping (SI-N14); (v)
+random 50\% TF subsets and the 800-TF set (SI-M1); (vi) co-expression
+formulation W=AAᵀ (SI-M2). Each subsection reports the direction,
+magnitude and significance under the alternative. The choice of the
+non-normalized primary construction was made after observing that
+contrast (main text, Definition); the post-hoc component is quantified
+in SI-N28 and is not presented here as pre-specified.
 
 \subsubsection{SI-N1 · Phospho-NetITH signaling-layer extension
 (details)}\label{si-n1-phospho-netith-signaling-layer-extension-details}
@@ -1259,7 +1191,7 @@ quantitative modulation of a conserved GRN architecture, not qualitative
 rewiring.
 
 \textbf{Multi-cancer scRNA-seq NetITH validation.} The 31,777 single
-cells reported in the abstract come from two independent sources: the
+cells reported in the submission package come from two sources: the
 GSE131907 lung-adenocarcinoma cohort (6,834 cells after QC) and the
 multi-cancer single-cell compendium (24,943 cells after QC). To extend
 single-cell validation beyond lung adenocarcinoma (GSE131907), we
@@ -1277,8 +1209,10 @@ entropy distribution.
 \textbf{Cross-cohort localisation of the single-cell signal.} The
 patient-level NetITH\_E outcome association in the primary compendium
 (d=0.62--0.69, p=0.017; Shannon-construction-specific) was probed in two
-independent cohorts with identical constructions
-(\texttt{scripts/05\_replications/03\_gse120575\_replication.py},
+additional cohorts with identical constructions (GSE120575 is external
+to the discovery compendium; GSE72056 is a constituent study of the
+compendium;
+\texttt{scripts/05\_replications/03\_gse120575\_replication.py},
 \texttt{scripts/05\_replications/04\_gse72056\_replication.py}): (i)
 GSE120575 (Sade-Feldman et al., Cell 2018 {[}56{]}; 16,291 CD45-sorted
 immune cells, 48 sampling points, 17 responders/31 non-responders;
@@ -1897,6 +1831,76 @@ The census is reported as Supplementary Fig. 6 and in
 \texttt{results/control/census/DESCRIPTOR\_CENSUS\_REPORT.md};
 per-descriptor per-drug tables are provided as
 \texttt{results/control/census/drug\_assoc\_*.csv}.
+
+\subsubsection{SI-N21 · Acceptance-direction illustration of the
+four-test audit list (control
+panel)}\label{si-n21-acceptance-direction-illustration-of-the-four-test-audit-list-control-panel}
+
+\textbf{Design.} To move the checklist's acceptance-direction
+calibration from a qualitative statement to an empirical one, we scored
+a seven-member control panel through the scalar-applicable tests on the
+same arenas used by the census. Transfer-positive members carry
+literature-established cross-system associations for these arenas: the
+proliferation signature (mean of MKI67/PCNA/MCM2/TOP2A; Ki-67-family
+proliferation predicts chemotherapy response in breast cancer; positive
+direction) and the ER signature (ESR1/PGR/GATA3/FOXA1/TFF1/AGR3/XBP1;
+ER-positivity predicts lower pCR; negative direction). Transfer-negative
+members have no documented cross-context transfer: melanocyte
+(MLANA/PMEL/TYR/DCT/MITF) and hepatocyte (ALB/AFP/TTR/FGA/APOA1) lineage
+signatures and three random 20-gene sets (seed 42). The Buffa hypoxia
+metagene was evaluated and excluded: its published direction is
+prognostic (survival) rather than pCR-specific, and the measured
+GSE25066 association was opposite to the assumed resistance direction
+(OR 1.86, p\textless0.001), so a label for it would have been circular
+(\texttt{scripts/02\_controls/run\_acceptance\_calibration.py} documents
+this).
+
+\textbf{Results} (\texttt{results/control/acceptance\_calibration/}).
+Test 4 (external-system transfer judged against the
+literature-established direction) separated the panel perfectly: both
+transfer-positive members were significant in the expected directions on
+GSE25066 (proliferation OR 2.87 per SD {[}95\% CI 1.87--4.39{]},
+p\textless0.001; ER OR 0.34 per SD, p\textless0.001; n=306), and all
+five transfer-negative members were null (OR 0.75--1.16, p≥0.05) ---
+sensitivity 1.0, specificity 1.0. By contrast, fixed-threshold in-system
+criteria did not discriminate in this panel: the Test-2 strength
+criterion (\textbar median drug ρ\textbar≥0.10 with ≥1 FDR-significant
+drug) showed specificity 0.4, because mean-z signatures inherit global
+cell-line-level expression signal --- the random 20-gene sets reached
+46--273 FDR-significant drug associations and the lineage signatures
+120--244, reflecting the shared cell-line-level signal across correlated
+drugs (≈19 effective independent tests). The Test-3 purity criterion
+(max \textbar ρ\textbar≤0.30) showed specificity 0.2, with one random
+set reaching 0.43 and proliferation 0.40 (Ki-67-family expression is
+genuinely purity-correlated), while ER (0.22) and hepatocyte (0.10)
+passed. A simple sum of passed tests therefore did not separate the
+panel (ROC AUC 0.4); the checklist's acceptance-direction discrimination
+resides in its external-system transfer test; with two positive members
+the exact-binomial 95\% lower bound on sensitivity is 0.16 (and 0.48 on
+specificity), so this calibration is preliminary.
+
+\textbf{Interpretation.} Three consequences follow. (1) The transfer
+test (Test 4) is the empirically discriminating component of the
+checklist, and the calibration supports the checklist's requirement that
+descriptors be judged on external-system associations under frozen
+parameters or fixed-construction recomputation rather than on in-system
+association strength. (2) Fixed thresholds on in-system associations are
+not generalizable criteria for scalar signatures; the checklist's
+in-system requirements (Test 1 null comparisons and Test 2
+dispersion-baseline increments computed on the same gene set) remain
+necessary to characterize association quality but should not be
+interpreted as acceptance gates. (3) The census's central observation
+--- association strength alone does not separate descriptors --- extends
+to gold-standard signatures: in-system strength was equally inflated for
+random sets, which is why the census used construct-level null tests
+rather than strength ranking. The calibration is a first, seven-member
+pass with a two-member positive arm; it scores literature-expected
+directions within GSE25066 and therefore illustrates direction detection
+rather than frozen-parameter transfer. Expanding the positive arm (e.g.,
+immune and hypoxia metagenes validated on cohorts where their transfer
+direction is literature-established) is the immediate next step.
+
+\subsection{SI Results / Notes}\label{si-results-notes}
 
 \subsubsection{SI-N22 · Post-review supplement analyses (pre-specified
 protocol,
@@ -2559,13 +2563,14 @@ genes).
 \item
   Supplementary Methods (SI-M1--SI-M4)
 \item
-  Supplementary Notes (SI-N1--SI-N28)
+  Supplementary Notes (SI-N1--SI-N28; SI-N0 is a navigation note)
 \item
   Supplementary Discussion (SI-D1--SI-D3)
 \item
   Supplementary Figures S1--S15 (embedded)
 \item
-  Supplementary Tables S1--S31
+  Supplementary Tables S1--S31 (30 rendered tables; Table 28 is not
+  used)
 \item
   Code Map
 \end{enumerate}

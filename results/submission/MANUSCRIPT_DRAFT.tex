@@ -190,8 +190,8 @@ works and where it fails --- is as valuable as a positive one.
   The association is largely between lineages and weak or absent on
   other readouts
 \item
-  Neither proliferation rate nor expression dispersion explains the
-  score
+  The drug association does not exceed a same-gene expression-dispersion
+  baseline and is attenuated by growth-rate correction
 \item
   A provisional four-test audit list is proposed for network-state
   scores
@@ -202,26 +202,28 @@ works and where it fails --- is as valuable as a positive one.
 Network-state scores summarize how transcription factors are wired to
 their targets, but most are proposed as biomarkers before their
 behaviour is characterized. NetITH is a spectral entropy of a curated
-transcription-factor network, computed for each sample. Across
-pharmacogenomic panels its drug-response association recurs (median
-Spearman rho=0.23 for ln(IC50) in GDSC; 0.19 in CTRPv2) yet lies largely
-between cell lineages, is near-null for the GDSC AUC and PRISM readouts,
-does not exceed same-gene expression dispersion, is unchanged by
-doubling-time adjustment, and survives split-sample construction
-selection (selection-adjusted p=0.002). Its TCGA survival, neoadjuvant
+transcription-factor network, computed for each sample. Its
+drug-response association (median Spearman rho=0.23 for ln(IC50) in
+GDSC; 0.19 in CTRPv2, scored with the same GDSC-derived values) lies
+largely between cell lineages, is near-null for the GDSC AUC and PRISM
+readouts, does not exceed same-gene expression dispersion, is attenuated
+by growth-rate correction, and survives split-sample selection among
+z-clip and sign-handling variants (selection-adjusted p=0.002); it is
+absent under the normalized Laplacian. Its TCGA survival, neoadjuvant
 and single-cell associations are weak and construction-dependent. The
-transferable contribution of this study is a provisional four-test audit
-list --- topology+sign null, scalar baseline, confounding control,
+methodological contribution of this study is a provisional four-test
+audit list --- topology+sign null, scalar baseline, confounding control,
 external-system transfer --- for evaluating any network-state descriptor
 before cross-system use.
 
 \subsection{Data science maturity}\label{data-science-maturity}
 
-DSML 3 --- Development/pre-production: the descriptor and the audit list
-have been evaluated across multiple datasets and problem domains
-(pharmacogenomic panels, pan-cancer survival, neoadjuvant and
-immunotherapy cohorts, single-cell and spatial data), with open code and
-archived inputs.
+DSML 3 --- Development/pre-production: the descriptor has been evaluated
+across multiple datasets and problem domains (pharmacogenomic panels,
+pan-cancer survival, neoadjuvant and immunotherapy cohorts, single-cell
+and spatial data), with open code and archived inputs; the four-test
+audit list is illustrated on this score in one pharmacogenomic arena and
+has not been validated across domains.
 
 \subsection{Introduction}\label{introduction}
 
@@ -901,6 +903,9 @@ OS HR=1.14 {[}1.01--1.28{]}, p=0.036; MV OR=0.91, p=0.62 (Supplementary
 Table 21) \\
 \end{longtable}
 
+\emph{n.s., not significant (two-sided p≥0.05). MV, multivariable; OS,
+overall survival; OR, odds ratio; HR, hazard ratio.}
+
 Cross-system comparisons do not establish within-person causal effects;
 the GDSC-to-GSE25066 direction is concordant under the fixed network,
 and the PRISM null alongside the CTRPv2 recurrence shows that the raw
@@ -1017,9 +1022,10 @@ NetITH result
 1. Topology+sign null & Is the association above a degree-preserving
 random network? & Undirected double-edge swap with shuffled weights,
 1,000 draws; empirical p & Screening rule (provisional): empirical
-p\textless0.05 in the canonical design & Pass: ρ=0.232 vs null 0.140,
-p=0.002 (directed configuration-model design: p=0.001); split-sample
-selection-adjusted p=0.002 (SI-N28) \\
+p\textless0.05 in the canonical design & Null test: ρ=0.232 vs null
+0.140, p=0.002 (directed configuration-model design: p=0.001).
+Selection-adjusted for z-clip and sign variants only: p=0.002 (SI-N28;
+excludes the normalization choice) \\
 2. Scalar baseline & Does the descriptor add association strength over
 same-gene dispersion? & Median drug ρ versus focused-gene MAD &
 Diagnostic (no validated gate) & Not superior: 0.232 vs 0.274, but
@@ -1307,8 +1313,8 @@ Q.S.).
 
 \subsection{Supplemental information}\label{supplemental-information}
 
-Supplemental information (27 notes, 31 tables, 15 figures) can be found
-online alongside this article.
+Supplemental information (28 notes, 30 rendered tables, 15 figures) can
+be found online alongside this article.
 
 \subsection{REFERENCES}\label{references}
 
