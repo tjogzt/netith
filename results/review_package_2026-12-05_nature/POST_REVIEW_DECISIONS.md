@@ -125,3 +125,26 @@ positioned as a bounded negative case study plus provisional audit list.
 edges but not the published pipeline's expression weighting or scaffold. A full replication would
 require the original SR implementation and its PPI scaffold; this remains open and is not necessary
 for the current *Patterns* positioning.
+
+## External signaling-entropy pipeline replication completed (2026-12-06)
+
+The previously open item (bit-identical external prior-score replication) was addressed by running
+the published SCENT pipeline itself on the GDSC panel rather than a reimplementation. SCENT v1.2
+(GitHub `aet21/SCENT`, pinned commit 149687320240c34d5b4818e1d598730b1634e854, GPL-3, not
+redistributed) was checked out; its `DoIntegPPI.R` and `CompSRana.R` were sourced and its HPRD PPI
+`net13Jun12.m` loaded (8,434 genes). GDSC expression was mapped to Entrez IDs (17,201 genes mapped,
+7,864 overlapping the PPI; the maximal connected subnetwork retained 7,744 genes and 1,013 cell
+lines) and passed through the published functions.
+
+Result: SR range 0.9029-0.9170 (CV 0.0022), median drug rho=-0.263 with 13/286 positive and 268/286
+FDR<0.05; SR vs NetITH Spearman -0.19. The published external pipeline therefore detects a strong
+drug association of opposite sign on its own PPI scaffold, whereas the Teschendorff formula on the
+same CollecTRI scaffold gives +0.222. The sign and strength depend on the network scaffold, and the
+positive NetITH association is scaffold-dependent rather than unique to the spectral-entropy
+construction. Reported in Results (Construct Controls), SI-N20H and the cover letter; scripts and
+outputs under `scripts/02_controls/scent_external/` and `results/control/scent_*`.
+
+Caveat: this is the published pipeline on its own HPRD scaffold, not a matched-graph replication; a
+bit-identical same-graph implementation of an external pipeline would require that pipeline's own
+network and preprocessing, which are different by construction. The open item is therefore closed
+to the extent it is scientifically meaningful for this paper.

@@ -64,9 +64,7 @@ panel-variable drug associations, and a provisional four-test audit list
 1. Insert the Zenodo DOI for code and processed data (placeholder currently says it will be inserted
    at the formatting stage).
 2. Optional: check journal reference style at revision (initial submission is format-free).
-3. Optional: bit-identical external signaling-entropy pipeline replication; the matched node/edge
-   comparator is already reported, and this is not required for the current positioning.
-4. Confirm author order, corresponding author and funding text one last time in the submission
+3. Confirm author order, corresponding author and funding text one last time in the submission
    system.
 
 ## Review-response analyses included in the current package
@@ -76,6 +74,10 @@ panel-variable drug associations, and a provisional four-test audit list
   rho=0.007; 2/1,448 compounds at FDR<0.05) and carried-over comparison (median rho=-0.017).
 - Independent CCLE NP24 expression/response panel (median rho=0.065 log10(IC50); 0.007 for PRISM).
 - Matched-graph and matched node/edge signaling-entropy comparators.
+- Published SCENT v1.2 external signaling-entropy pipeline run on the GDSC panel (HPRD PPI;
+  median drug rho=-0.263, 13/286 positive; SR vs NetITH Spearman -0.19) with scripts and outputs
+  under `scripts/02_controls/scent_external/` and `results/control/scent_*`; the opposite-sign
+  result on the external scaffold is reported in Results and SI-N20H.
 - Reconstructability under a common five-fold CV; NER coefficient provenance; expanded
   eleven-member acceptance-direction calibration panel (sensitivity 0.5, specificity 1.0 with the
   added positives failing to transfer).

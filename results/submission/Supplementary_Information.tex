@@ -1996,8 +1996,38 @@ but not an identical expression-weighting rule with NetITH; it is not a
 bit-identical reimplementation of the published SR pipeline, whose
 scaffold differs. The distinguishing content of this study is the
 boundary characterization and the audit list, not the positive
-association alone. \#\#\# SI-N21 · Acceptance-direction illustration of
-the four-test audit list (control panel)
+association alone.
+
+\textbf{(H) Published SCENT pipeline on the GDSC panel.} To run the
+external signaling-entropy pipeline itself rather than a
+reimplementation, we used SCENT v1.2 (GitHub \texttt{aet21/SCENT},
+commit 149687320240c34d5b4818e1d598730b1634e854, GPL-3; not
+redistributed), sourced its \texttt{DoIntegPPI.R} and
+\texttt{CompSRana.R}, and loaded its HPRD PPI adjacency
+\texttt{net13Jun12.m} (8,434 genes). The GDSC expression matrix was
+mapped to Entrez identifiers (17,201 genes mapped; 7,864 overlap with
+the HPRD PPI; the maximal connected subnetwork retained 7,744 genes and
+all 1,013 cell lines) and passed through the published functions:
+\texttt{DoIntegPPI} followed by \texttt{CompSRana} (normalised signaling
+entropy rate, values 0--1). Scripts and outputs:
+\texttt{scripts/02\_controls/scent\_external/run\_scent\_external\_pipeline.R}
+and \texttt{analyze\_scent\_external.py};
+\texttt{results/control/scent\_sr\_gdsc.csv},
+\texttt{scent\_sr\_drugs.csv}, \texttt{scent\_external\_pipeline.json}.
+The published pipeline produced a narrow SR range (0.9029--0.9170; CV
+0.0022) and, across the 286 GDSC compounds with ≥30 matched lines (911
+cell lines), a median drug Spearman ρ=−0.263 with 13/286 positive and
+268/286 at FDR\textless0.05; SR correlated with NetITH at Spearman
+ρ=−0.19. The published external pipeline therefore detects a strong drug
+association of opposite sign on its own PPI scaffold, whereas the
+Teschendorff formula run on the same CollecTRI scaffold gives median
+ρ=+0.222 (SI-N20G). The sign and strength depend on the network
+scaffold; the positive NetITH association is scaffold-dependent and not
+unique to the spectral-entropy construction. Caveat: the SCENT package
+and its HPRD PPI are third-party GPL-3 resources; the script documents
+the pinned commit and expects SCENT\_DIR to point to a local checkout.
+\#\#\# SI-N21 · Acceptance-direction illustration of the four-test audit
+list (control panel)
 
 \textbf{Design.} To move the checklist's acceptance-direction
 calibration from a qualitative statement to an empirical one, we scored

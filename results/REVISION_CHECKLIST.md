@@ -409,3 +409,11 @@ summed ROC AUC 0.4）；原创性缺乏 matched-construction 对照；广泛读�
 - **Adoption premise**：限定 web 检索未找到可引用 documented-adoption 案例；保留 softened "often proposed" 表述并声明未整理 adoption 案例（Option A）。
 - **Venue**：决定保持 *Patterns*：Summary 142 词（≤150），Bigger Picture/Highlights/DSML 齐备，initial submission 允许 format-free；Nature-style 需要更强阳性结果。
 - **Matched prior-score**：新脚本 `scripts/02_controls/run_matched_sr_teschendorff.py`，在相同 224-gene/613-edge CollecTRI 图上按存档 benchmark 公式实现 Teschendorff signaling-entropy rate：median drug ρ=0.222（286/286 positive）vs NetITH +0.232，construct Spearman 0.24 → 阳性关联并非 spectral-entropy 构造独有，本文 distinctive contribution 为 boundary characterization + audit list；已写入 Construct Controls 与 SI-N20G。仍余：bit-identical external pipeline replication。
+
+---
+
+## 2026-12-06 — 外部 signaling-entropy pipeline（SCENT）实际运行
+
+- 下载并固定 SCENT v1.2（GitHub aet21/SCENT，commit 149687320240c34d5b4818e1d598730b1634e854，GPL-3，未转存），使用其 `DoIntegPPI.R` + `CompSRana.R` 与 HPRD PPI `net13Jun12.m`（8,434 genes）在 GDSC 表达矩阵上实跑；GDSC→Entrez 映射 17,201 genes、与 PPI 交集 7,864、最大连通子网 7,744 genes / 1,013 lines。
+- 结果：SR 0.9029–0.9170（CV 0.0022）；median drug ρ=−0.263（13/286 positive；268/286 FDR<0.05）；SR 与 NetITH Spearman −0.19。即 published external pipeline 在其自身 PPI scaffold 上给出强负相关，而 Teschendorff 公式在 CollecTRI scaffold 上给出 +0.222 → 符号/强度依赖网络 scaffold，NetITH 阳性关联为 scaffold-dependent，非 spectral-entropy 构造独有。
+- 脚本/输出：`scripts/02_controls/scent_external/{run_scent_external_pipeline.R,analyze_scent_external.py,README.md}`、`results/control/scent_sr_gdsc.csv`、`scent_sr_drugs.csv`、`scent_external_pipeline.json`。已写入 Construct Controls、SI-N20H、Cover Letter；决定备忘录中该 open item 关闭（caveat：非 matched-graph replication）。

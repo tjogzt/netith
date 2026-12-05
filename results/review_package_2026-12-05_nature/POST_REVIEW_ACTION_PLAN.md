@@ -280,3 +280,19 @@ target-venue decision.
 - Remaining open item: bit-identical external prior-score replication (the matched SR comparator
   shares nodes and edges but uses SR's own expression weighting). Recorded in
   `POST_REVIEW_DECISIONS.md`.
+
+## Execution log addendum 5 (external SCENT pipeline, 2026-12-06)
+
+- Checked out SCENT v1.2 (pinned commit 149687320240c34d5b4818e1d598730b1634e854, GPL-3; not
+  vendored) and ran its published DoIntegPPI + CompSRana pipeline with the HPRD PPI net13Jun12.m on
+  the GDSC expression matrix. Scripts: scripts/02_controls/scent_external/run_scent_external_pipeline.R,
+  analyze_scent_external.py; outputs: results/control/scent_sr_gdsc.csv, scent_sr_drugs.csv,
+  scent_external_pipeline.json.
+- Result: 1,013 lines, 7,744-gene maximal connected HPRD subnetwork; SR 0.9029-0.9170 (CV 0.0022);
+  median drug rho=-0.263 (13/286 positive; 268/286 FDR<0.05); SR-NetITH Spearman -0.19. The published
+  external pipeline gives an opposite-sign, strong association on its own PPI scaffold, whereas the
+  Teschendorff formula on the CollecTRI scaffold gives +0.222; the sign depends on the network
+  scaffold.
+- Integrated in Construct Controls, SI-N20H and the cover letter; decision memo updated (the
+  external-pipeline replication item is closed, with the caveat that it is not a matched-graph
+  replication).
