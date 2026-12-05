@@ -1,0 +1,22 @@
+{
+ "n_ccle_lines": 1076,
+ "n_genes": 234,
+ "n_edges": 639,
+ "n_prism_rows_mapped": 554,
+ "n_compounds": 1448,
+ "median_rho": 0.007054231240754789,
+ "n_positive": 784,
+ "n_fdr05": 2,
+ "direction": "positive rho = higher NetITH -> higher logfold change = greater resistance",
+ "gdsc_concordance": {
+  "n": 633,
+  "spearman": 0.43410254308209
+ },
+ "gdsc_carryover_same_matrix": {
+  "n_compounds": 1448,
+  "median_rho": -0.017256443717191323,
+  "n_positive": 560,
+  "n_fdr05": 0
+ },
+ "prism_source": "PRISM Repurposing 19Q4 secondary screen, replicate-collapsed logfold change (Broad cell-health repository LFS object a358beb9efbc96b3d777cbb0212e4cd724080f17970d241627ccd17855d21939)"
+}

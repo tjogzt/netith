@@ -383,3 +383,20 @@ summed ROC AUC 0.4）；原创性缺乏 matched-construction 对照；广泛读�
 - Bigger picture adoption premise 由 "often adopted" 改为 "often proposed"，并声明未整理 documented adoption cases。
 - 决策备忘录 `POST_REVIEW_DECISIONS.md`：PRISM 矩阵本机为 403 placeholder（无法重估）；audit-list 扩校准、adoption 文献检索、venue 选择、外部 prior-score 精确重实现为待决策项。
 - 重建 canonical PDF：MS/SI/CL 页数与 0 missing glyphs、consistency、manifest 见构建日志。
+
+---
+
+## 2026-12-05 — PRISM 独立重估（R1-M1 独立系统验证）
+
+- 重新获取 PRISM Repurposing 19Q4 secondary screen replicate-collapsed logfold-change 矩阵与
+  treatment metadata（Broad cell-health 仓库 Git LFS；LFS object a358beb9...，91,620,551 bytes，
+  SHA-256 校验通过；figshare 镜像 403）。数据位于数据盘 `data/prism/`，不进仓库。
+- 新脚本 `scripts/02_controls/run_prism_independent_reevaluation.py`：用 CCLE 18Q2 RNA-seq 按冻结
+  239-gene 构造重算 NetITH，与 PRISM 1,448 compounds 关联（554 PRISM rows → CCLE lines；234 genes/
+  639 edges；≥30 lines/compound；BH FDR）。结果：独立重估 median ρ=0.007（784/1,448 positive；
+  2/1,448 FDR<0.05）；同一响应矩阵上 carried-over GDSC NetITH median ρ=−0.017（560/1,448 positive；
+  0/1,448 FDR<0.05）；旧 log2AUC 分析 median ρ=0.002（0/1,482 FDR<0.05）；CCLE 重算 NetITH 与
+  GDSC NetITH 相关 ρ=0.43（633 lines）。独立重估确认 PRISM null，移除 carry-over 限制。
+- 已更新 Results drug-sensitivity 段、SI-N19（新增独立重估段并修订 three-factor attribution 前言）、
+  Cover Letter；`POST_REVIEW_DECISIONS.md` 将 PRISM 从“不可执行”移入“已完成”。
+- 重建 canonical PDF：页数/缺字/consistency/manifest 见构建日志。

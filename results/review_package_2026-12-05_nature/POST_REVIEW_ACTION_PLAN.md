@@ -236,3 +236,23 @@ target-venue decision.
 - Remaining decisions and non-executable items are recorded in `POST_REVIEW_DECISIONS.md`:
   PRISM re-estimation (input matrix unavailable), audit-list calibration expansion, adoption
   literature search, venue choice and exact external prior-score reimplementation.
+
+## Execution log addendum 3 (PRISM independent re-estimation, 2026-12-05)
+
+- The PRISM 19Q4 secondary-screen replicate-collapsed logfold-change matrix was re-obtained from the
+  Broad cell-health repository through its Git LFS objects (LFS oid a358beb9..., 91,620,551 bytes,
+  SHA-256 verified; the figshare mirror returned 403). `scripts/02_controls/run_prism_independent_reevaluation.py`
+  recomputes NetITH from CCLE RNA-seq under the frozen 239-gene construction and correlates it with
+  1,448 PRISM compounds (554 PRISM rows mapped to CCLE lines). Outputs:
+  `results/control/prism_independent_reevaluation.json` and
+  `prism_independent_reevaluation_drugs.csv`.
+- Results: independent re-estimation median rho=0.007 (784/1,448 positive; 2/1,448 FDR<0.05);
+  carried-over GDSC scores on the same matrix median rho=-0.017 (560/1,448 positive; 0/1,448
+  FDR<0.05); earlier archived log2AUC analysis median rho=0.002 (0/1,482 FDR<0.05). CCLE-recomputed
+  NetITH correlates with GDSC NetITH at rho=0.43 on 633 lines. The independent re-estimation
+  confirms the PRISM null and removes the carry-over limitation.
+- Integrated in Results (drug-sensitivity paragraph), SI-N19 (new independent re-estimation
+  paragraph and revised three-factor attribution preamble) and the cover letter.
+- `POST_REVIEW_DECISIONS.md` updated: PRISM moved from "not executable" to completed; remaining
+  decisions are audit-list calibration expansion, adoption-premise literature search, venue
+  positioning and an exact external prior-score reimplementation.

@@ -17,15 +17,19 @@ the reviewers.
 | P2 independent-expression/independent-response panel | Done, with caveat | CCLE NP24 panel: median rho=0.065 for log10(IC50) and -0.061 for ActArea (resistance direction), 17/24 and 5/24 positive; small 2009 panel, direction-consistency only; SI-N25 |
 | P2 matched-graph functional comparator | Done, with caveat | Random-walk entropy on the same weighted graph: median rho=-0.092 (11/286 positive), opposite sign to NetITH; same-graph functional, not an external algorithm reimplementation; SI-N20F |
 
-## Not executable with the present local materials
+## Completed after the decision memo was first drafted
 
-**Re-estimation against PRISM.** The PRISM 19Q4 secondary matrix on this workstation is a 403
-placeholder (118 bytes), so the frozen-construction re-estimation in PRISM cannot be run. The
-manuscript's PRISM result (0/1,482 compounds at FDR<0.05; median rho=0.002) comes from the archived
-earlier analysis and remains valid, but a fresh independent re-estimation is not possible without
-re-downloading the DepMap matrix. The CCLE NP24 panel was used as the available independent
-expression/response alternative. **Decision needed:** re-download PRISM (DepMap public release) or
-state in the manuscript that only the archived PRISM summary is available.
+**Re-estimation against PRISM (completed).** The PRISM 19Q4 secondary-screen replicate-collapsed
+logfold-change matrix and treatment metadata were re-obtained from the Broad cell-health repository
+via Git LFS (LFS object a358beb9..., 91,620,551 bytes, SHA-256 verified) after the figshare mirror
+returned 403. NetITH was recomputed from CCLE RNA-seq under the frozen 239-gene construction and
+correlated with the PRISM response (1,448 compounds). Results: median rho=0.007, 784/1,448 positive,
+2/1,448 at FDR<0.05; carried-over GDSC scores on the same matrix gave median rho=-0.017, 0/1,448 at
+FDR<0.05; CCLE-recomputed NetITH correlated with GDSC NetITH at rho=0.43 on 633 lines. The
+independent re-estimation confirms the PRISM null and removes the earlier carry-over limitation.
+Files: `scripts/02_controls/run_prism_independent_reevaluation.py`,
+`results/control/prism_independent_reevaluation.json`,
+`prism_independent_reevaluation_drugs.csv`; integrated in Results, SI-N19 and the cover letter.
 
 **Audit-list calibration expansion.** The current calibration has two positive and five negative
 members. Expanding it requires new literature-established signatures with known transfer

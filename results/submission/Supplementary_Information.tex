@@ -1796,42 +1796,67 @@ FDR\textless0.05
 association (286/286 directional, 276 FDR\textless0.05) therefore does
 not generalize to the PRISM assay.
 
+\textbf{Independent frozen-construction re-estimation (PRISM 19Q4
+secondary screen).} To remove the carry-over limitation, the PRISM 19Q4
+secondary-screen replicate-collapsed logfold-change matrix and treatment
+metadata were re-obtained from the Broad cell-health repository (LFS
+object
+\texttt{a358beb9efbc96b3d777cbb0212e4cd724080f17970d241627ccd17855d21939},
+91,620,551 bytes, SHA-256 verified) and NetITH was recomputed from CCLE
+RNA-seq (DepMap 18Q2 RPKM) under the frozen 239-gene CollecTRI
+construction (log2(RPKM+1), per-gene z-scores across 1,076 lines, clip
+±3; 234 focused genes, 639 edges;
+\texttt{scripts/02\_controls/run\_prism\_independent\_reevaluation.py};
+\texttt{results/control/prism\_independent\_reevaluation.json},
+\texttt{prism\_independent\_reevaluation\_drugs.csv}). Across 1,448
+compounds with ≥30 matched lines (554 PRISM rows mapped to CCLE lines),
+higher NetITH was not associated with greater resistance (positive rho =
+higher logfold change = resistance): median Spearman ρ=0.007, 784/1,448
+positive, 2/1,448 at FDR\textless0.05. The carried-over GDSC NetITH on
+the same response matrix gave median ρ=−0.017 (560/1,448 positive;
+0/1,448 at FDR\textless0.05), and the earlier log2AUC analysis gave
+median ρ=0.002 (0/1,482 at FDR\textless0.05). The re-estimated CCLE
+NetITH correlated with GDSC NetITH at Spearman ρ=0.43 on 633 matched
+lines. The GDSC drug association therefore does not generalize to PRISM
+under either the carried-over or the independently recomputed expression
+source.
+
 \textbf{Three-factor attribution
 (\texttt{code/R/12\_prism\_root\_cause.R};
 \texttt{results/control/prism\_root\_cause.\{json,md\}};
-\texttt{prism\_root\_cause\_drugs.csv}).} The PRISM raw matrix was not
-re-obtainable (the figshare distribution returns 403 from our network),
-so the attribution uses the archived per-drug PRISM results plus
-GDSC-side data, as follows. (1) \emph{Readout factor}: on the 97
-compounds shared between the two screens after name normalization, the
-paired median Spearman ρ is 0.236 (GDSC ln(IC50)) versus 0.058 (GDSC
-AUC) versus 0.031 (PRISM); paired Wilcoxon p=1.6×10⁻¹⁷ (GDSC IC50
-vs.~PRISM) and p=0.003 (GDSC AUC vs.~PRISM). Most of the GDSC-to-PRISM
-collapse is therefore reproduced by switching the readout within GDSC
-itself, consistent with the proliferation-rate confounding of IC50
-metrics {[}18{]} and with PRISM's viability log2-fold-change readout
-belonging to the AUC family. (2) \emph{Drug-spectrum/coverage factor}:
-the PRISM null is uniform across compound-coverage strata (median ρ
-0.006 / −0.009 / −0.020 / 0.041 for 301--500 / 201--300 / 101--200 /
-51--100 matched lines; 0 FDR in every stratum), so reduced per-compound
-power does not explain the null. (3) \emph{Cell-line factor}: a GDSC
-subsample null at the PRISM-matched size (100 random draws of 488 lines)
-retains the association (median ρ mean 0.232, sd 0.020, range
-0.180--0.281), so the 488-line coverage alone cannot abolish it; the
-PRISM median (0.002) lies \textasciitilde11 sd below that null. (4)
-\emph{Residual}: after the readout comparison, a modest residual remains
-(paired median PRISM−GDSC-AUC = −0.027, p=0.003), plausibly reflecting
-the distinct compound sets, dose ranges, and pooled-barcode assay
-design; without the raw matrix this residual cannot be further
-decomposed and is reported as an honesty bound. The attribution is a
-methodological diagnosis, not a claim that NetITH is assay-robust. The
-archived per-drug result was subsequently reproduced from the PRISM 19Q4
-log2-AUC input matrix (md5 998fb61f79c81ac0558fb99d84841dc7): 486
-unambiguously name-matched lines (two GDSC lines, T-T and TT, collapse
-to the same normalised name and were dropped), median ρ=0.0022,
-760/1,482 positive, 0 FDR\textless0.05; per-drug ρ agrees with the
-archived table at Spearman 0.9997 (maximum absolute difference 0.0067)
-(SI-N25).
+\texttt{prism\_root\_cause\_drugs.csv}).} The original attribution used
+the archived per-drug PRISM results plus GDSC-side data because the
+PRISM matrix was not available at that time; the re-estimation above now
+provides a direct independent check. The attribution proceeds as
+follows. (1) \emph{Readout factor}: on the 97 compounds shared between
+the two screens after name normalization, the paired median Spearman ρ
+is 0.236 (GDSC ln(IC50)) versus 0.058 (GDSC AUC) versus 0.031 (PRISM);
+paired Wilcoxon p=1.6×10⁻¹⁷ (GDSC IC50 vs.~PRISM) and p=0.003 (GDSC AUC
+vs.~PRISM). Most of the GDSC-to-PRISM collapse is therefore reproduced
+by switching the readout within GDSC itself, consistent with the
+proliferation-rate confounding of IC50 metrics {[}18{]} and with PRISM's
+viability log2-fold-change readout belonging to the AUC family. (2)
+\emph{Drug-spectrum/coverage factor}: the PRISM null is uniform across
+compound-coverage strata (median ρ 0.006 / −0.009 / −0.020 / 0.041 for
+301--500 / 201--300 / 101--200 / 51--100 matched lines; 0 FDR in every
+stratum), so reduced per-compound power does not explain the null. (3)
+\emph{Cell-line factor}: a GDSC subsample null at the PRISM-matched size
+(100 random draws of 488 lines) retains the association (median ρ mean
+0.232, sd 0.020, range 0.180--0.281), so the 488-line coverage alone
+cannot abolish it; the PRISM median (0.002) lies \textasciitilde11 sd
+below that null. (4) \emph{Residual}: after the readout comparison, a
+modest residual remains (paired median PRISM−GDSC-AUC = −0.027,
+p=0.003), plausibly reflecting the distinct compound sets, dose ranges,
+and pooled-barcode assay design; without the raw matrix this residual
+cannot be further decomposed and is reported as an honesty bound. The
+attribution is a methodological diagnosis, not a claim that NetITH is
+assay-robust. The archived per-drug result was subsequently reproduced
+from the PRISM 19Q4 log2-AUC input matrix (md5
+998fb61f79c81ac0558fb99d84841dc7): 486 unambiguously name-matched lines
+(two GDSC lines, T-T and TT, collapse to the same normalised name and
+were dropped), median ρ=0.0022, 760/1,482 positive, 0 FDR\textless0.05;
+per-drug ρ agrees with the archived table at Spearman 0.9997 (maximum
+absolute difference 0.0067) (SI-N25).
 
 \subsubsection{SI-N20 · Four-test descriptor census (checklist
 calibration
