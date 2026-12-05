@@ -133,3 +133,25 @@ Assembly log: `results/submission/ASSET_PREPARATION_LOG.txt`.
 | Item | Path |
 |------|------|
 | Reporting Summary (draft, author to finalise against the submission-system form) | `REPORTING_SUMMARY.md` |
+
+---
+
+## Addendum 2026-12-06: review-response analyses
+
+The following analyses were added during peer-review response and are part of the current
+manuscript/SI. They are listed here so the data/code mapping remains complete.
+
+| Analysis | Script | Outputs |
+|---|---|---|
+| Laplacian-normalization comparison (archived implementation) | `scripts/02_controls/run_laplacian_normalization.py` | `results/control/laplacian_scores.csv`, `laplacian_comparison_v2.json` |
+| Construction-selection split-sample analysis, six candidates | `scripts/02_controls/run_construction_selection_splits_full_menu.py` | `results/control/construction_selection_*_full_menu.{csv,json}` |
+| Reconstructability under a common five-fold CV | `scripts/02_controls/run_reconstructability_common_cv.py` | `results/control/reconstructability_common_cv.json` |
+| Independent CCLE NP24 expression/response panel | `scripts/02_controls/run_ccle_independent_panel.py` | `results/control/ccle_independent_panel.{json}`, `ccle_independent_panel_drugs.csv` |
+| Independent PRISM 19Q4 frozen-construction re-estimation | `scripts/02_controls/run_prism_independent_reevaluation.py` | `results/control/prism_independent_reevaluation.{json}`, `prism_independent_reevaluation_drugs.csv` |
+| Matched-graph random-walk comparator | `scripts/02_controls/run_matched_graph_entropy.py` | `results/control/matched_graph_entropy.json` |
+| Matched node/edge Teschendorff signaling-entropy comparator | `scripts/02_controls/run_matched_sr_teschendorff.py` | `results/control/matched_sr_teschendorff.json` |
+| Expanded acceptance-direction calibration panel (11 members) | `scripts/02_controls/run_acceptance_calibration_expanded.py` | `results/control/acceptance_calibration_expanded/summary.json` |
+
+External inputs for the independent PRISM and CCLE analyses are public (PRISM Repurposing 19Q4
+secondary screen and CCLE/DepMap 18Q2 RNA-seq) and are not redistributed here; their provenance and
+checksums are documented in SI-N19 and SI-N25.

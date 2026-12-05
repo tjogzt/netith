@@ -1,6 +1,6 @@
 # Cover Letter
 
-**Date**: November 30, 2026
+**Date**: December 6, 2026
 
 **To**: The Editor, *Patterns* (Cell Press)
 
@@ -36,7 +36,7 @@ ORCID: 0009-0001-0779-2245
 
 - **Authors**: Qingqing Mo¹,² (first author), Pingbo Chen¹,², Cheng Xu¹,², Ya Wang¹,², Ting Hu¹,², Qian Sun¹,², Tao Zhu¹,²,* (corresponding author; zhutao@tjh.tjmu.edu.cn). All authors share both affiliations: (1) Department of Obstetrics and Gynecology, National Clinical Research Center for Obstetrics and Gynecology, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China; (2) Key Laboratory of Cancer Invasion and Metastasis (Ministry of Education), Hubei Key Laboratory of Tumor Invasion and Metastasis, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China. ORCIDs: Qingqing Mo 0009-0000-2946-2362; Pingbo Chen 0009-0009-2520-1697; Cheng Xu 0009-0009-8304-5290; Ya Wang 0000-0002-8295-0784; Ting Hu 0000-0002-9693-4697; Qian Sun 0000-0002-9313-8986; Tao Zhu 0009-0001-0779-2245.
 - **Article type**: Research article
-- **Main text**: Introduction through Discussion, with an Experimental procedures section including the Resource availability block; full computational details are in Supplementary Methods SI-M4. Front matter: bigger-picture statement, 4 highlights, 142-word summary, DSML-3 declaration. Main text (Introduction, Results, Discussion and Experimental procedures) is approximately 7,900 words excluding declarations, figure legends and references.
+- **Main text**: Introduction through Discussion, with an Experimental procedures section including the Resource availability block; full computational details are in Supplementary Methods SI-M4. Front matter: bigger-picture statement, 4 highlights, 142-word summary, DSML-3 declaration. The narrative main text (Introduction, Results and Discussion) is approximately 6,800 words; the Experimental procedures section adds approximately 1,400 words, giving approximately 8,200 words excluding declarations, figure legends and references. The journal advises research articles below 8,000 words excluding STAR Methods; the narrative text is within that advisory limit.
 - **Display items**: 4 main figures and 2 main tables; Supplemental information: 15 figures, 30 rendered tables, 28 notes and Supplementary Data files (CSV).
 - **Suggested reviewers** (names/affiliations to be verified by the corresponding author in the submission system). These recommended reviewers include authors of methods we cite (references [9], [11], [12], [15]); we have no ongoing collaborations or shared funding with any of them, and to our knowledge there are no conflicts of interest:
   1. *Network entropy / spectral graph theory*: M. De Domenico (Associate Professor, Department of Physics and Astronomy "Galileo Galilei", University of Padua, Italy; author of the spectral-entropy framework we build on, reference [15]) — method-level evaluation of the entropy construction.

@@ -118,14 +118,14 @@ rows = [   # panel, readout, raw, adjusted (None = not run)
     ("CTRPv2", "$\\ln\\,IC_{50}$", 0.194, 0.061),
     ("CTRPv2", "AAC",              0.133, 0.043),
     ("CTRPv2", "$GR_{AOC}$",       0.063, 0.026),
-    ("PRISM",  "$\\log_2$ AUC",    0.002, None),
+    ("PRISM",  "$\\log_2$ AUC / logFC", 0.007, None),
 ]
 lab_x = COLX[1] + 1.55                 # row labels right-aligned here
 x0 = lab_x + 0.18                      # rho = 0 position
 sx = 2.42 / 0.24                       # units per rho unit
 y_top, rh, gap = 7.3, 0.44, 0.72
 ax.plot([x0, x0 + 2.42], [y_top + 0.02, y_top + 0.02], color=GREY, lw=1.4)
-ax.text(cx, y_top + 0.34, "918 GDSC \u00b7 573 CTRPv2 \u00b7 486 PRISM cell lines",
+ax.text(cx, y_top + 0.34, "918 GDSC \u00b7 573 CTRPv2 \u00b7 554 PRISM rows",
         fontsize=13.5, color=GREY, ha="center")
 for k, (panel, readout, raw, adj) in enumerate(rows):
     yy = y_top - (k + 1) * gap

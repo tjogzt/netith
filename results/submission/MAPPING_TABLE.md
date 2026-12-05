@@ -1,6 +1,6 @@
-# Manuscript–SI–Code–Data Mapping (internal pre-review table, 2026-08-16)
+# Manuscript–SI–Code–Data Mapping (historical internal pre-review table, 2026-08-16)
 
-> Every number in the main text must be traceable along this chain to source data.
+> **Historical document.** This table records an early internal mapping and is retained for provenance only. Current mappings are in `SI_MAPPING_TABLE.md` (SI item → main-text citation), `INVENTORY_OF_SUPPORTING_INFORMATION.md` (display items) and `DATA_PACKAGE_MANIFEST.md` (data files and checksums).
 
 | Manuscript location | Claim | Supplementary | Script(s) | Source data |
 |---|---|---|---|---|

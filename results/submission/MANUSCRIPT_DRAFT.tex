@@ -462,27 +462,27 @@ association depends on the treatment context. \textbf{Multi-cancer
 survival meta-analysis (TCGA).} With NetITH scaled per SD within cancer
 type, unpenalised Cox models and REML random-effects pooling with the
 Hartung--Knapp adjustment (20 cancer types with ≥50 events; one tumour
-sample per patient; 7,822 patients, 2,742 events), the pooled estimate
-was HR=0.953 {[}0.896--1.013{]} (p=0.118; I²=56.5\%; prediction interval
-0.77--1.18); 13/20 cancer types were directionally protective and the
-proportional-hazards test failed in two (BLCA, BRCA) (SI-N27;
-Supplementary Table 31). Top-versus-bottom tertile coding of the same
-data gave HR=0.923 {[}0.810--1.052{]} (p=0.215; I²=37.7\%). Under the
-original specification --- continuous per-unit NetITH coding with a
-≥10-event inclusion threshold, run on the earlier multi-sample survival
-panel --- a random-effects meta-analysis (DerSimonian--Laird {[}17{]};
-Fig. 2a) across 26 TCGA cancer types (9,633 samples, 3,073 events)
-estimated the hazard ratio at RE HR=0.827 {[}0.651--1.051{]} (p=0.121;
-I²=60.0\%) and FE HR=0.852 {[}0.742--0.978{]} (p=0.023); direction was
-protective in 14/26 cancers (significant in KIRC, LAML, LGG, LUSC, KIRP;
-risk in OV, BRCA, PAAD) and the estimate was stable under Hartung--Knapp
-correction (95\% CI 0.645--1.062) and leave-one-cancer-out analysis (HR
-0.79--0.89). Re-running the same specification on the deduplicated
-patient set admits 28 cancer types and gives a consistent estimate (RE
-HR=0.801 {[}0.628--1.021{]}, p=0.072, I²=52.4\%; SI-N27) ---
-directionally protective but inconclusive in both panels. Between-cancer
-heterogeneity was attributable to tissue lineage (subgroup
-meta-analysis, k=20 archived cancers; Q=15.4, df=4, p=0.004):
+sample per patient; 7,822 patients, 2,742 events {[}37{]}), the pooled
+estimate was HR=0.953 {[}0.896--1.013{]} (p=0.118; I²=56.5\% {[}39{]};
+prediction interval 0.77--1.18); 13/20 cancer types were directionally
+protective and the proportional-hazards test failed in two (BLCA, BRCA)
+(SI-N27; Supplementary Table 31). Top-versus-bottom tertile coding of
+the same data gave HR=0.923 {[}0.810--1.052{]} (p=0.215; I²=37.7\%).
+Under the original specification --- continuous per-unit NetITH coding
+with a ≥10-event inclusion threshold, run on the earlier multi-sample
+survival panel --- a random-effects meta-analysis (DerSimonian--Laird
+{[}17{]}; Fig. 2a) across 26 TCGA cancer types (9,633 samples, 3,073
+events) estimated the hazard ratio at RE HR=0.827 {[}0.651--1.051{]}
+(p=0.121; I²=60.0\%) and FE HR=0.852 {[}0.742--0.978{]} (p=0.023);
+direction was protective in 14/26 cancers (significant in KIRC, LAML,
+LGG, LUSC, KIRP; risk in OV, BRCA, PAAD) and the estimate was stable
+under Hartung--Knapp correction (95\% CI 0.645--1.062) and
+leave-one-cancer-out analysis (HR 0.79--0.89). Re-running the same
+specification on the deduplicated patient set admits 28 cancer types and
+gives a consistent estimate (RE HR=0.801 {[}0.628--1.021{]}, p=0.072,
+I²=52.4\%; SI-N27) --- directionally protective but inconclusive in both
+panels. Between-cancer heterogeneity was attributable to tissue lineage
+(subgroup meta-analysis, k=20 archived cancers; Q=15.4, df=4, p=0.004):
 adenocarcinomas pooled toward risk (HR=1.27 {[}0.87--1.84{]}), whereas
 brain and other lineages pooled protective (HR=0.61 and 0.57; SI-N22).
 
@@ -1166,7 +1166,8 @@ signatures in one pharmacogenomic arena (SI-N21).
     copy number and Illumina 450K methylation: UCSC Xena / GDC
     (EB++AdjustPANCAN matrix, 11,069 samples)
   \item
-    DepMap 26Q1 CRISPR (Chronos) dependency: https://depmap.org
+    DepMap 26Q1 CRISPR (Chronos) dependency: https://depmap.org (version
+    audit in SI-N17)
   \item
     GSE25066 (GEO), GSE20194 (GEO), GSE131907 (GEO), GSE120575 (GEO),
     GSE72056 (GEO), GSE123139 (GEO), GSE115978 (GEO)
@@ -1258,11 +1259,13 @@ analyses; DepMap 26Q1 Chronos dependency (18,530 genes, 1,208 cell
 lines); DrugComb v1.4; the CollecTRI signed network snapshot (42,990
 interactions); CTRPv2 drug response (PharmacoGx PharmacoSet; AAC and
 IC50; 887 cell lines, 544 compounds) {[}55{]}; PRISM Repurposing 19Q4
-secondary screen (log2 AUC; 1,482 compounds) {[}51{]}; measured
-cell-line doubling times from the CCLE cell-line annotation table
-(Doubling.Time.Calculated.hrs); and public 10x Visium (BRCA, OV) and
-Xenium (breast IDC) sections (sample-flow diagrams in Supplementary Fig.
-2).
+secondary screen (log2 AUC and replicate-collapsed logfold-change;
+1,448--1,482 compounds) {[}51{]}; CCLE RNA-seq (DepMap 18Q2 RPKM) and
+the CCLE NP24 drug-response panel for independent-expression
+re-estimations; measured cell-line doubling times from the CCLE
+cell-line annotation table (Doubling.Time.Calculated.hrs); and public
+10x Visium (BRCA, OV) and Xenium (breast IDC) sections (sample-flow
+diagrams in Supplementary Fig. 2).
 
 \textbf{NetITH computation.} For each sample, curated TF→target
 interactions contribute edge weights
