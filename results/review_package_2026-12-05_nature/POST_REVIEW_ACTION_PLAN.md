@@ -160,3 +160,45 @@ review was frozen. The frozen snapshots and reports were not edited.
 Remaining items P1 and P2 are unchanged and require new analysis or a user decision, as listed
 above. The full Nature-style review remains in REVIEW_PACKAGE.md; this plan maps the frozen
 concerns to the actions and their status.
+
+
+## Execution log addendum (P1 and P2 normalization, 2026-12-05)
+
+P1 items completed without new data:
+- Glossary and abbreviations paragraph added to Experimental procedures, including the NetITH label
+  provenance, definitions of construction, readout, panel and arena, and the key abbreviation list.
+- Figure legends now define abbreviations at first use, and a lead line points to the glossary.
+- Focused-set accounting table added to SI-M4, reconciling nodes and edges for the focused set,
+  GDSC, TCGA, GSE25066, GSE20194, the single-cell primary and co-expression constructions, the
+  selection dataset and the spatial co-expression variants; the main Definition points to it.
+
+P2 normalization analysis started and completed for the construction-selection question:
+- New archived implementation `scripts/02_controls/run_laplacian_normalization.py`; outputs
+  `results/control/laplacian_scores.csv` and `laplacian_comparison_v2.json`. The primary
+  construction reproduces the published NetITH values exactly (median drug rho=0.232, 286/286
+  positive; CV 0.039; range 5.05-6.73 bits). The symmetric normalized Laplacian (degrees from
+  absolute incident weights, eigenvalue clipping and renormalization) gives median rho=-0.124 with
+  4/286 positive, CV 0.0014 and range 7.68-7.75 bits. The earlier ad hoc normalized summary
+  (range 3.80-7.44, CV 0.019, rho=-0.127) is retained for provenance and marked superseded in
+  SI-N18 and the main Definition.
+- Extended split-sample selection: `scripts/02_controls/run_construction_selection_splits_full_menu.py`
+  with six candidates (five previous plus normalized). Outputs
+  `results/control/construction_selection_split_full_menu.json` and companion files. The normalized
+  candidate is never discovery-best (discovery-half median rho mean -0.121, range -0.177 to
+  -0.058). Selected-construction held-out median rho=0.258 (95% range 0.219-0.305), optimism -0.004,
+  permutation null mean -0.003 (95% range -0.066 to 0.059), selection-adjusted p=0.002, identical
+  to the five-candidate run.
+- Text integrated: Results construction-selection paragraph, Summary, Limitations, Table 2 Test 1,
+  SI-N28 (six-candidate description and results), SI-N18, SI-M4 and the cover letter now state that
+  the normalized construction is inside the selection menu, is never selected, and remains a null
+  construction. The association is therefore not an artefact of construction selection across the
+  six variants but remains conditional on the construction family, because the normalized variant
+  itself gives a null association.
+- Rebuilt canonical PDFs: manuscript 26 pages, SI 52 pages, cover letter 3 pages, zero missing
+  glyphs, consistency verifier 32/32.
+
+Remaining P1 items that need new analysis or a decision: NER coefficient provenance,
+reconstructability common-metric analysis, nominal-result exploratory labelling, full glossary in
+figure-specific form if a journal checklist requires it. Remaining P2 items: independent-system
+evaluation, audit-list recalibration or matched comparison, adoption-premise positioning and the
+target-venue decision.

@@ -355,3 +355,18 @@ summed ROC AUC 0.4）；原创性缺乏 matched-construction 对照；广泛读�
 - 表格：Table 1 增 n.s. 定义；Table 2 Test 1 拆分 null 与 selection-adjusted 两个 estimand。
 - 重建 canonical PDF：MS 24 页 / SI 51 页 / CL 3 页，0 缺字；verify_consistency 32/32；SHA-256 manifest 175 条。
 - 未执行（需新分析或用户决策）：normalization 纳入 selection-aware 分析、独立系统验证、audit-list 扩校准/matched comparison、glossary/legend 全量改写、focused-set 计数表、NER 系数、reconstructability 统一 CV、adoption-premise 文献定位与目标刊策略（见 action plan P1/P2）。
+
+---
+
+## 2026-12-05 — Nature 审稿后 P1（术语表/图注/节点边数表）与 P2 normalization 重分析
+
+**P1（无需新数据部分，已执行）**
+- 术语表与缩写：Experimental procedures 新增 "Glossary and abbreviations" 段，定义 NetITH 标签来源（非测量量缩写；ITH 仅指项目起源的 intratumoural heterogeneity，NetITH 不直接测量 ITH）、CollecTRI、construction/readout/panel/arena、四个变体及 TMB/CNV/GRN/CV/FDR/AUC/pCR/DRFS/OR/HR/CI/R²/LASSO/ZIP/n.s.；Figure legends 增加总说明并在图注内首次出现处展开缩写。
+- 节点/边数核对：SI-M4 新增 "Focused-set accounting" 表，统一列出 focused set 定义（239 genes/658 edges）、GDSC（224/613）、TCGA（235/641）、GSE25066（213/567）、GSE20194（224/619）、单细胞 primary（266 genes/511 edges）与 co-expression（695 edges）、focused-set 选择数据集（239/62 TFs/415 edges）及空间 co-expression 变体（BRCA Visium 8,942；OV 7,081；Xenium 142）；正文 Definition 指向该表。
+
+**P2（normalization 重分析，已执行）**
+- 新脚本 `scripts/02_controls/run_laplacian_normalization.py`，用仓库 archived 实现重算两种构造：primary 精确复现（median drug ρ=0.232、286/286 positive、CV 0.039、range 5.05–6.73）；symmetric normalized Laplacian（abs-degree、eigenvalue clipping+renormalization）为 median ρ=−0.124、4/286 positive、CV 0.0014、range 7.68–7.75 bits。旧的 ad hoc 归一化汇总（3.80–7.44；CV 0.019；ρ=−0.127）在 SI-N18/Definition 标为 superseded，保留 provenance。
+- 扩展 split-sample selection 至六个候选（原五个 + normalized）：`scripts/02_controls/run_construction_selection_splits_full_menu.py`；normalized 从未被选为 discovery-best（discovery-half median ρ mean −0.121, range −0.177 to −0.058）；selected held-out median ρ=0.258（95% 0.219–0.305）、optimism −0.004、null mean −0.003（95% −0.066 to 0.059）、selection-adjusted p=0.002（与五候选一致）。结论：关联不是上述六种构造选择的 artefact，但仍 conditional on construction family，因为 normalized 本身为 null。
+- 文本同步：Results construction-selection 段、Summary、Limitations、Table 2 Test 1、SI-N28（六候选结果与文件指针）、SI-N18、SI-M4、Cover Letter。
+- 重建：MS 26 页 / SI 52 页 / CL 3 页，0 missing glyphs，verify_consistency 32/32，SHA-256 manifest 更新。
+- 仍未做（需新数据/决策）：独立系统验证、audit-list 扩校准/matched comparison、adoption-premise 文献定位与目标刊决策、NER 系数溯源、reconstructability 统一 CV 指标、GL 全量逐图注版本。

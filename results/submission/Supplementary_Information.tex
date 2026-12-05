@@ -393,22 +393,89 @@ co-regulation matrix \textbf{W} = \textbf{AA}ᵀ replaced \textbf{A} in
 the Laplacian (\texttt{run\_spatial\_visium\_netith.py},
 \texttt{run\_xenium\_spatial\_netith.py}). The non-normalized form was
 adopted after observing that the normalized Laplacian gives no usable
-drug association (median ρ=−0.127 with 4/286 positive, versus +0.232
-with 286/286), and it also has the higher cross-sample coefficient of
-variation (0.039 vs 0.019) despite a narrower absolute range (5.05--6.73
-versus 3.80--7.44 bits); this choice is disclosed as post hoc in the
-main text (laplacian\_comparison.json; SI-N18). For matrices
-\textgreater1,000 genes, randomized SVD approximation (k=200) was used
-(reconstruction error \textless2.2\%; entropy error ≤0.022 bits).
-Normalized entropy H/log₂n (n = number of network nodes) is defined for
-cross-platform comparisons to control for network-size effects; the
-values are provided in the Supplementary Data. Minimum gene set
-requirements were assessed by downsampling the GDSC expression matrix:
-stable NetITH estimation (Pearson r\textgreater0.95 with full-gene-set
-NetITH) required ≥5,000 expressed genes with CollecTRI coverage, while
-\textasciitilde10,000 genes were needed for spatial transcriptomics
-platforms where CollecTRI edge density is lower per spot due to sparser
-expression measurements.
+drug association (median ρ=−0.124 with 4/286 positive, versus +0.232
+with 286/286), and it also has a higher cross-sample coefficient of
+variation (0.039 vs 0.0014) even though its absolute range is lower
+(5.05--6.73 versus 7.68--7.75 bits); this choice is disclosed as post
+hoc in the main text (laplacian\_comparison\_v2.json; SI-N18). For
+matrices \textgreater1,000 genes, randomized SVD approximation (k=200)
+was used (reconstruction error \textless2.2\%; entropy error ≤0.022
+bits). Normalized entropy H/log₂n (n = number of network nodes) is
+defined for cross-platform comparisons to control for network-size
+effects; the values are provided in the Supplementary Data.
+
+\textbf{Focused-set accounting.} Node and edge counts differ across
+datasets and constructions only through expression coverage and the
+choice of co-expression scaffold; they do not reflect different
+CollecTRI priors. The counts below reconcile the numbers quoted in the
+main text and in SI-M1, SI-M2, SI-N11, SI-N14 and SI-N22.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Construction or dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Node set
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nodes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Edges
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Weight rule
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Note
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Focused CollecTRI set (definition) & 239 focused genes (64 TF-role, 175
+target-role) & 239 & 658 & signed CollecTRI w & edges within the focused
+set before expression filtering \\
+GDSC bulk (primary) & 239 focused genes detected in GDSC & 224 & 613 &
+w·\textbar z\textbar·\textbar z′\textbar{} & 1,013 cell lines; primary
+pipeline \\
+TCGA bulk & 239 focused genes detected in TCGA & 235 & 641 &
+w·\textbar z\textbar·\textbar z′\textbar{} & 11,069 samples \\
+GSE25066 fixed network & 239 focused genes assayed & 213 & 567 &
+w·\textbar z\textbar·\textbar z′\textbar{} & 306 patients with pCR
+annotation \\
+GSE20194 fixed network & 239 focused genes detected & 224 & 619 &
+w·\textbar z\textbar·\textbar z′\textbar{} & 268 patients (SI-N22A) \\
+Single-cell compendium, primary per-cell & 266 focused genes (53 TFs) &
+266 & 511 & \textbar z\textbar·\textbar z′\textbar{} &
+coverage-filtered; 24,943 cells (SI-N11) \\
+Single-cell compendium, co-expression & 266 focused genes & 266 & 695 &
+\textbar ρ\textbar{} co-expression & all CollecTRI edges within the
+266-gene set (SI-M2) \\
+Focused-set selection dataset & 239 focused genes & 239 & 415 & signed
+CollecTRI w & 62 TFs; used only to select the focused set (SI-M1) \\
+Spatial co-expression, BRCA Visium & platform genes & not fixed & 8,942
+& \textbar ρ\textbar{} over k=50 neighbours & 806 TFs and 300 targets
+listed in SI-N12 \\
+Spatial co-expression, ovarian Visium & platform genes & not fixed &
+7,081 & \textbar ρ\textbar{} over k=50 neighbours & 4,205 spots
+(SI-N12) \\
+Spatial co-expression, Xenium & 280-gene panel & not fixed & 142 &
+\textbar ρ\textbar{} co-expression & 22 TFs, 69 targets (SI-N12) \\
+\end{longtable}
+
+The fixed-network analyses differ from the definition only by which of
+the 239 focused genes are detected in each transcriptome. The
+single-cell, co-expression and spatial rows use different node sets and
+weight rules and are reported as construction variants, not as the fixed
+CollecTRI network. Minimum gene set requirements were assessed by
+downsampling the GDSC expression matrix: stable NetITH estimation
+(Pearson r\textgreater0.95 with full-gene-set NetITH) required ≥5,000
+expressed genes with CollecTRI coverage, while \textasciitilde10,000
+genes were needed for spatial transcriptomics platforms where CollecTRI
+edge density is lower per spot due to sparser expression measurements.
 
 \textbf{Equation 1 (NetITH).} With the trace-normalised clipped spectrum
 λ̃ᵢ = λᵢ/Tr L (negative λᵢ clipped to 0), H\_s = −Σᵢ λ̃ᵢ log₂ λ̃ᵢ.
@@ -1644,20 +1711,29 @@ Supplementary Fig. 8; Fig. 3b).
 comparison}\label{si-n18-laplacian-normalization-comparison}
 
 To justify the non-normalized Laplacian, we recomputed NetITH on the
-GDSC panel using the normalized (symmetric) Laplacian L\_norm =
-D\^{}(−1/2) L D\^{}(−1/2). The non-normalized form retains higher
-cross-sample discriminative power (coefficient of variation 0.039 vs
-0.019; ranges 5.05--6.73 vs 3.80--7.44 bits) and --- decisively --- the
-entire drug-association signal: across the same 286 GDSC compounds, the
-normalized form yields median Spearman ρ = −0.127 with only 4/286
-positive, versus median ρ = +0.232 with 286/286 positive for the
-non-normalized form
-(\texttt{results/control/laplacian\_comparison.json}). The normalized
+GDSC panel with an explicitly archived implementation of the symmetric
+normalized Laplacian, \textbf{L\_norm} = \textbf{I} −
+\textbf{D}\^{}(−1/2) \textbf{A D}\^{}(−1/2) with degrees from absolute
+incident weights and entropy from the trace-normalized normalized
+Laplacian with eigenvalue clipping and renormalization
+(\texttt{scripts/02\_controls/run\_laplacian\_normalization.py};
+\texttt{results/control/laplacian\_comparison\_v2.json},
+\texttt{laplacian\_scores.csv}). The non-normalized form retains higher
+cross-sample variation (coefficient of variation 0.039 vs 0.0014; ranges
+5.05--6.73 vs 7.68--7.75 bits) and, decisively, the entire
+drug-association signal: across the same 286 GDSC compounds the
+normalized form yields median Spearman ρ=−0.124 with only 4/286
+positive, versus +0.232 with 286/286 positive for the non-normalized
+form. An earlier ad hoc summary
+(\texttt{results/control/laplacian\_comparison.json}; normalized range
+3.80--7.44 bits, CV 0.019, median ρ=−0.127) predates the symmetrization
+audit and the archived implementation; it is retained for provenance but
+is superseded by the recomputation above, which reproduces the
+association contrast while correcting the range and CV. The normalized
 form therefore yields no usable drug association, and the non-normalized
-form was adopted as the primary construction after observing the
-drug-association contrast (disclosed in the main text); both
-constructions are reported, with the normalized form as a co-primary
-sensitivity construction.
+form was adopted as the primary construction after observing that
+contrast (disclosed in the main text); both constructions are reported,
+with the normalized form as a co-primary sensitivity construction.
 
 \textbf{Clipped-spectrum normalization disclosure.} The signed edge
 weights make \textbf{L} = \textbf{D} − \textbf{A} indefinite in a
@@ -2323,39 +2399,43 @@ Because the non-normalized Laplacian and the z-clip threshold were
 chosen after inspecting the drug association (main text, Definition), we
 quantified selection optimism and selection-aware inference with a
 repeated split-sample procedure
-(\texttt{scripts/02\_controls/run\_construction\_selection\_splits.py};
-\texttt{results/control/construction\_selection\_split.json},
-\texttt{construction\_selection\_splits.csv},
-\texttt{construction\_selection\_scores.csv}). Five candidate
+(\texttt{scripts/02\_controls/run\_construction\_selection\_splits\_full\_menu.py};
+\texttt{results/control/construction\_selection\_split\_full\_menu.json},
+\texttt{construction\_selection\_splits\_full\_menu.csv},
+\texttt{construction\_selection\_scores\_full\_menu.csv}; the earlier
+five-candidate run is retained as
+\texttt{construction\_selection\_split.json}). Six candidate
 constructions were recomputed on the 1,013 GDSC cell lines: signed
 expression-weighted Laplacians with z-clip ±2, ±3, ±4 or no clipping,
-and the unsigned \textbar w\textbar{} construction with ±3. In each of
-200 random 50/50 splits (seed 49), the construction with the highest
-discovery-half median per-drug Spearman ρ was selected on one half and
-evaluated on the held-out half; a label-permutation null (100
-permutations of the ln(IC50) labels × 5 splits = 500 null splits) was
-passed through the same select-on-discovery/evaluate-on-test procedure.
+the unsigned \textbar w\textbar{} construction with ±3, and the
+symmetric normalized Laplacian of SI-N18. In each of 200 random 50/50
+splits (seed 49), the construction with the highest discovery-half
+median per-drug Spearman ρ was selected on one half and evaluated on the
+held-out half; a label-permutation null (100 permutations of the
+ln(IC50) labels × 5 splits = 500 null splits) was passed through the
+same select-on-discovery/evaluate-on-test procedure.
 
 Full-data medians reproduced the values in SI-N14: signed z-clip ±3
 0.232 (286/286 positive), ±2 0.185 (285/286), ±4 0.247 (286/286),
-unclipped 0.259 (286/286), unsigned 0.174 (283/286). The selection
-procedure chose the unclipped signed construction in 99\% of splits and
-the ±4 construction in 1\%; no split selected the primary ±3
-construction as the discovery-best. The selected construction's held-out
-median ρ averaged 0.258 (2.5th--97.5th percentile of split values
-0.219--0.305), with 99.2\% of drugs positive on average; the mean
-selection optimism (discovery median minus held-out median) was −0.004.
-The primary construction's own held-out median was 0.231. Under the
-label-permutation null the selected construction's held-out median ρ
-averaged 0.0002 (95\% range −0.066 to 0.061), giving a
-selection-adjusted p=0.002 (one-sided, 500 null splits). The drug
-association is therefore not explained by constructing selection among
-these variants, although it remains conditional on the chosen
-construction and is largely lineage-driven (main text; SI-N3). The
-normalized Laplacian (SI-N18) was not part of the selection set because
-its comparison is reported separately; the split-sample test therefore
-covers the z-clip and sign-handling degrees of freedom, not the
-Laplacian-normalization choice. \#\# SI Discussion
+unclipped 0.259 (286/286), unsigned 0.174 (283/286), and normalized
+−0.124 (4/286; SI-N18). The selection procedure chose the unclipped
+signed construction in 99\% of splits and the ±4 construction in 1\%; no
+split selected the primary ±3 construction or the normalized
+construction as discovery-best. The normalized candidate's
+discovery-half median ρ averaged −0.121 (range −0.177 to −0.058), so its
+inclusion cannot change the selected construction. The selected
+construction's held-out median ρ averaged 0.258 (2.5th--97.5th
+percentile of split values 0.219--0.305), with 99.2\% of drugs positive
+on average; the mean selection optimism (discovery median minus held-out
+median) was −0.004. The primary construction's own held-out median was
+0.231. Under the label-permutation null the selected construction's
+held-out median ρ averaged −0.003 (95\% range −0.066 to 0.059), giving a
+selection-adjusted p=0.002 (one-sided, 500 null splits), identical to
+the five-candidate run. The drug association is therefore not explained
+by construction selection across these six variants, although it remains
+conditional on the construction family because the normalized
+construction itself yields a null association, and it is largely
+lineage-driven (main text; SI-N3). \#\# SI Discussion
 
 \subsubsection{SI-D1 · Waddington landscape and mechanistic discussion
 (extended)}\label{si-d1-waddington-landscape-and-mechanistic-discussion-extended}

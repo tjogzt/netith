@@ -146,12 +146,13 @@ reported alongside its associations.
 construction, NetITH passes a topology+sign null and confounding
 controls, is not stronger than a same-gene expression-dispersion
 baseline, and fails an external-system transfer test, although the drug
-association survives split-sample selection among z-clip and
-sign-handling variants (selection-adjusted p=0.002); the normalization
-choice was made after observing the association and lies outside that
-selection set. Its one drug-response association (higher NetITH with
-higher ln(IC50) for all 286 GDSC compounds; 276 FDR\textless0.05) recurs
-in a second panel scored with the same GDSC-derived NetITH values
+association survives split-sample selection across z-clip, sign-handling
+and normalization variants (selection-adjusted p=0.002); the normalized
+construction itself gives a null association, so the choice of
+normalization remains a disclosed degree of freedom rather than a source
+of the association. Its one drug-response association (higher NetITH
+with higher ln(IC50) for all 286 GDSC compounds; 276 FDR\textless0.05)
+recurs in a second panel scored with the same GDSC-derived NetITH values
 (CTRPv2: ln(IC50) median ρ=0.194; AAC 0.133 in the resistance
 direction), is null for the GDSC AUC readout and in the PRISM screen
 (0/1,482 compounds FDR\textless0.05; median ρ=0.002), lies largely
@@ -191,7 +192,7 @@ audience, where characterizing what a network-state score measures and
 where it fails, and proposing an evaluation protocol for the descriptor
 class, are contributions in their own right. The manuscript uses the
 \emph{Patterns} front-matter framing --- a bigger-picture statement for
-the broad data-science reader, highlights, a 127-word summary (within
+the broad data-science reader, highlights, a 142-word summary (within
 the journal limit) and a Data Science Maturity Level declaration (DSML
 3, development/pre-production).
 
@@ -215,7 +216,7 @@ take full responsibility for the content.
 
 The initial submission follows the journal's format-free policy; a
 journal-formatted version can be supplied at the revision stage. The
-summary is 127 words.
+summary is 142 words.
 
 Sincerely,
 
@@ -252,11 +253,10 @@ office)}\label{manuscript-information-for-the-editorial-office}
   \textbf{Main text}: Introduction through Discussion, with an
   Experimental procedures section including the Resource availability
   block; full computational details are in Supplementary Methods SI-M4.
-  Front matter: bigger-picture statement, 4 highlights, 127-word
+  Front matter: bigger-picture statement, 4 highlights, 142-word
   summary, DSML-3 declaration. Main text (Introduction, Results,
-  Discussion and Experimental procedures) is approximately 5,470 words
-  excluding declarations, figure legends and references; we can trim
-  further if the editors prefer.
+  Discussion and Experimental procedures) is approximately 7,900 words
+  excluding declarations, figure legends and references.
 \item
   \textbf{Display items}: 4 main figures and 2 main tables; Supplemental
   information: 15 figures, 30 rendered tables, 28 notes and
