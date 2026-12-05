@@ -320,3 +320,24 @@
 - 主文 Discussion 未来优先级更新：机制扰动验证（CRISPRa/CRISPRi JUN/FOS）、预注册独立队列（I-SPY2、GeparTrio、POPLAR/OAK）、面板代理、统一熵家族。
 - SI-D3 扩展：新增机制扰动验证（含 Replogle 2022 公共 Perturb-seq）、迁移失败分解（平台/纯度/组织异质性）、单细胞因果建模（L-R/velocity/多切片空间）、统一熵家族（vN/Shannon/Rényi/结构熵）四条未来方向。
 
+
+---
+
+## 2026-12-05 — Nature-style 模拟审稿（nature-reviewer skill）
+
+按用户要求，用 `nature-reviewer` 技能对当前提交包（主文 + SI + cover letter）做三席互盲
+Nature-style 模拟审稿，另加冻结后综合。包在 `results/review_package_2026-12-05_nature/`：
+`REVIEW_PACKET.md`（冻结输入包）、`MS_SNAPSHOT.md` / `SI_SNAPSHOT.md` / `CL_SNAPSHOT.md`（含
+SHA-256 锁）、`R1_report.md` / `R2_report.md` / `R3_report.md`（三席独立报告，冻结于
+`REPORTS_SHA256.txt`）、`REVIEW_PACKAGE.md`（setup + 三份全文 + 综合 + risk）、
+`REVIEW_SUMMARY.md`（一页摘要）。
+
+结论：三席一致认可阴性/边界刻画可信、构造控制与透明性突出；但认为本文按 Nature-style 标准
+未建立 outstanding importance 或 interdisciplinary readership 案例（目标刊为 Patterns，该定位
+更合理）。无一议题达到两席共同 Blocking；R1-M1（构造选择范围 + 第二面板独立性，影响唯一
+阳性药物关联声明）仅 Reviewer 1 标 Blocking Yes，R2/R3 对同一底层问题标 Major 但非 blocking。
+共同主要问题包括：归一化 Laplacian 选择未纳入 selection-adjusted 推断而摘要/CL 称
+"survives"；前场/CL 比正文更强、更独立；四测 audit list 校准不足（7 人控制面板、2 阳性、
+summed ROC AUC 0.4）；原创性缺乏 matched-construction 对照；广泛读者前提缺证据；非专业可读性
+最弱；SI/CL 计数与生存分析口径多处不一致。详细修改清单与 risk/unsupported claims 见
+`REVIEW_PACKAGE.md` 与 `REVIEW_SUMMARY.md`。
