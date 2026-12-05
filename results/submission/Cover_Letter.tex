@@ -150,9 +150,12 @@ association survives split-sample selection across z-clip, sign-handling
 and normalization variants (selection-adjusted p=0.002); the normalized
 construction itself gives a null association, so the choice of
 normalization remains a disclosed degree of freedom rather than a source
-of the association. Its one drug-response association (higher NetITH
-with higher ln(IC50) for all 286 GDSC compounds; 276 FDR\textless0.05)
-recurs in a second panel scored with the same GDSC-derived NetITH values
+of the association. A matching signaling-entropy functional on the same
+graph reproduces a similar association (median ρ=0.222), so the paper's
+contribution is the boundary characterization rather than the uniqueness
+of the score. Its one drug-response association (higher NetITH with
+higher ln(IC50) for all 286 GDSC compounds; 276 FDR\textless0.05) recurs
+in a second panel scored with the same GDSC-derived NetITH values
 (CTRPv2: ln(IC50) median ρ=0.194; AAC 0.133 in the resistance
 direction), is null for the GDSC AUC readout and in PRISM under both the
 archived log2AUC analysis and an independent frozen-construction
@@ -178,12 +181,13 @@ screening rules and two diagnostic tests tabulated in the manuscript
 (Table 2). It is illustrated, not validated: on a six-descriptor census
 it separates descriptors on construct-level tests where association
 strength does not, but summing pass/fail status does not separate the
-panel (ROC AUC 0.4), and the seven-member control panel scores
+panel (ROC AUC 0.4), and the eleven-member control panel scores
 literature-expected directions within one breast-cancer cohort
-(exact-binomial 95\% lower bounds 0.16/0.48) rather than testing
-frozen-parameter transfer. We therefore position it as a provisional
-audit list illustrated on this score, not a validated reporting
-standard, and state how to extend the calibration.
+(sensitivity 0.5, specificity 1.0; exact-binomial 95\% lower bounds
+0.10/0.65; two added literature-positive signatures did not transfer),
+rather than testing frozen-parameter transfer. We therefore position it
+as a provisional audit list illustrated on this score, not a validated
+reporting standard, and state how to extend the calibration.
 
 \textbf{Why Patterns.} The manuscript's shape --- a transparently
 bounded descriptor characterization, negative and limited results

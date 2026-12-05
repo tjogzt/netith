@@ -400,3 +400,12 @@ summed ROC AUC 0.4）；原创性缺乏 matched-construction 对照；广泛读�
 - 已更新 Results drug-sensitivity 段、SI-N19（新增独立重估段并修订 three-factor attribution 前言）、
   Cover Letter；`POST_REVIEW_DECISIONS.md` 将 PRISM 从“不可执行”移入“已完成”。
 - 重建 canonical PDF：页数/缺字/consistency/manifest 见构建日志。
+
+---
+
+## 2026-12-06 — 剩余决策项逐项处理：audit-list 扩校准、adoption premise、venue、matched prior-score
+
+- **Audit-list 扩校准**：新脚本 `scripts/02_controls/run_acceptance_calibration_expanded.py`，面板 7→11（4 literature-positive: proliferation, ER, immune-cytolytic, HER2-amplicon；7 negative: melanocyte, hepatocyte, adipocyte, keratinocyte + 3 random）。Test 4 sensitivity 0.5、specificity 1.0（exact-binomial 95% 下限 0.10/0.65）；新增 immune（OR 1.30, p=0.073）与 HER2（OR 0.91, p=0.52）未按预期方向 transfer；Test 2 specificity 0.57；Test 3 因缺 per-sample purity matrix 未扩。正文 calibration 段、SI-N21、CL 已如实更新为 11 人面板并报告失败 positive，不再宣称 sensitivity 1.0。
+- **Adoption premise**：限定 web 检索未找到可引用 documented-adoption 案例；保留 softened "often proposed" 表述并声明未整理 adoption 案例（Option A）。
+- **Venue**：决定保持 *Patterns*：Summary 142 词（≤150），Bigger Picture/Highlights/DSML 齐备，initial submission 允许 format-free；Nature-style 需要更强阳性结果。
+- **Matched prior-score**：新脚本 `scripts/02_controls/run_matched_sr_teschendorff.py`，在相同 224-gene/613-edge CollecTRI 图上按存档 benchmark 公式实现 Teschendorff signaling-entropy rate：median drug ρ=0.222（286/286 positive）vs NetITH +0.232，construct Spearman 0.24 → 阳性关联并非 spectral-entropy 构造独有，本文 distinctive contribution 为 boundary characterization + audit list；已写入 Construct Controls 与 SI-N20G。仍余：bit-identical external pipeline replication。

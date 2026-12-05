@@ -75,3 +75,53 @@ reimplementation of a named external score. A full matched implementation remain
 3. Do not expand the audit-list calibration unless the venue decision changes; if it does, budget
    a separate analysis cycle.
 4. Keep the softened adoption premise unless a dedicated literature search is commissioned.
+
+
+## Completed in the "handle all remaining items" pass (2026-12-06)
+
+**Audit-list calibration expansion (completed, with an honest negative result).** The control panel
+was expanded from seven to eleven members: two added literature-positive signatures (immune-
+cytolytic, HER2-amplicon) and two added transfer-negative lineage signatures (adipocyte,
+keratinocyte). New script `scripts/02_controls/run_acceptance_calibration_expanded.py`; outputs
+`results/control/acceptance_calibration_expanded/summary.json`. Test 4 sensitivity fell to 0.5 and
+specificity stayed 1.0 (four positives, seven negatives; exact-binomial 95% lower bounds 0.10 and
+0.65): the two original positives replicate, but the immune-cytolytic (OR 1.30, p=0.073) and
+HER2-amplicon (OR 0.91, p=0.52) signatures do not transfer in GSE25066. Test-2 specificity among
+the seven negatives was 0.57. Test 3 (purity) was not re-expanded because the per-sample purity
+matrix is unavailable. The manuscript and SI-N21 now report the expanded panel with its failed
+positives; the list remains explicitly provisional. This is the appropriate treatment: an
+expanded calibration that is honestly weaker is more defensible than a two-positive calibration
+presented as near-perfect.
+
+**Matched node/edge prior-score comparison (completed).** The Teschendorff signaling-entropy rate
+was reimplemented exactly as in the archived benchmark on the same 224-gene, 613-edge CollecTRI
+set (`scripts/02_controls/run_matched_sr_teschendorff.py`;
+`results/control/matched_sr_teschendorff.json`). It gives median drug rho=0.222 with 286/286
+positive, versus +0.232 for NetITH, with construct Spearman 0.24. The positive association is
+therefore shared with a signaling-entropy functional on the same scaffold and is not unique to the
+spectral-entropy construction; the paper's distinctive content is the boundary characterization
+and audit list. This is reported in the Results (Construct Controls) and SI-N20G. Caveat: the
+comparator shares nodes and edges but uses SR's own expression weighting, so it is not a
+bit-identical replication of a published SR pipeline.
+
+**Adoption-premise search (completed with a decision).** A bounded web search for documented cases
+of network-state/entropy scores being adopted as biomarkers before characterization did not produce
+a citable example that could be added without expanding and renumbering the reference list. The
+premise was therefore kept in softened form ("often proposed", with an explicit statement that
+documented adoption cases are not assembled). Option A from the earlier memo is adopted. If a
+future version targets a broader venue, a dedicated literature search would be needed.
+
+**Venue positioning (decision made).** The package stays positioned for *Patterns* as a
+data-science and reproducibility case study. Checks: the Summary is 142 words (Patterns limit 150);
+the Bigger Picture, Highlights and Data Science Maturity declaration are present; *Patterns*
+initial submissions do not require those front-matter elements, so the package is compliant either
+way. A Nature-style target would require the independent-system and calibration evidence now in
+hand but would still need a substantially stronger positive result; the current paper is best
+positioned as a bounded negative case study plus provisional audit list.
+
+## Remaining open item
+
+**Bit-identical external prior-score replication.** The matched SR comparator shares nodes and
+edges but not the published pipeline's expression weighting or scaffold. A full replication would
+require the original SR implementation and its PPI scaffold; this remains open and is not necessary
+for the current *Patterns* positioning.

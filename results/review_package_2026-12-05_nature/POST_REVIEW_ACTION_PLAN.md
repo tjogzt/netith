@@ -256,3 +256,27 @@ target-venue decision.
 - `POST_REVIEW_DECISIONS.md` updated: PRISM moved from "not executable" to completed; remaining
   decisions are audit-list calibration expansion, adoption-premise literature search, venue
   positioning and an exact external prior-score reimplementation.
+
+## Execution log addendum 4 (remaining decisions, 2026-12-06)
+
+- Audit-list calibration expanded: `scripts/02_controls/run_acceptance_calibration_expanded.py`
+  and `results/control/acceptance_calibration_expanded/summary.json`. Panel 7 -> 11 members (four
+  literature-positive, seven negative). Test 4 sensitivity 0.5, specificity 1.0 (exact-binomial 95%
+  lower bounds 0.10 and 0.65); immune-cytolytic (OR 1.30, p=0.073) and HER2-amplicon (OR 0.91,
+  p=0.52) did not transfer. Test-2 specificity among negatives 0.57. Test 3 not re-expanded because
+  the per-sample purity matrix is unavailable. Manuscript and SI-N21 report the expanded panel and
+  its failed positives honestly.
+- Matched node/edge prior-score comparison: `scripts/02_controls/run_matched_sr_teschendorff.py`
+  and `results/control/matched_sr_teschendorff.json`. Teschendorff signaling-entropy rate on the
+  same 224-gene/613-edge CollecTRI set gives median drug rho=0.222 (286/286 positive) versus
+  +0.232 for NetITH; construct Spearman 0.24. Reported in Construct Controls and SI-N20G; the
+  positive association is shared with a signaling-entropy functional on the same scaffold, so the
+  distinctive contribution is the boundary characterization and audit list.
+- Adoption premise: bounded web search found no citable documented-adoption example; premise kept
+  as "often proposed" with explicit statement that adoption cases are not assembled.
+- Venue decision: stay with *Patterns*; Summary is 142 words (limit 150), front matter present, and
+  the package is a bounded negative case study plus provisional audit list. A broader venue would
+  need a stronger positive result despite the new independent-system and calibration evidence.
+- Remaining open item: bit-identical external prior-score replication (the matched SR comparator
+  shares nodes and edges but uses SR's own expression weighting). Recorded in
+  `POST_REVIEW_DECISIONS.md`.

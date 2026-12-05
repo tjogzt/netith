@@ -262,19 +262,19 @@ indicate a more concentrated spectrum.
 
 From these analyses we distilled a four-test audit list (topology+sign
 null, scalar baseline, confounding, external-system transfer) and
-illustrate it on this score; the list is provisional and calibrated on a
-seven-member control panel, and we position it as an audit list rather
-than a validated reporting standard. Three questions are pre-specified:
-(i) is NetITH a well-defined, stable graph-spectral quantity that is
-irreducible to single genes or small panels? (ii) do its drug-response
-and clinical associations depend on lineage, readout, panel and
-construction? and (iii) do its regulatory determinants transfer across
-systems? The Results follow this order; NER-based hypothesis generation
-and spatial transcriptomics are secondary extensions, presented as
-hypotheses rather than core claims. Because the non-normalized
-construction was adopted after observing its drug association, all
-headline statistics are conditional on that choice; we report this as a
-limitation rather than correct for it.
+illustrate it on this score; the list is provisional and calibrated on
+an eleven-member control panel, and we position it as an audit list
+rather than a validated reporting standard. Three questions are
+pre-specified: (i) is NetITH a well-defined, stable graph-spectral
+quantity that is irreducible to single genes or small panels? (ii) do
+its drug-response and clinical associations depend on lineage, readout,
+panel and construction? and (iii) do its regulatory determinants
+transfer across systems? The Results follow this order; NER-based
+hypothesis generation and spatial transcriptomics are secondary
+extensions, presented as hypotheses rather than core claims. Because the
+non-normalized construction was adopted after observing its drug
+association, all headline statistics are conditional on that choice; we
+report this as a limitation rather than correct for it.
 
 \subsection{Results}\label{results}
 
@@ -410,7 +410,15 @@ functional computed on the same absolute-weight graph gives median
 ρ=−0.092 (11/286 positive; 180/286 FDR\textless0.05 in the negative
 direction), opposite in sign to NetITH's +0.232, so the positive
 association is specific to the spectral functional and sign handling
-rather than generic graph entropy on this scaffold (SI-N20).
+rather than generic graph entropy on this scaffold (SI-N20). A full
+reimplementation of the Teschendorff signaling-entropy rate on the same
+224-gene, 613-edge CollecTRI set (with its own expression weighting)
+gives median ρ=0.222 with 286/286 positive (construct Spearman 0.24), so
+the drug association is shared with a signaling-entropy functional on
+the same scaffold and is not unique to the spectral-entropy
+construction; the distinctive contribution of this study is the boundary
+characterization and the audit list, not the positive association itself
+(SI-N20).
 
 
 
@@ -1094,20 +1102,26 @@ lowest purity confounding (max \textbar ρ\textbar=0.093 versus
 by every expression-based descriptor (median AUC ρ 0.008--0.031), and on
 GSE25066 only expression Shannon entropy transfers (OR=1.67 per SD
 {[}1.15--2.42{]}, p=0.007; NetITH 0.86, p=0.29; SI-N20). A first
-acceptance-direction calibration on a seven-member control panel (two
-literature-positive, five negative; SI-N21) reports sensitivity and
-specificity 1.0 for the external-system transfer test, but with two
-positives the exact-binomial 95\% lower bounds are 0.16 and 0.48: the
-separation claim is restricted to this panel, and expanding the positive
-arm is future work. Summed pass/fail status did not separate the panel
-(ROC AUC=0.4). The panel scores literature-expected directions within
-GSE25066, so it calibrates direction detection rather than
-frozen-parameter transfer; the signalling-entropy benchmark and census
-use a correlation scaffold different from NetITH's CollecTRI graph, so
-these comparisons are illustrative rather than a matched benchmark
-(SI-M3; SI-N20). This is a pharmacogenomic arena; generalization to
-other arenas is untested, and the uniformly high Test-4 failure rate
-suggests the test may be stringent for context-dependent measures.
+acceptance-direction calibration on an eleven-member control panel (four
+literature-positive, seven negative; SI-N21) gives sensitivity 0.5 and
+specificity 1.0 for the external-system transfer test: the two original
+literature-positive signatures replicate, whereas the two added
+positives (immune-cytolytic and HER2-amplicon) do not reach the
+pre-specified expected direction in GSE25066 (OR 1.30, p=0.073; OR 0.91,
+p=0.52). With four positives the exact-binomial 95\% lower bound on
+sensitivity is 0.10 (0.65 on specificity), so this calibration is
+preliminary and now includes failed positives; reconciling which
+literature-positive signatures should transfer in this cohort remains
+future work. Summed pass/fail status did not separate the original
+seven-member panel (ROC AUC=0.4). The panel scores literature-expected
+directions within GSE25066, so it calibrates direction detection rather
+than frozen-parameter transfer; the signalling-entropy benchmark and
+census use a correlation scaffold different from NetITH's CollecTRI
+graph, so these comparisons are illustrative rather than a matched
+benchmark (SI-M3; SI-N20). This is a pharmacogenomic arena;
+generalization to other arenas is untested, and the uniformly high
+Test-4 failure rate suggests the test may be stringent for
+context-dependent measures.
 
 \textbf{Take-home message.} This study establishes a well-defined,
 mathematically characterizable network-state descriptor --- under the
