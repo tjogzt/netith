@@ -8,6 +8,7 @@ Runs pandoc (md -> tex), injects figure floats, fixes supplementary figure width
 then compiles with xelatex (two passes each). Output dir: results/submission/.
 """
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -17,6 +18,10 @@ SUB = ROOT / "results" / "submission"
 MS_MD = ROOT / "results" / "MANUSCRIPT_DRAFT.md"
 SI_MD = SUB / "Supplementary_Information.md"
 HEADER = SUB / "latex_header.tex"
+XELATEX = (shutil.which("xelatex")
+           or "/Users/taozhu/texlive/2025/bin/universal-darwin/xelatex")
+import os as _os
+_os.environ["TEXINPUTS"] = str(ROOT.parent / "scripts" / "08_tests" / "tex") + ":" + _os.environ.get("TEXINPUTS", "")
 
 FIG_FILES = {1: "Fig1_netith_definition_distribution.pdf",
              2: "Fig2_drug_response_clinical.pdf",
@@ -54,7 +59,7 @@ def build_manuscript():
 
     # 1) extract figure legends from the markdown FIGURE LEGENDS section
     legends = {}
-    m = re.search(r"## FIGURE LEGENDS\s*(.*?)(?=## )", ms_md, flags=re.S)
+    m = re.search(r"##\s*Figure legends\s*(.*?)(?=\n## )", ms_md, flags=re.S | re.I)
     assert m, "FIGURE LEGENDS section not found in manuscript md"
     block = m.group(1)
     for lm in re.finditer(r"\*\*Figure (\d): (.*?)\*\*", block):
@@ -66,8 +71,8 @@ def build_manuscript():
         legends[n] = re.sub(r"\*\*(.+?)\*\*", r"\1", cap)
 
     # 2) remove the pandoc FIGURE LEGENDS section (captions move into floats)
-    tex = re.sub(r"\\subsection\{FIGURE LEGENDS\}.*?(?=\\subsection\{SUPPLEMENTARY INFORMATION\})",
-                 "", tex, flags=re.S)
+    tex = re.sub(r"\\subsection\{Figure\s+legends\}.*?(?=\\subsection\{Supplemental\s+information\})",
+                 "", tex, flags=re.S | re.I)
 
     # 3) inject figure floats at first-citation positions
     added = set()
@@ -93,7 +98,7 @@ def build_manuscript():
 
     (SUB / "MANUSCRIPT_DRAFT.tex").write_text(tex)
     for _ in range(2):
-        run("xelatex -interaction=nonstopmode MANUSCRIPT_DRAFT.tex > /tmp/legacy_ms.log 2>&1",
+        run(f"{XELATEX} -interaction=nonstopmode MANUSCRIPT_DRAFT.tex > /tmp/legacy_ms.log 2>&1",
             cwd=str(SUB))
 
 
@@ -113,7 +118,7 @@ def build_si():
                      r"\1[width=%.2f\\textwidth]{\2}" % w, tex)
     (SUB / "Supplementary_Information.tex").write_text(tex)
     for _ in range(2):
-        run("xelatex -interaction=nonstopmode Supplementary_Information.tex > /tmp/legacy_si.log 2>&1",
+        run(f"{XELATEX} -interaction=nonstopmode Supplementary_Information.tex > /tmp/legacy_si.log 2>&1",
             cwd=str(SUB))
 
 

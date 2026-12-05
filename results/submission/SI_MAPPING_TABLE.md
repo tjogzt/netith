@@ -1,6 +1,6 @@
 # SI–Main Text Mapping Table
 
-**Purpose**: one-to-one correspondence between every Supplementary Information item and the main-text sentence(s) that cite it (main text = Results + Experimental procedures). Every SI item is cited at least once (verified programmatically: all citable items SI-M1–SI-M3, SI-N1–SI-N27, SI-D1–SI-D3 have ≥1 citation (SI-N0 is a navigation menu, not cited)).
+**Purpose**: one-to-one correspondence between every Supplementary Information item and the main-text sentence(s) that cite it (main text = Results + Experimental procedures). Every SI item is cited at least once (verified programmatically: all citable items SI-M1–SI-M3, SI-N1–SI-N28, SI-D1–SI-D3 have ≥1 citation (SI-N0 is a navigation menu, not cited)).
 
 | SI item | Title | Cited in main text |
 |---------|-------|--------------------|
@@ -35,6 +35,7 @@
 | SI-N25 | Readout and panel robustness of the drug association (GDSC, CTRPv2, PRISM; doubling time) | response panels scored with carried-over GDSC NetITH values (GDSC AUC, PRISM, CTRPv2; SI-N25) … (audit-list paragraph); in CTRPv2 the association recurs but … lies largely between lineages (SI-N25). |
 | SI-N26 | Random size-matched sub-network control | …across 500 random size-matched CollecTRI sub-networks the median drug ρ ranged from −0.055 to 0.311 (median 0.131) … (SI-N26). |
 | SI-N27 | TCGA survival meta-analysis with per-SD coding and unpenalised models | …the pooled estimate was HR=0.953 [0.896–1.013] (p=0.118; I²=56.5%…) (SI-N27; Supplementary Table 31). |
+| SI-N28 | Construction-selection split-sample analysis | …a selection-adjusted p=0.002 (SI-N28). |
 | SI-D1 | Waddington landscape and mechanistic discussion (extended) | Mechanistically, high-NetITH tumours may preserve differentiation while enabling adaptation; proliferation mediates only a minority of the drug association (SI-D1). |
 | SI-D2 | Limitations (extended) | The CollecTRI-based implementation is deliberately simple and transparent; the trade-offs are curation bias and network-completeness dependence, documented in SI-D2. |
 | SI-D3 | Future directions (extended) | Future priorities are within-system clinical-trial validation, panel-compatible surrogate development, and experimental perturbation tests (SI-D3). |

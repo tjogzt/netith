@@ -107,10 +107,6 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
-% fallback for those not using the hyperref driver hyperxmp:
-\makeatletter
-\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
-\makeatother
 \hypersetup{
   hidelinks,
   pdfcreator={LaTeX via pandoc}}
@@ -149,22 +145,23 @@ reported alongside its associations.
 \textbf{What we found, reported at full size.} Under the adopted
 construction, NetITH passes a topology+sign null and confounding
 controls, is not stronger than a same-gene expression-dispersion
-baseline, and fails an external-system transfer test. Its one
-drug-response association (higher NetITH with higher ln(IC50) for all
-286 GDSC compounds; 276 FDR\textless0.05) recurs in a second panel
-(CTRPv2: ln(IC50) median ρ=0.194; AAC 0.133 in the resistance
-direction), is null for the GDSC AUC readout and in the PRISM screen
-(0/1,482 compounds FDR\textless0.05; median ρ=0.002), lies largely
-between lineages (lineage-adjusted median ρ≤0.06 in every panel), and is
-not explained by measured doubling time. Clinical associations are
-lineage-, readout- and construction-dependent and inconclusive (TCGA
-HR=0.83, p=0.12; GSE25066 OR=0.86 under the fixed network; a previously
-reported opposite-direction trend reflects a construction change ---
-both estimates are null), and predicted drug combinations show no
-DrugComb enrichment (p=0.75), and cell-line regulatory determinants
-attenuate substantially in tumours under the fixed network
-(\emph{JUN}-only R² 0.28→0.126). We report these boundaries as the
-paper's content, not its appendix.
+baseline, and fails an external-system transfer test, although the drug
+association survives split-sample construction selection
+(selection-adjusted p=0.002). Its one drug-response association (higher
+NetITH with higher ln(IC50) for all 286 GDSC compounds; 276
+FDR\textless0.05) recurs in a second panel (CTRPv2: ln(IC50) median
+ρ=0.194; AAC 0.133 in the resistance direction), is null for the GDSC
+AUC readout and in the PRISM screen (0/1,482 compounds FDR\textless0.05;
+median ρ=0.002), lies largely between lineages (lineage-adjusted median
+ρ≤0.06 in every panel), and is not explained by measured doubling time.
+Clinical associations are lineage-, readout- and construction-dependent
+and inconclusive (TCGA HR=0.83, p=0.12; GSE25066 OR=0.86 under the fixed
+network; a previously reported opposite-direction trend reflects a
+construction change --- both estimates are null), and predicted drug
+combinations show no DrugComb enrichment (p=0.75), and cell-line
+regulatory determinants attenuate substantially in tumours under the
+fixed network (\emph{JUN}-only R² 0.28→0.126). We report these
+boundaries as the paper's content, not its appendix.
 
 \textbf{The transferable contribution.} From these analyses we distilled
 a four-test audit list (topology+sign null, scalar baseline,
@@ -214,7 +211,7 @@ take full responsibility for the content.
 
 The initial submission follows the journal's format-free policy; a
 journal-formatted version can be supplied at the revision stage. The
-summary is 118 words.
+summary is 127 words.
 
 Sincerely,
 

@@ -47,15 +47,15 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{longtable,booktabs,array}
-\usepackage{caption}
-\captionsetup[table]{skip=6pt}
-\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
 \makeatletter
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
 \makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
 \newsavebox\pandoc@box
@@ -132,10 +132,6 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
-% fallback for those not using the hyperref driver hyperxmp:
-\makeatletter
-\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
-\makeatother
 \hypersetup{
   hidelinks,
   pdfcreator={LaTeX via pandoc}}
@@ -918,7 +914,6 @@ scale difference between GDSC (median 5.70) and TCGA (median 2.96)
 NetITH distributions limits direct model transfer between platforms. We
 evaluated three calibration methods:
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2857}}
   >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1786}}
@@ -946,7 +941,6 @@ Location-scale shift & 0.056 & \textless10⁻⁶ & 3.8×10⁻⁵ & ↓98.0\% \\
 \textbf{Quantile normalization} & \textbf{0.002} &
 \textbf{\textless10⁻⁶} & \textbf{1.000} & \textbf{↓99.9\%} \\
 \end{longtable}
-}
 
 \emph{Notes: Wasserstein distance and two-sample Kolmogorov--Smirnov
 (KS) statistics between the GDSC (n=1,013) and TCGA (n=11,069) NetITH
@@ -966,7 +960,6 @@ treat-by-clinical-model-only, and treat-by-clinical+NetITH model. At the
 clinically relevant threshold range (τ=0.10--0.30, corresponding to
 10--30\% 5-year mortality risk):
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2963}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1481}}
@@ -997,7 +990,6 @@ KIRC & 111 (33) & +0.063 & +0.036 & 0.17--0.39 \\
 LIHC & 169 (47) & 0.000 & −0.007 & 0.28--0.50 \\
 LUAD & 312 (100) & −0.045 & 0.000 & 0.24--0.42 \\
 \end{longtable}
-}
 
 \emph{Notes: ΔNB is the difference in net benefit (Vickers \& Elkin
 {[}41{]}; TP − w·FP over N, with w = τ/(1−τ)) between the indicated
@@ -1393,7 +1385,6 @@ CI (two-sided Wald); number of events; and bootstrap .632-corrected MV
 C-index (B=1,000 out-of-bag resamples; optimism-free estimate,
 \texttt{scripts/02\_controls/run\_nomogram\_bootstrap.py}):
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2105}}
   >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1316}}
@@ -1437,7 +1428,6 @@ LIHC & 169 (47) & 0.571 & 0.673 & 0.49 {[}0.14--1.67{]} & 0.254 &
 LUAD & 312 (100) & 0.514 & 0.665 & 0.89 {[}0.52--1.53{]} & 0.684 &
 0.647 \\
 \end{longtable}
-}
 
 \emph{Notes: C-index = Harrell's concordance index (lifelines). The
 .632-corrected estimate uses out-of-bag predictions from 1,000 bootstrap
@@ -2179,7 +2169,6 @@ dummies (GDSC CANCER\_TYPE, 42 levels; CTRPv2 tissue, 23 levels) before
 a Pearson correlation of the residuals. Sign is reported so that
 positive means the resistance direction (CTRPv2 AAC flipped).
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
   >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
@@ -2224,7 +2213,6 @@ CTRPv2 GR\_AOC (resistance direction) & 360 & 537 & 0.063 & 372/537
 PRISM log2 AUC & 486 & 1,482 & 0.002 & 760/1,482 (51\%) & 0 & not
 computed & --- \\
 \end{longtable}
-}
 
 The GDSC rows are recomputed on a common 918-line name-matched set
 (ambiguous normalised names dropped) under the harmonised pipeline of
@@ -2324,7 +2312,46 @@ I²=52.4\%) --- consistent direction and conclusion. The I²=0\% reported
 for the penalised continuous models is a consequence of the penalty, not
 evidence of homogeneity.
 
-\subsection{SI Discussion}\label{si-discussion}
+\subsubsection{SI-N28 · Construction-selection split-sample
+analysis}\label{si-n28-construction-selection-split-sample-analysis}
+
+Because the non-normalized Laplacian and the z-clip threshold were
+chosen after inspecting the drug association (main text, Definition), we
+quantified selection optimism and selection-aware inference with a
+repeated split-sample procedure
+(\texttt{scripts/02\_controls/run\_construction\_selection\_splits.py};
+\texttt{results/control/construction\_selection\_split.json},
+\texttt{construction\_selection\_splits.csv},
+\texttt{construction\_selection\_scores.csv}). Five candidate
+constructions were recomputed on the 1,013 GDSC cell lines: signed
+expression-weighted Laplacians with z-clip ±2, ±3, ±4 or no clipping,
+and the unsigned \textbar w\textbar{} construction with ±3. In each of
+200 random 50/50 splits (seed 49), the construction with the highest
+discovery-half median per-drug Spearman ρ was selected on one half and
+evaluated on the held-out half; a label-permutation null (100
+permutations of the ln(IC50) labels × 5 splits = 500 null splits) was
+passed through the same select-on-discovery/evaluate-on-test procedure.
+
+Full-data medians reproduced the values in SI-N14: signed z-clip ±3
+0.232 (286/286 positive), ±2 0.185 (285/286), ±4 0.247 (286/286),
+unclipped 0.259 (286/286), unsigned 0.174 (283/286). The selection
+procedure chose the unclipped signed construction in 99\% of splits and
+the ±4 construction in 1\%; no split selected the primary ±3
+construction as the discovery-best. The selected construction's held-out
+median ρ averaged 0.258 (2.5th--97.5th percentile of split values
+0.219--0.305), with 99.2\% of drugs positive on average; the mean
+selection optimism (discovery median minus held-out median) was −0.004.
+The primary construction's own held-out median was 0.231. Under the
+label-permutation null the selected construction's held-out median ρ
+averaged 0.0002 (95\% range −0.066 to 0.061), giving a
+selection-adjusted p=0.002 (one-sided, 500 null splits). The drug
+association is therefore not explained by constructing selection among
+these variants, although it remains conditional on the chosen
+construction and is largely lineage-driven (main text; SI-N3). The
+normalized Laplacian (SI-N18) was not part of the selection set because
+its comparison is reported separately; the split-sample test therefore
+covers the z-clip and sign-handling degrees of freedom, not the
+Laplacian-normalization choice. \#\# SI Discussion
 
 \subsubsection{SI-D1 · Waddington landscape and mechanistic discussion
 (extended)}\label{si-d1-waddington-landscape-and-mechanistic-discussion-extended}
@@ -2532,7 +2559,7 @@ genes).
 \item
   Supplementary Methods (SI-M1--SI-M4)
 \item
-  Supplementary Notes (SI-N1--SI-N27)
+  Supplementary Notes (SI-N1--SI-N28)
 \item
   Supplementary Discussion (SI-D1--SI-D3)
 \item
@@ -2551,24 +2578,22 @@ genes).
 
 \textbf{Supplementary Figure 1: Spatial transcriptomics (single
 sections; hypothesis-generating).}
-\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary
-Figure 1}]{figures/FigS1_spatial_transcriptomics.png}} (A) BRCA Visium
-(one section, n=3,377 spots): mean spot-level NetITH by distance from
-centroid; Spearman ρ=+0.152, p=8.6×10⁻¹⁹ (two-sided). Spots are spatial
-units within one section (not independent biological replicates). (B)
-Xenium single-cell (one IDC section; 30,000-cell random sample: 15,000
-tumour vs.~15,000 non-tumour cells): per-cell NetITH with medians (error
-bars: ± SD; n=15,000 per group); Mann-Whitney p=2×10⁻⁹⁵. (C) Ovarian
-Visium (one section, n=4,205 spots): ρ=−0.017, p=0.28 --- no radial
-gradient (negative control).
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 1}]{figures/FigS1_spatial_transcriptomics.png}}
+(A) BRCA Visium (one section, n=3,377 spots): mean spot-level NetITH by
+distance from centroid; Spearman ρ=+0.152, p=8.6×10⁻¹⁹ (two-sided).
+Spots are spatial units within one section (not independent biological
+replicates). (B) Xenium single-cell (one IDC section; 30,000-cell random
+sample: 15,000 tumour vs.~15,000 non-tumour cells): per-cell NetITH with
+medians (error bars: ± SD; n=15,000 per group); Mann-Whitney p=2×10⁻⁹⁵.
+(C) Ovarian Visium (one section, n=4,205 spots): ρ=−0.017, p=0.28 --- no
+radial gradient (negative control).
 
 \textbf{Supplementary Figure 2: Sample-flow diagrams.}
-\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary
-Figure 2}]{figures/FigS2_sample_flow.png}} Per-dataset funnel of sample
-numbers from raw profiling to final analysis (GDSC, TCGA, GSE25066,
-IMvigor210, single-cell compendium); each stage labeled with the actual
-number of samples/cells retained and the filtering rationale
-(Experimental procedures, data sources).
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 2}]{figures/FigS2_sample_flow.png}}
+Per-dataset funnel of sample numbers from raw profiling to final
+analysis (GDSC, TCGA, GSE25066, IMvigor210, single-cell compendium);
+each stage labeled with the actual number of samples/cells retained and
+the filtering rationale (Experimental procedures, data sources).
 
 \clearpage
 
@@ -2576,46 +2601,44 @@ number of samples/cells retained and the filtering rationale
 
 \textbf{Supplementary Figure 3: Random 50\% TF-subset robustness (GDSC,
 n=50 subsets).}
-\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary
-Figure 3}]{figures/FigS3_tf_subset_50pct.png}} (A) Per-subset median
-Spearman ρ between NetITH and ln(IC50) across 286 GDSC drugs (box;
-dashed line: full-set median ρ=0.235 in the subset-recomputation
-pipeline (primary analysis 0.232)). Subset median ρ: 0.168 (IQR
-0.114--0.199). (B) Per-subset count of drugs with ρ\textgreater0: median
-283/286 (range 162--286; dashed line at 286). (C) Spearman correlation
-of subset NetITH with full-set NetITH per subset (median ρ=0.69, range
-0.37--0.83). Subset construction: 32 of 64 focused TFs drawn at random
-per subset; only edges from selected TFs retained; per-cell-line NetITH
-recomputed with the identical pipeline (symmetrized Laplacian,
-eigvalsh). Source:
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 3}]{figures/FigS3_tf_subset_50pct.png}}
+(A) Per-subset median Spearman ρ between NetITH and ln(IC50) across 286
+GDSC drugs (box; dashed line: full-set median ρ=0.235 in the
+subset-recomputation pipeline (primary analysis 0.232)). Subset median
+ρ: 0.168 (IQR 0.114--0.199). (B) Per-subset count of drugs with
+ρ\textgreater0: median 283/286 (range 162--286; dashed line at 286). (C)
+Spearman correlation of subset NetITH with full-set NetITH per subset
+(median ρ=0.69, range 0.37--0.83). Subset construction: 32 of 64 focused
+TFs drawn at random per subset; only edges from selected TFs retained;
+per-cell-line NetITH recomputed with the identical pipeline (symmetrized
+Laplacian, eigvalsh). Source:
 \texttt{results/control/tf\_subset\_50pct\_per\_subset.csv}.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary
-Figure 4}]{figures/FigS4_signed_vs_unsigned.png}} \textbf{Supplementary
-Figure 4: Spectral comparison of the signed vs.~unsigned constructions.}
-(A) Normalised Laplacian eigenvalue spectra (λᵢ/tr(L)) for three
-representative GDSC cell lines at the 10th/50th/90th NetITH percentiles;
-the signed construction (solid) and the unsigned \textbar w\textbar{}
-construction (dashed) share the same topology and weight magnitudes,
-differing only in edge signs. (B) Information-gain decomposition of the
-286-drug median Spearman ρ (NetITH vs.~ln(IC50)): sign-null (signs
-randomised, 1,000 draws, 999 valid) 0.006 → unsigned 0.174 → signed
-0.232; the curated sign pattern contributes ≈25\% (signed − unsigned =
-0.058 of 0.232), coherent signing (all-positive versus random signs)
-accounts for ≈72\% (0.168 of 0.232), and random signs retain ≈3\%; the
-increments describe nested constructions and are not additive channels,
-because the entropy is nonlinear in the weights (SI-N14e). (C) NetITH
-distributions across 1,013 GDSC cell lines for both constructions
-(medians 5.699 vs.~5.692; Spearman ρ=0.813 between constructions). (D)
-Channel decomposition of the 286-drug median ρ: amplitude-only
-(focused-gene MAD) 0.274; full NetITH 0.232; wiring+sign-only
-(amplitude-equalized construction, per-sample rank-equalized node
-magnitudes) 0.158; degree-preserving rewired null on the equalized
-construction 0.102 ± 0.029 (100 draws; empirical p=0.02). The equalized
-construction is near-orthogonal to the amplitude channel (Spearman
-ρ=−0.098 vs per-sample MAD).
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 4}]{figures/FigS4_signed_vs_unsigned.png}}
+\textbf{Supplementary Figure 4: Spectral comparison of the signed
+vs.~unsigned constructions.} (A) Normalised Laplacian eigenvalue spectra
+(λᵢ/tr(L)) for three representative GDSC cell lines at the
+10th/50th/90th NetITH percentiles; the signed construction (solid) and
+the unsigned \textbar w\textbar{} construction (dashed) share the same
+topology and weight magnitudes, differing only in edge signs. (B)
+Information-gain decomposition of the 286-drug median Spearman ρ (NetITH
+vs.~ln(IC50)): sign-null (signs randomised, 1,000 draws, 999 valid)
+0.006 → unsigned 0.174 → signed 0.232; the curated sign pattern
+contributes ≈25\% (signed − unsigned = 0.058 of 0.232), coherent signing
+(all-positive versus random signs) accounts for ≈72\% (0.168 of 0.232),
+and random signs retain ≈3\%; the increments describe nested
+constructions and are not additive channels, because the entropy is
+nonlinear in the weights (SI-N14e). (C) NetITH distributions across
+1,013 GDSC cell lines for both constructions (medians 5.699 vs.~5.692;
+Spearman ρ=0.813 between constructions). (D) Channel decomposition of
+the 286-drug median ρ: amplitude-only (focused-gene MAD) 0.274; full
+NetITH 0.232; wiring+sign-only (amplitude-equalized construction,
+per-sample rank-equalized node magnitudes) 0.158; degree-preserving
+rewired null on the equalized construction 0.102 ± 0.029 (100 draws;
+empirical p=0.02). The equalized construction is near-orthogonal to the
+amplitude channel (Spearman ρ=−0.098 vs per-sample MAD).
 
 \clearpage
 
@@ -2637,8 +2660,7 @@ Bonferroni over the five related constructions: p=0.086). Source:
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary
-Figure 5}]{figures/FigS5_sc_cohort_forest.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 5}]{figures/FigS5_sc_cohort_forest.png}}
 \caption{Supplementary Figure 5}
 \end{figure}
 
@@ -2656,8 +2678,7 @@ SI-N20 and \texttt{results/control/census/}.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary
-Figure 6}]{figures/FigS6_descriptor_census.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 6}]{figures/FigS6_descriptor_census.png}}
 \caption{Supplementary Figure 6}
 \end{figure}
 
@@ -2666,8 +2687,7 @@ S7--S15)}\label{supplementary-figure-legends-figs-s7s15}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary
-Figure 7}]{figures/FigS7_causal_graph.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 7}]{figures/FigS7_causal_graph.png}}
 \caption{Supplementary Figure 7}
 \end{figure}
 
@@ -2696,8 +2716,7 @@ but reversed 9/15 orientations (SI-N2).
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary
-Figure 8}]{figures/FigS8_crispr_volcano.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 8}]{figures/FigS8_crispr_volcano.png}}
 \caption{Supplementary Figure 8}
 \end{figure}
 
@@ -2714,8 +2733,7 @@ the score (Fig. 3b).
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary
-Figure 9}]{figures/FigS9_proliferation_mediation.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 9}]{figures/FigS9_proliferation_mediation.png}}
 \caption{Supplementary Figure 9}
 \end{figure}
 
@@ -2730,8 +2748,7 @@ explain the drug association.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary
-Figure 10}]{figures/FigS10_perturb_seq.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 10}]{figures/FigS10_perturb_seq.png}}
 \caption{Supplementary Figure 10}
 \end{figure}
 
@@ -2755,8 +2772,7 @@ per gene/drug/pair.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary
-Figure 11}]{figures/FigS11_phospho_netith.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 11}]{figures/FigS11_phospho_netith.png}}
 \caption{Supplementary Figure 11}
 \end{figure}
 
@@ -2771,8 +2787,7 @@ beyond the transcriptomic layer (1/286 drugs improved).
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary
-Figure 12}]{figures/FigS12_teschendorff_benchmark.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 12}]{figures/FigS12_teschendorff_benchmark.png}}
 \caption{Supplementary Figure 12}
 \end{figure}
 
@@ -2789,8 +2804,7 @@ correlation-weighted; SI-M3).
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary
-Figure 13}]{figures/FigS13_emt_stemness_dtp.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 13}]{figures/FigS13_emt_stemness_dtp.png}}
 \caption{Supplementary Figure 13}
 \end{figure}
 
@@ -2804,8 +2818,7 @@ regulatory-graph spectral dispersion rather than a plasticity pathway.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary
-Figure 14}]{figures/FigS14_treatment_stratified.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 14}]{figures/FigS14_treatment_stratified.png}}
 \caption{Supplementary Figure 14}
 \end{figure}
 
@@ -2819,8 +2832,7 @@ inconclusive.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary
-Figure 15}]{figures/FigS15_calibration_dca_nomogram.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 15}]{figures/FigS15_calibration_dca_nomogram.png}}
 \caption{Supplementary Figure 15}
 \end{figure}
 
@@ -2846,7 +2858,6 @@ Small tables are rendered below where informative.
 
 \textbf{Supplementary Table 27. NetITH construction variants.}
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
   >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
@@ -2894,7 +2905,6 @@ Phospho-NetITH & per-sample phosphosite & phosphosite network & as
 NetITH\_bulk & yes (symmetrized) & yes & graph Laplacian (sample) &
 within cohort \\
 \end{longtable}
-}
 
 \begin{itemize}
 \tightlist

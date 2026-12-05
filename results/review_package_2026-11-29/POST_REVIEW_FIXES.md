@@ -63,3 +63,19 @@ traceability note for the revision.
 - Citation-closure audit: 58/58 references cited; no out-of-range citations.
 - Remaining compliance gaps (documented, not fixable at this stage): no [dataset] reference
   entries yet (formatting stage) and the code Zenodo DOI is still pending (user deposit).
+
+
+## 15. Construction-selection split-sample analysis (2026-12-05)
+
+R1-M1 asked for selection-adjusted inference because the non-normalized construction and z-clip
+threshold were chosen after inspecting the drug association. We added a repeated split-sample
+analysis (`scripts/02_controls/run_construction_selection_splits.py`; outputs
+`results/control/construction_selection_split.json`, `construction_selection_splits.csv`,
+`construction_selection_scores.csv`) over five candidate constructions (signed z-clip ±2/±3/±4,
+unclipped signed, unsigned ±3; 200 random 50/50 cell-line splits, seed 49) with a label-permutation
+null passed through the same selection procedure (100 permutations × 5 splits = 500 null splits).
+Selected-construction held-out median drug rho = 0.258 (95% range 0.219-0.305; 99.2% positive on
+average), selection optimism -0.004, and selection-adjusted p = 0.002. The result was integrated
+into Results ("Construction-selection sensitivity"), the Summary, the Limitations, Experimental
+procedures and a new Supplementary Note SI-N28; the normalized-Laplacian choice is explicitly
+excluded from the candidate set and remains documented in SI-N18.
