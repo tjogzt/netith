@@ -7,6 +7,8 @@ Created : 2026-08-18
 Inputs  : baseline per-cell GRNs; baseline entropies; gene list
 Outputs : gene-level entropy sensitivities; greedy combination search
 Module  : src.network_entropy
+Synthetic note: knockdown steps are SYNTHETIC in-silico perturbations for optimisation,
+not experimental measurements.
 """
 
 import numpy as np
