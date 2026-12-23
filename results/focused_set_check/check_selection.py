@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path("/Volumes/thinkplus/network/subject10")
+ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location(
     "rcp", ROOT / "scripts/archive/run_collectri_pipeline.py")
 rcp = importlib.util.module_from_spec(spec)

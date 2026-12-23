@@ -8,13 +8,20 @@ is the partial Spearman correlation; p-values use the t approximation with
 df = n - k - 1 (k = number of cancer-type groups for that drug), and BH FDR is applied at
 the drug level. Output: results/gdsc/lineage_adjusted_drug_rho.csv.
 """
+
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
 from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr, t as tdist
 
 ROOT = Path(__file__).resolve().parents[2]
-IC50 = Path('/Volumes/tjogzt4T/data/gdsc_download/GDSC2_IC50_all.csv')
+IC50 = Path(str(DATA_ROOT / "gdsc_download/GDSC2_IC50_all.csv"))
 NET = ROOT / 'results/gdsc/gdsc_netith_cell_lines.csv'
 OUT = ROOT / 'results/gdsc/lineage_adjusted_drug_rho.csv'
 

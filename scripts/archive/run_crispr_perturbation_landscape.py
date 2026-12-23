@@ -17,6 +17,13 @@ Three complementary approaches using existing data:
 Outputs in: results/depmap/perturbation/
 """
 
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
+
 import numpy as np
 import pandas as pd
 import os, sys, re, warnings
@@ -34,12 +41,12 @@ SEED = 42
 N_QUARTILE = 0.25
 
 # ─── Paths ──────────────────────────────────────────────────
-DATA_DIR    = Path("/Volumes/thinkplus/network/subject10/data")
+DATA_DIR    = Path(str(REPO_ROOT / "data"))
 GDSC_DIR    = DATA_DIR / "gdsc"
-RESULTS_GDSC= Path("/Volumes/thinkplus/network/subject10/results/gdsc")
-DEPMAP_CSV  = Path("/Volumes/tjogzt4T/data/CRISPRGeneEffect.csv")
+RESULTS_GDSC= Path(str(REPO_ROOT / "results/gdsc"))
+DEPMAP_CSV  = Path(str(DATA_ROOT / "CRISPRGeneEffect.csv"))
 META_CSV    = DATA_DIR / "external" / "depmap_metadata.csv"
-OUT_DIR     = Path("/Volumes/thinkplus/network/subject10/results/depmap/perturbation")
+OUT_DIR     = Path(str(REPO_ROOT / "results/depmap/perturbation"))
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 (OUT_DIR / "figures").mkdir(exist_ok=True)
 
@@ -104,7 +111,7 @@ try:
     all_tfs = sorted(net['source'].unique().tolist())
 except:
     # Fallback: use the focused genes file
-    with open(Path("/Volumes/thinkplus/network/subject10/results/focused_genes_collectri.txt")) as f:
+    with open(Path(str(REPO_ROOT / "results/focused_genes_collectri.txt"))) as f:
         all_tfs = [l.strip() for l in f if l.strip() and not l.startswith('#')]
 # Also add known TFs not in CollecTRI if needed
 gtexpr_tfs = [t for t in all_tfs if t in all_genes]

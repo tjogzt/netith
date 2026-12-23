@@ -8,7 +8,7 @@
 
 Dear Editor,
 
-We submit our manuscript, "NetITH: a transcription-factor network entropy with lineage-dependent, readout- and panel-variable drug associations, and a provisional four-test audit list," for consideration in *Patterns* as a **research article**.
+We submit our manuscript, "NetITH: transcription-factor network entropy with lineage-, readout- and panel-dependent drug associations and a provisional four-test audit list," for consideration in *Patterns* as a **research article**.
 
 **What we did.** We define NetITH as a clipped spectral entropy of a sample-specific Laplacian on a curated CollecTRI TF–target graph (239 nodes; cohort-level expression weights), and characterize it — rather than advocate it as a biomarker — across 1,013 GDSC cell lines, 11,069 TCGA samples, 31,777 single cells and single-section spatial transcriptomics (the single-cell and spatial analyses are secondary/exploratory). Its mathematical properties, construct controls (degree-preserving rewired nulls, sign-permutation and rank-equalized nulls, purity and depth covariates) and sensitivity boundaries are reported alongside its associations.
 

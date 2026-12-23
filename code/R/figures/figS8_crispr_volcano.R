@@ -51,7 +51,7 @@ pA <- ggplot(cr, aes(rho_crispr_netith, neg_log_p, colour = grp)) +
        y = "-log\u2081\u2080(p)") +
   theme_pub() + theme(legend.position = "top", legend.text = element_text(size = FONT_BASE))
 
-save_fig(pA, NAME, height_mm = 139.7, width_mm = 85)
+save_fig(pA, NAME, height_mm = 90, width_mm = 180)
 save_panels(list(pA), NAME)
 
 cat(sprintf("  Genes tested: %d\n", n_g))

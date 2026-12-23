@@ -1,6 +1,6 @@
 # Author information and biosketches
 
-Manuscript: **NetITH: a transcription-factor network entropy with lineage-dependent, readout- and panel-variable drug associations, and a provisional four-test audit list**
+Manuscript: **NetITH: transcription-factor network entropy with lineage-, readout- and panel-dependent drug associations and a provisional four-test audit list**
 
 Target journal: *Patterns* (Cell Press), research article.
 

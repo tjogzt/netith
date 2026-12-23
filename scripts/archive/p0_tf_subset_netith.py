@@ -6,6 +6,13 @@ For each k, selects top-k TFs + their most variable targets,
 capped at a fixed total gene budget.
 """
 
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
+
 import numpy as np
 import pandas as pd
 import os, sys, warnings, time
@@ -15,8 +22,8 @@ from scipy.stats import spearmanr
 
 warnings.filterwarnings("ignore")
 
-DATA_DIR = "/Volumes/thinkplus/network/subject10/data/gdsc"
-OUTPUT_DIR = Path("/Volumes/thinkplus/network/subject10/results/depmap")
+DATA_DIR = str(REPO_ROOT / "data/gdsc")
+OUTPUT_DIR = Path(str(REPO_ROOT / "results/depmap"))
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 SEED = 42
@@ -36,8 +43,8 @@ print("=" * 70)
 print("\n[1] Loading...", flush=True)
 
 # TF rankings
-lasso = pd.read_csv("/Volumes/thinkplus/network/subject10/results/depmap/tf_lasso_coefficients.csv")
-rf = pd.read_csv("/Volumes/thinkplus/network/subject10/results/depmap/tf_rf_importance.csv")
+lasso = pd.read_csv(str(REPO_ROOT / "results/depmap/tf_lasso_coefficients.csv"))
+rf = pd.read_csv(str(REPO_ROOT / "results/depmap/tf_rf_importance.csv"))
 lasso['lasso_rank'] = lasso['abs_coef'].rank(ascending=False)
 rf['rf_rank'] = rf['rf_permutation'].rank(ascending=False)
 tf_rank = pd.merge(lasso[['TF', 'lasso_rank']], rf[['TF', 'rf_rank']], on='TF', how='outer').fillna(60)
@@ -45,7 +52,7 @@ tf_rank['avg_rank'] = (tf_rank['lasso_rank'] + tf_rank['rf_rank']) / 2
 tf_rank = tf_rank.sort_values('avg_rank').reset_index(drop=True)
 
 # CollecTRI
-net = pd.read_csv("/Volumes/thinkplus/network/subject10/data/collectri_network.csv")
+net = pd.read_csv(str(REPO_ROOT / "data/collectri_network.csv"))
 net = net[['source', 'target', 'weight']].drop_duplicates()
 
 # GDSC expression
@@ -73,7 +80,7 @@ gdsc_genes = set(expr_sym.index)
 collectri_in_gdsc = all_collectri & gdsc_genes
 
 # Full NetITH
-netith_full = pd.read_csv("/Volumes/thinkplus/network/subject10/results/gdsc/gdsc_netith_cell_lines.csv", index_col=0)
+netith_full = pd.read_csv(str(REPO_ROOT / "results/gdsc/gdsc_netith_cell_lines.csv"), index_col=0)
 all_cells = sorted(set(netith_full.index) & set(expr_sym.columns))
 
 # Use 200 cells for exploration
@@ -295,7 +302,7 @@ if passed:
         
         # Drug verification
         print("  Drug direction...", flush=True)
-        ic50_raw = pd.read_csv("/Volumes/tjogzt4T/data/gdsc_download/GDSC2_IC50_all.csv")
+        ic50_raw = pd.read_csv(str(DATA_ROOT / "gdsc_download/GDSC2_IC50_all.csv"))
         ic50_mat = ic50_raw.pivot_table(index='CELL_LINE_NAME', columns='DRUG_NAME', values='LN_IC50', aggfunc='mean')
         
         drug_cells = sorted(set(common) & set(ic50_mat.index))

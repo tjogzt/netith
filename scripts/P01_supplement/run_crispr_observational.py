@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """P0 supplement E: observational CRISPR (DepMap 26Q1 Chronos) support for AP-1 drivers.
 Pre-specified in results/P01_supplement/P01_PROTOCOL.md."""
+
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
 import csv, json, time
 import numpy as np
 import pandas as pd
@@ -9,9 +16,9 @@ from scipy.stats import spearmanr, wilcoxon
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / 'results' / 'P01_supplement'
-CHRONOS = '/Volumes/tjogzt4T/data/CRISPRGeneEffect.csv'
-META = '/Volumes/thinkplus/network/subject10/data/external/depmap_metadata.csv'
-IC50 = '/Volumes/tjogzt4T/data/gdsc_download/GDSC2_IC50_all.csv'
+CHRONOS = str(DATA_ROOT / "CRISPRGeneEffect.csv")
+META = str(REPO_ROOT / "data/external/depmap_metadata.csv")
+IC50 = str(DATA_ROOT / "gdsc_download/GDSC2_IC50_all.csv")
 
 def norm(x): return ''.join(ch for ch in str(x).upper() if ch.isalnum())
 

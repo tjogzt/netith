@@ -1,7 +1,14 @@
 """Debug: check entropy variation across archetypes."""
+
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
 import numpy as np
 import sys
-sys.path.insert(0, '/Volumes/thinkplus/network/subject10')
+sys.path.insert(0, str(REPO_ROOT))
 from src.network_entropy.simulate import generate_archetype_set
 from src.network_entropy.von_neumann import von_neumann_entropy
 

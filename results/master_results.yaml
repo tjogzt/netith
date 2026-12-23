@@ -1,6 +1,6 @@
-version: v5.7-2026-08-16
+version: v5.7-2026-08-16 + 2026-12-22 review notes (superseded values annotated)
 
-# ---- Primary analysis definition (fixed a priori; P0-2, 2026-11-28) ----
+# ---- Primary analysis definition (adopted primary; chosen after inspecting the drug association — SI-N28; P0-2, 2026-11-28) ----
 # Single canonical definition used for every headline number in the
 # manuscript. All other constructions are reported as pre-specified
 # sensitivity analyses (SI-N14/N16/N18, SI-M1/M2) and do not change the
@@ -53,7 +53,8 @@ results:
   meta_re_hr:
     value: 0.8274
     source: results/submission/source_data/tcga__multicancer_meta_analysis.csv
-    label: RE HR
+    label: RE HR (26-cancer original specification; per-unit, DerSimonian-Laird)
+    note: adopted primary is per-SD unpenalised REML+HK = 0.953 (tcga_per_sd_reml_hk_hr)
   meta_re_p:
     value: 0.1209
     source: results/submission/source_data/tcga__multicancer_meta_analysis.csv
@@ -95,13 +96,15 @@ results:
     source: results/submission/tables/Supplementary_Table_26_gse25066_summary.json
     label: GSE25066 n
   gse25066_or:
-    value: 1.271
-    source: same
-    label: GSE25066 OR
+    value: 0.855
+    superseded: 1.271
+    source: results/submission/tables/Supplementary_Table_26_gse25066_summary.json (primary_fixed_network.or_per_sd)
+    label: GSE25066 OR per SD (fixed 239-gene network; superseded 1.271 = reduced top-300 construction)
   gse25066_p:
-    value: 0.131
-    source: same
-    label: GSE25066 p
+    value: 0.292
+    superseded: 0.131
+    source: results/submission/tables/Supplementary_Table_26_gse25066_summary.json (primary_fixed_network.p)
+    label: GSE25066 p (fixed 239-gene network; superseded 0.131 = reduced construction)
   imvigor_n:
     value: 348
     source: results/submission/tables/Supplementary_Table_21_imvigor210_netith_results.csv

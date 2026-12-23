@@ -7,6 +7,13 @@ Focus on genes where CERES is strongly negative in high-NetITH
 but near-zero in low-NetITH — these are "high-NetITH selective dependencies".
 """
 
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
+
 import numpy as np
 import pandas as pd
 import os, sys, warnings
@@ -21,8 +28,8 @@ import seaborn as sns
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-DATA_DIR = "/Volumes/tjogzt4T/data"
-OUTPUT_DIR = Path("/Volumes/thinkplus/network/subject10/results/depmap")
+DATA_DIR = str(DATA_ROOT)
+OUTPUT_DIR = Path(str(REPO_ROOT / "results/depmap"))
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 (OUTPUT_DIR / "figures").mkdir(exist_ok=True)
 
@@ -39,7 +46,7 @@ cell_df = pd.read_csv(OUTPUT_DIR / "depmap_cell_level.csv", index_col=0)
 print(f"  Cell-level data: {len(cell_df)} cell lines")
 
 # Load DepMap metadata for ACH ID mapping
-meta = pd.read_csv(Path("/Volumes/thinkplus/network/subject10/data/external") / "depmap_metadata.csv")
+meta = pd.read_csv(Path(str(REPO_ROOT / "data/external")) / "depmap_metadata.csv")
 ach_to_name = {}
 for _, row in meta.iterrows():
     name = str(row.get('cell_line_name', ''))

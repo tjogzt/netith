@@ -1,8 +1,8 @@
 # Inventory of Supporting Information
 
-**Manuscript**: NetITH: a transcription-factor network entropy with lineage-dependent, readout- and panel-variable drug associations, and a provisional four-test audit list.
+**Manuscript**: NetITH: transcription-factor network entropy with lineage-, readout- and panel-dependent drug associations and a provisional four-test audit list.
 
-This inventory lists every display item and supporting item in the submission package with current titles and locations. Regenerated from the current manuscript and Supplementary Information on 2026-12-06.
+This inventory lists every display item and supporting item in the submission package with current titles and locations. Regenerated from the current manuscript and Supplementary Information on 2026-12-23.
 
 ## Main figures (4)
 
@@ -13,12 +13,13 @@ This inventory lists every display item and supporting item in the submission pa
 | Figure 3 | Robustness, construct validity, and cross-platform drivers. |
 | Figure 4 | NER as hypothesis generation. |
 
-## Main tables (2)
+## Main tables (3)
 
 | Item | Title |
 |---|---|
 | Table 1 | Boundary matrix: where the NetITH association appears, by system and context. |
 | Table 2 | Four-test checklist: estimand, design, decision rule and status. |
+| Table 3 | Provenance of the main analyses. |
 
 ## Supplementary figures (S1–S15; 15 items)
 
@@ -39,6 +40,7 @@ This inventory lists every display item and supporting item in the submission pa
 | Supplementary Fig. 13 | Biological anchoring: EMT, stemness, and drug-tolerant persisters. |
 | Supplementary Fig. 14 | TCGA treatment-stratified survival. |
 | Supplementary Fig. 15 | Cross-platform calibration and clinical-decision analyses. |
+| Supplementary Fig. 16 | Guide-pseudobulk cross-validation of direct AP-1 CRISPRi (official Replogle K562 bulk file). |
 
 ## Supplementary tables (30 rendered/list items; numbering S1–S31 with S28 unused)
 

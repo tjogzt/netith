@@ -2,15 +2,17 @@
 
 **Repository**: `github.com/tjogzt/netith`
 
-**Manuscript**: *NetITH: a transcription-factor network entropy with lineage-dependent, readout- and panel-variable drug associations, and a provisional four-test audit list* (Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T; target: *Patterns* (Cell Press); submission in preparation).
+**Canonical submission package**: `results/submission/` (see `FINAL_SUBMISSION_CHECKLIST.md`; rebuilt 2026-12-22).
+
+**Manuscript**: *NetITH: transcription-factor network entropy with lineage-, readout- and panel-dependent drug associations and a provisional four-test audit list* (Mo Q, Chen P, Xu C, Wang Y, Hu T, Sun Q, Zhu T; target: *Patterns* (Cell Press); submission in preparation).
 
 NetITH is the von Neumann entropy of a sample-specific Laplacian built on a curated, signed CollecTRI TF→target graph with cohort-level expression weights. This repository contains the complete analysis pipeline: from public transcriptomic data to the manuscript's figures, tables, and every reported statistic.
 
-## Primary analysis definition (fixed a priori)
+## Primary analysis definition (adopted primary; chosen after inspecting the drug association — SI-N28)
 
 All headline numbers use one canonical construction, defined in `results/master_results.yaml` under `primary_definition` and in the manuscript Methods ("Definition" and "NetITH Computation"):
 
-| Choice | Primary definition | Sensitivity analyses (pre-specified) |
+| Choice | Primary definition | Sensitivity analyses (pre-specified menu, SI-N0) |
 |---|---|---|
 | Descriptor | NetITH_bulk — von Neumann entropy of the **non-normalized** graph Laplacian | Normalized Laplacian (SI-N18) |
 | Network | CollecTRI signed TF→target prior, focused 239-gene set | Random 50% TF subsets, 800-TF set (SI-M1) |
@@ -19,7 +21,7 @@ All headline numbers use one canonical construction, defined in `results/master_
 | Drug readout | GDSC **ln(IC50)**, 286 drugs | AUC readout (SI-N14) |
 | Spatial/single-cell | NetITH_coexpr (`W = AAᵀ`), NetITH_cell, NetITH_E | Co-expression vs. w·\|z\|·\|z′\| (SI-M2) |
 
-These choices were fixed before the primary analyses; every alternative construction is reported as a sensitivity analysis and none changes the main conclusions.
+These choices were adopted as the primary definition after inspecting the drug association (SI-N28); the sensitivity menu in the right-hand column was fixed before the drug association was inspected (SI-N0) and every alternative construction is reported regardless of its result. Analyses added during review (independent PRISM re-estimation, the external SCENT comparator, the expanded audit-list calibration, and the construction-selection split-sample analysis) are post hoc and are labelled as such in the SI.
 
 ## What the paper shows
 
@@ -32,8 +34,8 @@ These choices were fixed before the primary analyses; every alternative construc
 ## Repository layout
 
 ```
-├── code/R/           R analysis chain (00–16, 19–22, sequentially numbered) + run_all.R
-│   └── figures/      All 20 manuscript figures (Fig 1–4, EDFig 1–10, Fig S1–S6)
+├── code/R/           R analysis chain (00–16, 19–23, sequentially numbered) + run_all.R
+│   └── figures/      All 19 manuscript figures (Fig 1–4, Fig S1–S16)
 ├── scripts/
 │   ├── 00_data/          Data preparation (expression preprocessing; download script)
 │   ├── 01_core/          NetITH computation and primary analyses (GDSC, TCGA, meta-analysis, calibration)
@@ -53,9 +55,9 @@ These choices were fixed before the primary analyses; every alternative construc
 ```
 
 `code/R/run_all.R` runs the full chain (R analyses + replication scripts + all figures);
-`scripts/08_tests/verify_consistency.py` runs 24 automated data-integrity checks against the archived submission artifacts (`results/submission/source_data/`, `results/submission/tables/`).
+`scripts/08_tests/verify_consistency.py` runs 32 automated data-integrity checks against the archived submission artifacts (`results/submission/source_data/`, `results/submission/tables/`).
 
-R analysis chain: 17 scripts (00–16, sequentially numbered) + 20 figure scripts; Python pipeline: 59 scripts
+R analysis chain: 22 numbered scripts (00–16, 19–23) + 19 figure scripts; Python scripts under scripts/: 106 (non-archive)
 (each = one manuscript analysis); exploratory/legacy scripts are kept in `scripts/archive/` and are not
 part of the published pipeline.
 
@@ -67,6 +69,8 @@ conda activate netentropy
 ```
 
 Tested with Python 3.12 (see `results/submission/ENVIRONMENT.txt` for the exact package versions used in the final analysis run).
+
+Canonical score in Python: `from src.network_entropy.netith import netith_bulk_entropy` — it validates a square matrix, symmetrises `A + A.T`, and fixes the non-normalised Laplacian (`normalize_laplacian=False`). The lower-level `von_neumann_entropy()` keeps its standard normalised-Laplacian default; do not use it directly for the NetITH construction.
 
 ## Data
 
@@ -83,7 +87,9 @@ All primary data are public from their source consortia (accessions listed in th
 | CollecTRI | data/collectri_network.csv (snapshot in this repo) | Curated TF→target prior |
 | 10x Visium / Xenium | Public 10x datasets | Spatial transcriptomics |
 
-Large raw matrices are **not** redistributed in this repository; `data/README.md` documents how to obtain them. The CollecTRI snapshot (`data/collectri_network.csv`) and the processed NetITH matrices (Zenodo deposit, DOI at submission) are versioned with checksums.
+Large raw matrices are **not** redistributed in this repository; `data/README.md` documents how to obtain them. The CollecTRI snapshot (`data/collectri_network.csv`) and the processed NetITH matrices (Zenodo deposit, DOI 10.5281/zenodo.25533767) are versioned with checksums.
+
+**Data path resolution.** Python scripts import `scripts/netith_paths.py`, which resolves `REPO_ROOT` relative to the script (`data/collectri_network.csv` anchor) and `DATA_ROOT` from `NETITH_DATA_ROOT` if set, otherwise the first mounted `data/` directory that contains raw inputs (here `/Volumes/Mac DS/data`, then `/Volumes/tjogzt4T/data`), else `<repo>/data`. R scripts use `NETITH_DATA_DISK` — the mount root that contains `data/` — and `code/R/00_global_config.R` auto-detects `/Volumes/Mac DS` then `/Volumes/tjogzt4T` when the variable is unset. No absolute project path is baked into the code: the repository can be moved between disks.
 
 ## Pipeline order
 
@@ -91,19 +97,19 @@ Large raw matrices are **not** redistributed in this repository; `data/README.md
 2. `scripts/01_core/run_gdsc_drug_sensitivity.py`, `run_tcga_validation.py` — bulk NetITH + primary associations
 3. `scripts/02_controls/` — all construct controls (run in any order; each writes to `results/control/`)
 4. `scripts/03_drugs_ner/` — drug/CRISPR/NER analyses
-5. `scripts/04_singlecell/`, `scripts/05_spatial/`, `scripts/06_clinical/` — platform extensions
+5. `scripts/04_singlecell/`, `scripts/05_replications/`, `scripts/06_spatial/`, `scripts/07_clinical/` — platform extensions and replications
 6. `code/R/run_all.R` (figure scripts under `code/R/figures/`) — all manuscript figures (the former Python figure script `scripts/07_figures/generate_manuscript_figures_v2.py` is archived in `scripts/archive/`)
 7. Revision analyses: `code/R/19_readout_panels.R` (CTRPv2/PRISM readout panels), `code/R/20_random_subnetwork_control.R` (random size-matched sub-network control), `code/R/21_tcga_continuous_meta.R` (per-SD TCGA meta-analysis), `code/R/22_doubling_time_adjustment.R` (doubling-time adjustment)
-7. `python3 scripts/08_tests/verify_consistency.py` — 24 automated checks (must pass)
+8. `python3 scripts/08_tests/verify_consistency.py` — 32 automated checks (must pass)
 
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs the unit test suite (`pytest tests/`) and the
-24 automated consistency checks on every push and pull request.
+32 automated consistency checks on every push and pull request.
 
 ## Reproducibility
 
-A full-rerun verification (`results/submission/REPRODUCIBILITY_REPORT.md`) recomputed every manuscript number from these scripts: 24 key results reproduced exactly, 18 legacy draft values corrected and traced to their analysis outputs. All analyses use fixed random seeds where applicable (seed=42).
+A full-rerun verification (`results/submission/REPRODUCIBILITY_REPORT.md`) recomputed manuscript numbers from these scripts: 24 key results reproduced exactly and 18 legacy draft values corrected and traced to their analysis outputs. Separately, `scripts/08_tests/verify_consistency.py` runs 32 automated manuscript-to-source checks (32/32 pass). All analyses use fixed random seeds where applicable (seed=42).
 
 ## License
 
@@ -111,4 +117,4 @@ MIT — see [LICENSE](LICENSE).
 
 ## Citation
 
-Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T. NetITH: a transcription-factor network entropy with lineage-dependent, readout- and panel-variable drug associations, and a provisional four-test audit list. *Patterns* (Cell Press; submission in preparation). DOI to be added upon acceptance.
+Mo Q, Chen P, Xu C, Wang Y, Hu T, Sun Q, Zhu T. NetITH: transcription-factor network entropy with lineage-, readout- and panel-dependent drug associations and a provisional four-test audit list. *Patterns* (Cell Press; submission in preparation). DOI to be added upon acceptance.

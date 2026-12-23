@@ -174,7 +174,7 @@ pH <- ggplot() +
   scale_fill_manual(values = c(GDSC = COL_GDSC, TCGA = COL_TCGA), guide = "none") +
   scale_x_continuous(breaks = c(1, 2), labels = c(hd$lab[1], hd$lab[2])) +
   coord_cartesian(xlim = c(0.45, 3.10), ylim = c(0, max(per$r2, hd$r2) * 1.22)) +
-  labs(title = sprintf("H  JUN edge-contribution R² (fixed network)\ndots: per-cancer (n=%d); dashed: median %.3f",
+  labs(title = sprintf("H  JUN edge-contribution R²\n(fixed network; n=%d per cancer)\ndashed: median %.3f",
                      nrow(per), med_r2),
        x = NULL, y = "JUN-only R² (NetITH)") +
   theme_pub() +

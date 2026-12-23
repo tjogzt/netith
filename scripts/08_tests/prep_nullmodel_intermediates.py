@@ -2,12 +2,19 @@
 """Rebuild the /tmp nullmodel intermediates for run_control_random_graph_null.py
 (configuration-model null). Mirrors the verified pipeline construction
 (Spearman=1.0 vs cached on the real network; assignment semantics on edges)."""
+
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
 import numpy as np, pandas as pd, os
 from pathlib import Path
 
-ROOT = Path("/Volumes/thinkplus/network/subject10")
+ROOT = Path(str(REPO_ROOT))
 GDSC = Path(os.environ.get("NETITH_GDSC_EXPR", str(ROOT / "data" / "gdsc")))
-DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", "/Volumes/tjogzt4T/data"))
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(DATA_ROOT)))
 
 expr_raw = pd.read_csv(GDSC / "rna_expr.csv", index_col=0)
 annot = pd.read_csv(GDSC / "cell_annot.csv", index_col=0)

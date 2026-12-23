@@ -4,13 +4,20 @@ pipeline exactly — the real-construction check reproduces cached NetITH with
 Spearman=1.0). Per draw: signs flipped on the fixed edge set, NetITH recomputed
 for all cell lines via batched numpy eigvalsh, median Spearman rho over 286 drugs.
 """
+
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
 import numpy as np, pandas as pd, os, json, time
 from pathlib import Path
 from scipy.stats import spearmanr
 
-ROOT = Path("/Volumes/thinkplus/network/subject10")
+ROOT = Path(str(REPO_ROOT))
 GDSC = Path(os.environ.get("NETITH_GDSC_EXPR", str(ROOT / "data" / "gdsc")))
-DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", "/Volumes/tjogzt4T/data"))
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(DATA_ROOT)))
 
 t0 = time.time()
 expr_raw = pd.read_csv(GDSC / "rna_expr.csv", index_col=0)

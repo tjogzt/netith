@@ -19,6 +19,13 @@ Usage:
     python scripts/run_scrnaseq_netith_validation.py --cells 50000 --seed 42
 """
 
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
+
 import scanpy as sc
 import numpy as np
 import pandas as pd
@@ -44,11 +51,11 @@ from matplotlib.colors import LinearSegmentedColormap
 
 # ─── Configuration ────────────────────────────────────────────
 
-DATA_PATH = "/Volumes/tjogzt4T/data/scrnaseq_reference/134d34af-cbcd-4837-9310-3d1f83ec6f18.h5ad"
-TCGA_NETITH = "/Volumes/thinkplus/network/subject10/results/tcga/tcga_netith.csv"
-TCGA_COX = "/Volumes/thinkplus/network/subject10/results/tcga/tmb_vs_netith/per_cancer_cox.csv"
+DATA_PATH = str(DATA_ROOT / "scrnaseq_reference/134d34af-cbcd-4837-9310-3d1f83ec6f18.h5ad")
+TCGA_NETITH = str(REPO_ROOT / "results/tcga/tcga_netith.csv")
+TCGA_COX = str(REPO_ROOT / "results/tcga/tmb_vs_netith/per_cancer_cox.csv")
 
-OUTPUT_DIR = Path("/Volumes/thinkplus/network/subject10/results/scrnaseq_validation")
+OUTPUT_DIR = Path(str(REPO_ROOT / "results/scrnaseq_validation"))
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 (OUTPUT_DIR / "figures").mkdir(exist_ok=True)
 

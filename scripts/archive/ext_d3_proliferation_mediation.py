@@ -13,6 +13,13 @@
    - 直接效应 vs 间接效应分解
 """
 
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
+
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -20,9 +27,9 @@ from pathlib import Path
 import warnings
 warnings.filterwarnings("ignore")
 
-GDSC_DIR = "/Volumes/tjogzt4T/data/gdsc_download"
-DATA_DIR = "/Volumes/thinkplus/network/subject10/data/gdsc"
-RESULTS_DIR = Path("/Volumes/thinkplus/network/subject10/results/depmap")
+GDSC_DIR = str(DATA_ROOT / "gdsc_download")
+DATA_DIR = str(REPO_ROOT / "data/gdsc")
+RESULTS_DIR = Path(str(REPO_ROOT / "results/depmap"))
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 SEED = 42
@@ -71,7 +78,7 @@ ic50_mat = ic50_raw.pivot_table(
 print(f"  IC50 matrix: {ic50_mat.shape[0]} cells × {ic50_mat.shape[1]} drugs", flush=True)
 
 # NetITH
-netith = pd.read_csv("/Volumes/thinkplus/network/subject10/results/gdsc/gdsc_netith_cell_lines.csv", index_col=0)
+netith = pd.read_csv(str(REPO_ROOT / "results/gdsc/gdsc_netith_cell_lines.csv"), index_col=0)
 
 # ═══════════════════════════════════════════════════════════
 # 2. Proliferation Metagene Score

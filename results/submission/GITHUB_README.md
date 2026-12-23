@@ -1,6 +1,6 @@
 # NetITH — Spectral entropy of transcription-factor networks
 
-**Manuscript**: NetITH: a transcription-factor network entropy with lineage-dependent, readout- and panel-variable drug associations, and a provisional four-test audit list (Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T; target: *Patterns* (Cell Press)).
+**Manuscript**: NetITH: transcription-factor network entropy with lineage-, readout- and panel-dependent drug associations and a provisional four-test audit list (Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T; target: *Patterns* (Cell Press)).
 
 This repository contains the analysis code for the manuscript. Data inputs are public from their source consortia (see `MAPPING_TABLE.md` / `DATA_PACKAGE_MANIFEST.md` in the submission package); processed outputs are deposited on Zenodo (DOI placeholder) and mirrored in `results/`.
 

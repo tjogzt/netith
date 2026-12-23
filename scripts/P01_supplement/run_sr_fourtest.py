@@ -5,6 +5,13 @@ symbols via protein.info preferred_name; 800 most variable GDSC genes among STRI
 adjacency A_ij = (combined_score/1000) * |Pearson corr(i,j) across GDSC|; per-sample masking of
 genes with z < -2; SR = mean node signaling entropy of the row-normalized A; drugs with >=30 lines.
 Test 4 not assessable (PRISM expression unavailable locally)."""
+
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
 import json, time
 import numpy as np
 import pandas as pd
@@ -21,7 +28,7 @@ t0 = time.time()
 def norm(x): return ''.join(ch for ch in str(x).upper() if ch.isalnum())
 
 # --- inputs ---
-edges = pd.read_csv('/Volumes/thinkplus/network/subject10/data/external/string_ppi_human_v12_highconf.csv')
+edges = pd.read_csv(str(REPO_ROOT / "data/external/string_ppi_human_v12_highconf.csv"))
 info = pd.read_csv(OUT.parent / 'string_protein_info.gz', compression='gzip', sep='\t')
 p2s = dict(zip(info['#string_protein_id'], info['preferred_name']))
 edges['s1'] = edges['protein1'].map(p2s); edges['s2'] = edges['protein2'].map(p2s)
@@ -29,8 +36,8 @@ edges = edges.dropna(subset=['s1','s2'])
 edges = edges[(edges.s1!='') & (edges.s2!='')]
 print('symbol edges', len(edges), '%.0fs' % (time.time()-t0), flush=True)
 
-expr = pd.read_csv('/Volumes/thinkplus/network/subject10/data/gdsc/rna_expr.csv', index_col=0)
-annot = pd.read_csv('/Volumes/thinkplus/network/subject10/data/gdsc/cell_annot.csv', index_col=0)
+expr = pd.read_csv(str(REPO_ROOT / "data/gdsc/rna_expr.csv"), index_col=0)
+annot = pd.read_csv(str(REPO_ROOT / "data/gdsc/cell_annot.csv"), index_col=0)
 idmap = {norm(k): norm(v) for k, v in annot['cellid'].items()}
 expr.columns = [idmap.get(norm(c), norm(c)) for c in expr.columns]
 expr = expr.loc[:, ~expr.columns.duplicated(keep='first')]
@@ -38,7 +45,7 @@ netg = pd.read_csv(ROOT/'results/submission/tables/Supplementary_Table_01_gdsc_n
 cells = [c for c in netg['cell_line'] if norm(c) in expr.columns]
 expr.columns = [norm(c) for c in expr.columns]
 expr = expr[[norm(c) for c in cells]]
-smap = pd.read_csv('/Volumes/thinkplus/network/subject10/data/gdsc/ensg_symbol_map.csv')
+smap = pd.read_csv(str(REPO_ROOT / "data/gdsc/ensg_symbol_map.csv"))
 smap = smap.set_index(smap.columns[0])[smap.columns[1]].to_dict()
 expr.index = [smap.get(g, g) for g in expr.index]
 expr = expr[~expr.index.duplicated(keep='first')]
@@ -88,7 +95,7 @@ sr_g = sr_all(A, Z800)
 print('SR GDSC n=%d median=%.4f (%.0fs)' % (np.isfinite(sr_g).sum(), np.nanmedian(sr_g), time.time()-t0), flush=True)
 
 # drug associations
-ic = pd.read_csv('/Volumes/tjogzt4T/data/gdsc_download/GDSC2_IC50_all.csv', usecols=['CELL_LINE_NAME','DRUG_ID','LN_IC50'])
+ic = pd.read_csv(str(DATA_ROOT / "gdsc_download/GDSC2_IC50_all.csv"), usecols=['CELL_LINE_NAME','DRUG_ID','LN_IC50'])
 ic['norm'] = ic['CELL_LINE_NAME'].map(norm)
 cell_of = {c: i for i, c in enumerate(expr.columns)}
 sr_idx = {c: i for i, c in enumerate(expr.columns)}
@@ -155,7 +162,7 @@ md = pd.DataFrame(mad_drugs, columns=['drug','rho'])
 print('Test2 MAD median rho=%.4f %d/%d positive' % (md.rho.median(), (md.rho>0).sum(), len(md)), flush=True)
 
 # Test 3: TCGA depth proxy
-xena = pd.read_csv('/Volumes/tjogzt4T/data/xena/tcgapancan/EB++AdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena.gz', sep='\t', index_col=0)
+xena = pd.read_csv(str(DATA_ROOT / "xena/tcgapancan/EB++AdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena.gz"), sep='\t', index_col=0)
 xena = xena[~xena.index.duplicated(keep='first')]
 tg = [g for g in top_genes if g in xena.index]
 T = np.log2(xena.loc[tg].values.astype(np.float64) + 1.0)

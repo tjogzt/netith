@@ -11,7 +11,7 @@
 #           key_metrics); failures do not abort the remaining steps.
 # Inputs  : all data under data/ and results/ (see each script header);
 #           optional external data-disk mount $NETITH_DATA_DISK (default
-#           /Volumes/tjogzt4T) for GDSC/TCGA/scRNA-seq raw files.
+#           /Volumes/Mac DS, or auto-detected) for GDSC/TCGA/scRNA-seq raw files.
 # Outputs : results/{gdsc,tcga,neoadjuvant,control,scrnaseq_validation,
 #           depmap}/... plus results/figures/r/* and pipeline_run_log.csv
 # Usage   : Rscript code/R/run_all.R

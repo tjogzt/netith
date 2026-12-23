@@ -5,6 +5,13 @@ Subsets the focused gene set by expression variance to find
 the minimum number of genes needed for ρ≥0.95 with full NetITH.
 """
 
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
+
 import numpy as np
 import pandas as pd
 from pathlib import Path
@@ -13,8 +20,8 @@ from scipy.stats import spearmanr
 import time, warnings
 warnings.filterwarnings("ignore")
 
-DATA_DIR = "/Volumes/thinkplus/network/subject10/data/gdsc"
-OUTPUT_DIR = Path("/Volumes/thinkplus/network/subject10/results/depmap")
+DATA_DIR = str(REPO_ROOT / "data/gdsc")
+OUTPUT_DIR = Path(str(REPO_ROOT / "results/depmap"))
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 SEED = 42
@@ -30,7 +37,7 @@ print("=" * 70)
 print("\n[1] Loading...", flush=True)
 
 # CollecTRI
-net = pd.read_csv("/Volumes/thinkplus/network/subject10/data/collectri_network.csv")
+net = pd.read_csv(str(REPO_ROOT / "data/collectri_network.csv"))
 net = net[['source', 'target', 'weight']].drop_duplicates()
 
 # GDSC
@@ -54,7 +61,7 @@ expr_sym.index = [ensg_to_sym[g] for g in expr_sym.index]
 expr_sym = expr_sym[~expr_sym.index.duplicated(keep='first')]
 
 # Focused genes
-focused_file = "/Volumes/thinkplus/network/subject10/results/focused_genes_collectri.txt"
+focused_file = str(REPO_ROOT / "results/focused_genes_collectri.txt")
 with open(focused_file) as f:
     focused_genes = set(line.strip() for line in f if line.strip())
 
@@ -62,7 +69,7 @@ gdsc_genes = set(expr_sym.index)
 focused_in_gdsc = sorted(focused_genes & gdsc_genes)
 
 # Full NetITH
-netith_full = pd.read_csv("/Volumes/thinkplus/network/subject10/results/gdsc/gdsc_netith_cell_lines.csv", index_col=0)
+netith_full = pd.read_csv(str(REPO_ROOT / "results/gdsc/gdsc_netith_cell_lines.csv"), index_col=0)
 all_cells = sorted(set(netith_full.index) & set(expr_sym.columns))
 
 # Use 200 cells for exploration

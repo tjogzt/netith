@@ -21,6 +21,13 @@ Pipeline:
   7. Clinical validation
 """
 
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
+
 import scanpy as sc
 import numpy as np
 import pandas as pd
@@ -39,8 +46,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 # ─── Config ───────────────────────────────────────────────────
 
-DATA_PATH = "/Volumes/tjogzt4T/data/scrnaseq_reference/134d34af-cbcd-4837-9310-3d1f83ec6f18.h5ad"
-OUTPUT_DIR = Path("/Volumes/thinkplus/network/subject10/results")
+DATA_PATH = str(DATA_ROOT / "scrnaseq_reference/134d34af-cbcd-4837-9310-3d1f83ec6f18.h5ad")
+OUTPUT_DIR = Path(str(REPO_ROOT / "results"))
 N_HVGS = 2000          # Initial HVG selection (broad)
 N_GENES_FOCUSED = 600  # Final focused gene set for GRN
 N_CELLS_MAX = 8000

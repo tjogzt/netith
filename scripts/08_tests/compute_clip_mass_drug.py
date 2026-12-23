@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """A1 follow-up: does the fully renormalized variant (H') change the drug
 association? Spearman per drug under H vs H' on the 286-drug panel."""
+
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
 import numpy as np, pandas as pd
 from pathlib import Path
 from scipy.stats import spearmanr
 
-ROOT = Path("/Volumes/thinkplus/network/subject10")
-DATA_ROOT = Path("/Volumes/tjogzt4T/data")
+ROOT = Path(str(REPO_ROOT))
+DATA_ROOT = Path(str(DATA_ROOT))
 
 clip = pd.read_csv(ROOT / "results/control/clip_mass_gdsc.csv", index_col=0)
 ic = pd.read_csv(DATA_ROOT / "gdsc_download" / "GDSC2_IC50_all.csv")

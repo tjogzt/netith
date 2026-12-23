@@ -32,29 +32,44 @@ PANEL_DIR   <- file.path(RESULTS_DIR, "figures", "r", "panels") # per-panel expo
 # ---- random seed (project-wide standard, see project norms) ---------------
 SEED <- 49L
 set.seed(SEED)
-DATA_DISK <- Sys.getenv("NETITH_DATA_DISK", unset = "/Volumes/tjogzt4T")  # external data-disk mount root (override via env var)
+# External data-disk mount root (the directory that CONTAINS a "data/" folder).
+# Override with the NETITH_DATA_DISK environment variable. When unset, pick the
+# first mount that actually contains the raw inputs, so the project can move
+# between disks (e.g. "/Volumes/Mac DS" after moving off "/Volumes/tjogzt4T").
+DATA_DISK <- Sys.getenv("NETITH_DATA_DISK", unset = "")
+if (!nzchar(DATA_DISK)) {
+  .cand <- c("/Volumes/Mac DS", "/Volumes/tjogzt4T")
+  .ok <- .cand[vapply(.cand, function(d) {
+    file.exists(file.path(d, "data", "gdsc_download", "GDSC2_IC50_all.csv")) ||
+      file.exists(file.path(d, "data", "PSet_CTRPv2.rds"))
+  }, logical(1))]
+  DATA_DISK <- if (length(.ok)) .ok[[1]] else "/Volumes/Mac DS"
+  rm(.cand, .ok)
+}
 
 
 # ---- unified NPG (Nature Publishing Group) colour palette ----------------
 # NetITH is #2E6F8E (steel blue) throughout; GDSC red; TCGA green; signature blue.
-COL_NETITH <- "#2E6F8E"   # NetITH (main)
-COL_GDSC   <- "#C03A2B"   # GDSC / drug-response datasets
-COL_TCGA   <- "#4A7C59"   # TCGA / clinical datasets
-COL_SIG    <- "#374E6E"   # signature / comparison methods
-COL_NER    <- "#D9922E"   # NER / AP-1 related
-COL_NS     <- "#9C8AA5"   # non-significant / neutral
+# Unified olive-apricot palette (vivid-figure-skill default), mapped onto the
+# original NPG semantic roles; one role = one colour across all figures.
+COL_NETITH <- "#606C38"   # NetITH (main) - olive
+COL_GDSC   <- "#DDA15E"   # GDSC / drug-response datasets - apricot
+COL_TCGA   <- "#BC6C25"   # TCGA / clinical datasets - brown
+COL_SIG    <- "#4A5A2B"   # signature / comparison methods - dark olive
+COL_NER    <- "#936639"   # NER / AP-1 related - deep tan
+COL_NS     <- "#A68A64"   # non-significant / neutral - muted tan
 COL_REF    <- "#8A7B6C"   # reference line / secondary
-COL_GREY   <- "#E0E0E0"   # background points
-COL_ACCENT <- "#5B8C5A"   # semantic-free emphasis (e.g. concordant/selected marks)
+COL_GREY   <- "#E4DFD6"   # background points - warm light
+COL_ACCENT <- "#7F4F24"   # semantic-free emphasis - dark brown
 COL_BLACK  <- "#000000"
 
 # ---- named extension colours (formerly NPG_COLORS[7]/[8] direct indices) ----
-COL_PHOSPHO <- "#FF7F00"  # phospho layer (figS11)
-COL_MRNASI  <- "#668B6E"  # mRNAsi stemness (figS13D)
-COL_EREG    <- "#D9922E"  # EREG persister marker + DTP-up points (figS13C/D)
+COL_PHOSPHO <- "#7F4F24"  # phospho layer (figS11)
+COL_MRNASI  <- "#4A5A2B"  # mRNAsi stemness (figS13D)
+COL_EREG    <- "#936639"  # EREG persister marker + DTP-up points (figS13C/D)
 
 NPG_COLORS <- c(COL_NETITH, COL_GDSC, COL_TCGA, COL_SIG, COL_NER, COL_NS,
-                COL_MRNASI, COL_EREG, "#7A6F9E", "#8C6D5D")
+                COL_MRNASI, COL_EREG, "#283618", "#7F4F24")
 
 # ---- journal canvas constants (double column = 180 mm, direct output) ------
 # Rule: target size straight out; NEVER generate large then shrink.
@@ -63,9 +78,9 @@ PANEL_W_FULL    <- 180 * MM2IN   # 7.0866 in double-column full width
 PANEL_W_HALF    <-  85 * MM2IN   # single column
 PANEL_W_THIRD   <-  57 * MM2IN   # one third of double column
 PANEL_W_QUARTER <-  45 * MM2IN   # one quarter of double column
-FONT_BASE   <- 8    # base font size (pt) at final print size
-FONT_TITLE  <- 8    # panel titles
-FONT_LABEL  <- 9    # panel letters (A/B/C, bold)
+FONT_BASE   <- 8.5  # base font size (pt) at final print size
+FONT_TITLE  <- 9    # panel titles
+FONT_LABEL  <- 10   # panel letters (A/B/C, bold)
 
 # ---- ggplot2 publication theme -------------------------------------------------
 theme_pub <- function(base_size = FONT_BASE, base_family = "Arial") {
@@ -77,14 +92,14 @@ theme_pub <- function(base_size = FONT_BASE, base_family = "Arial") {
       axis.title         = element_text(size = base_size),
       legend.text        = element_text(size = base_size),
       legend.title       = element_text(size = base_size),
-      legend.key.size    = unit(0.35, "cm"),
+      legend.key.size    = unit(0.30, "cm"),
       legend.background  = element_blank(),
       panel.grid.minor   = element_blank(),
-      panel.grid.major   = element_line(linewidth = 0.2, colour = "grey92"),
+      panel.grid.major   = element_blank(),
       panel.border       = element_blank(),
       strip.text         = element_text(size = base_size, face = "bold"),
       plot.title         = element_text(size = FONT_TITLE, face = "bold"),
-      plot.margin        = margin(2, 2, 2, 2, "mm")
+      plot.margin        = margin(1.5, 1.5, 1.5, 1.5, "mm")
     )
 }
 

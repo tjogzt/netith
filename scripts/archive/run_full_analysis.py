@@ -14,6 +14,13 @@ Usage:
     python scripts/run_full_analysis.py [--subset N] [--method {correlation,pyscenic}]
 """
 
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
+
 import scanpy as sc
 import numpy as np
 import pandas as pd
@@ -36,8 +43,8 @@ from src.network_entropy.spectral import batch_spectral_entropy
 
 # ─── Configuration ────────────────────────────────────────────
 
-DATA_PATH = "/Volumes/tjogzt4T/data/scrnaseq_reference/134d34af-cbcd-4837-9310-3d1f83ec6f18.h5ad"
-OUTPUT_DIR = Path("/Volumes/thinkplus/network/subject10/results")
+DATA_PATH = str(DATA_ROOT / "scrnaseq_reference/134d34af-cbcd-4837-9310-3d1f83ec6f18.h5ad")
+OUTPUT_DIR = Path(str(REPO_ROOT / "results"))
 N_HVGS = 2000  # Number of highly variable genes
 N_CELLS_MAX = 50000  # Max cells to process (subsample)
 MIN_CELLS_PER_PATIENT = 10  # Min cells for patient-level NetITH
@@ -528,7 +535,7 @@ def _get_human_tf_list() -> List[str]:
     Falls back to a curated short list if full list unavailable.
     """
     # Try to load from file first
-    tf_file = Path("/Volumes/thinkplus/network/subject10/data/external/human_tfs.txt")
+    tf_file = Path(str(REPO_ROOT / "data/external/human_tfs.txt"))
     if tf_file.exists():
         with open(tf_file) as f:
             return [line.strip() for line in f if line.strip()]

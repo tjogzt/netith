@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
 """SR Test 3 (TCGA depth orthogonality), corrected: EB++ xena is already log2-scale."""
+
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
 import json, time
 import numpy as np
 import pandas as pd
@@ -10,12 +17,12 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / 'results' / 'P01_supplement' / 'sr_fourtest'
 t0=time.time()
 # reuse gene list: top-800 by GDSC variance (recompute quickly)
-expr = pd.read_csv('/Volumes/thinkplus/network/subject10/data/gdsc/rna_expr.csv', index_col=0)
-annot = pd.read_csv('/Volumes/thinkplus/network/subject10/data/gdsc/cell_annot.csv', index_col=0)
+expr = pd.read_csv(str(REPO_ROOT / "data/gdsc/rna_expr.csv"), index_col=0)
+annot = pd.read_csv(str(REPO_ROOT / "data/gdsc/cell_annot.csv"), index_col=0)
 def norm(x): return ''.join(ch for ch in str(x).upper() if ch.isalnum())
 idmap={norm(k):norm(v) for k,v in annot['cellid'].items()}
 expr.columns=[idmap.get(norm(c),norm(c)) for c in expr.columns]
-smap=pd.read_csv('/Volumes/thinkplus/network/subject10/data/gdsc/ensg_symbol_map.csv')
+smap=pd.read_csv(str(REPO_ROOT / "data/gdsc/ensg_symbol_map.csv"))
 smap=smap.set_index(smap.columns[0])[smap.columns[1]].to_dict()
 expr.index=[smap.get(g,g) for g in expr.index]
 G=np.log2(expr.values.astype(np.float64)+1.0)
@@ -23,13 +30,13 @@ std=G.std(1); G=G[std>0.05]; genes=expr.index.tolist()
 top800=np.argsort(-G.std(1))[:800]
 top_genes=[genes[i] for i in top800]
 
-edges=pd.read_csv('/Volumes/thinkplus/network/subject10/data/external/string_ppi_human_v12_highconf.csv')
+edges=pd.read_csv(str(REPO_ROOT / "data/external/string_ppi_human_v12_highconf.csv"))
 info=pd.read_csv(OUT.parent/'string_protein_info.gz',compression='gzip',sep='\t')
 p2s=dict(zip(info['#string_protein_id'],info['preferred_name']))
 edges['s1']=edges['protein1'].map(p2s); edges['s2']=edges['protein2'].map(p2s)
 edges=edges.dropna(subset=['s1','s2'])
 
-xena=pd.read_csv('/Volumes/tjogzt4T/data/xena/tcgapancan/EB++AdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena.gz',sep='\t',index_col=0)
+xena=pd.read_csv(str(DATA_ROOT / "xena/tcgapancan/EB++AdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena.gz"),sep='\t',index_col=0)
 xena=xena[~xena.index.duplicated(keep='first')]
 tg=[g for g in top_genes if g in xena.index]
 T=xena.loc[tg].values.astype(np.float64)  # already log2 scale

@@ -67,7 +67,7 @@ pB <- ggplot(dc, aes(rho, y, fill = pathway)) +
   annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -0.6, size = FONT_BASE/.pt,
            fontface = "bold", colour = COL_NER,
            label = sprintf("%.0f%% positive\ndirection", 100 * mean(dc$rho > 0))) +
-  labs(title = sprintf("B  GDSC pan-drug resistance (n=%d drugs; %d FDR<0.05)", nrow(dc), sum(dc$fdr < 0.05)),
+  labs(title = sprintf("B  GDSC pan-drug resistance\n(n=%d drugs; %d FDR<0.05)", nrow(dc), sum(dc$fdr < 0.05)),
        x = "Spearman \u03c1 (NetITH vs. ln IC\u2085\u2080)", y = NULL) +
   theme_pub() +
   theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())

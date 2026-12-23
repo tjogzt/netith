@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """GSE20194 reduced-construction sensitivity (top-300 variable genes, as in the GSE25066 legacy variant).
 Pre-specified rule: the fixed 239-gene construction is primary; this is a sensitivity analysis."""
+
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
 import gzip, json
 import numpy as np
 import pandas as pd
@@ -44,7 +51,7 @@ def parse_series_matrix(path):
 
 # probe->symbol from GPL570
 mapping={}
-with gzip.open('/Volumes/tjogzt4T/data/geo/GPL570.annot.gz','rt',errors='replace') as f:
+with gzip.open(str(DATA_ROOT / "geo/GPL570.annot.gz"),'rt',errors='replace') as f:
     header=None
     for line in f:
         if line.startswith('#') or line.startswith('!') or line.startswith('^'): continue

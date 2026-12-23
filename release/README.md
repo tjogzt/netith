@@ -1,8 +1,10 @@
+> **Note (2026-12-22)**: this `release/` directory is the 2026-09 snapshot kept for record. The canonical, current submission package is `results/submission/` built from the repository root; the title, target journal (*Patterns*) and numbers in the root README supersede the ones below.
+
 # NetITH — a spectral-entropy descriptor of transcription-factor networks
 
 **NetITH: a characterized spectral-entropy descriptor of transcription-factor networks, with a four-test reporting protocol for network-state scores**
 
-Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T
+Mo Q, Chen P, Xu C, Wang Y, Hu T, Sun Q, Zhu T
 Department of Obstetrics and Gynecology, National Clinical Research Center for Obstetrics and Gynecology, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China
 
 This repository is the complete, runnable replication package for the NetITH manuscript (target: *Bioinformatics*, Oxford University Press; submission in preparation). All manuscript figures, extended-data figures, supplementary figures and tables can be reproduced end-to-end from the scripts and data below (~3 h on a standard workstation).
@@ -71,7 +73,7 @@ python3 scripts/08_tests/test_index_invariance.py
 | Variable | Purpose | Default |
 |---|---|---|
 | `NETITH_DATA_ROOT` | Python pipeline data directory | `<repo>/data` |
-| `NETITH_DATA_DISK` | External data-disk mount root (R side) | `/Volumes/tjogzt4T` |
+| `NETITH_DATA_DISK` | External data-disk mount root (R side) | auto-detected (`/Volumes/Mac DS`) |
 | `NETITH_PYTHON` | Python interpreter used by `run_all.R` | `/opt/anaconda3/bin/python` |
 | `NETITH_COLLECTRI_PKL` | CollecTRI pickle cache location | `/tmp/collectri_net.pkl` (auto-built from `data/collectri_network.csv` when absent) |
 | `NETITH_GDSC_EXPR` / `_MAP` / `_ANNOT` | GDSC expression cache overrides (rna_expr.csv / ensg_symbol_map.csv / cell_annot.csv) | `<repo>/data/gdsc/*` |
@@ -85,7 +87,7 @@ The R layer is the authoritative implementation for figures and manuscript stati
 
 ## Citation
 
-Hu T, Mo Q, Chen P, Xu C, Wang Y, Sun Q, Zhu T. NetITH: a characterized spectral-entropy descriptor of transcription-factor networks, with a four-test reporting protocol for network-state scores. *Bioinformatics* (submission in preparation).
+Mo Q, Chen P, Xu C, Wang Y, Hu T, Sun Q, Zhu T. NetITH: a characterized spectral-entropy descriptor of transcription-factor networks, with a four-test reporting protocol for network-state scores. *Bioinformatics* (submission in preparation).
 
 ## License
 

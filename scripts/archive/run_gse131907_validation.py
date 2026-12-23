@@ -6,6 +6,13 @@ Streaming approach: two-pass through gzip file, no intermediate files.
 - Pass 2: extract only CollecTRI genes × sampled cells
 """
 
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
+
 import numpy as np
 import pandas as pd
 import gzip
@@ -19,10 +26,10 @@ import scipy.linalg
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-DATA_DIR = "/Volumes/tjogzt4T/data/geo/GSE131907"
+DATA_DIR = str(DATA_ROOT / "geo/GSE131907")
 EXPR_PATH = f"{DATA_DIR}/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz"
 ANNO_PATH = f"{DATA_DIR}/GSE131907_Lung_Cancer_cell_annotation.txt.gz"
-OUTPUT_DIR = Path("/Volumes/thinkplus/network/subject10/results/gse131907")
+OUTPUT_DIR = Path(str(REPO_ROOT / "results/gse131907"))
 N_CELLS_STRATUM = 150
 SEED = 42
 
@@ -42,7 +49,7 @@ def load_collectri_genes() -> Set[str]:
     except Exception as e:
         print(f"CollecTRI download failed: {e}")
         print("Using focused genes from previous pipeline run")
-        with open('/Volumes/thinkplus/network/subject10/results/focused_genes_collectri.txt') as f:
+        with open(str(REPO_ROOT / "results/focused_genes_collectri.txt")) as f:
             genes = set(line.strip() for line in f if line.strip())
         print(f"  {len(genes)} focused genes")
         return genes, None

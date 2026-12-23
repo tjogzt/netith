@@ -11,6 +11,13 @@ Outputs:
   results/control/ccle_independent_panel.json   overlap, NetITH-vs-GDSC concordance, per-readout stats
   results/control/ccle_independent_panel_drugs.csv
 """
+
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
 from pathlib import Path
 import json
 import numpy as np
@@ -19,8 +26,8 @@ from scipy.stats import spearmanr
 from statsmodels.stats.multitest import multipletests
 
 ROOT = Path(__file__).resolve().parents[2]
-CCLE_EXPR = Path('/Volumes/tjogzt4T/data/xena/ccle/CCLE_DepMap_18Q2_RNAseq_RPKM_20180502.gct')
-CCLE_DRUG = Path('/Volumes/tjogzt4T/data/xena/ccle/CCLE_NP24.2009_Drug_data_2015.02.24.csv')
+CCLE_EXPR = Path(str(DATA_ROOT / "xena/ccle/CCLE_DepMap_18Q2_RNAseq_RPKM_20180502.gct"))
+CCLE_DRUG = Path(str(DATA_ROOT / "xena/ccle/CCLE_NP24.2009_Drug_data_2015.02.24.csv"))
 MIN_LINES = 30
 
 

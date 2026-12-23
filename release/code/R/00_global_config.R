@@ -32,7 +32,20 @@ PANEL_DIR   <- file.path(RESULTS_DIR, "figures", "r", "panels") # per-panel expo
 # ---- random seed (project-wide standard, see project norms) ---------------
 SEED <- 49L
 set.seed(SEED)
-DATA_DISK <- Sys.getenv("NETITH_DATA_DISK", unset = "/Volumes/tjogzt4T")  # external data-disk mount root (override via env var)
+# External data-disk mount root (the directory that CONTAINS a "data/" folder).
+# Override with the NETITH_DATA_DISK environment variable. When unset, pick the
+# first mount that actually contains the raw inputs, so the project can move
+# between disks (e.g. "/Volumes/Mac DS" after moving off "/Volumes/tjogzt4T").
+DATA_DISK <- Sys.getenv("NETITH_DATA_DISK", unset = "")
+if (!nzchar(DATA_DISK)) {
+  .cand <- c("/Volumes/Mac DS", "/Volumes/tjogzt4T")
+  .ok <- .cand[vapply(.cand, function(d) {
+    file.exists(file.path(d, "data", "gdsc_download", "GDSC2_IC50_all.csv")) ||
+      file.exists(file.path(d, "data", "PSet_CTRPv2.rds"))
+  }, logical(1))]
+  DATA_DISK <- if (length(.ok)) .ok[[1]] else "/Volumes/Mac DS"
+  rm(.cand, .ok)
+}
 
 
 # ---- unified NPG (Nature Publishing Group) colour palette ----------------

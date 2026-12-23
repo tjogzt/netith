@@ -856,7 +856,7 @@ def write_markdown_report(all_results):
     lines.append("## 10-Dimension Deep Analysis for Manuscript v5.0")
     lines.append("")
     lines.append(f"**Generated:** 2026-08-09")
-    lines.append(f"**Project:** /Volumes/thinkplus/network/subject10")
+    lines.append(f"**Project:** NetITH repository root")
     lines.append("")
     lines.append("---")
     lines.append("")

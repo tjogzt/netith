@@ -102,12 +102,12 @@ pB <- ggplot(hr_cohorts, aes(x = hr, y = cohort, colour = class)) +
   theme_pub() +
   theme(axis.text.y = element_text(size = 8))
 
-# ---- assemble: stacked, single column ----------------------------------------
-composite <- pA / pB
-save_fig(composite, NAME, height_mm = 118, width_mm = 85)
+# ---- assemble: side-by-side, full width --------------------------------------
+composite <- pA | pB
+save_fig(composite, NAME, height_mm = 62, width_mm = 180)
 save_panels(list(pA, pB), NAME)
 
 cat("=== FigS5 key numbers ===\n")
 print(d_cohorts[, c("cohort", "d", "lo", "hi", "p")])
 print(hr_cohorts[, c("cohort", "hr", "lo", "hi", "p")])
-cat(sprintf("[figS5] composite 85 mm wide x 118 mm tall\n"))
+cat(sprintf("[figS5] composite 180 mm wide x 62 mm tall\n"))

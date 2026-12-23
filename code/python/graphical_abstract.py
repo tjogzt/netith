@@ -14,6 +14,13 @@ final figure size (16 x 9 in @ 300 dpi).
 Outputs: results/submission/graphical_abstract.png (300 dpi) and .pdf
 Run    : /opt/anaconda3/bin/python code/python/graphical_abstract.py
 """
+
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -21,7 +28,7 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Circle, Rectangl
 import numpy as np
 from pathlib import Path
 
-ROOT = Path("/Volumes/thinkplus/network/subject10")
+ROOT = Path(str(REPO_ROOT))
 OUT = ROOT / "results" / "submission"
 
 # ---- palette -----------------------------------------------------------------

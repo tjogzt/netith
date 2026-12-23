@@ -13,6 +13,13 @@ NER-5: DrugComb 8/14 Back-Translation Validation
 Output: results/depmap/ner/
 """
 
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
+
 import numpy as np
 import pandas as pd
 import os, sys, warnings
@@ -31,11 +38,11 @@ SEED = 42
 np.random.seed(SEED)
 
 # ─── Paths ──────────────────────────────────────────────────
-DATA_DIR    = Path("/Volumes/thinkplus/network/subject10/data")
+DATA_DIR    = Path(str(REPO_ROOT / "data"))
 GDSC_DIR    = DATA_DIR / "gdsc"
-GDSC2_DIR   = Path("/Volumes/tjogzt4T/data/gdsc_download")
-RESULTS_GDSC= Path("/Volumes/thinkplus/network/subject10/results/gdsc")
-RESULTS_DM  = Path("/Volumes/thinkplus/network/subject10/results/depmap")
+GDSC2_DIR   = Path(str(DATA_ROOT / "gdsc_download"))
+RESULTS_GDSC= Path(str(REPO_ROOT / "results/gdsc"))
+RESULTS_DM  = Path(str(REPO_ROOT / "results/depmap"))
 OUT_DIR     = RESULTS_DM / "ner"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 (OUT_DIR / "figures").mkdir(exist_ok=True)

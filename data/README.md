@@ -25,14 +25,19 @@ before running the pipeline (sizes in the tens of GB):
 The exact file names, accessions, and download dates are recorded in
 `results/submission/ENVIRONMENT.txt` and in the manuscript's Online Methods
 (Data Provenance). Processed NetITH matrices are deposited on Zenodo
-(DOI at submission) and mirrored in `results/`.
+(DOI 10.5281/zenodo.25533767) and mirrored in `results/`.
 
 ## Data layout convention
 
-Scripts locate external data via `NETITH_DATA_ROOT` (environment variable,
-default `<repo>/data`). With the default, place datasets directly under
-`data/` exactly as named in the table above (e.g. `data/gdsc_download/GDSC2_IC50_all.csv`,
-`data/xena/...`, `data/geo/GSE131907/...`). If your data live elsewhere, set
+Scripts locate external data via `NETITH_DATA_ROOT` (environment variable).
+When it is unset, `scripts/netith_paths.py` checks candidate data roots in order
+— `<repo>/data`, then the mounted raw-data directories `/Volumes/Mac DS/data`
+and `/Volumes/tjogzt4T/data` — and uses the first that actually contains raw
+inputs (GDSC IC50, TCGA Xena, CTRPv2, DepMap). Under a root, datasets are laid
+out exactly as named in the table above (e.g. `gdsc_download/GDSC2_IC50_all.csv`,
+`xena/...`, `geo/GSE131907/...`). If your data live elsewhere, set
 `NETITH_DATA_ROOT=/path/to/data/root` — the layout below that root must match
 the paths used in the scripts (see `scripts/02_controls/run_tf_activity_baseline.py`
-for the simplest example).
+for the simplest example). R scripts use the mount root instead
+(`NETITH_DATA_DISK`, the directory that contains `data/`; auto-detected by
+`code/R/00_global_config.R`).

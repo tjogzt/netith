@@ -57,7 +57,9 @@ def von_neumann_entropy(
 
     Args:
         adj_matrix: Square adjacency matrix (N×N), weighted or unweighted.
-        normalize_laplacian: Whether to normalize the Laplacian.
+        normalize_laplacian: Whether to normalize the Laplacian. Defaults to
+                   True (standard von Neumann entropy). NetITH analysis uses
+                   False (L = D - A) with a symmetrised adjacency.
         eps: Small value to clip eigenvalues for numerical stability.
 
     Returns:
@@ -124,7 +126,9 @@ def batch_von_neumann_entropy(
 
     Args:
         adj_matrices: Array of shape (n_cells, n_nodes, n_nodes).
-        normalize_laplacian: Whether to normalize the Laplacian.
+        normalize_laplacian: Whether to normalize the Laplacian. Defaults to
+                   True (standard von Neumann entropy). NetITH analysis uses
+                   False (L = D - A) with a symmetrised adjacency.
         n_jobs: Number of parallel jobs (1 = sequential, -1 = all cores).
 
     Returns:

@@ -1,4 +1,11 @@
 """Debug DepMap ↔ GDSC cell line matching."""
+
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
 import pandas as pd, re
 
 def normalize_name(s):
@@ -54,7 +61,7 @@ for norm_name, orig_name in gdsc_norm.items():
 print(f'\nGDSC: {len(cell_lines)} lines')
 print(f'DepMap matches: {len(matches_all)}')
 
-crispr_raw = pd.read_csv('/Volumes/tjogzt4T/data/CRISPRGeneEffect.csv', index_col=0)
+crispr_raw = pd.read_csv(str(DATA_ROOT / "CRISPRGeneEffect.csv"), index_col=0)
 crispr_ids = set(crispr_raw.index.tolist())
 matched_in_crispr = [ach for ach in matches_all if ach in crispr_ids]
 print(f'In CRISPR data: {len(matched_in_crispr)} / {len(matches_all)}')

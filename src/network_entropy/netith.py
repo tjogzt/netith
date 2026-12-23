@@ -318,3 +318,45 @@ def compute_netith_pan_cancer(
             entropies, list(metadata.keys()), n_bins=n_bins
         )
     return results
+
+# ─── Canonical bulk NetITH construction (manuscript "NetITH computation") ──
+
+def netith_bulk_entropy(adjacency: np.ndarray, eps: float = 1e-12) -> float:
+    """Canonical bulk NetITH: clipped spectral entropy of the signed Laplacian.
+
+    Implements the manuscript construction exactly:
+      1. symmetrise the directed TF->target adjacency: A <- A + A.T
+      2. unnormalised Laplacian L = D - A (normalize_laplacian=False)
+      3. clip negative eigenvalues at 0, normalise by the *unclipped* trace
+      4. H = -sum_i p_i log2 p_i over p_i = max(lambda_i, 0) / Tr(L) > 0
+
+    This is a standalone re-implementation of the paper's construction (it
+    does not call `von_neumann_entropy`, whose defaults are the standard
+    normalised-Laplacian entropy). It validates the input and fixes the
+    symmetrisation and normalisation choices so callers cannot silently
+    compute a different descriptor.
+
+    Args:
+        adjacency: Square (N x N) adjacency matrix; need not be symmetric.
+        eps: Trace threshold below which an empty network returns 0.0.
+
+    Returns:
+        NetITH bulk entropy in bits.
+
+    Raises:
+        ValueError: if adjacency is not a finite square 2-D array.
+    """
+    A = np.asarray(adjacency, dtype=float)
+    if A.ndim != 2 or A.shape[0] != A.shape[1]:
+        raise ValueError(f"adjacency must be a square 2-D matrix, got shape {A.shape}")
+    if not np.isfinite(A).all():
+        raise ValueError("adjacency contains non-finite values")
+    A = A + A.T
+    L = np.diag(A.sum(axis=1)) - A
+    trace_L = float(np.trace(L))
+    if trace_L < eps:
+        return 0.0
+    eigenvalues = np.clip(np.linalg.eigvalsh(L), 0.0, None)
+    p = eigenvalues / trace_L
+    p = p[p > 0]
+    return float(-np.sum(p * np.log2(p)))

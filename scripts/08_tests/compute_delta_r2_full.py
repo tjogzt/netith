@@ -3,13 +3,20 @@
 run_p08_drug_robustness.py section 3 (lineage + expression MAD + PC1 +
 proliferation metagene), replacing the 30-drug subsample.
 """
+
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
 import numpy as np, pandas as pd, os, sys
 from pathlib import Path
 from numpy.linalg import lstsq, svd
 from scipy.stats import spearmanr, wilcoxon
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", "/Volumes/tjogzt4T/data"))
+DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(DATA_ROOT)))
 GDSC = Path(os.environ.get("NETITH_GDSC_EXPR", str(ROOT / "data" / "gdsc")))
 OUT = ROOT / "results" / "depmap" / "p08_drug_robustness"
 

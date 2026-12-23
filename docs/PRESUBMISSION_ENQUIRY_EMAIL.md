@@ -21,7 +21,7 @@ ORCID: 0009-0001-0779-2245
 
 Attached / pasted below for reference:
 
-Title: NetITH: a transcription-factor network entropy with lineage-dependent, readout- and panel-variable drug associations, and a provisional four-test audit list
+Title: NetITH: transcription-factor network entropy with lineage-, readout- and panel-dependent drug associations and a provisional four-test audit list
 
 Abstract: Tumour transcriptomes differ not only in abundance but in how transcription-factor–target interactions are engaged. We define NetITH as the von Neumann entropy of a sample-specific Laplacian on a CollecTRI TF–target graph (239 nodes) with cohort-level expression weights, and evaluate it in 1,013 cell lines, 11,069 tumour and matched-normal samples and 31,777 single cells. NetITH is independent of mutation burden. It tracks higher ln(IC50) for all 286 GDSC compounds (276 with FDR<0.05) — an association that recurs in a second panel (CTRPv2: ln(IC50) median ρ=0.194; AAC 0.133 in the resistance direction), is absent for the GDSC AUC readout (median ρ=0.019) and in PRISM (median ρ=0.002), lies largely between lineages (lineage-adjusted ≤0.061), and is not explained by measured doubling time, with incremental R² of 0.0019. In TCGA the survival association is inconclusive (HR=0.953 per SD, p=0.118); a neoadjuvant cohort shows no association under the fixed-network recomputation (OR=0.86 per SD, p=0.29). Cell-line TF coefficients attenuate substantially in tumours under the fixed network (*JUN*-only R² 0.28→0.126). Predicted drug combinations show no DrugComb enrichment (p=0.75). NetITH is therefore a characterized network-state descriptor, not a biomarker. We distill a four-test reporting protocol for such descriptors.
 ---

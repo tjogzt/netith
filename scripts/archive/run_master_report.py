@@ -378,7 +378,7 @@ def generate_report(modules, findings):
 
 ---
 
-*报告由Z-9自动化生成 | 项目路径: /Volumes/thinkplus/network/subject10*
+*报告由Z-9自动化生成 | 项目路径: NetITH repository root*
 """
     
     return report

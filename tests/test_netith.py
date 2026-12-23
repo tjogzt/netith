@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from src.network_entropy.netith import (
     compute_netith,
     compute_netith_per_sample,
+    netith_bulk_entropy,
 )
 
 
@@ -102,3 +103,44 @@ class TestComputeNetITHPerSample:
         for sample, metrics in results.items():
             assert "netith" in metrics
             assert metrics["n_cells_used"] == 100
+
+class TestNetithBulkEntropy:
+    """Canonical bulk NetITH wrapper: symmetrisation, validation, values."""
+
+    def test_asymmetric_equals_symmetrised(self):
+        A = np.array([[0.0, 2.0, 0.0], [1.0, 0.0, 3.0], [0.0, 1.0, 0.0]])
+        assert netith_bulk_entropy(A) == pytest.approx(netith_bulk_entropy(A + A.T), rel=1e-12)
+
+    def test_matches_manual_construction(self):
+        A = np.array([[0.0, 2.0, 0.5], [1.0, 0.0, 3.0], [0.0, 1.0, 0.0]])
+        S = A + A.T
+        L = np.diag(S.sum(axis=1)) - S
+        lam = np.clip(np.linalg.eigvalsh(L), 0.0, None)
+        p = lam / np.trace(L)
+        manual = -np.sum(p[p > 0] * np.log2(p[p > 0]))
+        assert netith_bulk_entropy(A) == pytest.approx(manual, rel=1e-10)
+
+    def test_rejects_non_square_and_non_finite(self):
+        with pytest.raises(ValueError):
+            netith_bulk_entropy(np.zeros((2, 3)))
+        A = np.array([[0.0, 1.0], [1.0, 0.0]]); A[0, 1] = np.nan
+        with pytest.raises(ValueError):
+            netith_bulk_entropy(A)
+
+    def test_empty_network_returns_zero(self):
+        assert netith_bulk_entropy(np.zeros((4, 4))) == 0.0
+    def test_signed_edges_trigger_eigenvalue_clipping(self):
+        A = np.array([[0.0, -2.0, 1.0], [0.0, 0.0, 1.0], [0.0, 1.0, 0.0]])
+        S = A + A.T
+        L = np.diag(S.sum(axis=1)) - S
+        ev = np.linalg.eigvalsh(L)
+        assert ev.min() < 0.0  # signed weights give a negative Laplacian eigenvalue
+        lam = np.clip(ev, 0.0, None)
+        p = lam / np.trace(L)
+        manual = -np.sum(p[p > 0] * np.log2(p[p > 0]))
+        assert netith_bulk_entropy(A) == pytest.approx(manual, rel=1e-10)
+
+    def test_isolated_node_does_not_change_entropy(self):
+        A = np.array([[0.0, 1.0, 0.0], [1.0, 0.0, 1.0], [0.0, 1.0, 0.0]])
+        A2 = np.zeros((4, 4)); A2[:3, :3] = A
+        assert netith_bulk_entropy(A2) == pytest.approx(netith_bulk_entropy(A), rel=1e-12)

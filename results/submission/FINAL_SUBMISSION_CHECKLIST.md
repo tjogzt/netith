@@ -1,43 +1,50 @@
 # Final submission checklist (Patterns, Cell Press)
 
 **Prepared**: 2026-12-06
-**Manuscript**: NetITH: a transcription-factor network entropy with lineage-dependent, readout- and
-panel-variable drug associations, and a provisional four-test audit list
+**Manuscript**: NetITH: transcription-factor network entropy with lineage-, readout- and
+panel-dependent drug associations and a provisional four-test audit list
 **Target**: *Patterns* (Cell Press), research article, format-free initial submission
 **Corresponding author**: Tao Zhu (zhutao@tjh.tjmu.edu.cn; ORCID 0009-0001-0779-2245)
 **First author**: Qingqing Mo (ORCID 0009-0000-2946-2362)
 
 ## Canonical deliverables
 
+**Single source of truth.** `results/MANUSCRIPT_DRAFT.md` (main text) and `results/submission/Supplementary_Information.md` (SI) are the editable sources; `.tex`, `.pdf` and `.docx` in this directory are generated from them (`scripts/08_tests/build_submission_pdfs.py` for tex/pdf; pandoc for docx). Edit the markdown, then regenerate; do not edit the tex/docx by hand.
+
 | File | Format | Pages / size | Notes |
 |---|---|---|---|
-| `MANUSCRIPT_DRAFT.pdf` | PDF | 26 pages | Canonical built PDF, justified, 0 missing glyphs |
+| `MANUSCRIPT_DRAFT.pdf` | PDF | 25 pages | Canonical built PDF, justified, 0 missing glyphs |
 | `MANUSCRIPT_DRAFT.tex` | LaTeX source | — | Pandoc + xelatex pipeline |
-| `MANUSCRIPT_DRAFT.docx` | Word | 43 KB | Regenerated 2026-12-06 from the current markdown |
-| `Supplementary_Information.pdf` | PDF | 54 pages | 0 missing glyphs |
+| `MANUSCRIPT_DRAFT.docx` | Word | 44 KB | Regenerated 2026-12-23 from the current markdown |
+| `Supplementary_Information.pdf` | PDF | 56 pages | 0 missing glyphs |
 | `Supplementary_Information.tex` | LaTeX source | — | Same pipeline |
-| `Supplementary_Information.docx` | Word | 2.8 MB | Regenerated 2026-12-06 with embedded figures |
+| `Supplementary_Information.docx` | Word | 2.9 MB | Regenerated 2026-12-23 with embedded figures |
 | `Cover_Letter.pdf` | PDF | 3 pages | Dated 2026-12-06 |
-| `Cover_Letter.docx` | Word | Current | Regenerated 2026-12-06 |
+| `Cover_Letter.docx` | Word | Current | Regenerated 2026-12-23 |
 | `Author_Biosketches.docx` | Word | Current | Regenerated 2026-12-06 |
 | `graphical_abstract.png` / `.pdf` | Image | 4800 x 2700 px | Regenerated with current PRISM numbers |
 | `figures/` | Images | 300 dpi | 4 main figures + 15 supplementary figures + 73 panel files |
 | `tables/`, `source_data/` | CSV | — | Rendered tables and per-panel source data |
 | `SHA256_MANIFEST.txt` | Text | 175 entries | Checksums for the submission files |
 | `REPORTING_SUMMARY.md` | Markdown | — | Updated author order, funding, survival and replication numbers |
-| `INVENTORY_OF_SUPPORTING_INFORMATION.md` | Markdown | — | Regenerated: 4 main figures, 2 main tables, 15 SI figures, 30 SI tables, 28 notes |
+| `eTOC_blurb.md` | Markdown | 73 words | eTOC blurb (≤80 words) |
+| `INVENTORY_OF_SUPPORTING_INFORMATION.md` | Markdown | — | Regenerated: 4 main figures, 3 main tables, 15 SI figures, 30 SI tables, 28 notes |
 | `SI_MAPPING_TABLE.md` | Markdown | — | Regenerated: all 36 SI items map to a main-text token |
 | `DATA_PACKAGE_MANIFEST.md` | Markdown | — | Includes addendum for the review-response analyses |
 
 ## Compliance and verification
 
-- Summary: **142 words** (journal limit 150).
-- Narrative main text (Introduction, Results, Discussion): **6,823 words**, below the journal's
-  8,000-word advisory limit excluding STAR Methods, references and supplementary information.
-  With Experimental procedures the total is 8,198 words excluding declarations, figure legends and
-  references.
-- Display items: 4 main figures and 2 main tables (within the journal's advisory limit).
-- References: 58/58 cited in the manuscript or SI; no out-of-range citations.
+- Title: **145 characters including spaces** (limit 145).
+- Summary: **147 words** (limit 150).
+- Highlights: 4 bullets of 82 / 80 / 72 / 71 characters (limit 85 each).
+- Bigger picture: 215 words (limit 300).
+- eTOC blurb: 73 words (limit 80; `eTOC_blurb.md`).
+- Narrative main text (Introduction, Results, Discussion): **6,413 words** excluding Table 1–3
+  (6,934 including tables); Patterns describes research articles as typically ~5,000–7,000 words
+  with no strict limit. With Experimental procedures: 7,787 words (8,308 including tables).
+- Display items: 4 main figures and 3 main tables (Patterns sets no strict limit).
+- References: 58/58 cited (30 main-text references numbered by first citation, superscript in text;
+  39 supplemental references numbered [S1]–[S39] in the SI).
 - SI items: 28 notes (SI-N0 is a navigation note), 30 rendered/list tables (S1–S27 and S29–S31;
   S28 unused), 15 supplementary figures.
 - Author metadata: 7 authors, 7 ORCIDs, funding grants 82403759/82403616/82403469 and both
@@ -46,7 +53,7 @@ panel-variable drug associations, and a provisional four-test audit list
   figures, 73 panel files**; canonical PDFs contain **0 missing glyphs**; SHA-256 manifest has
   **175 entries** and matches the current files.
 - Data and code availability: all primary data public and listed with accessions; analysis code at
-  https://github.com/tjogzt/netith; processed matrices and rendered tables in the submission
+  https://github.com/tjogzt/netith; archived at Zenodo, DOI 10.5281/zenodo.25533767; processed matrices and rendered tables in the submission
   package; large matrices and checksums described in `DATA_PACKAGE_MANIFEST.md`.
 
 ## Build environment
@@ -61,8 +68,7 @@ panel-variable drug associations, and a provisional four-test audit list
 
 ## Pre-submission actions still owned by the authors
 
-1. Insert the Zenodo DOI for code and processed data (placeholder currently says it will be inserted
-   at the formatting stage).
+1. Zenodo DOI inserted 2026-12-22: 10.5281/zenodo.25533767 (concept 10.5281/zenodo.25533766; archive netith-v5.8-2026-12-22.zip).
 2. Optional: check journal reference style at revision (initial submission is format-free).
 3. Confirm author order, corresponding author and funding text one last time in the submission
    system.

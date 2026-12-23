@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
 """Refresh Supplementary_Table_26 with the fixed 239-gene construction (pre-specified primary)."""
+
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
 import gzip, json
 import numpy as np
 import pandas as pd
@@ -7,7 +14,7 @@ from pathlib import Path
 from scipy.stats import mannwhitneyu
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-DATA = Path('/Volumes/thinkplus/network/subject10/data/external/gse25066')
+DATA = Path(str(REPO_ROOT / "data/external/gse25066"))
 OUT = ROOT / 'results' / 'P01_supplement'
 
 def vn_entropy(L):

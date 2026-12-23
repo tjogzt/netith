@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Supplementary Figure 16: guide-pseudobulk cross-validation of AP-1 CRISPRi
+(official figshare K562_gwps bulk file; SI-N24C addendum).
+Panels: (A) forest plot of NetITH effect (d vs non-targeting controls),
+(B) knockdown efficacy of individual AP-1 guides, (C) genome-wide calibration
+of bulk NetITH versus knockdown efficiency."""
+
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
+import json
+import numpy as np
+import pandas as pd
+import anndata as ad
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from pathlib import Path
+from scipy.stats import mannwhitneyu, spearmanr
+
+ROOT = Path(str(REPO_ROOT))
+RES = ROOT / 'results' / 'P01_supplement'
+OUT = ROOT / 'results' / 'submission' / 'figures'
+
+rng = np.random.default_rng(42)
+
+# ---------- reload inputs and recompute per-row NetITH ----------
+a = ad.read_h5ad(RES / 'k562_gwps_normalized_bulk_01.h5ad')
+rownames = np.array(a.obs.index.astype(str))
+gene_of = np.array([r.split('_')[1] for r in rownames])
+fe = a.obs.fold_expr.values.astype(float)
+
+foc = [g.strip() for g in (ROOT / 'results/focused_genes_collectri.txt')
+       .read_text().splitlines() if g.strip()]
+var_genes = np.array(a.var.gene_name.astype(str))
+genes = [g for g in foc if g in set(var_genes)]
+net = pd.read_csv(ROOT / 'data/collectri_network.csv')
+gs = set(genes)
+nf = net[net.source.isin(gs) & net.target.isin(gs)]
+gi = {g: i for i, g in enumerate(genes)}
+edges = [(gi[r.source], gi[r.target], abs(float(r.weight))) for _, r in nf.iterrows()]
+gcol = {g: int(np.where(var_genes == g)[0][0]) for g in genes}
+X = a.X
+if hasattr(X, 'toarray'):
+    X = X.toarray()
+X = X.astype(np.float64)
+mu = X.mean(0)
+sd = X.std(0, ddof=0)
+sd[sd == 0] = np.nan
+
+def netith_of(z):
+    ng = len(genes)
+    A = np.zeros((ng, ng))
+    for (i, j, w) in edges:
+        v = w * abs(z[i]) * abs(z[j])
+        A[i, j] = v
+        A[j, i] = v
+    deg = A.sum(1)
+    L = np.diag(deg) - A
+    ev = np.linalg.eigvalsh(L)
+    ev = ev[ev > 1e-12]
+    tot = ev.sum()
+    if tot <= 0:
+        return 0.0
+    rho = ev / tot
+    return -float(np.sum(rho * np.log2(rho)))
+
+neth = np.empty(X.shape[0])
+for k in range(X.shape[0]):
+    z = np.zeros(len(genes))
+    for i, g in enumerate(genes):
+        s = sd[gcol[g]]
+        z[i] = np.clip((X[k, gcol[g]] - mu[gcol[g]]) / s, -3, 3) if s and not np.isnan(s) else 0.0
+    neth[k] = netith_of(z)
+
+AP1 = ['JUN', 'FOS', 'FOSL1', 'ATF3', 'STAT3', 'JUNB', 'JUND', 'FOSB']
+ctrl_m = gene_of == 'non-targeting'
+ctrl = neth[ctrl_m]
+
+def pooled_sd(x, y):
+    n1, n2 = len(x), len(y)
+    v = ((n1 - 1) * np.var(x, ddof=1) + (n2 - 1) * np.var(y, ddof=1)) / (n1 + n2 - 2)
+    return np.sqrt(v)
+
+def d_of(x, y):
+    x = np.asarray(x)
+    if len(x) == 1:
+        return (x[0] - np.mean(y)) / np.std(y, ddof=1)
+    s = pooled_sd(x, y)
+    return (np.mean(x) - np.mean(y)) / s
+
+def ctrl_only_ci(x, y, n=2000):
+    """CI in bits reflecting control sampling only (per-target n=1-2 guides)."""
+    y = np.asarray(y)
+    ds = np.empty(n)
+    for b in range(n):
+        yb = rng.choice(y, len(y), replace=True)
+        ds[b] = np.mean(x) - np.mean(yb)
+    return float(np.percentile(ds, 2.5)), float(np.percentile(ds, 97.5))
+
+def full_ci(x, y, n=2000):
+    xa, ya = np.asarray(x), np.asarray(y)
+    ds = np.empty(n)
+    for b in range(n):
+        ds[b] = np.mean(rng.choice(xa, len(xa), replace=True)) - \
+                np.mean(rng.choice(ya, len(ya), replace=True))
+    return float(np.percentile(ds, 2.5)), float(np.percentile(ds, 97.5))
+
+rows = []
+for g in AP1:
+    m = gene_of == g
+    if not m.any():
+        continue
+    x = neth[m]
+    d = np.mean(x) - np.mean(ctrl)
+    lo, hi = ctrl_only_ci(x, ctrl)
+    mw = mannwhitneyu(x, ctrl, alternative='two-sided').pvalue
+    kd = np.nanmedian(fe[m])
+    rows.append(dict(target=g, n=int(m.sum()), d=d, lo=lo, hi=hi, p=mw, kd=kd))
+
+ap1_x = neth[np.isin(gene_of, AP1)]
+d_pool = np.mean(ap1_x) - np.mean(ctrl)
+lo_p, hi_p = full_ci(ap1_x, ctrl)
+mw_p = mannwhitneyu(ap1_x, ctrl, alternative='two-sided').pvalue
+rows.append(dict(target='AP-1 pooled', n=int(len(ap1_x)), d=d_pool, lo=lo_p, hi=hi_p,
+                 p=mw_p, kd=np.nan))
+forest = pd.DataFrame(rows)
+print(forest.to_string(index=False))
+
+# ---------- figure ----------
+plt.rcParams.update({'pdf.fonttype': 42, 'ps.fonttype': 42,
+                     'font.family': 'Arial', 'font.size': 8.5, 'axes.linewidth': 0.6,
+                     'xtick.direction': 'out', 'ytick.direction': 'out',
+                     'axes.spines.top': False, 'axes.spines.right': False})
+C_AP1 = '#606C38'
+C_CTRL = '#A68A64'
+C_GREY = '#E4DFD6'
+
+fig = plt.figure(figsize=(8.6, 3.0), facecolor='white')
+gs = fig.add_gridspec(1, 3, width_ratios=[1.35, 0.85, 1.2], wspace=0.45)
+
+# (A) forest
+axA = fig.add_subplot(gs[0])
+f = forest.iloc[::-1].reset_index(drop=True)
+y = np.arange(len(f))
+for i, r in f.iterrows():
+    is_pool = r.target == 'AP-1 pooled'
+    col = '#4A5A2B' if is_pool else C_AP1
+    axA.errorbar(r.d, y[i], xerr=[[r.d - r.lo], [r.hi - r.d]],
+                 fmt='o', ms=4.5 if is_pool else 3.5, color=col,
+                 elinewidth=1.4 if is_pool else 0.9, capsize=2.5,
+                 zorder=3, markeredgecolor='white', markeredgewidth=0.4)
+rest_guides = neth[(gene_of != 'non-targeting') & ~np.isin(gene_of, AP1)]
+rest_sd = np.std(rest_guides, ddof=1)
+axA.axvline(0, color='0.35', lw=0.9)
+axA.axvspan(-rest_sd, rest_sd, color='0.85', alpha=0.35, zorder=0)
+axA.set_yticks(y)
+axA.set_yticklabels([f'{r.target}  (n={r.n})' for _, r in f.iterrows()])
+axA.set_xlabel("$\\Delta$NetITH vs non-targeting controls (bits)")
+axA.set_xlim(-0.9, 0.9)
+axA.text(0.02, 1.02, 'A', transform=axA.transAxes, fontsize=10, fontweight='bold', va='bottom')
+axA.text(0.03, -0.24, f'grey band: \u00b11 SD of 10,663 other-gene guides '
+                       f'({rest_sd:.3f} bits)',
+         transform=axA.transAxes, fontsize=6, color='0.35')
+
+# (B) knockdown efficiency per guide
+axB = fig.add_subplot(gs[1])
+ap1_rows = np.isin(gene_of, AP1)
+guide_lab = [r.split('_')[1] + '_' + r.split('_')[2] for r in rownames[ap1_rows]]
+kd = 100 * (1 - fe[ap1_rows])
+order = np.argsort(kd)
+axB.barh(np.arange(len(kd)), kd[order], height=0.62, color=C_AP1, alpha=0.85)
+axB.axvline(0, color='0.35', lw=0.9)
+axB.set_yticks(np.arange(len(kd)))
+axB.set_yticklabels([guide_lab[i] for i in order])
+axB.set_xlabel('Knockdown efficiency (%)')
+axB.set_xlim(-80, 120)
+for j, i in enumerate(order):
+    axB.text(kd[i] + 3, j, f'{kd[i]:.0f}%', va='center', fontsize=6)
+axB.text(0.02, 1.02, 'B', transform=axB.transAxes, fontsize=10, fontweight='bold', va='bottom')
+
+# (C) genome-wide calibration
+axC = fig.add_subplot(gs[2])
+gm = (gene_of != 'non-targeting') & ~np.isnan(fe) & np.isfinite(neth)
+xc = np.log10(fe[gm] + 1e-4)
+yc = neth[gm]
+hb = axC.hexbin(xc, yc, gridsize=42, bins='log', cmap='Greys', mincnt=1)
+axC.grid(False)
+axB.grid(False)
+axC.scatter(np.log10(fe[ap1_rows] + 1e-4), neth[ap1_rows],
+            s=26, facecolors='none', edgecolors=C_AP1, linewidths=1.1, zorder=5)
+for j, i in enumerate(np.where(ap1_rows)[0]):
+    axC.annotate(gene_of[i], (np.log10(fe[i] + 1e-4), neth[i]),
+                 fontsize=6, color=C_AP1, xytext=(3, 3), textcoords='offset points')
+r_all, p_all = spearmanr(fe[gm], yc)
+m2 = gm & (fe < 0.5)
+r_kd, p_kd = spearmanr(fe[m2], neth[m2])
+axC.text(0.97, 0.03,
+         f'all guides  $r=${r_all:.3f}, $p=${p_all:.2f}, $n$={int(gm.sum()):,}\n'
+         f'effective KD (fold<0.5)  $r=${r_kd:.3f}, $p=${p_kd:.2f}, $n$={int(m2.sum()):,}',
+         transform=axC.transAxes, fontsize=6.2, va='bottom', ha='right',
+         bbox=dict(boxstyle='round,pad=0.35', fc='white', ec='0.8', lw=0.5))
+axC.set_xlabel('$\\log_{10}$(fold expression vs control)')
+axC.set_ylabel('Bulk-level NetITH (bits)')
+axC.text(0.02, 1.02, 'C', transform=axC.transAxes, fontsize=10, fontweight='bold', va='bottom')
+
+for ext in ['png', 'pdf']:
+    fig.savefig(OUT / f'FigS16_gwps_bulk_crossval.{ext}', dpi=300, bbox_inches='tight', facecolor='white')
+print('saved', OUT / 'FigS16_gwps_bulk_crossval.png')

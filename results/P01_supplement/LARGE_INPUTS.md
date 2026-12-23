@@ -58,3 +58,9 @@
 | results/P01_supplement/replogle_k562_essential.h5ad | 1546729675 | /Users/taozhu/.codex/worktrees/53e7/subject10/results/P01_supplement/replogle_k562_essential.h5ad |
 | results/P01_supplement/string_protein_info.gz | 1970090 | /Users/taozhu/.codex/worktrees/53e7/subject10/results/P01_supplement/string_protein_info.gz |
 | results/P01_supplement/tian_crispri.h5ad | 289389479 | /Users/taozhu/.codex/worktrees/53e7/subject10/results/P01_supplement/tian_crispri.h5ad |
+
+## 2026-12-06 新增（figshare 官方 bulk 文件，经 Zenodo 镜像获取）
+
+| 相对路径 | 大小 (bytes) | 来源 |
+|---|---|---|
+| results/P01_supplement/k562_gwps_normalized_bulk_01.h5ad | 374587922 | Replogle 2022 figshare 20029387 file 35773217；figshare 直连 403，经 Zenodo 14237197 source_data.zip 按 Range 抽取；CRC32 0x50b55c72 与 zip 中央目录一致 |

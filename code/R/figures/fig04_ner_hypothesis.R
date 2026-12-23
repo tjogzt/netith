@@ -78,7 +78,7 @@ top20 <- n3[order(-get(slope_col))][1:20]
 top20[, drug := factor(drug, levels = rev(drug))]     # largest slope on top
 pC <- ggplot(top20, aes(get(slope_col), drug)) +
   geom_col(fill = COL_GDSC, alpha = .bar_alpha, width = 0.7) +
-  labs(title = sprintf("C  NER-3: drug sensitization ranking (top 20 of %d)", nrow(n3)),
+  labs(title = sprintf("C  NER-3: drug sensitization\n(top 20 of %d drugs)", nrow(n3)),
        x = slope_col, y = NULL) +
   theme_pub()
 

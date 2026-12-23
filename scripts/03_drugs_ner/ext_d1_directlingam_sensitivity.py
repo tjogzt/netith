@@ -11,6 +11,13 @@ Notes   : Same pre-specified variable set and complete-case filter as
           ext_d1_causal_validation.py; this runs the actual DirectLiNGAM algorithm
           (lingam package) as a sensitivity analysis for the simplified procedure.
 """
+
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
 import json, os
 from pathlib import Path
 import numpy as np
@@ -20,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 DATA_DIR = DATA_ROOT / "gdsc"
 IC50_PATH = Path(os.environ.get(
-    "GDSC_IC50_PATH", "/Volumes/tjogzt4T/data/gdsc_download/GDSC2_IC50_all.csv"))
+    "GDSC_IC50_PATH", str(DATA_ROOT / "gdsc_download/GDSC2_IC50_all.csv")))
 RES = ROOT / "results" / "depmap"
 SEED = 42
 rng = np.random.RandomState(SEED)
@@ -51,7 +58,7 @@ ic50_mat = ic50_raw.pivot_table(index="CELL_LINE_NAME", columns="DRUG_NAME",
 
 # --- same DepMap-mapped cell-line set as ext_d1_causal_validation.py ---------
 CRISPR_PATH = Path(os.environ.get("DEPMAP_CRISPR_PATH",
-                                  "/Volumes/tjogzt4T/data/CRISPRGeneEffect.csv"))
+                                  str(DATA_ROOT / "CRISPRGeneEffect.csv")))
 crispr_ids = pd.read_csv(CRISPR_PATH, usecols=[0], index_col=0).index.str.strip()
 meta = pd.read_csv(DATA_ROOT / "external/depmap_metadata.csv")
 ach_to_stripped, gdsc_stripped_to_orig = {}, {}

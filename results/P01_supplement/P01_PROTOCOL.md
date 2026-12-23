@@ -46,3 +46,26 @@
 - Construction: NetITH_cell on the 239-gene focused set (genes present in the 9,866-token vocabulary); per-cell |z|·|z'|, z across all cells clipped +/-3, symmetric Laplacian, negative-eigenvalue clipping.
 - Primary test: for each AP-1-family target with >=30 cells (JUN, FOS, FOSL1, ATF3, STAT3, JUNB, JUND, FOSB), NetITH_cell versus non-targeting controls; Mann-Whitney p and pooled-SD d; BH FDR across the 8 targets.
 - Secondary: knockdown-efficacy check, JUN expression in JUN-targeted versus control cells (one-sided MW).
+
+## I. Official bulk-file cross-validation of AP-1 CRISPRi (addendum, executed 2026-12-06)
+- Data: official figshare bulk pseudobulk `K562_gwps_normalized_bulk_01.h5ad`
+  (figshare 20029387 file 35773217; figshare direct blocked from this host,
+  obtained via Zenodo record 14237197 `source_data.zip` Range-extraction;
+  CRC32 0x50b55c72 verified against the zip central directory).
+- Status: post-hoc corroboration (not pre-specified before 2026-12-06);
+  replicates the pre-specified addendum H test at guide-pseudobulk resolution.
+- Construction: identical NetITH formula; 54/239 focused genes present in the
+  bulk vocabulary (8,248 genes), 104 CollecTRI edges; z per gene across all
+  11,258 guide rows, clipped +/-3, negative-eigenvalue clipping.
+- Primary: 10 AP-1-family guides (JUN 1, FOS 2, FOSB 2, FOSL1 1, FOSL2 1,
+  JUNB 1, JUND 1, ATF3 1, STAT3 1; FOSL2 added to the mirror list) versus the
+  585 non-targeting control rows present in the file: pooled-SD d, bootstrap
+  95% CI (2,000 resamples), Mann-Whitney p.
+- Secondary: per-target d; knockdown-efficacy readout (obs.fold_expr);
+  genome-wide calibration of bulk NetITH versus fold_expr across all gene
+  guides (Spearman), including the effective-KD subset (fold_expr<0.5).
+- Outputs: scripts/P01_supplement/run_gwps_bulk_crossval.py,
+  results/P01_supplement/k562_gwps_bulk_netith_crossval.csv,
+  k562_gwps_bulk_netith_crossval_summary.json,
+  k562_gwps_bulk_kd_calibration.json,
+  k562_gwps_normalized_bulk_01.h5ad (+ .PROVENANCE.md).

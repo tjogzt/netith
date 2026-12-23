@@ -8,6 +8,7 @@ Runs pandoc (md -> tex), injects figure floats, fixes supplementary figure width
 then compiles with xelatex (two passes each). Output dir: results/submission/.
 """
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -43,8 +44,8 @@ def run(cmd, **kw):
 
 
 def pandoc(src, dst):
-    run(f"pandoc {src} -o {dst} --standalone -V CJKmainfont=STSong "
-        f"-V 'mainfont=STIX Two Text' -H {HEADER}")
+    run(f"pandoc {shlex.quote(str(src))} -o {shlex.quote(str(dst))} --standalone "
+        f"-V CJKmainfont=STSong -V 'mainfont=STIX Two Text' -H {shlex.quote(str(HEADER))}")
 
 
 def escape_tex(s):

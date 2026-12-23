@@ -1,8 +1,8 @@
 # NetITH Submission Data Package Manifest
 
-**Manuscript**: NetITH: a transcription-factor network entropy with lineage-dependent, readout- and panel-variable drug associations, and a provisional four-test audit list
+**Manuscript**: NetITH: transcription-factor network entropy with lineage-, readout- and panel-dependent drug associations and a provisional four-test audit list
 **Target journal**: *Patterns* (Cell Press)
-**Status**: Deposition-ready mapping. All files listed below exist under `results/` in the project repository `/Volumes/thinkplus/network/subject10`. Paths updated 2026-11-28 to the archived submission artifacts (`results/submission/source_data/`, `results/submission/tables/`) so the automated consistency check runs from a clean checkout.
+**Status**: Deposition-ready mapping. All files listed below exist under `results/` in this project repository. Paths updated 2026-11-28 to the archived submission artifacts (`results/submission/source_data/`, `results/submission/tables/`) so the automated consistency check runs from a clean checkout.
 
 ---
 
@@ -16,6 +16,7 @@
 | Fig 4 | NER as hypothesis generation | `results/submission/figures/Fig4_ner_hypothesis_generation.pdf` |
 | Supplementary Fig 1 | Spatial transcriptomics (single sections, hypothesis-generating) | `results/submission/figures/FigS1_spatial_transcriptomics.pdf` |
 | Supplementary Fig. 15 | Calibration / DCA / nomogram (moved from main) | `results/submission/figures/FigS15_calibration_dca_nomogram.pdf` |
+| Supplementary Fig. 16 | Guide-pseudobulk cross-validation of AP-1 CRISPRi (official K562 bulk file) | `results/submission/figures/FigS16_gwps_bulk_crossval.pdf` |
 
 Regeneration: `python3 scripts/07_figures/generate_manuscript_figures_v2.py` (fail-fast, real data).
 
@@ -88,14 +89,14 @@ These three files + the 24 table files above constitute the minimum reproducible
 ## 5. Deposition Plan (C-1 / C-2)
 
 - **GitHub** (code + tables): this repository (`scripts/`: 59 main pipeline scripts in 8 staged directories; `results/submission/tables/` CSVs). MIT license. README draft with full code map: `results/submission/GITHUB_README.md`. → github.com/tjogzt/netith
-- **Zenodo** (frozen data release): the 24 supplementary tables + NetITH value matrices + 12 figure PDFs, versioned with DOI. → [Zenodo DOI placeholder]
+- **Zenodo** (frozen data release): the 24 supplementary tables + NetITH value matrices + 12 figure PDFs, versioned with DOI. → https://doi.org/10.5281/zenodo.25533767 (concept DOI 10.5281/zenodo.25533766)
 - **Large raw inputs** are public from their consortia (GDSC, TCGA via GDC, DepMap 26Q1, DrugComb, IMvigor210, GSE131907, 10x Visium/Xenium datasets); no re-hosting of raw files planned.
 - DOIs to be inserted into the manuscript Methods ("Code and Data Availability") and cover letter upon release.
 
 ## 6. Pre-Submission Remaining Actions
 
 - [x] Create GitHub repository and push code (82 scripts + manifest) — https://github.com/tjogzt/netith
-- [ ] Generate Zenodo deposition; obtain DOI
+- [x] Generate Zenodo deposition; DOI 10.5281/zenodo.25533767 (published 2026-12-22; file netith-v5.8-2026-12-22.zip, 27,529,289 bytes, SHA-256 567699396272341587ff9d379f6a1ddd3672a8b9fd1e374e8b5a3e53c670c70d)
 - [ ] Fill author list, affiliations, ORCIDs, and corresponding-author details (manuscript + cover letter placeholders)
 - [ ] Confirm suggested-reviewer contact details and conflict-of-interest statements
 - [ ] Final pass on figure resolution (journal requires ≥300 dpi raster / vector PDFs — all PDFs vector by construction)

@@ -15,14 +15,21 @@ Outputs (results/control/):
   construction_selection_split_full_menu.json   summary (selection frequency, held-out distribution,
                                       optimism, selection-adjusted permutation p)
 """
+
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
 import argparse, json
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr, wilcoxon
 
-ROOT = '/Volumes/thinkplus/network/subject10/'
+ROOT = str(REPO_ROOT)
 DATA = ROOT + 'data/gdsc/'
-IC50 = '/Volumes/tjogzt4T/data/gdsc_download/GDSC2_IC50_all.csv'
+IC50 = str(DATA_ROOT / "gdsc_download/GDSC2_IC50_all.csv")
 OUT = ROOT + 'results/control/'
 SEED = 49
 MIN_LINES = 30

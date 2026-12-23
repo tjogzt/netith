@@ -13,6 +13,13 @@ Key concept: S_spot(von Neumann entropy from spot-local GRN) +
               S_neighborhood(entropy incorporating k-nearest spatial neighbors)
 """
 
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
+
 import numpy as np
 import pandas as pd
 import os, sys, warnings
@@ -32,10 +39,10 @@ import seaborn as sns
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-OUTPUT_DIR = Path("/Volumes/thinkplus/network/subject10/results/depmap")
+OUTPUT_DIR = Path(str(REPO_ROOT / "results/depmap"))
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 (OUTPUT_DIR / "figures").mkdir(exist_ok=True)
-GSE_DIR = Path("/Volumes/thinkplus/network/subject10/results/gse131907")
+GSE_DIR = Path(str(REPO_ROOT / "results/gse131907"))
 
 SEED = 42
 np.random.seed(SEED)

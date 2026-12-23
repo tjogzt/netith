@@ -24,25 +24,30 @@ tcga <- fread(file.path(RESULTS_DIR, "tcga", "tcga_netith.csv")); tcga[, 1 := NU
 null <- jsonlite::fromJSON(file.path(RESULTS_DIR, "control", "random_graph_null_summary.json"))
 
 # ---- Panel A: schematic (pure ggplot annotation) ----------------------------
-pA <- ggplot() + xlim(0, 8) + ylim(0, 6) +
-  annotate("rect", xmin = c(0.5, 3.0, 5.5), xmax = c(2.5, 5.0, 7.5),
+pA <- ggplot() + xlim(0, 7.6) + ylim(0, 6) +
+  annotate("rect", xmin = c(0.1, 2.7, 5.3), xmax = c(2.3, 4.9, 7.5),
            ymin = c(4.2, 4.2, 4.2), ymax = c(5.35, 5.35, 5.35),
            fill = COL_NETITH, alpha = 0.12, colour = COL_NETITH, linewidth = 1.0) +
-  annotate("rect", xmin = c(0.5, 3.0, 5.5), xmax = c(2.5, 5.0, 7.5),
+  annotate("rect", xmin = c(0.1, 2.7, 5.3), xmax = c(2.3, 4.9, 7.5),
            ymin = c(1.2, 1.2, 1.2), ymax = c(2.35, 2.35, 2.35),
            fill = c(COL_NETITH, COL_NER, COL_NER), alpha = 0.12,
            colour = c(COL_NETITH, COL_NER, COL_NER), linewidth = 1.0) +
-  annotate("text", x = c(1.5, 4.0, 6.5, 1.5, 4.0, 6.5),
+  annotate("text", x = c(1.2, 3.8, 6.4, 1.2, 3.8, 6.4),
            y = c(4.77, 4.77, 4.77, 1.77, 1.77, 1.77),
            label = c("TF\u2192Target\n(CollecTRI)", "Weighted graph\nA = |z|\u00b7|z\u2032|",
                      "Laplacian\nL = D \u2212 A", "Eigendecomp.\n\u03bb\u2081 \u2026 \u03bb\u2099",
                      "vN entropy\nH = \u2212\u03a3 \u03bb\u0303\u1d62 log\u2082 \u03bb\u0303\u1d62", "NetITH"),
            size = FONT_BASE/.pt, fontface = "bold", colour = c(COL_NETITH, COL_NETITH, COL_NETITH,
                                                          COL_NETITH, COL_NER, COL_NER)) +
-  annotate("segment", x = c(2.5, 7.5, 7.5), xend = c(3.0, 5.5, 5.5),
-           y = c(4.8, 4.8, 3.4), yend = c(4.8, 3.4, 3.4),
-           arrow = arrow(length = unit(1.5, "mm"), type = "closed"),
+  # connectors: row 1 left->right; wrap from Laplacian down and back to Eigendecomp.; row 2 left->right
+  annotate("segment", x = c(2.3, 4.9), xend = c(2.7, 5.3), y = c(4.8, 4.8), yend = c(4.8, 4.8),
+           arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = "grey50", linewidth = 0.5) +
+  annotate("segment", x = c(6.4, 6.4), xend = c(6.4, 1.2), y = c(4.2, 3.0), yend = c(3.0, 3.0),
            colour = "grey50", linewidth = 0.5) +
+  annotate("segment", x = 1.2, xend = 1.2, y = 3.0, yend = 2.35,
+           arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = "grey50", linewidth = 0.5) +
+  annotate("segment", x = c(2.3, 4.9), xend = c(2.7, 5.3), y = c(1.77, 1.77), yend = c(1.77, 1.77),
+           arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = "grey50", linewidth = 0.5) +
   labs(title = "A  NetITH computation") +
   theme_void(base_size = FONT_BASE) +
   theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0))
@@ -59,7 +64,7 @@ pB <- ggplot() +
            label = sprintf("GDSC (n=%s cell lines)\nmedian=%.2f\n\nTCGA (n=%s tumour + normal samples)\nmedian=%.2f",
                            format(length(g_vals), big.mark = ","), median(g_vals),
                            format(length(t_vals), big.mark = ","), median(t_vals)),
-           fill = "white", label.size = NA) +
+           fill = "white") +
   labs(title = "B  NetITH distribution", x = "NetITH", y = "Density") +
   theme_pub()
 
@@ -80,7 +85,7 @@ pC <- ggplot() +
            label = sprintf("tumour (n=%s)\nmedian=%.2f\n\nnormal (n=%s)\nmedian=%.2f",
                            format(length(tv), big.mark = ","), median(tv),
                            format(length(nv), big.mark = ","), median(nv)),
-           fill = "white", label.size = NA) +
+           fill = "white") +
   annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -0.6, size = FONT_BASE/.pt,
            colour = "dimgrey",
            label = if (mw_p < 0.001) sprintf("Mann-Whitney p=%.1e", mw_p) else sprintf("Mann-Whitney p=%.2f", mw_p)) +
@@ -89,22 +94,27 @@ pC <- ggplot() +
   theme_pub()
 
 # ---- Panel D: real vs null drug-association strength ---------------------------
-pD <- ggplot(data.frame(x = c("CollecTRI\nnetwork", "1,000 rewired\nnetworks"),
-                        y = c(null$real_median_rho, null$null_median_rho_mean),
-                        sd = c(0, null$null_median_rho_sd)),
-             aes(x, y, fill = x)) +
-  geom_col(width = 0.55, alpha = 0.8) +
-  geom_errorbar(aes(ymin = y - sd, ymax = y + sd), width = 0.15, linewidth = 0.3) +
-  scale_fill_manual(values = c(COL_NER, "grey70"), guide = "none") +
-  labs(title = "D  Drug-association strength vs. degree-preserving null",
-       x = NULL, y = "median Spearman \u03c1 (286 drugs)") +
-  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
-  annotate("text", x = 1, y = null$real_median_rho, vjust = -0.8, size = FONT_BASE/.pt,
-           label = sprintf("%.3f", null$real_median_rho)) +
-  annotate("text", x = 2, y = null$null_median_rho_mean + null$null_median_rho_sd,
-           vjust = -0.8, size = FONT_BASE/.pt,
-           label = sprintf("%.3f \u00b1 %.3f", null$null_median_rho_mean, null$null_median_rho_sd)) +
-  theme_pub()
+pD <- local({
+  d <- data.frame(
+    x = factor(c("CollecTRI\nnetwork", "1,000 rewired\nnetworks"),
+               levels = c("CollecTRI\nnetwork", "1,000 rewired\nnetworks")),
+    y = c(null$real_median_rho, null$null_median_rho_mean),
+    sd = c(0, null$null_median_rho_sd))
+  ggplot(d, aes(x, y, fill = x)) +
+    geom_col(width = 0.55, alpha = 0.8) +
+    geom_errorbar(aes(ymin = y - sd, ymax = y + sd), width = 0.15, linewidth = 0.3) +
+    scale_fill_manual(values = c("CollecTRI\nnetwork" = COL_NER, "1,000 rewired\nnetworks" = "grey75"),
+                      guide = "none") +
+    labs(title = "D  Drug-association strength vs. degree-preserving null",
+         x = NULL, y = "median Spearman \u03c1 (286 drugs)") +
+    scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
+    annotate("text", x = 1, y = null$real_median_rho, vjust = -0.8, size = FONT_BASE/.pt,
+             label = sprintf("%.3f", null$real_median_rho)) +
+    annotate("text", x = 2, y = null$null_median_rho_mean + null$null_median_rho_sd,
+             vjust = -0.8, size = FONT_BASE/.pt,
+             label = sprintf("%.3f \u00b1 %.3f", null$null_median_rho_mean, null$null_median_rho_sd)) +
+    theme_pub()
+})
 
 # ---- assemble: 2x2 grid, double-column 180 mm ----------------------------------
 panels <- list(pA, pB, pC, pD)

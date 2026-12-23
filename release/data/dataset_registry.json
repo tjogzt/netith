@@ -1,9 +1,10 @@
 {
   "scan_time": "2026-07-27T03:22:25.217545",
   "data_roots": [
-    "/Volumes/tjogzt4T/data/",
-    "/Volumes/thinkplus/network/subject10/data/raw",
-    "/Volumes/thinkplus/network/subject10/data/external"
+    "data/",
+    "data/raw",
+    "data/external",
+    "/Volumes/Mac DS/data/ (external data disk)"
   ],
   "by_category": {
     "scRNA-seq": [],

@@ -11,6 +11,13 @@ Usage:
 Output: results/figures/manuscript/
 """
 
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
+
 import os, sys, warnings, json
 import numpy as np
 import pandas as pd
@@ -35,7 +42,7 @@ plt.rcParams.update({
 })
 
 # ── Paths ──────────────────────────────────────────────────────────────────
-BASE = Path("/Volumes/thinkplus/network/subject10")
+BASE = Path(str(REPO_ROOT))
 # --- panel export (per-panel PDF + 300dpi PNG for review/patchwork assembly) ---
 PANEL_DIR = BASE / "results/figures/panels"
 def export_panels(fig, base_name):

@@ -5,6 +5,13 @@ H: GDSC Drug Combination Prediction
 — "AP-1 inhibitor + epigenetic drug" hypothesis testing
 """
 
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
+
 import numpy as np
 import pandas as pd
 import os, sys, warnings, json
@@ -19,8 +26,8 @@ import seaborn as sns
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-GDSC_OUTPUT = Path("/Volumes/thinkplus/network/subject10/results/gdsc")
-OUTPUT_DIR = Path("/Volumes/thinkplus/network/subject10/results/depmap")
+GDSC_OUTPUT = Path(str(REPO_ROOT / "results/gdsc"))
+OUTPUT_DIR = Path(str(REPO_ROOT / "results/depmap"))
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 (OUTPUT_DIR / "figures").mkdir(exist_ok=True)
 
@@ -131,7 +138,7 @@ drug_targets = {
 print("\n[2/4] Classifying GDSC drugs by TF module...")
 
 # Load drug sensitivity data
-GDSC_DIR_IC50 = "/Volumes/tjogzt4T/data/gdsc_download"
+GDSC_DIR_IC50 = str(DATA_ROOT / "gdsc_download")
 ic50_raw = pd.read_csv(f"{GDSC_DIR_IC50}/GDSC2_IC50_all.csv")
 all_drugs = sorted(ic50_raw['DRUG_NAME'].unique())
 print(f"  GDSC drugs: {len(all_drugs)}")

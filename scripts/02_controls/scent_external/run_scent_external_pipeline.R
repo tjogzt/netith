@@ -14,7 +14,9 @@
 #   results/control/scent_sr_gdsc.csv (cell_line, SR)
 suppressPackageStartupMessages({library(Matrix); library(parallel)})
 SCENT_DIR <- Sys.getenv("SCENT_DIR", "/tmp/SCENT-master")
-ROOT <- "/Volumes/thinkplus/network/subject10"
+.args <- commandArgs(trailingOnly = FALSE)
+.script <- sub("^--file=", "", .args[grep("^--file=", .args)])
+ROOT <- normalizePath(file.path(dirname(.script), "..", "..", ".."))  # repo root, relative to this script
 OUT <- file.path(ROOT, "results/control/scent_sr_gdsc.csv")
 
 source(file.path(SCENT_DIR, "R/DoIntegPPI.R"))

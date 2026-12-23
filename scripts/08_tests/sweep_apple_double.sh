@@ -1,7 +1,7 @@
 #!/bin/bash
 # Sweep AppleDouble (._*) sidecar junk generated on this exFAT volume.
 #
-# Why this exists: /Volumes/thinkplus is exFAT, which cannot store extended
+# Why this exists: the project previously lived on an exFAT volume, which cannot store extended
 # attributes. When any process (including git itself) writes files with xattrs
 # into .git/objects/pack/, macOS materializes a ._pack-*.idx/.pack/.rev
 # sidecar next to the real pack file. Git then tries to parse those sidecars

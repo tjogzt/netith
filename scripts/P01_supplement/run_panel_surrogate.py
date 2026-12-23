@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """P1: panel-compatible surrogate for NetITH. GDSC-trained ridge -> TCGA transfer with recalibration.
 Pre-specified in results/P01_supplement/P01_PROTOCOL.md. seed 42."""
+
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
 import json, time
 import numpy as np
 import pandas as pd
@@ -20,8 +27,8 @@ def zscore(X):
 
 t0 = time.time()
 # --- GDSC ---
-expr = pd.read_csv('/Volumes/thinkplus/network/subject10/data/gdsc/rna_expr.csv', index_col=0)
-annot = pd.read_csv('/Volumes/thinkplus/network/subject10/data/gdsc/cell_annot.csv', index_col=0)
+expr = pd.read_csv(str(REPO_ROOT / "data/gdsc/rna_expr.csv"), index_col=0)
+annot = pd.read_csv(str(REPO_ROOT / "data/gdsc/cell_annot.csv"), index_col=0)
 def norm(x):
     return ''.join(ch for ch in str(x).upper() if ch.isalnum())
 idmap = {norm(k): norm(v) for k, v in annot['cellid'].items()}
@@ -32,11 +39,11 @@ cells = [c for c in netg['cell_line'] if norm(c) in expr.columns]
 netg = netg[netg['cell_line'].isin(cells)]
 expr.columns = [norm(c) for c in expr.columns]
 expr = expr[[norm(c) for c in cells]]
-sym = pd.read_csv('/Volumes/thinkplus/network/subject10/data/gdsc/ensg_symbol_map.csv', nrows=5)
+sym = pd.read_csv(str(REPO_ROOT / "data/gdsc/ensg_symbol_map.csv"), nrows=5)
 print('sym cols', sym.columns.tolist())
 print('gdsc matched cells', len(cells), 'of', len(netg))
 # map ensg->symbol
-smap = pd.read_csv('/Volumes/thinkplus/network/subject10/data/gdsc/ensg_symbol_map.csv')
+smap = pd.read_csv(str(REPO_ROOT / "data/gdsc/ensg_symbol_map.csv"))
 smap = smap.set_index(smap.columns[0])[smap.columns[1]].to_dict()
 expr.index = [smap.get(g, g) for g in expr.index]
 expr = expr[~expr.index.duplicated(keep='first')]
@@ -90,7 +97,7 @@ print('focused238 cv_r2 %.3f' % ss, flush=True)
 
 # --- TCGA transfer ---
 print('loading TCGA xena...', flush=True)
-xena = pd.read_csv('/Volumes/tjogzt4T/data/xena/tcgapancan/EB++AdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena.gz', sep='\t', index_col=0)
+xena = pd.read_csv(str(DATA_ROOT / "xena/tcgapancan/EB++AdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena.gz"), sep='\t', index_col=0)
 xena = xena[~xena.index.duplicated(keep='first')]
 nett = pd.read_csv(ROOT/'results/submission/tables/Supplementary_Table_02_tcga_netith.csv')
 nett['sample'] = nett['sample'].astype(str)

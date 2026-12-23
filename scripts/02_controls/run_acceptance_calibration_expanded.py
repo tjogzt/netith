@@ -10,6 +10,13 @@ workstation, and that limitation is stated in the SI.
 
 Outputs: results/control/acceptance_calibration_expanded/{scores.json, summary.json, report.md}
 """
+
+# --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+from scripts.netith_paths import REPO_ROOT, DATA_ROOT  # noqa: E402
+
 from pathlib import Path
 import json
 import re
@@ -20,7 +27,7 @@ from statsmodels.stats.multitest import multipletests
 import statsmodels.api as sm
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA_ROOT = Path('/Volumes/tjogzt4T/data')
+DATA_ROOT = Path(str(DATA_ROOT))
 GDSC_EXPR = ROOT / 'data/gdsc/rna_expr.csv'
 GDSC_MAP = ROOT / 'data/gdsc/ensg_symbol_map.csv'
 GDSC_ANNOT = ROOT / 'data/gdsc/cell_annot.csv'
