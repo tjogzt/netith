@@ -2,7 +2,9 @@
 
 **Repository**: `github.com/tjogzt/netith`
 
-**Canonical submission package**: `results/submission/` (see `FINAL_SUBMISSION_CHECKLIST.md`; rebuilt 2026-12-22).
+**Journal submission package**: `results/submission/` (see `FINAL_SUBMISSION_CHECKLIST.md`; rebuilt 2026-12-22).
+
+**Standardized GitHub release tree**: `submission/` (2026-12-23; numbered scripts, headers completed, package manifest; see `submission/README.md`). The working tree below is retained for provenance; `.checkpoint/` holds the pre-reorganization commit bundle and backup archive.
 
 **Manuscript**: *NetITH: transcription-factor network entropy with lineage-, readout- and panel-dependent drug associations and a provisional four-test audit list* (Mo Q, Chen P, Xu C, Wang Y, Hu T, Sun Q, Zhu T; target: *Patterns* (Cell Press); submission in preparation).
 

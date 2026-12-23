@@ -1,0 +1,163 @@
+{
+  "scan_time": "2026-12-23T19:45:00+08:00",
+  "note": "Rebuilt 2026-12-22: previous 2026-07-27 registry had an empty all_found and stale scan roots. Only small inputs are committed; large matrices live on the external data disk (see data/README.md).",
+  "data_roots": [
+    "data/",
+    "data/external/",
+    "/Volumes/Mac DS/data/ (optional external data disk; auto-detected, override with NETITH_DATA_ROOT)"
+  ],
+  "datasets": [
+    {
+      "name": "CollecTRI network snapshot",
+      "path": "data/collectri_network.csv",
+      "exists": true,
+      "source": "CollecTRI",
+      "version": "snapshot 2026 (42,990 interactions)"
+    },
+    {
+      "name": "GDSC2 expression/annotation/mutation",
+      "path": "data/gdsc/",
+      "exists": true,
+      "source": "GDSC",
+      "version": "GDSC2 (rna_expr, cell_annot, mutation_matrix)"
+    },
+    {
+      "name": "TCGA pan-cancer (Xena)",
+      "path": "data/xena/tcgapancan/",
+      "exists": false,
+      "source": "UCSC Xena TOIL",
+      "version": "downloaded on demand (not committed)"
+    },
+    {
+      "name": "IMvigor210",
+      "path": "data/imvigor210/",
+      "exists": true,
+      "source": "NCT02108652 companion RNA-seq",
+      "version": "IMvigor210CoreBiologies"
+    },
+    {
+      "name": "GSE25066 (neoadjuvant)",
+      "path": "data/external/gse25066/",
+      "exists": true,
+      "source": "GEO",
+      "version": "GSE25066"
+    },
+    {
+      "name": "GSE120575 (melanoma scRNA)",
+      "path": "data/external/gse120575/",
+      "exists": true,
+      "source": "GEO",
+      "version": "GSE120575"
+    },
+    {
+      "name": "GSE72056 (tumour/immune scRNA)",
+      "path": "data/external/gse72056/",
+      "exists": true,
+      "source": "GEO",
+      "version": "GSE72056"
+    },
+    {
+      "name": "CCLE cell-line annotations",
+      "path": "data/external/ccle/Cell_lines_annotations_20181226.txt",
+      "exists": true,
+      "source": "Broad CCLE",
+      "version": "2018-12-26"
+    },
+    {
+      "name": "PRISM Repurposing 19Q4 secondary screen",
+      "path": "data/external/prism/PRISM_log2AUC.csv",
+      "exists": true,
+      "source": "DepMap PRISM",
+      "version": "19Q4"
+    },
+    {
+      "name": "STRING PPI v12 high-confidence",
+      "path": "data/external/string_ppi_human_v12_highconf.csv",
+      "exists": true,
+      "source": "STRING",
+      "version": "v12"
+    },
+    {
+      "name": "DepMap metadata",
+      "path": "data/external/depmap_metadata.csv",
+      "exists": true,
+      "source": "DepMap",
+      "version": "26Q1 metadata"
+    },
+    {
+      "name": "CTRPv2 PharmacoSet",
+      "path": "$NETITH_DATA_DISK/data/PSet_CTRPv2.rds",
+      "exists": false,
+      "source": "ORCESTRA PharmacoGx",
+      "version": "CTRPv2 (external disk; not committed)"
+    },
+    {
+      "name": "DepMap 26Q1 Chronos gene effect",
+      "path": "data/CRISPRGeneEffect.csv (via NETITH_DATA_ROOT)",
+      "exists": false,
+      "source": "DepMap 26Q1",
+      "version": "Chronos gene-effect matrix, 18,530 genes x 1,208 cell lines"
+    },
+    {
+      "name": "DrugComb v1.4",
+      "path": "data/external/drugcomb/summary_table_v1.4.csv",
+      "exists": false,
+      "source": "DrugComb (Zenodo 10.5281/zenodo.11102665)",
+      "version": "v1.4"
+    },
+    {
+      "name": "GSE131907 (lung scRNA)",
+      "path": "data/geo/GSE131907/",
+      "exists": false,
+      "source": "GEO",
+      "version": "GSE131907"
+    },
+    {
+      "name": "10x Visium / Xenium spatial sections",
+      "path": "data/GraphHMM/processed/multi_cancer/BRCA_standardized.h5ad",
+      "exists": false,
+      "source": "10x Genomics public sections",
+      "version": "BRCA/OV Visium; breast IDC Xenium"
+    },
+    {
+      "name": "GSE115978 (melanoma scRNA)",
+      "path": "data/external/gse115978/",
+      "exists": true,
+      "source": "GEO",
+      "version": "GSE115978"
+    }
+  ],
+  "by_category": {
+    "committed": [
+      "CollecTRI network snapshot"
+    ],
+    "local_external": [
+      "GDSC2 expression/annotation/mutation",
+      "IMvigor210",
+      "GSE25066 (neoadjuvant)",
+      "GSE120575 (melanoma scRNA)",
+      "GSE72056 (tumour/immune scRNA)",
+      "CCLE cell-line annotations",
+      "PRISM Repurposing 19Q4 secondary screen",
+      "STRING PPI v12 high-confidence",
+      "DepMap metadata"
+    ],
+    "external_disk": [
+      "TCGA pan-cancer (Xena)",
+      "CTRPv2 PharmacoSet"
+    ]
+  },
+  "all_found": [
+    "CollecTRI network snapshot",
+    "GDSC2 expression/annotation/mutation",
+    "IMvigor210",
+    "GSE25066 (neoadjuvant)",
+    "GSE120575 (melanoma scRNA)",
+    "GSE72056 (tumour/immune scRNA)",
+    "CCLE cell-line annotations",
+    "PRISM Repurposing 19Q4 secondary screen",
+    "STRING PPI v12 high-confidence",
+    "DepMap metadata",
+    "GSE115978 (melanoma scRNA)"
+  ]
+}

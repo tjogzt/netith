@@ -31,3 +31,8 @@ results/P01_supplement/**/*.parquet
 results/P01_supplement/**/*.h5ad
 results/P01_supplement/**/*.npz
 results/P01_supplement/**/*.gz
+
+# Local pre-reorganization backup (not committed)
+.checkpoint/
+
+.pytest_cache/
