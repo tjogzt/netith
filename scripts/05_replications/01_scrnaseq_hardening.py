@@ -2,7 +2,7 @@
 01_scrnaseq_hardening.py — single-cell statistical hardening (round-3 verdict, step 1).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-05
 Inputs  : results/scrnaseq_validation/patient_netith.csv,
           results/scrnaseq_validation/coexpr_formulation_patients.csv,

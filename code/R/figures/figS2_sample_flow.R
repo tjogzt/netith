@@ -1,7 +1,7 @@
 # ============================================================================
 # figS2_sample_flow.R — Supplementary Figure S2: sample-flow diagram per dataset (initial -> expression -> NetITH -> annotation -> analysis). Five columns: GDSC, TCGA, GSE25066, IMvigor210, single-cell compendium.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-06
 # Inputs  : none required for the diagram (published cohort counts); row counts
 #           cross-checked at runtime against results/gdsc/gdsc_netith_cell_lines.csv,

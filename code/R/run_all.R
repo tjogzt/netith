@@ -1,7 +1,7 @@
 # ============================================================================
 # run_all.R — Master runner: R analysis chain + Python replication + figures, logged to CSV.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-05
 # Purpose : Master runner for the full NetITH analysis chain. Executes the R
 #           analysis scripts (core + validation + controls), the Python

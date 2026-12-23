@@ -2,7 +2,7 @@
 compare_ith.py — Compare NetITH against traditional ITH metrics.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : NetITH results CSV; traditional ITH metrics (MAF, expression, clinical)
 Outputs : correlation tables; incremental-value (likelihood-ratio) statistics

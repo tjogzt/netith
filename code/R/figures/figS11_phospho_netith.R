@@ -1,7 +1,7 @@
 # ============================================================================
 # figS11_phospho_netith.R — Supplementary Figure 11
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-06
 # Inputs  : results/depmap/ext_d6_phospho_netith.csv,
 #           results/depmap/ext_d6_drug_comparison.csv,

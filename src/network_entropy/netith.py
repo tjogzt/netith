@@ -2,7 +2,7 @@
 netith.py — NetITH aggregation: entropy-based and distance-based heterogeneity.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : per-cell entropy values or per-cell GRN adjacency matrices
 Outputs : NetITH_E / NetITH_D / NetITH_P scores per sample or cancer type

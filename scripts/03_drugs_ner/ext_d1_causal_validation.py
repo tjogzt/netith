@@ -1,7 +1,7 @@
 """ext_d1_causal_validation.py — NetITH causal validation via PC/LiNGAM, 2SLS IV and CRISPR stratification (Extended Data Fig. 1).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv}; results/gdsc/gdsc_netith_cell_lines.csv; data/gdsc_download/GDSC2_IC50_all.csv; data/CRISPRGeneEffect.csv; data/external/depmap_metadata.csv; results/depmap/tf_rf_importance.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/depmap/ext_d1_{crispr_netith_correlations, iv_analysis, causal_discovery, crispr_stratification}.csv

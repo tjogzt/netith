@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""graphical_abstract.py — Cell Press graphical abstract for the NetITH paper.
+"""graphical_abstract.py — journal graphical abstract for the NetITH paper.
 
 Strict three-column grid (equal width, equal gutters, one content band):
   left   : NetITH construction pipeline (CollecTRI prior -> weighted graph ->
@@ -46,7 +46,7 @@ SEP = [MARGIN + COL_W + GUTTER / 2, MARGIN + 2 * COL_W + 1.5 * GUTTER]
 TITLE_Y, SUB_Y = 8.42, 8.0                                # same for all columns
 TOP, BOT = 7.62, 0.95                                      # shared content band
 
-matplotlib.rcParams["pdf.fonttype"] = 42      # embed TrueType for Cell Press
+matplotlib.rcParams["pdf.fonttype"] = 42      # embed TrueType fonts for journal submission
 fig = plt.figure(figsize=(W, H), dpi=300)
 ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis("off")
 

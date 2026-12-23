@@ -1,7 +1,7 @@
 # ============================================================================
 # figS10_perturb_seq.R — Supplementary Figure 10
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-06
 # Inputs  : results/depmap/perturbation/virtual_perturbation_genome_wide.csv,
 #           results/depmap/ext_d5_tf_perturb_mediation.csv,

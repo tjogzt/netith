@@ -2,7 +2,7 @@
 """run_nomogram.py — NetITH clinical prognostic nomogram (multivariate Cox across 7 TCGA cancer types).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : results/tcga/tcga_tri_modal_merged.csv; data/GraphHMM/clinical_real_tcga/{cancer}_tcga_clinical_survival.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/tcga/{nomogram_cox_results.csv, nomogram_cindex.csv, nomogram_patient_scores.csv}; results/tcga/figures/nomogram_{cancer}.png, nomogram_calibration_{cancer}.png, nomogram_forest.png, nomogram_cindex_bar.png

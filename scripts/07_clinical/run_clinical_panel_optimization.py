@@ -2,7 +2,7 @@
 """run_clinical_panel_optimization.py — clinical NetITH TF panel optimization for translational deployability.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : results/gdsc/gdsc_tf_contribution.csv; results/tcga/tcga_netith.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/clinical_panel/{tf_contributions_ranked.csv, panel_optimization.json}; results/clinical_panel/figures/clinical_panel_analysis.pdf

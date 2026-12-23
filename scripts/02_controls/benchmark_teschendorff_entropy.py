@@ -3,7 +3,7 @@
 benchmark_teschendorff_entropy.py — Teschendorff signaling-entropy benchmark vs NetITH.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-10
 Pipeline: control / test stage — see repository README
 

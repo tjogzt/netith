@@ -1,7 +1,7 @@
 # ============================================================================
 # fig01_definition.R — Figure 1: NetITH definition and distributions. Panels A-D: (A) computation schematic, (B) GDSC/TCGA distributions, (C) TCGA primary tumour vs matched normal, (D) drug-association strength vs degree-preserving null.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-07
 # Inputs  : results/gdsc/gdsc_netith_cell_lines.csv, results/tcga/tcga_netith.csv,
 #           results/control/random_graph_null_summary.json

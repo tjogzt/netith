@@ -2,7 +2,7 @@
 """run_crispr_causality.py — in-silico CRISPR causality: GRN ablation and expression perturbation of NetITH.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/gdsc/{ensg_symbol_map.csv, rna_expr.csv, cell_annot.csv}; results/focused_genes_collectri.txt; /tmp/collectri_net.pkl; results/gdsc/gdsc_netith_cell_lines.csv; results/depmap/tf_lasso_coefficients.csv; data/gdsc_download/GDSC2_IC50_all.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/depmap/{grn_ablation_results.csv, expr_perturbation_results.csv, grn_ablation_drug_mediation.csv}; results/depmap/figures/grn_ablation_{waterfall,vs_lasso,cascade}.png

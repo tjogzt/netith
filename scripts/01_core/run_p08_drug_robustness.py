@@ -2,7 +2,7 @@
 run_p08_drug_robustness.py — Robustness analyses of the pan-drug NetITH-IC50 association on GDSC2.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  :
     - results/gdsc/gdsc_netith_cell_lines.csv: per-cell-line NetITH

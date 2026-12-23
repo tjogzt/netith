@@ -1,7 +1,7 @@
 # ============================================================================
 # 05_focused_mad_baseline.R — Focused-gene-set expression-MAD baseline vs NetITH drug associations (GDSC).
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-05
 # Purpose : Reviewer R3 / item 4 — focused-gene-set expression-MAD baseline.
 #           Computes, on the SAME 239-gene focused CollecTRI set used to define

@@ -1,7 +1,7 @@
 """run_network_rewiring.py — single-cell GRN rewiring: edge strength in high vs low NetITH cells.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/geo/GSE131907/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz; results/focused_genes_collectri.txt; results/gse131907/cell_entropy_results.csv; /tmp/collectri_net.pkl (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/depmap/{network_rewiring_edges.csv, network_rewiring_tf_summary.csv}; results/depmap/figures/network_rewiring_high_vs_low.png

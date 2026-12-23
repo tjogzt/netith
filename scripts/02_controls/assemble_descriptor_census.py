@@ -2,7 +2,7 @@
 """assemble_descriptor_census.py — assemble the descriptor-census table from stage outputs.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-10
 Pipeline: control / test stage — see repository README
 

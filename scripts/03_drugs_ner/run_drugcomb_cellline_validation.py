@@ -1,7 +1,7 @@
 """run_drugcomb_cellline_validation.py — DrugComb cell-line-level validation of predicted drug combinations.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/external/drugcomb/summary_table_v1.4.csv; results/gdsc/gdsc_netith_cell_lines.csv; results/depmap/drug_combination_predictions.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/depmap/drugcomb_cellline_validation/{summary.json, detailed.csv}

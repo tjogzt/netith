@@ -3,7 +3,7 @@
 01_preprocess_data.py — scRNA-seq data preprocessing pipeline.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : raw scRNA-seq (h5ad / 10x h5 / mtx / loom) from NETITH_DATA_ROOT
 Outputs : processed AnnData (normalized, HVG, PCA, UMAP, Leiden)

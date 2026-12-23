@@ -1,7 +1,7 @@
 """run_depmap_26q1_differential.py — DepMap 26Q1 CRISPR differential-dependency replication audit.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 
 Pipeline: scripts/02_controls/ (see repository README for pipeline order)

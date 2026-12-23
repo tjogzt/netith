@@ -1,7 +1,7 @@
 """run_tf_activity_baseline.py — decoupleR-style TF-activity baselines (ulm / wm / mlm, true-ulm).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 
 Pipeline: scripts/02_controls/ (see repository README for pipeline order)

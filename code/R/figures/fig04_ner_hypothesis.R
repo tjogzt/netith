@@ -1,7 +1,7 @@
 # ============================================================================
 # fig04_ner_hypothesis.R — Figure 4: NER hypothesis generation. Panels A-D: (A) NER five-module workflow schematic, (B) NER-2 TF-combination perturbation search (6,175 combos), (C) NER-3 drug-sensitization ranking (top 20 of 286), (D) NER-5 DrugComb v1.4 concordance.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-06
 # Inputs  : results/depmap/ner/ner2_tf_perturbation_search.csv,
 #           results/depmap/ner/ner3_drug_sensitization.csv

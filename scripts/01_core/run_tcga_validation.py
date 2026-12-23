@@ -2,7 +2,7 @@
 run_tcga_validation.py — Compute TCGA pan-cancer NetITH and test its association with survival.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  :
     - <DATA_ROOT>/xena/tcgapancan/EB++AdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena.gz: TCGA expression

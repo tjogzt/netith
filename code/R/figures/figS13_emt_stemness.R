@@ -1,7 +1,7 @@
 # ============================================================================
 # figS13_emt_stemness.R — Supplementary Figure 13
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-07
 # Inputs  : data/gdsc/{rna_expr,cell_annot,ensg_symbol_map}.csv,
 #           results/gdsc/gdsc_netith_cell_lines.csv, results/tcga/tcga_netith.csv,

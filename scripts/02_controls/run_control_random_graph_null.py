@@ -1,7 +1,7 @@
 """run_control_random_graph_null.py — degree-preserving random-network null model (Control 1, GDSC).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Pipeline: control / test stage — see repository README
 

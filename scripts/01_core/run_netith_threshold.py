@@ -2,7 +2,7 @@
 run_netith_threshold.py — Find nonlinear NetITH drug-resistance thresholds via piecewise regression and GAM.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  :
     - results/gdsc/gdsc_netith_cell_lines.csv: precomputed NetITH per cell line

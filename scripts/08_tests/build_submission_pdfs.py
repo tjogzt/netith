@@ -19,9 +19,10 @@ SUB = ROOT / "results" / "submission"
 MS_MD = ROOT / "results" / "MANUSCRIPT_DRAFT.md"
 SI_MD = SUB / "Supplementary_Information.md"
 HEADER = SUB / "latex_header.tex"
-XELATEX = (shutil.which("xelatex")
-           or "/Users/taozhu/texlive/2025/bin/universal-darwin/xelatex")
 import os as _os
+
+XELATEX = (shutil.which("xelatex")
+           or _os.environ.get("NETITH_XELATEX", "xelatex"))
 _os.environ["TEXINPUTS"] = str(ROOT / "scripts" / "08_tests" / "tex") + ":" + _os.environ.get("TEXINPUTS", "")
 
 FIG_FILES = {1: "Fig1_netith_definition_distribution.pdf",

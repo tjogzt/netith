@@ -1,7 +1,7 @@
 # ============================================================================
 # figS1_spatial.R — Supplementary Figure S1: spatial transcriptomics. Panels A-C: (A) BRCA Visium radial gradient, (B) Xenium tumor vs non-tumor NetITH, (C) ovarian Visium negative control.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-07
 # Inputs  : results/depmap/spatial_visium_radial_profile.csv,
 #           results/depmap/spatial_visium_netith.csv,

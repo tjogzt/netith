@@ -1,7 +1,7 @@
 # ============================================================================
 # figS7_causal_graph.R — Supplementary Figure 7
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-07
 # Inputs  : results/depmap/ext_d1_causal_discovery.csv
 # Outputs : results/figures/r/FigS7_causal_graph.{pdf,png}

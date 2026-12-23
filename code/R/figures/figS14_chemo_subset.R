@@ -1,7 +1,7 @@
 # ============================================================================
 # figS14_chemo_subset.R — Supplementary Figure 14
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-07
 # Inputs  : results/chemo_subset/chemo_results.json,
 #           results/chemo_subset/chemo_per_cancer_results.csv,

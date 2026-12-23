@@ -2,7 +2,7 @@
 06_gse115978_replication.py — GSE115978 replication (Post-ICI resistant vs untreated, malignant stratification).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-05
 Inputs  : {DATA_ROOT}/external/gse115978/GSE115978_counts.csv.gz (gene x cell counts),
           {DATA_ROOT}/external/gse115978/GSE115978_cell.annotations.csv.gz (cell annotations),

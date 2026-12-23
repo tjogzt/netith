@@ -1,7 +1,7 @@
 """run_spatial_visium_netith.py — BRCA Visium spatial NetITH via per-spot k-NN co-expression.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/GraphHMM/processed/multi_cancer/BRCA_standardized.h5ad; CollecTRI (via decoupler dc.op.collectri) (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/depmap/{spatial_visium_netith.csv, spatial_visium_leiden_stats.csv, spatial_visium_immune_stats.csv, spatial_visium_radial_profile.csv, spatial_visium_immune_corrs.csv}; results/depmap/figures/{spatial_visium_netith_main.png, spatial_visium_krt_overlay.png}

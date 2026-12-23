@@ -2,7 +2,7 @@
 """run_coexpr_formulation_validation.py — co-expression NetITH formulation validation on the 113-patient atlas.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/scrnaseq_reference/134d34af-cbcd-4837-9310-3d1f83ec6f18.h5ad; results/scrnaseq_validation/{patient_netith.csv, focused_genes.txt}; data/collectri_network.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/scrnaseq_validation/{coexpr_formulation_patients.csv, coexpr_formulation_per_cancer.csv, coexpr_formulation_summary.json}

@@ -1,7 +1,7 @@
 """run_gse131907_tf_decomp.py — GSE131907 single-cell TF contribution decomposition.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/geo/GSE131907/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz; results/focused_genes_collectri.txt; results/gse131907/cell_entropy_results.csv; /tmp/collectri_net.pkl; results/depmap/tf_lasso_coefficients.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/depmap/figures/gse131907_tf_decomposition.png; results/depmap/{gse131907_tf_celltype_correlation.csv, gse131907_gdsc_sc_concordance.csv, gse131907_per_cell_tf_activity.csv}

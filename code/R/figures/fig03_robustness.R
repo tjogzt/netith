@@ -1,7 +1,7 @@
 # ============================================================================
 # fig03_robustness.R — Figure 3: robustness / construct validity / cross-platform drivers. Panels A-H: (A) genomic-ITH correlations with NetITH, (B) CRISPR essentiality, (C) virtual-perturbation landscape, (D) CRISPR-expression convergence, (E) predictive insufficiency, (F) GRN ablation, (G) benchmark vs 5 ITH metrics, (H) JUN regulon explanatory power.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-07
 # Inputs  : results/depmap/ith_benchmark/genomic_ith_correlations.csv,
 #           results/depmap/depmap_differential_dependency.csv,

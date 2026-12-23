@@ -2,7 +2,7 @@
 run_gdsc_drug_sensitivity.py — Compute NetITH in GDSC cell lines and correlate it with drug IC50 across ~300 drugs.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-23
 Inputs  :
     - data/gdsc/rna_expr.csv: GDSC expression (ENSG rows x cell-line columns)

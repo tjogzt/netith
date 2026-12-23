@@ -3,7 +3,7 @@
 run_module_conservation.py — Test conservation of GDSC TF modules across TCGA cancer types via per-cancer regression.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  :
     - data/gdsc/ensg_symbol_map.csv: ENSG -> symbol mapping (reverse-mapped for the 41 module TFs)

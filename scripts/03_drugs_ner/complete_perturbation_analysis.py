@@ -1,7 +1,7 @@
 """complete_perturbation_analysis.py — Elastic-Net top-feature NetITH regression and perturbation independence tests.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/gdsc/rna_expr.csv, data/gdsc/cell_annot.csv, data/gdsc/ensg_symbol_map.csv; results/gdsc/gdsc_netith_cell_lines.csv; results/depmap/perturbation/virtual_perturbation_genome_wide.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/depmap/perturbation/{lasso_top1000.csv, independence_netith_vs_exprvar.csv, perturbation_effect_sizes.csv}

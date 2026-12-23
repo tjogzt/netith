@@ -2,7 +2,7 @@
 """run_dca_analysis.py — decision curve analysis of NetITH nomogram net benefit.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : results/tcga/{nomogram_patient_scores.csv, tcga_tri_modal_merged.csv}; data/GraphHMM/clinical_real_tcga/{cancer}_tcga_clinical_survival.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/tcga/{dca_net_benefit.csv, dca_summary.csv}; results/tcga/figures/{dca_{cancer}.png, dca_pancancer.png}

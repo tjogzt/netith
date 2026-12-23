@@ -1,7 +1,7 @@
 # ============================================================================
 # 11_amplitude_equalized_null.R — Amplitude-equalized null: rank-equalize |z| amplitudes, configuration-model rewire.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-09
 # Purpose : E2 amplitude-matched null (four-team round-4 gatekeeper).
 #           Quantify how much of NetITH's drug association is carried by the

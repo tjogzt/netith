@@ -2,7 +2,7 @@
 """run_resistance_rewiring.py — resistance GRN rewiring: edge-level CollecTRI rewiring between resistant and sensitive states.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/gdsc/{ensg_symbol_map.csv, rna_expr.csv, cell_annot.csv}; results/focused_genes_collectri.txt; /tmp/collectri_net.pkl; data/gdsc_download/GDSC2_IC50_all.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/depmap/{rewiring_edge_delta.csv, rewiring_consensus.csv, rewiring_tf_summary.csv}; results/depmap/figures/rewiring_{consensus_heatmap,drug_clusters,tf_bubble}.png

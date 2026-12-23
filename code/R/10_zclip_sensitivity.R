@@ -1,7 +1,7 @@
 # ============================================================================
 # 10_zclip_sensitivity.R — z-clip threshold sensitivity of the GDSC drug association (2/3/4/none).
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-06
 # Purpose : z-clip sensitivity of the GDSC drug association (review-batch-A
 #           item 12): recompute NetITH with z-clip thresholds +/-2, +/-3

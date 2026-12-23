@@ -1,7 +1,7 @@
 # ============================================================================
 # 16_recompute_tcga_meta.R — TCGA random-effects meta-analysis under |w| and signed-w constructions.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-05
 # Purpose : R1 recomputation: TCGA pan-cancer survival + random-effects
 #           meta-analysis under BOTH the |w| and signed-w NetITH constructions.

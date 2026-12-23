@@ -1,7 +1,7 @@
 # ============================================================================
 # 02_netith_core.R — Core NetITH computation: von Neumann entropy of the graph Laplacian from CollecTRI.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-08-19
 # Purpose : Core NetITH computation in R: von Neumann entropy of the
 #           non-normalised graph Laplacian L = D - A built from the CollecTRI

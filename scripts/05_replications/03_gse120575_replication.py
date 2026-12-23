@@ -2,7 +2,7 @@
 03_gse120575_replication.py — GSE120575 replication (R/NR; `--os` adds the OS outcome stage).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-05
 Inputs  : {DATA_ROOT}/external/gse120575/TPM.txt.gz (gene x cell TPM),
           {DATA_ROOT}/external/gse120575/patient_ids.txt.gz (cell metadata + response),

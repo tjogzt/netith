@@ -2,7 +2,7 @@
 """run_null_activity_500.py — stabilized activity-aggregate regulon-shuffle null (500 draws, seed 42).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-10
 Pipeline: control / test stage — see repository README
 

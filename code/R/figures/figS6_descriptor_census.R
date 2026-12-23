@@ -1,7 +1,7 @@
 # ============================================================================
 # figS6_descriptor_census.R — Supplementary Figure S6: four-test protocol descriptor census. Panels A-D: (A) drug association (IC50/AUC), (B) dynamic-range strata, (C) Test-1 topology null, (D) Test-4 GSE25066 transfer.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-10
 # Inputs  : results/control/census/drug_assoc_*.csv, null_sr_dne_activity.json,
 #           results/control/census/gse25066_transfer.json, purity_corr.json;

@@ -1,7 +1,7 @@
 # ============================================================================
 # figS16_calibration.R — Supplementary Figure 16
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-07
 # Inputs  : results/depmap/crossplatform_calibration_stats.csv,
 #           results/tcga/dca_summary.csv,

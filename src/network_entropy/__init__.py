@@ -2,7 +2,7 @@
 __init__.py — Network entropy subpackage: von Neumann, spectral, structural entropy.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : None
 Outputs : None

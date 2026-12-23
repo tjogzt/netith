@@ -2,7 +2,7 @@
 """run_neoadjuvant_validation.py — GSE25066 neoadjuvant chemotherapy validation of NetITH.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/external/gse25066/{GSE25066_series_matrix.txt.gz, GPL96_full.txt}; data/collectri_network.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/neoadjuvant/{gse25066_netith_pcr.csv, gse25066_summary.json}

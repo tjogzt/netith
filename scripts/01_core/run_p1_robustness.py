@@ -2,7 +2,7 @@
 run_p1_robustness.py — P1 robustness: PH-assumption checks and 4-TF nested-CV/external validation.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  :
     - results/tcga/tcga_survival_results.csv: per-cancer TCGA Cox summaries

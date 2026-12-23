@@ -4,7 +4,7 @@ run_acceptance_calibration.py — Acceptance-direction calibration of the four-t
 reporting protocol against a gold-standard descriptor panel.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-13
 Inputs  : data/gdsc/rna_expr.csv (GDSC expression), data/gdsc/ensg_symbol_map.csv,
           $NETITH_DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv (LN_IC50),

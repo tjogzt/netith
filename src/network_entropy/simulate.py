@@ -2,7 +2,7 @@
 simulate.py — Simulated GRN populations with controlled heterogeneity.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : simulation hyperparameters (n_cells, n_genes, heterogeneity level)
 Outputs : per-cell GRN adjacency matrices; ground-truth heterogeneity scores

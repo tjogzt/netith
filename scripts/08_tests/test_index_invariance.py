@@ -1,7 +1,7 @@
 """test_index_invariance.py — regression test for the eigvalsh audit fix (2026-08-16).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Pipeline: control / test stage — see repository README
 

@@ -2,7 +2,7 @@
 run_tcga_survival_netith_vs_tmb.py — Head-to-head comparison of NetITH vs TMB for TCGA pan-cancer survival prediction.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  :
     - <DATA_ROOT>/xena/tcgapancan/mc3.v0.2.8.PUBLIC.nonsilentGene.xena.gz: TCGA MC3 mutation matrix (TMB)

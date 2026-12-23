@@ -2,7 +2,7 @@
 05_gse123139_replication.py — GSE123139 replication (IT vs N; `--sensitivity` adds the dropout variants).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-05
 Inputs  : {DATA_ROOT}/external/gse123139/raw/GSM*.txt.gz (gene x cell matrices),
           {DATA_ROOT}/external/gse123139/sample_patients.tsv (GSM -> patient/source),

@@ -1,7 +1,7 @@
 # ============================================================================
 # figS9_proliferation_mediation.R — Supplementary Figure 9
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-07
 # Inputs  : results/depmap/ext_d3_proliferation_mediation.csv,
 #           results/control/mediation_bootstrap.csv,

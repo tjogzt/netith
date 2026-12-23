@@ -2,7 +2,7 @@
 compare_manuscript_numbers.py — cross-check manuscript statistics against authoritative output files.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-05
 Inputs  : results/MANUSCRIPT_DRAFT.md (manuscript draft),
           results/**/*.json (authoritative analysis outputs),

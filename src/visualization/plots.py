@@ -2,7 +2,7 @@
 plots.py — Publication-ready plotting functions for NetITH.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : NetITH result DataFrames; traditional ITH metrics; survival tables
 Outputs : matplotlib figures (optional: saved PNG/PDF)

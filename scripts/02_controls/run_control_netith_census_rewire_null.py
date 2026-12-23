@@ -2,7 +2,7 @@
 """run_control_netith_census_rewire_null.py — NetITH under the census-style rewired null (round-5 verdict).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-10
 Pipeline: control / test stage — see repository README
 

@@ -2,7 +2,7 @@
 run_imvigor210_validation.py — Validate NetITH against anti-PD-L1 immunotherapy response in IMvigor210 bladder cancer.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  :
     - data/imvigor210/counts.csv: bulk RNA-seq counts

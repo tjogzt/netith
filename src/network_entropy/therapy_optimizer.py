@@ -2,7 +2,7 @@
 therapy_optimizer.py — Target genes whose knockdown minimizes NetITH.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : baseline per-cell GRNs; baseline entropies; gene list
 Outputs : gene-level entropy sensitivities; greedy combination search

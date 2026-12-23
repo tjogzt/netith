@@ -1,7 +1,7 @@
 # ============================================================================
 # 13_gse120575_os_cox.R — GSE120575 OS: Cox PH and median-split log-rank for patient/timepoint NetITH_E.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-05
 # Purpose : R survival companion for 15_gse120575_os_replication.py: reads the
 #           per-patient / per-timepoint NetITH_E + OS table and writes exact

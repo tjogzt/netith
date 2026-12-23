@@ -1,7 +1,7 @@
 # ============================================================================
 # 09_auc_sensitivity.R — GDSC readout sensitivity: NetITH drug associations using AUC vs ln(IC50).
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-05
 # Purpose : Review-mandated analysis 2 (PRISM root-cause substitute): GDSC
 #           readout sensitivity — recompute the 286-drug NetITH associations
