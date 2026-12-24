@@ -62,6 +62,6 @@ No.
 
 ## Notes for the authors (internal)
 
-- 以上为要点草稿:填写时请按 Patterns (Cell Press) 投稿系统的要求逐字段勾选/填入(期刊对 Reporting Summary 的表单要求以其投稿系统为准)。
-- 若走 double-anonymized review,Reporting Summary 单独文件提交(不含作者信息?以系统提示为准)。
-- 样本量/排除/重复三栏是审稿人最常核对处——与 Experimental procedures 数据资源段完全一致。
+- This is a bullet-point draft: complete each field in the Patterns (Cell Press) submission system; the journal's form requirements are governed by its submission system.
+- If double-anonymized review is used, submit the Reporting Summary as a separate file (without author information? follow the system prompts).
+- The sample size / exclusions / replication fields are the three most frequently checked by reviewers—keep them fully consistent with the Experimental procedures data-resources section.

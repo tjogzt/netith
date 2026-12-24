@@ -10,12 +10,12 @@ Repository: <https://github.com/tjogzt/netith> · Archive: <https://doi.org/10.5
 
 ## 1. Scope of this directory
 
-This `submission/` tree is the **canonical release tree** prepared from the working repository. The working tree (`code/`, `scripts/`, `results/`, `release/`) is preserved for provenance; `release/` is a superseded 2026-09 snapshot and is not part of this package. Historical/exploratory code (`scripts/archive/`) and large raw matrices are intentionally excluded (see `docs/INCLUSION_EXCLUSION.md`).
+This repository root is the **canonical release tree** prepared from the working repository. The working tree (`code/`, `scripts/`, `results/`, `release/`) is preserved for provenance; `release/` is a superseded 2026-09 snapshot and is not part of this package. Historical/exploratory code (`scripts/archive/`) and large raw matrices are intentionally excluded (see `docs/INCLUSION_EXCLUSION.md`).
 
 ## 2. Directory layout
 
 ```
-submission/
+netith/
 ├── README.md                     This file
 ├── CITATION.cff                  Citation metadata
 ├── LICENSE                       MIT licence
@@ -69,7 +69,7 @@ submission/
 5. `scripts/04_singlecell/`, `scripts/05_replications/`, `scripts/06_spatial/`, `scripts/07_clinical/` — platform extensions and replications.
 6. `code/R/24_run_all.R` — master runner for the R chain, replication scripts and all figures (`code/R/figures/01_fig1_definition.R` … `19_figS15_calibration.R`).
 7. Additional R analyses: `code/R/19_readout_panels.R`, `20_random_subnetwork_control.R`, `21_tcga_continuous_meta.R`, `22_doubling_time_adjustment.R`, `23_ctrp_gr_metrics.R`.
-8. `python3 scripts/08_tests/11_verify_consistency.py` — 32 automated consistency checks against archived submission artifacts (expect `ALL CONSISTENCY CHECKS PASSED`).
+8. `python3 scripts/08_tests/11_verify_consistency.py` — dual-mode consistency check: with a `results/submission/` archive it runs the full 32-check audit (`ALL CONSISTENCY CHECKS PASSED`); in a clean release checkout without the archive it runs 5 release self-checks over `MANIFEST.md`, `master_results.yaml` and core root files, prints the 32 archive-dependent checks as `[SKIP]`, and ends with `RELEASE SELF-CHECKS PASSED`.
 
 ## 6. Basic validation (run from this directory)
 

@@ -182,7 +182,7 @@ results:
     source: derived (DrugComb v1.4 cell-line permutation, 2026-08; canonical JSON not archived)
     label: NER5 cell-line permutation p
 
-  # ---- 三对照 (NCS route, reviewer-requested controls; 2026-08-16) ----
+  # ---- Three controls (NCS route, reviewer-requested controls; 2026-08-16) ----
   null_real_median_rho:
     value: 0.23180326771899795
     source: results/control/random_graph_null_summary.json
@@ -274,7 +274,7 @@ results:
     source: same
     label: LUAD MV C-index .632-corrected
 
-  # ---- P1 分析 (2026-08-17) ----
+  # ---- P1 analysis (2026-08-17) ----
   mediation_bootstrap_median_prop:
     value: 0.148
     source: results/control/mediation_bootstrap.json
