@@ -13,7 +13,7 @@ core entropy values and ρ = 0.999993 on drug associations (see
 
 - `data/` — raw and intermediate inputs (CollecTRI network, GDSC expression,
   cached results); large raw files live on an external data disk mounted at
-  `$NETITH_DATA_DISK` (auto-detected: `/Volumes/Mac DS`, then `/Volumes/tjogzt4T`; override with the env var), never in the repository.
+  `$NETITH_DATA_DISK` (auto-detected: `/Volumes/Mac DS` and other `/Volumes/*` mounts; override with the env var), never in the repository.
 - `code/R/` — this layer: numbered analysis scripts executed in order.
 - `results/` — all analysis outputs, including `results/figures/r/` for
   R-generated figures.

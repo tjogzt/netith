@@ -91,7 +91,7 @@ All primary data are public from their source consortia (accessions listed in th
 
 Large raw matrices are **not** redistributed in this repository; `data/README.md` documents how to obtain them. The CollecTRI snapshot (`data/collectri_network.csv`) and the processed NetITH matrices (Zenodo deposit, DOI 10.5281/zenodo.25533767) are versioned with checksums.
 
-**Data path resolution.** Python scripts import `scripts/netith_paths.py`, which resolves `REPO_ROOT` relative to the script (`data/collectri_network.csv` anchor) and `DATA_ROOT` from `NETITH_DATA_ROOT` if set, otherwise the first mounted `data/` directory that contains raw inputs (here `/Volumes/Mac DS/data`, then `/Volumes/tjogzt4T/data`), else `<repo>/data`. R scripts use `NETITH_DATA_DISK` — the mount root that contains `data/` — and `code/R/00_global_config.R` auto-detects `/Volumes/Mac DS` then `/Volumes/tjogzt4T` when the variable is unset. No absolute project path is baked into the code: the repository can be moved between disks.
+**Data path resolution.** Python scripts import `scripts/netith_paths.py`, which resolves `REPO_ROOT` relative to the script (`data/collectri_network.csv` anchor) and `DATA_ROOT` from `NETITH_DATA_ROOT` if set, otherwise the first mounted `data/` directory that contains raw inputs (e.g. `/Volumes/Mac DS/data`, or any `/Volumes/*/data` volume with the expected raw inputs), else `<repo>/data`. R scripts use `NETITH_DATA_DISK` — the mount root that contains `data/` — and `code/R/00_global_config.R` auto-detects `/Volumes/Mac DS` and other `/Volumes/*` mounts when the variable is unset. No absolute project path is baked into the code: the repository can be moved between disks.
 
 ## Pipeline order
 
