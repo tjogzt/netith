@@ -2,6 +2,12 @@
 """A6 follow-up: FULL 286-drug incremental-R2 distribution, same base as
 run_p08_drug_robustness.py section 3 (lineage + expression MAD + PC1 +
 proliferation metagene), replacing the 30-drug subsample.
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
+Inputs  : $NETITH_DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv; results/gdsc/gdsc_netith_cell_lines.csv; data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv}
+Outputs : results/control/delta_r2_full_286.csv
 """
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---

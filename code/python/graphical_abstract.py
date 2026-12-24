@@ -13,6 +13,11 @@ final figure size (16 x 9 in @ 300 dpi).
 
 Outputs: results/submission/graphical_abstract.png (300 dpi) and .pdf
 Run    : /opt/anaconda3/bin/python code/python/graphical_abstract.py
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
+Inputs  : None (no dataset read; values embedded from manuscript/SI tables in this script)
 """
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---

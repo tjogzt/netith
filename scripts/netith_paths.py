@@ -13,6 +13,12 @@ Resolution order for the external data root:
 
 The repository root is found by walking up from this file until
 ``data/collectri_network.csv`` is found.
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
+Inputs  : Environment variables (NETITH_DATA_ROOT, NETITH_DATA_DISK) and sentinel files under candidate data roots
+Outputs : Module constants REPO_ROOT and DATA_ROOT (imported by analysis scripts; no files written)
 """
 from __future__ import annotations
 

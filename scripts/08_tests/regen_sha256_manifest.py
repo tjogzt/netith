@@ -4,6 +4,12 @@
 Hashes every file under results/submission/ (excluding aux/log/cache files) plus
 the top-level manuscript/SI markdown sources, using paths relative to
 results/submission/ where applicable (same convention as the previous manifest).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
+Inputs  : results/submission/** (package files, excluding build artifacts); results/MANUSCRIPT_DRAFT.md; results/submission/Supplementary_Information.md
+Outputs : results/submission/SHA256_MANIFEST.txt
 """
 import hashlib
 from pathlib import Path

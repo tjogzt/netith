@@ -14,6 +14,12 @@ Features: expression z-scores across cell lines. Models:
   - top-1,000 variable genes (LassoCV inside each training fold; gene ranking done on the full
     matrix, as in the manuscript, so the CV value is optimistic)
 Output: results/control/reconstructability_common_cv.json
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
+Inputs  : data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv}; results/focused_genes_collectri.txt; results/gdsc/gdsc_netith_cell_lines.csv; results/depmap/tf_combinatorial_model_comparison.csv
+Outputs : results/control/reconstructability_common_cv.json
 """
 from pathlib import Path
 import json

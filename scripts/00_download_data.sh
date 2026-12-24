@@ -1,4 +1,11 @@
 #!/bin/bash
+# ============================================================================
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : NetITH Project Team
+# Created : 2026-08-18
+# Inputs  : External downloads described in the script (TISCH2, TCGA, cisTarget motif lists); no bundled raw data
+# Outputs : Downloaded files under data/raw/ and data/external/{cistarget,tcga}/
+# ============================================================================
 # ─────────────────────────────────────────────────────────────
 # NetEntropy: Data Download Script
 # Downloads scRNA-seq data from TISCH2, TCGA, and motif databases

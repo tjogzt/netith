@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """GSE20194 reduced-construction sensitivity (top-300 variable genes, as in the GSE25066 legacy variant).
-Pre-specified rule: the fixed 239-gene construction is primary; this is a sensitivity analysis."""
+Pre-specified rule: the fixed 239-gene construction is primary; this is a sensitivity analysis.
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
+Inputs  : results/P01_supplement/GSE20194_series_matrix.txt.gz; results/focused_genes_collectri.txt; data/collectri_network.csv
+Outputs : results/P01_supplement/gse20194_reduced_construction_summary.json
+"""
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
 from pathlib import Path as _Path

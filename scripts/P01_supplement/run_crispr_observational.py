@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """P0 supplement E: observational CRISPR (DepMap 26Q1 Chronos) support for AP-1 drivers.
-Pre-specified in results/P01_supplement/P01_PROTOCOL.md."""
+Pre-specified in results/P01_supplement/P01_PROTOCOL.md.
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
+Inputs  : results/submission/tables/Supplementary_Table_01_gdsc_netith_cell_lines.csv; data/external/depmap_metadata.csv; $NETITH_DATA_ROOT/CRISPRGeneEffect.csv; $NETITH_DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv
+Outputs : results/P01_supplement/crispr_observational_summary.json
+"""
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
 from pathlib import Path as _Path

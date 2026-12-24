@@ -14,6 +14,10 @@ Inputs (data disk, not redistributed):
 Outputs:
   results/control/prism_independent_reevaluation.json
   results/control/prism_independent_reevaluation_drugs.csv
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
 """
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---

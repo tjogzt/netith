@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """P1: meta-analysis heterogeneity decomposition (subgroups + meta-regression).
-Pre-specified in results/P01_supplement/P01_PROTOCOL.md."""
+Pre-specified in results/P01_supplement/P01_PROTOCOL.md.
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
+Inputs  : results/meta_analysis/cross_cohort_results.csv
+Outputs : results/P01_supplement/{meta_heterogeneity_summary.json, meta_heterogeneity_per_cancer.csv}
+"""
 import json
 import numpy as np
 import pandas as pd

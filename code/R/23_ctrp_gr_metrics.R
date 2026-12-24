@@ -1,6 +1,7 @@
 # ============================================================================
 # 23_ctrp_gr_metrics.R — Growth-rate-inhibition (GR) readout in CTRPv2
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : NetITH Project Team
 # Created : 2026-11-30
 # Purpose : Compute GR metrics from the RAW dose-response curves in
 #           PSet_CTRPv2.rds (395,263 experiments x up to 29 doses x

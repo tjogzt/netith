@@ -2,6 +2,7 @@
 # 22_doubling_time_adjustment.R — Does measured proliferation rate explain the
 #                                  NetITH - ln(IC50) association?
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : NetITH Project Team
 # Created : 2026-11-30
 # Purpose : The proliferation control in the manuscript uses an expression metagene.
 #           Here the measured doubling time of each cell line (CCLE annotation,

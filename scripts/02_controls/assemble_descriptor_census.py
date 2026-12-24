@@ -11,6 +11,9 @@ one row per descriptor, one column per protocol test plus the readout and
 dynamic-range axes.
 
 Usage: python3 scripts/02_controls/assemble_descriptor_census.py
+
+Inputs  : results/control/census/{descriptors_gdsc.csv, null_sr_dne_activity.json, purity_corr.json, gse25066_transfer.json, null_activity_500draws.json, drug_assoc_*.csv}; $NETITH_DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv
+Outputs : results/control/census/{descriptor_census.json, descriptor_census.md}
 """
 import json
 import os

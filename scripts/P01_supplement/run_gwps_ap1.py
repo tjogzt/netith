@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Replogle K562 gwps (HF mirror shards): direct AP-1 CRISPRi test of NetITH_cell. Pre-specified in P01_PROTOCOL.md H."""
+"""Replogle K562 gwps (HF mirror shards): direct AP-1 CRISPRi test of NetITH_cell. Pre-specified in P01_PROTOCOL.md H.
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
+Inputs  : results/P01_supplement/vocab_9866_names.json; results/P01_supplement/k562_replogle_shard_{0,1}.parquet; results/focused_genes_collectri.txt; data/collectri_network.csv
+Outputs : results/P01_supplement/{gwps_ap1_netith.csv, gwps_ap1_summary.json}
+"""
 import json, time
 import numpy as np
 import pandas as pd

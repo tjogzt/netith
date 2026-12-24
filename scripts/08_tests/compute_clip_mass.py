@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """A1 (v2): mirror the pipeline EXACTLY — dedup first, then z-score, then H and eps.
-Verify: Spearman(H_mine, H_cached) should be ~1.0."""
+Verify: Spearman(H_mine, H_cached) should be ~1.0.
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
+Inputs  : data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv}; data/collectri_network.csv; results/gdsc/gdsc_netith_cell_lines.csv
+Outputs : results/control/clip_mass_gdsc.csv
+"""
 import numpy as np, pandas as pd, os
 from pathlib import Path
 from scipy.linalg import eigvalsh

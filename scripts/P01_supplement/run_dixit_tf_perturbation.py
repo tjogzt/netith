@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
 """Dixit 2016 K562 TF CRISPRi screen (13 days): direct TF-perturbation test of NetITH_cell.
 Pre-specified: NetITH_cell on the full focused set (all 239 genes measurable), per-cell |z|·|z'|,
-z across all cells clipped +/-3, negative-eigenvalue clipping; per-target vs control Mann-Whitney + pooled-SD d; BH FDR."""
+z across all cells clipped +/-3, negative-eigenvalue clipping; per-target vs control Mann-Whitney + pooled-SD d; BH FDR.
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
+Inputs  : results/P01_supplement/dixit_tf13.h5ad; results/focused_genes_collectri.txt; data/collectri_network.csv
+Outputs : results/P01_supplement/{dixit_tf_netith_screen.csv, dixit_tf_netith_screen_summary.json}
+"""
 import json, time
 import numpy as np
 import pandas as pd

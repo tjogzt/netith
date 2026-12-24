@@ -15,6 +15,8 @@ empirical p.
 
 Outputs: results/control/census/null_activity_500draws.json
 Usage: NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_null_activity_500.py
+
+Inputs  : data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv}; data/collectri_network.csv; $NETITH_DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv
 """
 import os, sys, json, time
 import numpy as np

@@ -6,6 +6,12 @@ Usage:
     python3 scripts/08_tests/build_submission_pdfs.py
 Runs pandoc (md -> tex), injects figure floats, fixes supplementary figure widths,
 then compiles with xelatex (two passes each). Output dir: results/submission/.
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
+Inputs  : results/MANUSCRIPT_DRAFT.md; results/submission/Supplementary_Information.md; results/submission/latex_header.tex; results/submission/figures/*.pdf; scripts/08_tests/tex/*
+Outputs : results/submission/{MANUSCRIPT_DRAFT.pdf, Supplementary_Information.pdf}
 """
 import re
 import shlex

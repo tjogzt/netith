@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
 """Rebuild the /tmp nullmodel intermediates for run_control_random_graph_null.py
 (configuration-model null). Mirrors the verified pipeline construction
-(Spearman=1.0 vs cached on the real network; assignment semantics on edges)."""
+(Spearman=1.0 vs cached on the real network; assignment semantics on edges).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
+Inputs  : data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv}; data/collectri_network.csv; results/focused_genes_collectri.txt; $NETITH_DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv
+Outputs : /tmp/nullmodel_focused_edges_signed.npy; /tmp/nullmodel_exprz.npy; /tmp/nullmodel_ic50.csv
+"""
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
 from pathlib import Path as _Path

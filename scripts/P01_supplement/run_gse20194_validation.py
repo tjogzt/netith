@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
 """P0 supplement: independent neoadjuvant validation, GSE20194 (MAQC-II BR, 278 samples, pCR annotated).
 Fixed-network construction identical to the manuscript GSE25066 fixed-network recomputation.
-Pre-specified in results/P01_supplement/P01_PROTOCOL.md (2026-11-28)."""
+Pre-specified in results/P01_supplement/P01_PROTOCOL.md (2026-11-28).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
+Inputs  : results/P01_supplement/GSE20194_series_matrix.txt.gz; $NETITH_DATA_ROOT/geo/GPL570.annot.gz; results/focused_genes_collectri.txt; data/collectri_network.csv
+Outputs : results/P01_supplement/gse20194_netith_pcr.csv; results/P01_supplement/gse20194_summary.json
+"""
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
 from pathlib import Path as _Path

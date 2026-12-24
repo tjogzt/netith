@@ -3,7 +3,14 @@
 (official figshare K562_gwps bulk file; SI-N24C addendum).
 Panels: (A) forest plot of NetITH effect (d vs non-targeting controls),
 (B) knockdown efficacy of individual AP-1 guides, (C) genome-wide calibration
-of bulk NetITH versus knockdown efficiency."""
+of bulk NetITH versus knockdown efficiency.
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
+Inputs  : results/P01_supplement/k562_gwps_normalized_bulk_01.h5ad; results/focused_genes_collectri.txt; data/collectri_network.csv
+Outputs : results/submission/figures/FigS16_gwps_bulk_crossval.{png,pdf}
+"""
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
 from pathlib import Path as _Path

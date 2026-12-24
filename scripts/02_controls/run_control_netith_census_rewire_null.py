@@ -34,6 +34,8 @@ Outputs:
 
 Usage:
     NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_control_netith_census_rewire_null.py
+
+Inputs  : data/collectri_network.csv
 """
 import os, sys, json, time
 import numpy as np

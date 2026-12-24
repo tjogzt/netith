@@ -5,6 +5,10 @@ four-test protocol against the gold-standard panel (acceptance-direction calibra
 
 Inputs  : results/control/acceptance_calibration/scores.json
 Outputs : results/control/acceptance_calibration/calibration.json + report.md
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
 """
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---

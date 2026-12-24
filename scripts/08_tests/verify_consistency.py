@@ -16,6 +16,9 @@ Checks:
 
 Usage: python3 scripts/08_tests/verify_consistency.py
 Exit 0 = all checks pass; 1 = at least one inconsistency.
+
+Inputs  : results/master_results.yaml; results/submission/{source_data,tables,MANIFEST}/*; results/MANUSCRIPT_DRAFT.md; results/submission/Supplementary_Information.md; docs/COVER_LETTER.md
+Outputs : stdout check report (no files written)
 """
 import yaml, json, pandas as pd, numpy as np, os, re, sys, glob
 

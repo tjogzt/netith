@@ -1,4 +1,11 @@
 #!/bin/bash
+# ============================================================================
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : NetITH Project Team
+# Created : 2026-12-23
+# Inputs  : Repository working tree (AppleDouble ._* sidecar files only)
+# Outputs : None (deletes ._* sidecar files in place; no data outputs)
+# ============================================================================
 # Sweep AppleDouble (._*) sidecar junk generated on this exFAT volume.
 #
 # Why this exists: the project previously lived on an exFAT volume, which cannot store extended

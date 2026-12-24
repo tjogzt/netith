@@ -10,6 +10,9 @@ Outputs : results/depmap/ext_d1_directlingam_sensitivity.json/.md
 Notes   : Same pre-specified variable set and complete-case filter as
           ext_d1_causal_validation.py; this runs the actual DirectLiNGAM algorithm
           (lingam package) as a sensitivity analysis for the simplified procedure.
+
+Author  : NetITH Project Team
+Created : 2026-12-23
 """
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---

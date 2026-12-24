@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Refresh Supplementary_Table_26 with the fixed 239-gene construction (pre-specified primary)."""
+"""Refresh Supplementary_Table_26 with the fixed 239-gene construction (pre-specified primary).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
+Inputs  : data/external/gse25066/{GSE25066_series_matrix.txt, GPL96_soft.txt}; results/focused_genes_collectri.txt; data/collectri_network.csv
+Outputs : results/P01_supplement/{gse25066_fixed_netith_pcr.csv, gse25066_fixed_summary.json}
+"""
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
 from pathlib import Path as _Path

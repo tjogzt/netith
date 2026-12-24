@@ -4,7 +4,14 @@ Pre-specified construction (2026-11-28): high-confidence STRING v12 edges (combi
 symbols via protein.info preferred_name; 800 most variable GDSC genes among STRING-covered genes;
 adjacency A_ij = (combined_score/1000) * |Pearson corr(i,j) across GDSC|; per-sample masking of
 genes with z < -2; SR = mean node signaling entropy of the row-normalized A; drugs with >=30 lines.
-Test 4 not assessable (PRISM expression unavailable locally)."""
+Test 4 not assessable (PRISM expression unavailable locally).
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
+Inputs  : data/external/string_ppi_human_v12_highconf.csv; results/P01_supplement/string_protein_info.gz; data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv}; results/submission/tables/Supplementary_Table_01_gdsc_netith_cell_lines.csv; $NETITH_DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv
+Outputs : results/P01_supplement/sr_fourtest/{sr_fourtest_summary.json, sr_perdrug_correlations.csv}
+"""
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
 from pathlib import Path as _Path

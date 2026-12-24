@@ -1,4 +1,10 @@
 #!/usr/bin/env Rscript
+# ============================================================================
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : NetITH Project Team
+# Created : 2026-12-23
+# Outputs : results/control/scent_sr_gdsc.csv
+# ============================================================================
 # Run the published SCENT signaling-entropy pipeline on the GDSC panel.
 #
 # External code: SCENT v1.2 (Teschendorff lab), GitHub aet21/SCENT, GPL-3. The script expects

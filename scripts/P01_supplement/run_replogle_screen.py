@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Replogle K562 essential Perturb-seq screen of NetITH_cell. Pre-specified in P01_PROTOCOL.md addendum G."""
+"""Replogle K562 essential Perturb-seq screen of NetITH_cell. Pre-specified in P01_PROTOCOL.md addendum G.
+
+Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+Author  : NetITH Project Team
+Created : 2026-12-23
+Inputs  : results/P01_supplement/replogle_k562_essential.h5ad; results/focused_genes_collectri.txt; data/collectri_network.csv
+Outputs : results/P01_supplement/{replogle_netith_screen.csv, replogle_netith_screen_summary.json}
+"""
 import json, time
 import numpy as np
 import pandas as pd
