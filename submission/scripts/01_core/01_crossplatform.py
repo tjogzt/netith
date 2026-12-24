@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-01_crossplatform.py — Compare NetITH and its determinants across GDSC, DepMap/CCLE, and TCGA platforms.
+run_crossplatform.py — Compare NetITH and its determinants across GDSC, DepMap/CCLE, and TCGA platforms.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  :
     - data/gdsc/cell_annot.csv: cell-line tissue annotation (cancer-type mapping)

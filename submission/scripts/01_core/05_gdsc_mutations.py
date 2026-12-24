@@ -1,8 +1,8 @@
 """
-05_gdsc_mutations.py — Test whether COSMIC driver mutations drive NetITH (burden, per-gene, mediation).
+run_gdsc_mutations.py — Test whether COSMIC driver mutations drive NetITH (burden, per-gene, mediation).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  :
     - data/gdsc/mutation_matrix.csv: binarized mutation matrix (extracted via R if absent)

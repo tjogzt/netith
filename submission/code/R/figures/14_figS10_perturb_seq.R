@@ -1,7 +1,7 @@
 # ============================================================================
-# 14_figS10_perturb_seq.R — Supplementary Figure 10
+# figS10_perturb_seq.R — Supplementary Figure 10
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-06
 # Inputs  : results/depmap/perturbation/virtual_perturbation_genome_wide.csv,
 #           results/depmap/ext_d5_tf_perturb_mediation.csv,
@@ -9,7 +9,7 @@
 #           results/depmap/ext_d5_combinatorial_screen.csv
 # Outputs : results/figures/r/FigS10_perturb_seq.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
-# Usage   : Rscript code/R/figures/14_figS10_perturb_seq.R
+# Usage   : Rscript code/R/figures/figS10_perturb_seq.R
 # ============================================================================
 
 .d <- getwd()

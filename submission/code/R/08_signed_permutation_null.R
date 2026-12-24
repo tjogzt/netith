@@ -1,7 +1,7 @@
 # ============================================================================
 # 08_signed_permutation_null.R — Signed-permutation null: sign-shuffle CollecTRI weights, recompute 286-drug associations.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-09
 # Purpose : Review-mandated analysis 1: signed-permutation null benchmark.
 #           Randomly permute the SIGNS of CollecTRI edge weights (topology,

@@ -1,14 +1,14 @@
 # ============================================================================
-# 13_figS9_proliferation_mediation.R — Supplementary Figure 9
+# figS9_proliferation_mediation.R — Supplementary Figure 9
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-07
 # Inputs  : results/depmap/ext_d3_proliferation_mediation.csv,
 #           results/control/mediation_bootstrap.csv,
 #           results/gdsc/gdsc_drug_netith_correlations.csv
 # Outputs : results/figures/r/FigS9_proliferation_mediation.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
-# Usage   : Rscript code/R/figures/13_figS9_proliferation_mediation.R
+# Usage   : Rscript code/R/figures/figS9_proliferation_mediation.R
 # ============================================================================
 
 .d <- getwd()

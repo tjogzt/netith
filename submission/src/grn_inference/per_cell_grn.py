@@ -2,7 +2,7 @@
 per_cell_grn.py — Build personalized per-cell gene regulatory networks.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : pySCENIC regulon template; cell × gene expression matrix
 Outputs : per-cell TF→target adjacency matrices

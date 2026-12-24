@@ -2,10 +2,10 @@
 test_von_neumann.py — Unit tests for von Neumann entropy computation.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
-Inputs  : None (synthetic test graphs)
-Outputs : pytest assertions
+Inputs  : None (SYNTHETIC test fixtures only)
+Outputs : pytest assertions (SYNTHETIC fixtures; no empirical data)
 Module  : tests
 """
 

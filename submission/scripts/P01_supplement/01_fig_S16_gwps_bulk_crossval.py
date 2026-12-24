@@ -6,9 +6,10 @@ Panels: (A) forest plot of NetITH effect (d vs non-targeting controls),
 of bulk NetITH versus knockdown efficiency.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-12-23
-Outputs : Result tables and figures under the repository `results/` tree (paths defined in this file).
+Inputs  : results/P01_supplement/k562_gwps_normalized_bulk_01.h5ad; results/focused_genes_collectri.txt; data/collectri_network.csv
+Outputs : results/submission/figures/FigS16_gwps_bulk_crossval.{png,pdf}
 """
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---

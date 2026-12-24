@@ -2,7 +2,7 @@
 replication_common.py — shared utilities for the scRNA-seq replication scripts (09, 11–18).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-05
 Inputs  : results/focused_genes_collectri.txt (239-gene CollecTRI focused set),
           data/collectri_network.csv (signed CollecTRI TF→target edges)

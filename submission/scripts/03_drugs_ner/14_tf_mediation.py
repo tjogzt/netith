@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""14_tf_mediation.py — full TF causal mediation TF → NetITH → drug response (bootstrap).
+"""run_tf_mediation.py — full TF causal mediation TF → NetITH → drug response (bootstrap).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/gdsc/{ensg_symbol_map.csv, rna_expr.csv, cell_annot.csv}; results/gdsc/gdsc_netith_cell_lines.csv; data/gdsc_download/GDSC2_IC50_all.csv; results/depmap/tf_lasso_coefficients.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/depmap/{tf_mediation_full.csv, tf_mediation_summary.csv}; results/depmap/figures/tf_mediation_heatmap.png

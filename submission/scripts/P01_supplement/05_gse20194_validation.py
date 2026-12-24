@@ -4,10 +4,10 @@ Fixed-network construction identical to the manuscript GSE25066 fixed-network re
 Pre-specified in results/P01_supplement/P01_PROTOCOL.md (2026-11-28).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-12-23
-Inputs  : Dataset paths resolved through `scripts/netith_paths.py` and the path definitions in this file.
-Outputs : Result tables and figures under the repository `results/` tree (paths defined in this file).
+Inputs  : results/P01_supplement/GSE20194_series_matrix.txt.gz; $NETITH_DATA_ROOT/geo/GPL570.annot.gz; results/focused_genes_collectri.txt; data/collectri_network.csv
+Outputs : results/P01_supplement/gse20194_netith_pcr.csv; results/P01_supplement/gse20194_summary.json
 """
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---

@@ -1,7 +1,7 @@
 # ============================================================================
 # 14_xue2022_hcc_convert.R — Convert SexTumorDB Xue2022 HCC Seurat RDS to focused-gene matrix + metadata.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-05
 # Purpose : Convert SexTumorDB LIHC_Xue2022 Seurat RDS (26 patients) into a
 #           focused-239-gene x cell matrix + per-cell metadata.

@@ -1,7 +1,7 @@
 # ============================================================================
 # 15_recompute_abs_weight.R — |w| vs signed-w NetITH recomputation (GDSC) with 286-drug correlations.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-05
 # Purpose : R1 recomputation: NetITH with |w| (absolute CollecTRI weight)
 #           construction vs the signed-w construction used by the validated

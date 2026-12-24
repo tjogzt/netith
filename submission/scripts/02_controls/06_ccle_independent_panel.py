@@ -12,9 +12,9 @@ Outputs:
   results/control/ccle_independent_panel_drugs.csv
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-12-23
-Inputs  : Dataset paths resolved through `scripts/netith_paths.py` and the path definitions in this file.
+Inputs  : $NETITH_DATA_ROOT/xena/ccle/CCLE_DepMap_18Q2_RNAseq_RPKM_20180502.gct; $NETITH_DATA_ROOT/xena/ccle/CCLE_NP24.2009_Drug_data_2015.02.24.csv; data/collectri_network.csv; results/focused_genes_collectri.txt; results/gdsc/gdsc_netith_cell_lines.csv
 """
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---

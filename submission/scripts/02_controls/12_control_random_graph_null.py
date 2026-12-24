@@ -1,7 +1,7 @@
-"""12_control_random_graph_null.py — degree-preserving random-network null model (Control 1, GDSC).
+"""run_control_random_graph_null.py — degree-preserving random-network null model (Control 1, GDSC).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Pipeline: control / test stage — see repository README
 
@@ -25,7 +25,7 @@ Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <rep
 Outputs:
     - results/control/random_graph_null_per_rewire.csv
 Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/12_control_random_graph_null.py
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_control_random_graph_null.py
 """
 import numpy as np, pandas as pd, json, os
 from pathlib import Path

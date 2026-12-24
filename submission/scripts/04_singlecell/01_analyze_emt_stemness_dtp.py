@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""01_analyze_emt_stemness_dtp.py — NetITH biological anchoring: EMT, mRNAsi stemness and drug-tolerant-persister correlations.
+"""analyze_emt_stemness_dtp.py — NetITH biological anchoring: EMT, mRNAsi stemness and drug-tolerant-persister correlations.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv}; results/gdsc/gdsc_netith_cell_lines.csv; results/tcga/tcga_netith.csv; results/gdsc/gdsc_drug_netith_correlations.csv; data/xena/tcgapancan/{StemnessScores_RNAexp_20170127.2.tsv.gz, PanCan33_ssGSEA_1387GeneSets_NonZero_sample_level.txt.gz} (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/depmap/emt_stemness_results.csv; results/depmap/figures/emt_stemness_dtp_anchoring.png/.pdf

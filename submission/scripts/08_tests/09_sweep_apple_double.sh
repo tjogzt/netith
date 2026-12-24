@@ -1,11 +1,10 @@
 #!/bin/bash
 # ============================================================================
-# 09_sweep_apple_double.sh — shell workflow helper.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-12-23
-# Inputs  : External datasets/downloads described in the script; no bundled raw data
-# Outputs : Files downloaded/created under data/ (see script)
+# Inputs  : Repository working tree (AppleDouble ._* sidecar files only)
+# Outputs : None (deletes ._* sidecar files in place; no data outputs)
 # ============================================================================
 # Sweep AppleDouble (._*) sidecar junk generated on this exFAT volume.
 #

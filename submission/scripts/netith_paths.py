@@ -8,14 +8,14 @@ Resolution order for the external data root:
 
 1. ``NETITH_DATA_ROOT`` environment variable, if set;
 2. a mounted ``data`` directory that actually contains known raw inputs
-   (``/Volumes/Mac DS/data``, then ``/Volumes/tjogzt4T/data``);
+   (a known mount, or any ``/Volumes/*/data`` volume, checked by sentinel files);
 3. ``<repo>/data`` (the committed small inputs).
 
 The repository root is found by walking up from this file until
 ``data/collectri_network.csv`` is found.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-12-23
 Inputs  : Environment variables (NETITH_DATA_ROOT, NETITH_DATA_DISK) and sentinel files under candidate data roots
 Outputs : Module constants REPO_ROOT and DATA_ROOT (imported by analysis scripts; no files written)
@@ -46,7 +46,15 @@ def _default_data_root(repo_root: Path) -> Path:
     env = os.environ.get("NETITH_DATA_ROOT")
     if env:
         return Path(env)
-    for cand in (Path("/Volumes/Mac DS/data"), Path("/Volumes/tjogzt4T/data"), repo_root / "data"):
+    candidates = [Path("/Volumes/Mac DS/data")]
+    volumes = Path("/Volumes")
+    if volumes.is_dir():
+        try:
+            candidates.extend(sorted(p for p in volumes.glob("*/data") if p.is_dir()))
+        except OSError:
+            pass
+    candidates.append(repo_root / "data")
+    for cand in candidates:
         if any((cand / s).exists() for s in _RAW_SENTINELS):
             return cand
     return repo_root / "data"

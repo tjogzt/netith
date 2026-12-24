@@ -2,7 +2,7 @@
 07_xue2022_hcc_replication.py — Xue et al. 2022 HCC outcome replication (Cox + log-rank on OS).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-05
 Inputs  : {DATA_ROOT}/external/xue2022_hcc/expr.tsv.gz + meta.tsv (from 16_convert.R),
           {DATA_ROOT}/external/xue2022_hcc_survival.csv (Nature Table S1a),

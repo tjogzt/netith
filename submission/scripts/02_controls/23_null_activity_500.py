@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""23_null_activity_500.py — stabilized activity-aggregate regulon-shuffle null (500 draws, seed 42).
+"""run_null_activity_500.py — stabilized activity-aggregate regulon-shuffle null (500 draws, seed 42).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-10
 Pipeline: control / test stage — see repository README
 
@@ -14,9 +14,9 @@ regulon-membership shuffles (identical design and pipeline) to stabilize the
 empirical p.
 
 Outputs: results/control/census/null_activity_500draws.json
-Usage: NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/23_null_activity_500.py
+Usage: NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_null_activity_500.py
 
-Inputs  : Dataset paths resolved through `scripts/netith_paths.py` and the path definitions in this file.
+Inputs  : data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv}; data/collectri_network.csv; $NETITH_DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv
 """
 import os, sys, json, time
 import numpy as np

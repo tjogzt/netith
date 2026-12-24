@@ -1,7 +1,7 @@
 # ============================================================================
 # 21_tcga_continuous_meta.R — TCGA survival meta-analysis with continuous coding
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-11-30
 # Purpose : Primary-analysis candidate for the pan-cancer survival meta-analysis:
 #           per-cancer unpenalised Cox model of overall survival on NetITH scaled

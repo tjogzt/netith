@@ -6,10 +6,10 @@ the top-level manuscript/SI markdown sources, using paths relative to
 results/submission/ where applicable (same convention as the previous manifest).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-12-23
-Inputs  : Dataset paths resolved through `scripts/netith_paths.py` and the path definitions in this file.
-Outputs : Result tables and figures under the repository `results/` tree (paths defined in this file).
+Inputs  : results/submission/** (package files, excluding build artifacts); results/MANUSCRIPT_DRAFT.md; results/submission/Supplementary_Information.md
+Outputs : results/submission/SHA256_MANIFEST.txt
 """
 import hashlib
 from pathlib import Path

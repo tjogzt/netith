@@ -3,10 +3,10 @@
 Two-pass streaming; pre-specified in P01_PROTOCOL.md H.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-12-23
-Inputs  : Dataset paths resolved through `scripts/netith_paths.py` and the path definitions in this file.
-Outputs : Result tables and figures under the repository `results/` tree (paths defined in this file).
+Inputs  : results/P01_supplement/vocab_9866_names.json; results/focused_genes_collectri.txt; data/collectri_network.csv; results/P01_supplement/gwps_full/k562_shard_*.parquet
+Outputs : results/P01_supplement/gwps_full/{gwps_full_ap1_cells.csv, gwps_full_ap1_per_target.csv, gwps_full_ap1_summary.json}
 """
 import json, time, glob
 import numpy as np

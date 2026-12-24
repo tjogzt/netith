@@ -1,8 +1,8 @@
 """
-02_compare_manuscript_numbers.py — cross-check manuscript statistics against authoritative output files.
+compare_manuscript_numbers.py — cross-check manuscript statistics against authoritative output files.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-05
 Inputs  : results/MANUSCRIPT_DRAFT.md (manuscript draft),
           results/**/*.json (authoritative analysis outputs),
@@ -70,9 +70,9 @@ for m in re.finditer(r'([^\n]{0,90}?)(\d+\.\d+(?:[eE][-+]?\d+)?)([^\n]{0,90})', 
 
 # 3) write report (flag only; no manuscript edits)
 with open(OUT, "w") as f:
-    f.write("# 文稿数据核对报告(只标不改)\n\n")
-    f.write(f"核对: {MD}\n共抽取 {len(rows)} 个候选统计数字;OK=可在 results json 中逐字检索到,UNVERIFIED=未检索到(可能来自 csv/文稿汇总/圆整)。\n\n")
-    f.write("| 状态 | 数字 | 前文 | 后文 | 来源文件 |\n|---|---|---|---|---|\n")
+    f.write("# Manuscript data check report (flag only; no edits)\n\n")
+    f.write(f"Check: {MD}\nExtracted {len(rows)} candidate statistics; OK=found verbatim in results json; UNVERIFIED=not found (may come from csv/summary tables/rounding).\n\n")
+    f.write("| Status | Number | Before | After | Source file |\n|---|---|---|---|---|\n")
     for st, v, cb, ca, srcs in rows:
         f.write(f"| {st} | {v} | {cb} | {ca} | {srcs} |\n")
 ok = sum(1 for r in rows if r[0] == "OK")

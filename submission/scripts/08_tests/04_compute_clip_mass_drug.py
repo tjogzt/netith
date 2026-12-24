@@ -3,10 +3,10 @@
 association? Spearman per drug under H vs H' on the 286-drug panel.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-12-23
-Inputs  : Dataset paths resolved through `scripts/netith_paths.py` and the path definitions in this file.
-Outputs : Result tables and figures under the repository `results/` tree (paths defined in this file).
+Inputs  : results/control/clip_mass_gdsc.csv; $NETITH_DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv
+Outputs : results/control/clip_mass_drug_rho_comparison.csv
 """
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---

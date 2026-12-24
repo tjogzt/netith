@@ -1,7 +1,7 @@
-"""28_tf_subset_50pct.py — random 50% TF-subset robustness of NetITH and drug associations (SI-M1).
+"""run_tf_subset_50pct.py — random 50% TF-subset robustness of NetITH and drug associations (SI-M1).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 
 Pipeline: scripts/02_controls/ (see repository README for pipeline order)
@@ -25,7 +25,7 @@ Outputs:
     - results/control/tf_subset_50pct_summary.json: summary (SI-M1 / SI Figure 3)
 
 Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/28_tf_subset_50pct.py
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_tf_subset_50pct.py
 """
 import os
 import numpy as np, pandas as pd, pickle, sys, json
@@ -75,7 +75,7 @@ with open(COLLECTRI_PKL, 'rb') as f:
 tfs = sorted({r['source'] for _, r in net.iterrows() if r['source'] in focused})
 print(f"Focused TFs: {len(tfs)}")
 
-# Step 3: lnIC50 matrix; same >=30-obs per-drug rule as 03_gdsc_drug_sensitivity.py
+# Step 3: lnIC50 matrix; same >=30-obs per-drug rule as run_gdsc_drug_sensitivity.py
 # 3. IC50 matrix (cell line x drug, LN_IC50); drugs kept per-drug by >=30 valid obs (main-script rule)
 ic50 = pd.read_csv(f"{GDSC_DIR}/GDSC2_IC50_all.csv")
 ic50_mat = ic50.pivot_table(index='CELL_LINE_NAME', columns='DRUG_NAME', values='LN_IC50', aggfunc='mean')
@@ -131,7 +131,7 @@ full_netith = netith_for(full_genes, all_edges)
 print(f"Full NetITH range: [{np.nanmin(full_netith):.3f}, {np.nanmax(full_netith):.3f}]")
 
 # Per-drug Spearman rho vs lnIC50 with the >=30-obs rule (identical to main script)
-# drug rho for full set (per-drug dropna, >=30 obs; identical rule to 03_gdsc_drug_sensitivity.py)
+# drug rho for full set (per-drug dropna, >=30 obs; identical rule to run_gdsc_drug_sensitivity.py)
 def drug_rho(netith_vec, drug):
     x = netith_vec; y = ic50_shared[drug].values
     m = ~(np.isnan(x) | np.isnan(y))

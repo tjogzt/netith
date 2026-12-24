@@ -1,6 +1,6 @@
 # Configuration and data-source inventory
 
-Scope: all business data/configuration items referenced by the submission tree. Paths are relative to the repository root unless prefixed by `$NETITH_DATA_ROOT` / `$NETITH_DATA_DISK`. Status values: **CONFIRMED** = source and path verified in `data/dataset_registry.json` (scan 2026-12-23); **TO BE CONFIRMED** = source or missing-data rule could not be verified, so the related code was not changed.
+Scope: all business data/configuration items referenced by the submission tree. Paths are relative to the repository root unless prefixed by `$NETITH_DATA_ROOT` / `$NETITH_DATA_DISK`. Status values: **CONFIRMED** = source and path verified in `data/dataset_registry.json` (scan 2026-12-24); **TO BE CONFIRMED** = source or missing-data rule could not be verified, so the related code was not changed.
 
 ## 1. Dataset items (`data/dataset_registry.json`, 17 entries)
 
@@ -28,8 +28,8 @@ Scope: all business data/configuration items referenced by the submission tree. 
 
 | ID | Configuration item | Real data source type and location | Read method | Default | Missing-data handling | Reusable dynamic variable | Confirmation status |
 |---|---|---|---|---|---|---|---|
-| C01 | External data root (Python) | Mounted data root containing the raw datasets, e.g. `/Volumes/Mac DS/data` | `os.environ.get("NETITH_DATA_ROOT")` in `scripts/netith_paths.py` | unset → candidate `/Volumes/Mac DS/data`, `/Volumes/tjogzt4T/data`, `<repo>/data` (sentinel-tested) | Falls back through candidate list; otherwise `<repo>/data` | `NETITH_DATA_ROOT`, `DATA_ROOT` | CONFIRMED (auto-detection implemented) |
-| C02 | External data disk (R) | Mount root that contains `data/` | `Sys.getenv("NETITH_DATA_DISK")` + sentinel detection in `code/R/00_global_config.R` | unset → `/Volumes/Mac DS`, `/Volumes/tjogzt4T` (sentinel-tested) | Falls back to candidate mount; otherwise hard default `/Volumes/Mac DS` | `NETITH_DATA_DISK`, `DATA_DISK` | CONFIRMED (auto-detection implemented) |
+| C01 | External data root (Python) | Mounted data root containing the raw datasets, e.g. `/Volumes/Mac DS/data` | `os.environ.get("NETITH_DATA_ROOT")` in `scripts/netith_paths.py` | unset → candidate `/Volumes/Mac DS/data`, other `/Volumes/*/data`, `<repo>/data` (sentinel-tested) | Falls back through candidate list; otherwise `<repo>/data` | `NETITH_DATA_ROOT`, `DATA_ROOT` | CONFIRMED (auto-detection implemented) |
+| C02 | External data disk (R) | Mount root that contains `data/` | `Sys.getenv("NETITH_DATA_DISK")` + sentinel detection in `code/R/00_global_config.R` | unset → `/Volumes/Mac DS`, other `/Volumes/*` mounts (sentinel-tested) | Falls back to candidate mount; otherwise hard default `/Volumes/Mac DS` | `NETITH_DATA_DISK`, `DATA_DISK` | CONFIRMED (auto-detection implemented) |
 | C03 | Python interpreter for R runner | Local conda Python | `Sys.getenv("NETITH_PYTHON")` in `code/R/24_run_all.R` | `/opt/anaconda3/bin/python` | Falls back to default string | `NETITH_PYTHON` | CONFIRMED |
 | C04 | Optional pickled CollecTRI cache | Pickle of the CollecTRI network (`/tmp/collectri_net.pkl`) | `os.environ.get("NETITH_COLLECTRI_PKL")` | `/tmp/collectri_net.pkl` | Falls back to `data/collectri_network.csv` in the loader | `NETITH_COLLECTRI_PKL`, `COLLECTRI_PKL` | CONFIRMED (fallback implemented) |
 | C05 | R global random seed | In-code constant (allowed) | `SEED <- 49L; set.seed(SEED)` in `code/R/00_global_config.R` | `49` | Not applicable | `SEED` | CONFIRMED |

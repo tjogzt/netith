@@ -1,7 +1,7 @@
-"""10_test_index_invariance.py — regression test for the eigvalsh audit fix (2026-08-16).
+"""test_index_invariance.py — regression test for the eigvalsh audit fix (2026-08-16).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Pipeline: control / test stage — see repository README
 
@@ -20,7 +20,7 @@ Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <rep
 Outputs:
     - (see code)
 Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/08_tests/10_test_index_invariance.py
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/08_tests/test_index_invariance.py
 """
 import numpy as np
 from scipy.linalg import eigvalsh

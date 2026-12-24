@@ -1,14 +1,14 @@
-"""13_depmap_26q1_differential.py — DepMap 26Q1 CRISPR differential-dependency replication audit.
+"""run_depmap_26q1_differential.py — DepMap 26Q1 CRISPR differential-dependency replication audit.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 
 Pipeline: scripts/02_controls/ (see repository README for pipeline order)
 
 Summary:
     Recomputes the manuscript's CRISPR differential-dependency analysis
-    (08_depmap_crispr.py section [7/7]) on the DepMap 26Q1 Chronos gene-effect
+    (run_depmap_crispr.py section [7/7]) on the DepMap 26Q1 Chronos gene-effect
     matrix: GDSC cell lines are matched to DepMap IDs, split at the median
     NetITH, and each gene is tested with a two-sided Mann-Whitney U with BH FDR
     and a std>0.05 filter, to establish the true manuscript numbers.
@@ -23,7 +23,7 @@ Outputs:
     - results/control/depmap_26q1_differential.csv: per-gene Cohen's d, p, BH FDR (CRISPR audit)
 
 Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/13_depmap_26q1_differential.py
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_depmap_26q1_differential.py
 """
 from pathlib import Path
 import os
@@ -73,7 +73,7 @@ crispr.index = crispr.index.str.upper()
 crispr_sub = crispr.loc[crispr.index.intersection(netith_sub.index)]
 print("crispr_sub:", crispr_sub.shape)
 
-# Gene filter: require SD > 0.05 across lines (same rule as 08_depmap_crispr.py)
+# Gene filter: require SD > 0.05 across lines (same rule as run_depmap_crispr.py)
 gene_std = crispr_sub.std()
 valid_genes = gene_std[gene_std > 0.05].index
 print(f"valid genes (std>0.05): {len(valid_genes)} / {len(gene_std)}")

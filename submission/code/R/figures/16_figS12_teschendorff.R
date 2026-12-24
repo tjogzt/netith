@@ -1,7 +1,7 @@
 # ============================================================================
-# 16_figS12_teschendorff.R — Supplementary Figure 12
+# figS12_teschendorff.R — Supplementary Figure 12
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-06
 # Inputs  : results/gdsc/teschendorff/signaling_entropy_gdsc.csv,
 #           results/gdsc/gdsc_netith_cell_lines.csv,
@@ -9,7 +9,7 @@
 #           results/gdsc/teschendorff_benchmark_results.csv
 # Outputs : results/figures/r/FigS12_teschendorff_benchmark.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
-# Usage   : Rscript code/R/figures/16_figS12_teschendorff.R
+# Usage   : Rscript code/R/figures/figS12_teschendorff.R
 # ============================================================================
 
 .d <- getwd()

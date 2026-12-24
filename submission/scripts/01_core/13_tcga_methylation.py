@@ -1,8 +1,8 @@
 """
-13_tcga_methylation.py — Integrate NetITH with methylation and CNV entropy in a TCGA tri-modal survival model.
+run_tcga_methylation.py — Integrate NetITH with methylation and CNV entropy in a TCGA tri-modal survival model.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  :
     - <DATA_ROOT>/xena/tcgapancan/jhu-usc.edu_PANCAN_HumanMethylation450.betaValue_whitelisted...xena.gz: 450K beta values (streamed)

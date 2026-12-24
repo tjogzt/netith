@@ -1,13 +1,10 @@
-# ============================================================================
-# 02_scent_external_pipeline.R — analysis script.
-# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
-# Created : 2026-12-23
-# Inputs  : See the path definitions in this script; external data root resolved by code/R/00_global_config.R
-# Outputs : Result tables/figures under results/ (paths defined in this script)
-# ============================================================================
-
 #!/usr/bin/env Rscript
+# ============================================================================
+# Project : NetITH — spectral-entropy descriptor of transcription-factor networks
+# Author  : NetITH Project Team
+# Created : 2026-12-23
+# Outputs : results/control/scent_sr_gdsc.csv
+# ============================================================================
 # Run the published SCENT signaling-entropy pipeline on the GDSC panel.
 #
 # External code: SCENT v1.2 (Teschendorff lab), GitHub aet21/SCENT, GPL-3. The script expects

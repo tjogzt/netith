@@ -1,14 +1,14 @@
 # ============================================================================
 # 07_tcga_jun_fixed_network.R — JUN edge-weight contribution to NetITH (GDSC + TCGA) on the fixed construction.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-05
 # Purpose : R2 recomputation (reviewer-requested, fixed-network): JUN transfer
 #           analysis.
 #           (1) GDSC side: reproduce the cached JUN-only R2 = 0.28 (Pearson^2
 #               between JUN edge-weight contribution and NetITH, signed
 #               weights, fixed 224-gene/613-edge construction) as validation
-#               of the definition used in 13_tf_combinatorial.py.
+#               of the definition used in run_tf_combinatorial.py.
 #           (2) TCGA side: recompute NetITH on the FIXED construction
 #               (focused 239-gene set, signed CollecTRI edges within the
 #               focused genes, w*|z|*|z'|, L = D - A, vN entropy), compute the
@@ -46,7 +46,7 @@ OUT_DIR <- file.path(RESULTS_DIR, "tcga")
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
 
 # shared helper: per-gene z-scores across samples, clipped to [-3,3];
-# NA/NaN expression values are set to z = 0 (matches 15_tcga_validation.py's
+# NA/NaN expression values are set to z = 0 (matches run_tcga_validation.py's
 # .fillna(0) and is equivalent to dropping the affected edge contributions)
 zscore_clip <- function(mat) {
   z <- t(apply(mat, 1, function(g) {

@@ -1,7 +1,7 @@
 # ============================================================================
-# 08_figS4_signed_vs_unsigned.R — Supplementary Figure S4: signed vs unsigned (|w|) construction comparison. Panels A-D: (A) Laplacian eigenvalue spectra, (B) information-gain decomposition, (C) NetITH distributions, (D) channel decomposition (E2 amplitude-matched null).
+# figS4_signed_vs_unsigned.R — Supplementary Figure S4: signed vs unsigned (|w|) construction comparison. Panels A-D: (A) Laplacian eigenvalue spectra, (B) information-gain decomposition, (C) NetITH distributions, (D) channel decomposition (E2 amplitude-matched null).
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-09
 # Inputs  : data/collectri_network.csv, data/gdsc/rna_expr.csv (via 01_data_import.R),
 #           results/gdsc/gdsc_drug_netith_correlations{,_abs_weight}.csv,
@@ -9,7 +9,7 @@
 #           results/control/focused_mad_baseline.json
 # Outputs : results/figures/r/FigS4_signed_vs_unsigned.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
-# Usage   : Rscript code/R/figures/08_figS4_signed_vs_unsigned.R
+# Usage   : Rscript code/R/figures/figS4_signed_vs_unsigned.R
 # ============================================================================
 .d <- getwd()
 while (!file.exists(file.path(.d, "data", "collectri_network.csv")) && nchar(.d) > 1) .d <- dirname(.d)

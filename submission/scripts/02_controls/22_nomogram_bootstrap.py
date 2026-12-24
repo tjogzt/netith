@@ -1,13 +1,13 @@
-"""22_nomogram_bootstrap.py — bootstrap optimism-corrected C-index for TCGA nomograms (D-06, B=1000).
+"""run_nomogram_bootstrap.py — bootstrap optimism-corrected C-index for TCGA nomograms (D-06, B=1000).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 
 Pipeline: scripts/02_controls/ (see repository README for pipeline order)
 
 Summary:
-    Reuses 05_nomogram.py's data-loading helpers to build, per TCGA cancer
+    Reuses run_nomogram.py's data-loading helpers to build, per TCGA cancer
     type, a Cox model of OS on NetITH plus clinical variables (age, stage,
     T/N, grade, sex). The apparent C-index is computed on the full data and
     bootstrap-corrected with the .632 formula (0.368*C_app + 0.632*C_oob),
@@ -16,13 +16,13 @@ Summary:
 Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
     - results/tcga/tcga_tri_modal_merged.csv: tri-modal TCGA table with netith_bulk
     - $DATA_ROOT/GraphHMM/clinical_real_tcga/: TCGA clinical files (AJCC stage, T, N, grade)
-    - scripts/06_clinical/05_nomogram.py: load_tri_modal / load_clinical_data / parse_* helpers
+    - scripts/06_clinical/run_nomogram.py: load_tri_modal / load_clinical_data / parse_* helpers
 
 Outputs:
     - results/control/nomogram_bootstrap_summary.csv + .json: per-cancer C_apparent, C_oob, C_632 (D-06)
 
 Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/22_nomogram_bootstrap.py
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_nomogram_bootstrap.py
 """
 from pathlib import Path
 import os

@@ -1,7 +1,7 @@
-"""15_expression_permutation.py — expression permutation: fix topology, shuffle z (B-2.3).
+"""run_expression_permutation.py — expression permutation: fix topology, shuffle z (B-2.3).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-23
 
 Pipeline: scripts/02_controls/ (see repository README for pipeline order)
@@ -24,7 +24,7 @@ Outputs:
     - results/control/expression_permutation.json: real rho, null distributions, empirical p (B-2.3)
 
 Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/15_expression_permutation.py
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_expression_permutation.py
 """
 from pathlib import Path
 import os

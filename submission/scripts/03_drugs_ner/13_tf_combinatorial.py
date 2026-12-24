@@ -1,7 +1,7 @@
-"""13_tf_combinatorial.py — TF combinatorial determinants of NetITH (LASSO + Random Forest).
+"""run_tf_combinatorial.py — TF combinatorial determinants of NetITH (LASSO + Random Forest).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv}; results/focused_genes_collectri.txt; results/gdsc/gdsc_netith_cell_lines.csv; /tmp/collectri_net.pkl (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/depmap/{tf_lasso_coefficients.csv, tf_rf_importance.csv, tf_combinatorial_model_comparison.csv}; results/depmap/figures/tf_combinatorial_determinants.png

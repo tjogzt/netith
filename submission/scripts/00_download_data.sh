@@ -1,11 +1,10 @@
 #!/bin/bash
 # ============================================================================
-# 00_download_data.sh — shell workflow helper.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-08-18
-# Inputs  : External datasets/downloads described in the script; no bundled raw data
-# Outputs : Files downloaded/created under data/ (see script)
+# Inputs  : External downloads described in the script (TISCH2, TCGA, cisTarget motif lists); no bundled raw data
+# Outputs : Downloaded files under data/raw/ and data/external/{cistarget,tcga}/
 # ============================================================================
 # ─────────────────────────────────────────────────────────────
 # NetEntropy: Data Download Script

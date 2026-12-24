@@ -11,9 +11,9 @@ workstation, and that limitation is stated in the SI.
 Outputs: results/control/acceptance_calibration_expanded/{scores.json, summary.json, report.md}
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-12-23
-Inputs  : Dataset paths resolved through `scripts/netith_paths.py` and the path definitions in this file.
+Inputs  : data/gdsc/{rna_expr.csv, ensg_symbol_map.csv, cell_annot.csv}; $NETITH_DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv; data/external/gse25066/{GSE25066_series_matrix.txt, GPL96_soft.txt}; results/neoadjuvant/gse25066_netith_pcr.csv
 """
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---

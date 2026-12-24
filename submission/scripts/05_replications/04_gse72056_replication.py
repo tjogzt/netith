@@ -2,7 +2,7 @@
 04_gse72056_replication.py — GSE72056 replication (tumour-vs-immune contrast, construction consistency).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-05
 Inputs  : {DATA_ROOT}/external/gse72056/matrix.txt.gz (annotations + gene x cell)
           (DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data)

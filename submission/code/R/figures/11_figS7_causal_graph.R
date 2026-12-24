@@ -1,16 +1,16 @@
 # ============================================================================
-# 11_figS7_causal_graph.R — Supplementary Figure 7
+# figS7_causal_graph.R — Supplementary Figure 7
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-07
 # Inputs  : results/depmap/ext_d1_causal_discovery.csv
 # Outputs : results/figures/r/FigS7_causal_graph.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
-# Usage   : Rscript code/R/figures/11_figS7_causal_graph.R
+# Usage   : Rscript code/R/figures/figS7_causal_graph.R
 # Note    : Node positions come from a Fruchterman-Reingold layout (seed 49); all numbers
 #           (edge count, AP-1 count, weights) are read from cache. The directed graph is an
 #           exploratory ordering from a PC-style skeleton plus a LiNGAM-style residual-
-#           independence rule (see scripts/03_drugs_ner/02_ext_d1_causal_validation.py), not
+#           independence rule (see scripts/03_drugs_ner/ext_d1_causal_validation.py), not
 #           the full DirectLiNGAM algorithm.
 # ============================================================================
 

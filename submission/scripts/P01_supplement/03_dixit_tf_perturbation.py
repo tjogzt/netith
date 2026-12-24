@@ -4,10 +4,10 @@ Pre-specified: NetITH_cell on the full focused set (all 239 genes measurable), p
 z across all cells clipped +/-3, negative-eigenvalue clipping; per-target vs control Mann-Whitney + pooled-SD d; BH FDR.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-12-23
-Inputs  : Dataset paths resolved through `scripts/netith_paths.py` and the path definitions in this file.
-Outputs : Result tables and figures under the repository `results/` tree (paths defined in this file).
+Inputs  : results/P01_supplement/dixit_tf13.h5ad; results/focused_genes_collectri.txt; data/collectri_network.csv
+Outputs : results/P01_supplement/{dixit_tf_netith_screen.csv, dixit_tf_netith_screen_summary.json}
 """
 import json, time
 import numpy as np

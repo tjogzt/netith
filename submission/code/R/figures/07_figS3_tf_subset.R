@@ -1,13 +1,13 @@
 # ============================================================================
-# 07_figS3_tf_subset.R — Supplementary Figure S3: random 50% TF-subset robustness (GDSC). Panels A-C: (A) association strength (per-subset median rho), (B) directionality (drugs with rho>0), (C) construct consistency (subset vs full-set rho).
+# figS3_tf_subset.R — Supplementary Figure S3: random 50% TF-subset robustness (GDSC). Panels A-C: (A) association strength (per-subset median rho), (B) directionality (drugs with rho>0), (C) construct consistency (subset vs full-set rho).
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-07
 # Inputs  : results/control/tf_subset_50pct_per_subset.csv,
 #           results/control/tf_subset_50pct_summary.json
 # Outputs : results/figures/r/FigS3_tf_subset_50pct.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
-# Usage   : Rscript code/R/figures/07_figS3_tf_subset.R
+# Usage   : Rscript code/R/figures/figS3_tf_subset.R
 # ============================================================================
 
 .d <- getwd()

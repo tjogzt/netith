@@ -1,7 +1,7 @@
-"""11_verify_consistency.py — automated data-integrity checks (review-driven, 2026-08-16).
+"""verify_consistency.py — automated data-integrity checks (review-driven, 2026-08-16).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-23
 Pipeline: control / test stage — see repository README
 
@@ -14,11 +14,11 @@ Checks:
   4. every file referenced by DATA_PACKAGE_MANIFEST.md exists
   5. GDSC BH-FDR recomputation from the archived drug-correlation CSV
 
-Usage: python3 scripts/08_tests/11_verify_consistency.py
+Usage: python3 scripts/08_tests/verify_consistency.py
 Exit 0 = all checks pass; 1 = at least one inconsistency.
 
-Inputs  : Dataset paths resolved through `scripts/netith_paths.py` and the path definitions in this file.
-Outputs : Result tables and figures under the repository `results/` tree (paths defined in this file).
+Inputs  : results/master_results.yaml; results/submission/{source_data,tables,MANIFEST}/*; results/MANUSCRIPT_DRAFT.md; results/submission/Supplementary_Information.md; docs/COVER_LETTER.md
+Outputs : stdout check report (no files written)
 """
 import yaml, json, pandas as pd, numpy as np, os, re, sys, glob
 

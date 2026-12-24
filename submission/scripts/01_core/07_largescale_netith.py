@@ -1,8 +1,8 @@
 """
-07_largescale_netith.py — Validate the focused 239-gene NetITH against an ~800-gene CollecTRI NetITH.
+run_largescale_netith.py — Validate the focused 239-gene NetITH against an ~800-gene CollecTRI NetITH.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  :
     - data/gdsc/rna_expr.csv: GDSC expression (ENSG rows x cell-line columns)

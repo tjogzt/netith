@@ -2,7 +2,7 @@
 02_spatial_autocorrelation.py — spatial orthogonal validation (four-way verdict step 3).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-05
 Inputs  : results/depmap/spatial_visium_netith.csv (BRCA Visium spot-level NetITH),
           results/depmap/spatial_visium_OV_netith.csv (ovarian negative control)

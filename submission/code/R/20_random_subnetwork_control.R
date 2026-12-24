@@ -1,7 +1,7 @@
 # ============================================================================
 # 20_random_subnetwork_control.R — Is the focused 239-gene set special?
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-11-30
 # Purpose : The focused set was chosen on single-cell data (highly variable genes
 #           intersected with CollecTRI; scripts/archive/run_collectri_pipeline.py),

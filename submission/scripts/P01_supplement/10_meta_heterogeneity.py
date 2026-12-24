@@ -3,10 +3,10 @@
 Pre-specified in results/P01_supplement/P01_PROTOCOL.md.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-12-23
-Inputs  : Dataset paths resolved through `scripts/netith_paths.py` and the path definitions in this file.
-Outputs : Result tables and figures under the repository `results/` tree (paths defined in this file).
+Inputs  : results/meta_analysis/cross_cohort_results.csv
+Outputs : results/P01_supplement/{meta_heterogeneity_summary.json, meta_heterogeneity_per_cancer.csv}
 """
 import json
 import numpy as np

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-02_crossplatform_calibration.py — Develop and validate algorithms that map NetITH between GDSC/DepMap and TCGA scales.
+run_crossplatform_calibration.py — Develop and validate algorithms that map NetITH between GDSC/DepMap and TCGA scales.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  :
     - results/gdsc/gdsc_netith_cell_lines.csv: precomputed GDSC NetITH per cell line

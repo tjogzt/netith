@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-08_meta_analysis.py — Pool NetITH prognostic hazard ratios across cohorts via random-effects meta-analysis.
+run_meta_analysis.py — Pool NetITH prognostic hazard ratios across cohorts via random-effects meta-analysis.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  :
     - results/tcga/tcga_survival_results.csv: per-cancer TCGA Cox HRs

@@ -1,7 +1,7 @@
 # ============================================================================
 # 12_prism_root_cause.R — PRISM null root-cause: readout/drug-coverage/cell-line three-factor attribution.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-09
 # Purpose : PRISM root-cause three-factor attribution (four-team round-4
 #           gatekeeper). Decompose the PRISM null (median rho=0.002, 0/1,482

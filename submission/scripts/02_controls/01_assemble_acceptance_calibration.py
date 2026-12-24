@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-01_assemble_acceptance_calibration.py — Sensitivity/specificity and ROC of the
+assemble_acceptance_calibration.py — Sensitivity/specificity and ROC of the
 four-test protocol against the gold-standard panel (acceptance-direction calibration).
 
 Inputs  : results/control/acceptance_calibration/scores.json
 Outputs : results/control/acceptance_calibration/calibration.json + report.md
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-12-23
 """
 

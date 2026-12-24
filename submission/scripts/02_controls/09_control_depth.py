@@ -1,7 +1,7 @@
-"""09_control_depth.py — sequencing-depth confounding check (Control 3, TCGA pan-cancer).
+"""run_control_depth.py — sequencing-depth confounding check (Control 3, TCGA pan-cancer).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 
 Pipeline: scripts/02_controls/ (see repository README for pipeline order)
@@ -21,7 +21,7 @@ Outputs:
     - results/control/depth_summary.json: overall + per-cancer-type Spearman rho (Control 3)
 
 Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/09_control_depth.py
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_control_depth.py
 """
 from pathlib import Path
 import os

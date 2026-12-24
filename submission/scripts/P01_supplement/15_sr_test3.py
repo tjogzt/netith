@@ -2,10 +2,10 @@
 """SR Test 3 (TCGA depth orthogonality), corrected: EB++ xena is already log2-scale.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-12-23
-Inputs  : Dataset paths resolved through `scripts/netith_paths.py` and the path definitions in this file.
-Outputs : Result tables and figures under the repository `results/` tree (paths defined in this file).
+Inputs  : data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv}; data/external/string_ppi_human_v12_highconf.csv; results/P01_supplement/string_protein_info.gz; data/collectri_network.csv; $NETITH_DATA_ROOT/xena/tcgapancan/EB++AdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena.gz
+Outputs : results/P01_supplement/sr_fourtest/sr_fourtest_summary.json
 """
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""01_chemo_subset_analysis.py — TCGA chemotherapy-treated subset Cox analysis.
+"""run_chemo_subset_analysis.py — TCGA chemotherapy-treated subset Cox analysis.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : results/tcga/tmb_vs_netith/tmb_netith_merged.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/chemo_subset/{tcga_treatment_classified.csv, chemo_results.json}; results/chemo_subset/figures/chemo_netith_analysis.pdf

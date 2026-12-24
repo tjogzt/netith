@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""11_control_netith_census_rewire_null.py — NetITH under the census-style rewired null (round-5 verdict).
+"""run_control_netith_census_rewire_null.py — NetITH under the census-style rewired null (round-5 verdict).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-10
 Pipeline: control / test stage — see repository README
 
@@ -10,7 +10,7 @@ Follow-up A (round-5 verdict, gatekeeper for the journal tier decision):
 
 NetITH (239-gene focused CollecTRI signed Laplacian entropy) evaluated under
 the SAME rewired-null design used for the signaling-entropy / DNE rows of the
-four-test census -- i.e. `rewire_weighted` from 14_descriptor_census.py
+four-test census -- i.e. `rewire_weighted` from run_descriptor_census.py
 (undirected double-edge swap, degree-preserving, signed weights shuffled onto
 the rewired topology, 50 draws, seed 42).
 
@@ -21,7 +21,7 @@ same family but a different implementation; median 0.130).
 Real network: exact main-pipeline formula (directed signed CollecTRI edges,
 w = e_w * |z_tf| * |z_tg|, A = A + A.T, L = D - A, eigvalsh(L), non-negative
 spectrum, trace normalisation, -sum rho log2 rho) -- identical to
-replication_common.vn_entropy_per_cell / 12_control_random_graph_null.py.
+replication_common.vn_entropy_per_cell / run_control_random_graph_null.py.
 
 Null networks: undirected topology U from the non-self-loop CollecTRI pairs
 (collapsed signed weight = sum of directed weights), rewired with the census
@@ -33,9 +33,9 @@ Outputs:
     results/control/census/null_netith_census_rewire_per_draw.csv
 
 Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/11_control_netith_census_rewire_null.py
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_control_netith_census_rewire_null.py
 
-Inputs  : Dataset paths resolved through `scripts/netith_paths.py` and the path definitions in this file.
+Inputs  : data/collectri_network.csv
 """
 import os, sys, json, time
 import numpy as np

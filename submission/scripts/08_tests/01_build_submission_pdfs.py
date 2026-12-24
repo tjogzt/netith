@@ -3,14 +3,15 @@
 from the markdown sources, with main figures embedded at first-citation positions.
 
 Usage:
-    python3 scripts/08_tests/01_build_submission_pdfs.py
+    python3 scripts/08_tests/build_submission_pdfs.py
 Runs pandoc (md -> tex), injects figure floats, fixes supplementary figure widths,
 then compiles with xelatex (two passes each). Output dir: results/submission/.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-12-23
-Outputs : Result tables and figures under the repository `results/` tree (paths defined in this file).
+Inputs  : results/MANUSCRIPT_DRAFT.md; results/submission/Supplementary_Information.md; results/submission/latex_header.tex; results/submission/figures/*.pdf; scripts/08_tests/tex/*
+Outputs : results/submission/{MANUSCRIPT_DRAFT.pdf, Supplementary_Information.pdf}
 """
 import re
 import shlex
@@ -24,9 +25,10 @@ SUB = ROOT / "results" / "submission"
 MS_MD = ROOT / "results" / "MANUSCRIPT_DRAFT.md"
 SI_MD = SUB / "Supplementary_Information.md"
 HEADER = SUB / "latex_header.tex"
-XELATEX = (shutil.which("xelatex")
-           or "/Users/taozhu/texlive/2025/bin/universal-darwin/xelatex")
 import os as _os
+
+XELATEX = (shutil.which("xelatex")
+           or _os.environ.get("NETITH_XELATEX", "xelatex"))
 _os.environ["TEXINPUTS"] = str(ROOT / "scripts" / "08_tests" / "tex") + ":" + _os.environ.get("TEXINPUTS", "")
 
 FIG_FILES = {1: "Fig1_netith_definition_distribution.pdf",

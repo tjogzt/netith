@@ -1,7 +1,7 @@
 # ============================================================================
 # 00_global_config.R — Global configuration: project paths, NPG palette, theme, figure helpers, seed.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-07
 # Purpose : Global configuration for the NetITH R re-analysis: project paths,
 #           unified NPG colour palette, journal figure canvas constants,
@@ -35,10 +35,10 @@ set.seed(SEED)
 # External data-disk mount root (the directory that CONTAINS a "data/" folder).
 # Override with the NETITH_DATA_DISK environment variable. When unset, pick the
 # first mount that actually contains the raw inputs, so the project can move
-# between disks (e.g. "/Volumes/Mac DS" after moving off "/Volumes/tjogzt4T").
+# between disks (e.g. "/Volumes/Mac DS" after moving data between disks).
 DATA_DISK <- Sys.getenv("NETITH_DATA_DISK", unset = "")
 if (!nzchar(DATA_DISK)) {
-  .cand <- c("/Volumes/Mac DS", "/Volumes/tjogzt4T")
+  .cand <- unique(c("/Volumes/Mac DS", Sys.glob("/Volumes/*")))
   .ok <- .cand[vapply(.cand, function(d) {
     file.exists(file.path(d, "data", "gdsc_download", "GDSC2_IC50_all.csv")) ||
       file.exists(file.path(d, "data", "PSet_CTRPv2.rds"))

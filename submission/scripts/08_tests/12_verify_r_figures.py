@@ -1,8 +1,8 @@
 """
-12_verify_r_figures.py — verify all R-generated figures (width, font size, DPI).
+verify_r_figures.py — verify all R-generated figures (width, font size, DPI).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-06
 Inputs  : results/figures/r/** (PDF/PNG outputs of the figure scripts)
 Outputs : (none — console pass/fail table; exit 0 iff every figure passes)

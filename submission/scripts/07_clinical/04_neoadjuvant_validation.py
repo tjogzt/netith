@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""04_neoadjuvant_validation.py — GSE25066 neoadjuvant chemotherapy validation of NetITH.
+"""run_neoadjuvant_validation.py — GSE25066 neoadjuvant chemotherapy validation of NetITH.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/external/gse25066/{GSE25066_series_matrix.txt.gz, GPL96_full.txt}; data/collectri_network.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/neoadjuvant/{gse25066_netith_pcr.csv, gse25066_summary.json}
@@ -128,7 +128,7 @@ def main():
     net_f = net[net['source'].isin(genes_in) & net['target'].isin(genes_in)]
     print(f"  CollecTRI edges in data: {len(net_f)}; TFs: {net_f['source'].nunique()}", flush=True)
 
-    # align with the project bulk pipeline (15_tcga_validation.py): top-300 variable CollecTRI genes
+    # align with the project bulk pipeline (run_tcga_validation.py): top-300 variable CollecTRI genes
     ct_genes = [g for g in gexpr.index if g in genes_in]
     if len(ct_genes) > 300:
         vars_ = gexpr.loc[ct_genes].var(axis=1).sort_values(ascending=False)

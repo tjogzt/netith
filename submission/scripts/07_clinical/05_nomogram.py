@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""05_nomogram.py — NetITH clinical prognostic nomogram (multivariate Cox across 7 TCGA cancer types).
+"""run_nomogram.py — NetITH clinical prognostic nomogram (multivariate Cox across 7 TCGA cancer types).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : results/tcga/tcga_tri_modal_merged.csv; data/GraphHMM/clinical_real_tcga/{cancer}_tcga_clinical_survival.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/tcga/{nomogram_cox_results.csv, nomogram_cindex.csv, nomogram_patient_scores.csv}; results/tcga/figures/nomogram_{cancer}.png, nomogram_calibration_{cancer}.png, nomogram_forest.png, nomogram_cindex_bar.png
@@ -223,7 +223,7 @@ def build_nomogram_for_cancer(cancer: str, merged: pd.DataFrame,
                     mv_summary.loc[col, 'coef upper 95%'])
 
         # ---- Predict risk scores ----
-        # Per-patient nomogram risk scores (partial hazards); exported for 03_dca_analysis.py.
+        # Per-patient nomogram risk scores (partial hazards); exported for run_dca_analysis.py.
         mv['risk_score'] = cph_mv.predict_partial_hazard(mv)
         mv['patient'] = merged.loc[mv.index, 'patient'] if 'patient' in merged.columns else None
         results['mv_patients'] = mv[['patient', 'risk_score', 'OS.time', 'OS']]
@@ -610,7 +610,7 @@ def main():
     print(f"  -> Saved nomogram_cindex.csv")
 
     # Patient scores
-    # Concatenate per-cancer risk scores; this table is the input to 03_dca_analysis.py.
+    # Concatenate per-cancer risk scores; this table is the input to run_dca_analysis.py.
     if all_patients:
         pts_all = pd.concat(all_patients, ignore_index=True)
         pts_all.to_csv(f'{output_dir}/nomogram_patient_scores.csv', index=False)

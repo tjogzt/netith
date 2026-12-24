@@ -1,7 +1,7 @@
-"""11_jun_mediation.py — AP-1/JUN mediation: NetITH's independent contribution to drug sensitivity.
+"""run_jun_mediation.py — AP-1/JUN mediation: NetITH's independent contribution to drug sensitivity.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv}; results/gdsc/gdsc_netith_cell_lines.csv; data/gdsc_download/GDSC2_IC50_all.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/gdsc/gdsc_jun_mediation.csv; results/gdsc/figures/gdsc_jun_mediation.png

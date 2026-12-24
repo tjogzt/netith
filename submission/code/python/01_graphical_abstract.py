@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""01_graphical_abstract.py — Cell Press graphical abstract for the NetITH paper.
+"""graphical_abstract.py — journal graphical abstract for the NetITH paper.
 
 Strict three-column grid (equal width, equal gutters, one content band):
   left   : NetITH construction pipeline (CollecTRI prior -> weighted graph ->
@@ -12,12 +12,12 @@ All elements are centred on their column axis; every font is >= 10 pt at the
 final figure size (16 x 9 in @ 300 dpi).
 
 Outputs: results/submission/graphical_abstract.png (300 dpi) and .pdf
-Run    : /opt/anaconda3/bin/python code/python/01_graphical_abstract.py
+Run    : /opt/anaconda3/bin/python code/python/graphical_abstract.py
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-12-23
-Inputs  : Dataset paths resolved through `scripts/netith_paths.py` and the path definitions in this file.
+Inputs  : None (no dataset read; values embedded from manuscript/SI tables in this script)
 """
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---
@@ -51,7 +51,7 @@ SEP = [MARGIN + COL_W + GUTTER / 2, MARGIN + 2 * COL_W + 1.5 * GUTTER]
 TITLE_Y, SUB_Y = 8.42, 8.0                                # same for all columns
 TOP, BOT = 7.62, 0.95                                      # shared content band
 
-matplotlib.rcParams["pdf.fonttype"] = 42      # embed TrueType for Cell Press
+matplotlib.rcParams["pdf.fonttype"] = 42      # embed TrueType fonts for journal submission
 fig = plt.figure(figsize=(W, H), dpi=300)
 ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis("off")
 

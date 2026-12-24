@@ -1,4 +1,4 @@
-"""03_ext_d1_directlingam_sensitivity.py — true DirectLiNGAM sensitivity on the same
+"""ext_d1_directlingam_sensitivity.py — true DirectLiNGAM sensitivity on the same
 nine variables used for the exploratory PC-skeleton directionality analysis.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
@@ -8,10 +8,10 @@ Inputs  : data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv};
           results/depmap/ext_d1_causal_discovery.csv (PC-skeleton edges for comparison)
 Outputs : results/depmap/ext_d1_directlingam_sensitivity.json/.md
 Notes   : Same pre-specified variable set and complete-case filter as
-          02_ext_d1_causal_validation.py; this runs the actual DirectLiNGAM algorithm
+          ext_d1_causal_validation.py; this runs the actual DirectLiNGAM algorithm
           (lingam package) as a sensitivity analysis for the simplified procedure.
 
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-12-23
 """
 
@@ -59,7 +59,7 @@ ic50_raw = pd.read_csv(IC50_PATH)
 ic50_mat = ic50_raw.pivot_table(index="CELL_LINE_NAME", columns="DRUG_NAME",
                                 values="LN_IC50", aggfunc="mean")
 
-# --- same DepMap-mapped cell-line set as 02_ext_d1_causal_validation.py ---------
+# --- same DepMap-mapped cell-line set as ext_d1_causal_validation.py ---------
 CRISPR_PATH = Path(os.environ.get("DEPMAP_CRISPR_PATH",
                                   str(DATA_ROOT / "CRISPRGeneEffect.csv")))
 crispr_ids = pd.read_csv(CRISPR_PATH, usecols=[0], index_col=0).index.str.strip()
@@ -87,7 +87,7 @@ common_names = sorted(set(mapper.values()) & gdsc_names)
 common_all = sorted(set(common_names) & set(ic50_mat.index))
 print(f"DepMap-mapped common cell lines: {len(common_all)}")
 
-# --- variables (identical to 02_ext_d1_causal_validation.py) -------------------
+# --- variables (identical to ext_d1_causal_validation.py) -------------------
 TFS = ["JUN", "FOS", "JUNB", "FOSL1", "ATF3", "STAT3"]
 causal_vars = {}
 for tf in TFS:
@@ -137,7 +137,7 @@ def has_pair(p):
     return any(q == p for q in ling_pairs)
 
 out = {
-    "method": "DirectLiNGAM (lingam 1.13.0), same nine variables as 02_ext_d1_causal_validation.py",
+    "method": "DirectLiNGAM (lingam 1.13.0), same nine variables as ext_d1_causal_validation.py",
     "seed": SEED,
     "n_complete_cases": int(X.shape[0]),
     "variables": var_names,

@@ -4,14 +4,14 @@ Uses the official figshare bulk pseudobulk file
 (K562_gwps_normalized_bulk_01.h5ad; figshare 20029387 / file 35773217)
 obtained via Zenodo record 14237197 on 2026-12-06.
 Computes NetITH per guide pseudobulk row with the identical construction as
-09_gwps_full_ap1.py, then compares AP-1-targeting guides with non-targeting
+run_gwps_full_ap1.py, then compares AP-1-targeting guides with non-targeting
 controls present in the file. Pre-specified in P01_PROTOCOL.md addendum H.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-12-23
-Inputs  : Dataset paths resolved through `scripts/netith_paths.py` and the path definitions in this file.
-Outputs : Result tables and figures under the repository `results/` tree (paths defined in this file).
+Inputs  : results/P01_supplement/k562_gwps_normalized_bulk_01.h5ad; results/focused_genes_collectri.txt; data/collectri_network.csv
+Outputs : results/P01_supplement/{k562_gwps_bulk_netith_crossval.csv, k562_gwps_bulk_netith_crossval_summary.json}
 """
 import json
 import numpy as np

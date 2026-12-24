@@ -1,7 +1,7 @@
 # ============================================================================
 # 11_amplitude_equalized_null.R — Amplitude-equalized null: rank-equalize |z| amplitudes, configuration-model rewire.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-09
 # Purpose : E2 amplitude-matched null (four-team round-4 gatekeeper).
 #           Quantify how much of NetITH's drug association is carried by the
@@ -95,7 +95,7 @@ drug_assoc <- function(nt) {
 }
 
 # configuration-model rewire: exact in/out degree sequence, signs shuffled,
-# self-loops rejected (mirrors scripts/02_controls/12_control_random_graph_null.py)
+# self-loops rejected (mirrors scripts/02_controls/run_control_random_graph_null.py)
 rewire_edges <- function(tf_idx, tgt_idx, weights, rng = NULL) {
   n <- max(c(tf_idx, tgt_idx)); m <- length(tf_idx)
   out_deg <- tabulate(tf_idx, nbins = n); in_deg <- tabulate(tgt_idx, nbins = n)

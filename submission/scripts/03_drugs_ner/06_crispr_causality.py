@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""06_crispr_causality.py — in-silico CRISPR causality: GRN ablation and expression perturbation of NetITH.
+"""run_crispr_causality.py — in-silico CRISPR causality: GRN ablation and expression perturbation of NetITH.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/gdsc/{ensg_symbol_map.csv, rna_expr.csv, cell_annot.csv}; results/focused_genes_collectri.txt; /tmp/collectri_net.pkl; results/gdsc/gdsc_netith_cell_lines.csv; results/depmap/tf_lasso_coefficients.csv; data/gdsc_download/GDSC2_IC50_all.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/depmap/{grn_ablation_results.csv, expr_perturbation_results.csv, grn_ablation_drug_mediation.csv}; results/depmap/figures/grn_ablation_{waterfall,vs_lasso,cascade}.png
 Pipeline: drug-ner stage — see repository README
+Synthetic note: the Q2 expression-perturbation stage is a SYNTHETIC in-silico CRISPRi model
+               (50% transcript reduction), not an experimental perturbation; see
+               docs/SYNTHETIC_PROCEDURES.md. Its output carries SYNTHETIC labels.
 """
 from pathlib import Path
 
@@ -297,14 +300,14 @@ def run_grn_ablation(expr_z, edges, tf_to_edges, n_genes, cell_names, n_cells,
 
 
 # ============================================================
-# 4. Q2: EXPRESSION PERTURBATION (SIMULATE CRISPRi)
+# 4. Q2: EXPRESSION PERTURBATION (SYNTHETIC in-silico CRISPRi)
 # ============================================================
 
 def run_expression_perturbation(expr_z, gene_to_idx, n_genes, cell_names, n_cells,
                                  edges, tf_list, n_sample_cells=200):
     """Simulate CRISPRi: regress out TF expression, recompute NetITH."""
     print("\n" + "=" * 60)
-    print("[Q2] Expression Perturbation: Regressing out TF, measuring ΔNetITH")
+    print("[SYNTHETIC] Q2 in-silico CRISPRi: regressing out TF, measuring ΔNetITH")
     print("=" * 60)
 
     np.random.seed(42)
@@ -381,6 +384,7 @@ def run_expression_perturbation(expr_z, gene_to_idx, n_genes, cell_names, n_cell
             from scipy.stats import wilcoxon
             stat, p = wilcoxon(delta) if len(delta) > 20 else (np.nan, np.nan)
             results.append({
+                'perturbation_type': 'SYNTHETIC_in_silico_CRISPRi_50pct',
                 'tf': tf, 'mean_delta': mean_delta, 'pct_change': pct_change,
                 'wilcoxon_p': p, 'n_valid': valid_mask.sum()})
             sig = '***' if p < 0.001 else '**' if p < 0.01 else '*' if p < 0.05 else 'ns'

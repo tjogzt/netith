@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""14_descriptor_census.py — systematic descriptor census (four-test reporting protocol, round-4 extension #1).
+"""run_descriptor_census.py — systematic descriptor census (four-test reporting protocol, round-4 extension #1).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-10
 Pipeline: control / test stage — see repository README
 
@@ -54,7 +54,7 @@ descriptors_gse25066.csv, drug_assoc_<desc>.csv, null_sr_dne_activity.json,
 purity_corr.json, gse25066_transfer.json.
 
 Usage:
-  NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/14_descriptor_census.py --stage all
+  NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_descriptor_census.py --stage all
   (stages: gdsc | null | tcga | gse)
 """
 import argparse, json, os, time
@@ -261,7 +261,7 @@ def rewire_preserving(A, rng, n_attempts=8000):
     (all four endpoints distinct, both cross-edges absent, edge list updated in
     lockstep). Supersedes rewire_weighted, which was found to leak edges on
     sparse graphs (573 -> 549-561 in synthetic tests; documented in
-    11_control_netith_census_rewire_null.py)."""
+    run_control_netith_census_rewire_null.py)."""
     edges = np.argwhere(np.triu(A > 0, 1))
     m = len(edges)
     swaps_done = 0

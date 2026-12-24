@@ -1,13 +1,13 @@
 # ============================================================================
-# 09_figS5_sc_cohort_forest.R — Supplementary Figure S5: cross-cohort single-cell outcome forest. Panels A-B: (A) Cohen's d (95% CI) per cohort, (B) OS hazard ratios (95% CI) for the two outcome-annotated cohorts.
+# figS5_sc_cohort_forest.R — Supplementary Figure S5: cross-cohort single-cell outcome forest. Panels A-B: (A) Cohen's d (95% CI) per cohort, (B) OS hazard ratios (95% CI) for the two outcome-annotated cohorts.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-09
 # Inputs  : results/scrnaseq_validation/*.json (single source for replication/OS values;
 #           discovery values follow NUMBER_TRUTH_TABLE SC_D; GSE72056 CI computed in-script)
 # Outputs : results/figures/r/FigS5_sc_cohort_forest.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
-# Usage   : Rscript code/R/figures/09_figS5_sc_cohort_forest.R
+# Usage   : Rscript code/R/figures/figS5_sc_cohort_forest.R
 # ============================================================================
 
 .d <- getwd()

@@ -1,7 +1,7 @@
 # ============================================================================
 # 19_readout_panels.R — Readout-robustness panels for the NetITH drug association
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-11-30
 # Purpose : (1) Reproduce the PRISM Repurposing result from its input matrix.
 #           (2) Test the same GDSC-derived NetITH values against CTRPv2, which

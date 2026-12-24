@@ -9,10 +9,10 @@ df = n - k - 1 (k = number of cancer-type groups for that drug), and BH FDR is a
 the drug level. Output: results/gdsc/lineage_adjusted_drug_rho.csv.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-12-23
-Inputs  : Dataset paths resolved through `scripts/netith_paths.py` and the path definitions in this file.
-Outputs : Result tables and figures under the repository `results/` tree (paths defined in this file).
+Inputs  : results/gdsc/gdsc_netith_cell_lines.csv; $NETITH_DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv
+Outputs : results/gdsc/lineage_adjusted_drug_rho.csv
 """
 
 # --- portable paths: repo root is relative to this file; external data root via NETITH_DATA_ROOT ---

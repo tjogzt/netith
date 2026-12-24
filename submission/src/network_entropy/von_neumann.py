@@ -2,7 +2,7 @@
 von_neumann.py — Von Neumann entropy of a graph from its Laplacian.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : adjacency matrix (N×N) or NetworkX graph
 Outputs : von Neumann entropy in bits

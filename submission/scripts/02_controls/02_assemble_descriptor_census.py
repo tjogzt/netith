@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""02_assemble_descriptor_census.py — assemble the descriptor-census table from stage outputs.
+"""assemble_descriptor_census.py — assemble the descriptor-census table from stage outputs.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-10
 Pipeline: control / test stage — see repository README
 
@@ -10,9 +10,10 @@ Reads results/control/census/* and writes descriptor_census.json + .md:
 one row per descriptor, one column per protocol test plus the readout and
 dynamic-range axes.
 
-Usage: python3 scripts/02_controls/02_assemble_descriptor_census.py
+Usage: python3 scripts/02_controls/assemble_descriptor_census.py
 
-Inputs  : Dataset paths resolved through `scripts/netith_paths.py` and the path definitions in this file.
+Inputs  : results/control/census/{descriptors_gdsc.csv, null_sr_dne_activity.json, purity_corr.json, gse25066_transfer.json, null_activity_500draws.json, drug_assoc_*.csv}; $NETITH_DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv
+Outputs : results/control/census/{descriptor_census.json, descriptor_census.md}
 """
 import json
 import os

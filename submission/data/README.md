@@ -22,6 +22,10 @@ before running the pipeline (sizes in the tens of GB):
 - **CCLE cell-line annotations**: `data/external/ccle/Cell_lines_annotations_20181226.txt` (measured doubling times, `Doubling.Time.Calculated.hrs`; Broad Institute CCLE portal; md5 `4135a80259211b6cbb2a405be8d3fc87`);
 - **CTRPv2 PharmacoSet**: `PSet_CTRPv2.rds` on the external data disk (`$NETITH_DATA_DISK/data/PSet_CTRPv2.rds`; PharmacoDB/ORCESTRA PharmacoGx PharmacoSet; AAC and IC50; 887 cell lines, 544 compounds).
 
+Registry `by_category` groups datasets by expected **storage location**, not current availability (`datasets[].exists` / `all_found` are authoritative; e.g. DrugComb is `local_external` but currently absent).
+
+**Availability (registry scan 2026-12-24):** 11/17 registered datasets are present in the current data roots; the six absent datasets are TCGA pan-cancer (Xena TOIL), CTRPv2 PharmacoSet, DepMap 26Q1 Chronos gene effect, DrugComb v1.4, GSE131907 and the 10x Visium/Xenium spatial sections. They are marked `BLOCKED_DATA_UNAVAILABLE` in `docs/DATASET_CLAIM_DEPENDENCY_2026-12-24.md`; no simulated/imputed values may replace them. They can be obtained from the public sources listed above and below.
+
 The exact file names, accessions, and download dates are recorded in
 `results/submission/ENVIRONMENT.txt` and in the manuscript's Online Methods
 (Data Provenance). Processed NetITH matrices are deposited on Zenodo
@@ -31,13 +35,12 @@ The exact file names, accessions, and download dates are recorded in
 
 Scripts locate external data via `NETITH_DATA_ROOT` (environment variable).
 When it is unset, `scripts/netith_paths.py` checks candidate data roots in order
-— `<repo>/data`, then the mounted raw-data directories `/Volumes/Mac DS/data`
-and `/Volumes/tjogzt4T/data` — and uses the first that actually contains raw
+— `<repo>/data`, then mounted raw-data directories under `/Volumes/*/data` (for example `/Volumes/Mac DS/data`) — and uses the first that actually contains raw
 inputs (GDSC IC50, TCGA Xena, CTRPv2, DepMap). Under a root, datasets are laid
 out exactly as named in the table above (e.g. `gdsc_download/GDSC2_IC50_all.csv`,
 `xena/...`, `geo/GSE131907/...`). If your data live elsewhere, set
 `NETITH_DATA_ROOT=/path/to/data/root` — the layout below that root must match
-the paths used in the scripts (see `scripts/02_controls/27_tf_activity_baseline.py`
+the paths used in the scripts (see `scripts/02_controls/run_tf_activity_baseline.py`
 for the simplest example). R scripts use the mount root instead
 (`NETITH_DATA_DISK`, the directory that contains `data/`; auto-detected by
 `code/R/00_global_config.R`).

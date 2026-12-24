@@ -13,7 +13,7 @@ core entropy values and ρ = 0.999993 on drug associations (see
 
 - `data/` — raw and intermediate inputs (CollecTRI network, GDSC expression,
   cached results); large raw files live on an external data disk mounted at
-  `$NETITH_DATA_DISK` (auto-detected: `/Volumes/Mac DS`, then `/Volumes/tjogzt4T`; override with the env var), never in the repository.
+  `$NETITH_DATA_DISK` (auto-detected: `/Volumes/Mac DS` and other `/Volumes/*` mounts; override with the env var), never in the repository.
 - `code/R/` — this layer: numbered analysis scripts executed in order.
 - `results/` — all analysis outputs, including `results/figures/r/` for
   R-generated figures.
@@ -43,11 +43,11 @@ core entropy values and ρ = 0.999993 on drug associations (see
 | `20_random_subnetwork_control.R` | 500 random size-matched CollecTRI sub-network control | ✓ |
 | `21_tcga_continuous_meta.R` | TCGA per-SD unpenalised Cox + REML/HK meta-analysis | ✓ |
 | `22_doubling_time_adjustment.R` | Measured doubling-time partial-correlation adjustment | ✓ |
-| `24_run_all.R` | Master runner: full chain (R + Python stages + figures) with per-step logging to `results/pipeline_run_log.csv`; failures do not abort remaining steps | ✓ |
-| `figures/01_fig1_definition.R` | Fig. 1: definition, distributions, tumour-vs-normal, null contrast (4 panels) | ✓ |
-| `figures/02_fig2_drug_response.R` | Fig. 2: survival forest, GDSC drugs, GSE25066, IMvigor210 (4 panels) | ✓ |
-| `figures/03_fig3_robustness.R` | Fig. 3: robustness, construct validity, cross-platform drivers | ✓ |
-| `figures/04_fig4_ner_hypothesis.R` | Fig. 4: NER workflow as hypothesis generation | ✓ |
+| `run_all.R` | Master runner: full chain (R + Python stages + figures) with per-step logging to `results/pipeline_run_log.csv`; failures do not abort remaining steps | ✓ |
+| `figures/fig01_definition.R` | Fig. 1: definition, distributions, tumour-vs-normal, null contrast (4 panels) | ✓ |
+| `figures/fig02_drug_response.R` | Fig. 2: survival forest, GDSC drugs, GSE25066, IMvigor210 (4 panels) | ✓ |
+| `figures/fig03_robustness.R` | Fig. 3: robustness, construct validity, cross-platform drivers | ✓ |
+| `figures/fig04_ner_hypothesis.R` | Fig. 4: NER workflow as hypothesis generation | ✓ |
 | `figures/figED1–figED10_*.R` | Extended Data Figures 1–10 | ✓ |
 | `figures/figS1–figS6_*.R` | Supplementary Figures 1–6 (incl. descriptor census, Fig. S6) | ✓ |
 

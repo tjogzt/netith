@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-03_benchmark_teschendorff_entropy.py — Teschendorff signaling-entropy benchmark vs NetITH.
+benchmark_teschendorff_entropy.py — Teschendorff signaling-entropy benchmark vs NetITH.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-09-10
 Pipeline: control / test stage — see repository README
 
@@ -21,7 +21,7 @@ thresholded at the 97th percentile of |r| (top 3%), diagonal zero,
 correlation-weighted. All cached benchmark values (results/gdsc/teschendorff/
 signaling_entropy_gdsc.csv, n=507 lines) were produced by this fallback path
 and are reproduced to max |diff| = 1e-12 by the census implementation
-(scripts/02_controls/14_descriptor_census.py). The manuscript and SI describe
+(scripts/02_controls/run_descriptor_census.py). The manuscript and SI describe
 the correlation scaffold (SI-M3), not the STRING scaffold.
 
 Benchmark axes:
@@ -41,7 +41,7 @@ Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <rep
 Outputs:
     - results/gdsc/teschendorff_benchmark_results.csv (Extended Data Fig. 6 data)
 Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/03_benchmark_teschendorff_entropy.py
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/benchmark_teschendorff_entropy.py
 """
 
 import numpy as np

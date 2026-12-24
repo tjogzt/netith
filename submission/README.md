@@ -55,8 +55,8 @@ submission/
 
 ## 4. Data and configuration
 
-- Small inputs in `data/`: `collectri_network.csv` (42,990 signed TF–target interactions), `dataset_registry.json` (17 datasets, scan 2026-12-23), `README.md`, `processed/tcga_immune_genes_tpm.csv`.
-- Large raw datasets are not redistributed. Python resolves the external data root through `scripts/netith_paths.py`: `NETITH_DATA_ROOT` → mounted `data/` containing known sentinels (`/Volumes/Mac DS/data`, `/Volumes/tjogzt4T/data`) → `<repo>/data`. R resolves the mount through `NETITH_DATA_DISK` in `code/R/00_global_config.R` (same fallback order).
+- Small inputs in `data/`: `collectri_network.csv` (42,990 signed TF–target interactions), `dataset_registry.json` (17 datasets, scan 2026-12-24), `README.md`, `processed/tcga_immune_genes_tpm.csv`.
+- Large raw datasets are not redistributed. Python resolves the external data root through `scripts/netith_paths.py`: `NETITH_DATA_ROOT` → mounted `data/` containing known sentinels (e.g. `/Volumes/Mac DS/data`, or any `/Volumes/*/data` volume with expected raw inputs) → `<repo>/data`. R resolves the mount through `NETITH_DATA_DISK` in `code/R/00_global_config.R` (same generic mount scan).
 - Every configuration item (dataset path, source, reader, default, missing handling, dynamic variable, confirmation status) is listed in `docs/CONFIGURATION_INVENTORY.md`. Items whose source or missing-data rule could not be confirmed are marked **TO BE CONFIRMED** and were not modified.
 - Random seeds are kept in code as allowed constants: `SEED = 49` (R global config) and `SEED = 42` in the Python NER/drug modules.
 

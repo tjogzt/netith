@@ -1,7 +1,7 @@
 # ============================================================================
-# 24_run_all.R — Master runner: R analysis chain + Python replication + figures, logged to CSV.
+# run_all.R — Master runner: R analysis chain + Python replication + figures, logged to CSV.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-05
 # Purpose : Master runner for the full NetITH analysis chain. Executes the R
 #           analysis scripts (core + validation + controls), the Python
@@ -14,7 +14,7 @@
 #           /Volumes/Mac DS, or auto-detected) for GDSC/TCGA/scRNA-seq raw files.
 # Outputs : results/{gdsc,tcga,neoadjuvant,control,scrnaseq_validation,
 #           depmap}/... plus results/figures/r/* and pipeline_run_log.csv
-# Usage   : Rscript code/R/24_run_all.R
+# Usage   : Rscript code/R/run_all.R
 # ============================================================================
 suppressPackageStartupMessages({library(data.table)})
 
@@ -98,7 +98,7 @@ if (file.exists(file.path(PROJECT_ROOT, "data", "external", "xue2022_hcc", "expr
 }
 
 # ---- 3) figures (each also exports per-panel files) ------------------------
-figs <- sort(list.files(FIG_DIR_R, pattern = "^[0-9]{2}_fig.*\\.R$", full.names = TRUE))
+figs <- sort(list.files(FIG_DIR_R, pattern = "^fig.*\\.R$", full.names = TRUE))
 run_r("19_readout_panels.R")
 run_r("20_random_subnetwork_control.R")
 run_r("21_tcga_continuous_meta.R")

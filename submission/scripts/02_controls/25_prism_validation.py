@@ -1,7 +1,7 @@
-"""25_prism_validation.py — PRISM Repurposing secondary validation of the NetITH-drug association (B-L11).
+"""run_prism_validation.py — PRISM Repurposing secondary validation of the NetITH-drug association (B-L11).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 
 Pipeline: scripts/02_controls/ (see repository README for pipeline order)
@@ -25,7 +25,7 @@ Outputs:
 
 Usage:
     NETITH_DATA_ROOT=/path/to/data PRISM_PATH=/path/to/PRISM_log2AUC.csv \\
-        python3 scripts/02_controls/25_prism_validation.py
+        python3 scripts/02_controls/run_prism_validation.py
 """
 from pathlib import Path
 import os

@@ -1,7 +1,7 @@
-"""03_gse131907_pseudotime.py — GSE131907 diffusion pseudotime: NetITH along the lung differentiation trajectory.
+"""run_gse131907_pseudotime.py — GSE131907 diffusion pseudotime: NetITH along the lung differentiation trajectory.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/geo/GSE131907/GSE131907_Lung_Cancer_normalized_log2TPM_matrix.txt.gz; results/focused_genes_collectri.txt; results/gse131907/cell_entropy_results.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/depmap/figures/gse131907_pseudotime_netith.png; results/depmap/{gse131907_pseudotime_origin.csv, gse131907_pseudotime_cells.csv}

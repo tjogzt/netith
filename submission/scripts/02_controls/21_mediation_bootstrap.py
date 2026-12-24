@@ -1,7 +1,7 @@
-"""21_mediation_bootstrap.py — proliferation-mediation bootstrap with percentile CIs (P1, GDSC).
+"""run_mediation_bootstrap.py — proliferation-mediation bootstrap with percentile CIs (P1, GDSC).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 
 Pipeline: scripts/02_controls/ (see repository README for pipeline order)
@@ -23,7 +23,7 @@ Outputs:
     - results/control/mediation_bootstrap.json: summary (P1, replaces Sobel CI)
 
 Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/21_mediation_bootstrap.py
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_mediation_bootstrap.py
 """
 from pathlib import Path
 import os

@@ -16,7 +16,7 @@ Outputs:
   results/control/prism_independent_reevaluation_drugs.csv
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-12-23
 """
 

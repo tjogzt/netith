@@ -1,8 +1,8 @@
 """
-16_ith_benchmark.py — traditional ITH benchmark: NetITH vs expression Shannon entropy / variance.
+run_ith_benchmark.py — traditional ITH benchmark: NetITH vs expression Shannon entropy / variance.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Pipeline: control / test stage — see repository README
 
@@ -24,7 +24,7 @@ Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <rep
 Outputs:
     - results/gdsc/gdsc_ith_benchmark_summary.csv (5 ITH metrics x 286 drugs)
 Usage:
-    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/16_ith_benchmark.py
+    NETITH_DATA_ROOT=/path/to/data python3 scripts/02_controls/run_ith_benchmark.py
 """
 
 import numpy as np

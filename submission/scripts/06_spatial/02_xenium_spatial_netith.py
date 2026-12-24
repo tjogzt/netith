@@ -1,7 +1,7 @@
-"""02_xenium_spatial_netith.py — Xenium single-cell spatial NetITH (breast IDC).
+"""run_xenium_spatial_netith.py — Xenium single-cell spatial NetITH (breast IDC).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/Xenium_V1_FFPE_Human_Breast_IDC_outs/{cell_feature_matrix.h5, cells.csv.gz}; CollecTRI (via decoupler dc.op.collectri) (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/depmap/{spatial_xenium_netith.csv, spatial_xenium_grid_netith.csv}; results/depmap/figures/{spatial_xenium_netith_main.png, spatial_xenium_tf_overlay.png}

@@ -1,13 +1,13 @@
 # ============================================================================
 # 02_netith_core.R — Core NetITH computation: von Neumann entropy of the graph Laplacian from CollecTRI.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-08-19
 # Purpose : Core NetITH computation in R: von Neumann entropy of the
 #           non-normalised graph Laplacian L = D - A built from the CollecTRI
 #           TF-target network weighted by per-sample expression z-scores.
 #           Mirrors the validated Python implementation exactly
-#           (scripts/01_core/03_gdsc_drug_sensitivity.py::compute_netith).
+#           (scripts/01_core/run_gdsc_drug_sensitivity.py::compute_netith).
 # Inputs  : expression matrix (genes x samples), CollecTRI edges
 #           (source, target, weight), focused gene list
 # Outputs : named numeric vector of NetITH scores per sample

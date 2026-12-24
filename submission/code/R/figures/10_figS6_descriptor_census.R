@@ -1,14 +1,14 @@
 # ============================================================================
-# 10_figS6_descriptor_census.R — Supplementary Figure S6: four-test protocol descriptor census. Panels A-D: (A) drug association (IC50/AUC), (B) dynamic-range strata, (C) Test-1 topology null, (D) Test-4 GSE25066 transfer.
+# figS6_descriptor_census.R — Supplementary Figure S6: four-test protocol descriptor census. Panels A-D: (A) drug association (IC50/AUC), (B) dynamic-range strata, (C) Test-1 topology null, (D) Test-4 GSE25066 transfer.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-10
 # Inputs  : results/control/census/drug_assoc_*.csv, null_sr_dne_activity.json,
 #           results/control/census/gse25066_transfer.json, purity_corr.json;
 #           GDSC2_IC50_all.csv via NETITH_DATA_DISK env (DATA_DISK)
 # Outputs : results/figures/r/FigS6_descriptor_census.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
-# Usage   : Rscript code/R/figures/10_figS6_descriptor_census.R
+# Usage   : Rscript code/R/figures/figS6_descriptor_census.R
 # ============================================================================
 .d <- getwd()
 while (!file.exists(file.path(.d, "data", "collectri_network.csv")) && nchar(.d) > 1) .d <- dirname(.d)

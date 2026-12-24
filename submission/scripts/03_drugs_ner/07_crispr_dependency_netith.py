@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""07_crispr_dependency_netith.py — genomic dependency × NetITH interaction via mutation and CNV proxies.
+"""run_crispr_dependency_netith.py — genomic dependency × NetITH interaction via mutation and CNV proxies.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/gdsc/{mutation_matrix.csv, cnv_expr.csv, rna_expr.csv, ensg_symbol_map.csv, cell_annot.csv}; results/gdsc/gdsc_netith_cell_lines.csv; data/gdsc_download/GDSC2_IC50_all.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/depmap/{crispr_dependency_netith.csv, cnv_netith_interaction.csv, essentiality_netith_interaction.csv}; results/depmap/figures/genomic_netith_interaction.png

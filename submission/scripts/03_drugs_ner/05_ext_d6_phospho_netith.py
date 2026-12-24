@@ -1,7 +1,7 @@
-"""05_ext_d6_phospho_netith.py — kinase-informed von Neumann entropy (Phospho-NetITH) of the CollecTRI GRN (Extended Data Fig. 5).
+"""ext_d6_phospho_netith.py — kinase-informed von Neumann entropy (Phospho-NetITH) of the CollecTRI GRN (Extended Data Fig. 5).
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : data/gdsc/{rna_expr.csv, cell_annot.csv, ensg_symbol_map.csv}; results/gdsc/gdsc_netith_cell_lines.csv; data/gdsc_download/GDSC2_IC50_all.csv; /tmp/collectri_net.pkl; results/focused_genes_collectri.txt (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/depmap/ext_d6_{phospho_netith, kinase_pathway_netith, drug_comparison}.csv

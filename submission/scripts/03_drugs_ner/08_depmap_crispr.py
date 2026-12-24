@@ -1,7 +1,7 @@
-"""08_depmap_crispr.py — DepMap CRISPR validation: JUN gene dependency vs NetITH.
+"""run_depmap_crispr.py — DepMap CRISPR validation: JUN gene dependency vs NetITH.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : results/gdsc/gdsc_netith_cell_lines.csv; data/gdsc/cell_annot.csv; data/CRISPRGeneEffect.csv; data/external/depmap_metadata.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/depmap/{depmap_ap1_netith.csv, depmap_genome_wide_netith.csv, depmap_differential_dependency.csv, depmap_cell_level.csv}; results/depmap/figures/depmap_crispr_validation.png

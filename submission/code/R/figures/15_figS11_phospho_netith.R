@@ -1,14 +1,14 @@
 # ============================================================================
-# 15_figS11_phospho_netith.R — Supplementary Figure 11
+# figS11_phospho_netith.R — Supplementary Figure 11
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-# Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+# Author  : NetITH Project Team
 # Created : 2026-09-06
 # Inputs  : results/depmap/ext_d6_phospho_netith.csv,
 #           results/depmap/ext_d6_drug_comparison.csv,
 #           results/depmap/ext_d6_kinase_pathway_netith.csv
 # Outputs : results/figures/r/FigS11_phospho_netith.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
-# Usage   : Rscript code/R/figures/15_figS11_phospho_netith.R
+# Usage   : Rscript code/R/figures/figS11_phospho_netith.R
 # ============================================================================
 
 .d <- getwd()

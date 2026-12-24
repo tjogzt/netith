@@ -2,10 +2,10 @@
 """Replogle K562 essential Perturb-seq screen of NetITH_cell. Pre-specified in P01_PROTOCOL.md addendum G.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-12-23
-Inputs  : Dataset paths resolved through `scripts/netith_paths.py` and the path definitions in this file.
-Outputs : Result tables and figures under the repository `results/` tree (paths defined in this file).
+Inputs  : results/P01_supplement/replogle_k562_essential.h5ad; results/focused_genes_collectri.txt; data/collectri_network.csv
+Outputs : results/P01_supplement/{replogle_netith_screen.csv, replogle_netith_screen_summary.json}
 """
 import json, time
 import numpy as np

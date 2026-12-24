@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""03_dca_analysis.py — decision curve analysis of NetITH nomogram net benefit.
+"""run_dca_analysis.py — decision curve analysis of NetITH nomogram net benefit.
 
 Project : NetITH — spectral-entropy descriptor of transcription-factor networks
-Author  : Tao Zhu, Tongji Hospital, Tongji Medical College, HUST
+Author  : NetITH Project Team
 Created : 2026-08-18
 Inputs  : results/tcga/{nomogram_patient_scores.csv, tcga_tri_modal_merged.csv}; data/GraphHMM/clinical_real_tcga/{cancer}_tcga_clinical_survival.csv (data root from NETITH_DATA_ROOT env, default <repo>/data)
 Outputs : results/tcga/{dca_net_benefit.csv, dca_summary.csv}; results/tcga/figures/{dca_{cancer}.png, dca_pancancer.png}
@@ -243,7 +243,7 @@ def run_dca_for_cancer(cancer: str, df_patients: pd.DataFrame,
         risk_clinical = None
     
     # 3. NetITH + Clinical (full nomogram risk = existing risk_score)
-    # Full-model risk = the multivariate nomogram partial hazard already saved by 05_nomogram.py.
+    # Full-model risk = the multivariate nomogram partial hazard already saved by run_nomogram.py.
     risk_full = pts['risk_score'].values
     
     # 4. Compute net benefits
@@ -525,7 +525,7 @@ def main():
     
     # 1. Load data
     print("\n[1] Loading data...")
-    # Nomogram risk scores (05_nomogram.py) and the tri-modal NetITH table feed all per-cancer DCAs.
+    # Nomogram risk scores (run_nomogram.py) and the tri-modal NetITH table feed all per-cancer DCAs.
     df_patients = load_patient_scores()
     df_tri = load_tri_modal()
     
