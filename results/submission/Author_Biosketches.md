@@ -8,13 +8,13 @@ Target journal: *Patterns* (Cell Press), research article.
 
 | # | Name | Role | Email | ORCID |
 |---|---|---|---|---|
-| 1 | Qingqing Mo (墨青青) | First author | qingqingmo520@tjh.tjmu.edu.cn | 0009-0000-2946-2362 |
-| 2 | Pingbo Chen (陈平波) | Co-author | supercpb520@163.com | 0009-0009-2520-1697 |
-| 3 | Cheng Xu (徐成) | Co-author | watt15629030676@tjh.tjmu.edu.cn | 0009-0009-8304-5290 |
-| 4 | Ya Wang (王亚) | Co-author | misswangya@hotmail.com | 0000-0002-8295-0784 |
-| 5 | Ting Hu (胡婷) | Co-author | huting_tj@163.com | 0000-0002-9693-4697 |
-| 6 | Qian Sun (孙茜) | Co-author | sunqian@tjh.tjmu.edu.cn | 0000-0002-9313-8986 |
-| 7 | Tao Zhu (朱涛) | Corresponding author | zhutao@tjh.tjmu.edu.cn | 0009-0001-0779-2245 |
+| 1 | Qingqing Mo | First author | qingqingmo520@tjh.tjmu.edu.cn | 0009-0000-2946-2362 |
+| 2 | Pingbo Chen | Co-author | supercpb520@163.com | 0009-0009-2520-1697 |
+| 3 | Cheng Xu | Co-author | watt15629030676@tjh.tjmu.edu.cn | 0009-0009-8304-5290 |
+| 4 | Ya Wang | Co-author | misswangya@hotmail.com | 0000-0002-8295-0784 |
+| 5 | Ting Hu | Co-author | huting_tj@163.com | 0000-0002-9693-4697 |
+| 6 | Qian Sun | Co-author | sunqian@tjh.tjmu.edu.cn | 0000-0002-9313-8986 |
+| 7 | Tao Zhu | Corresponding author | zhutao@tjh.tjmu.edu.cn | 0009-0001-0779-2245 |
 
 All authors share the two affiliations:
 1. Department of Obstetrics and Gynecology, National Clinical Research Center for Obstetrics and
