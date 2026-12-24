@@ -6,7 +6,7 @@ Files: 253 (excluding this manifest). SHA-256 of each file at package build time
 |---|---:|---|
 | `CITATION.cff` | 709 | `f317cce3f7e9317fd50e911b787b34d900c77397af0eba0afbff956b3c72702c` |
 | `LICENSE` | 1064 | `06f4da70afdebe7e658ab3951b0733a12fc1636e74aabb0899f5f2072070b333` |
-| `README.md` | 7876 | `0250b9084ba64e24cd878aa88bf2ad866c6c22ba9b011e324553a2a7aeeb6c83` |
+| `README.md` | 8127 | `6b23da08c87b3246e5f6dd5b93b4a11090ec01fc791170572ba8bd92853c5b6c` |
 | `code/R/00_global_config.R` | 7998 | `1cb98bdc0f6d513d1c1b6a5c6a980210e7b0e085e482873cf412a37e51e5777e` |
 | `code/R/01_data_import.R` | 4444 | `6b3f9b6d0bc396e778284957bc2c737ecff6bd45a340d886d1f06621413b90b0` |
 | `code/R/02_netith_core.R` | 5291 | `ddaca0b306e3603f371fe44881b36718d6d7de2b2356e80a6a8e163109dd7573` |
@@ -51,7 +51,7 @@ Files: 253 (excluding this manifest). SHA-256 of each file at package build time
 | `code/R/figures/17_figS13_emt_stemness.R` | 14300 | `8e5fa74dafe7ff72a085bb155ffc3f350a61a364ccbf6ce2a708c494e1a92976` |
 | `code/R/figures/18_figS14_chemo_subset.R` | 8409 | `ecbc7f91616ec2366e4aed621eda553055401fbc773c68a2126107cc059ef73c` |
 | `code/R/figures/19_figS15_calibration.R` | 4828 | `95cd4a61d7891824f6e0ec3d04c992aec6c41c93342c38c0d07af616a51a88b6` |
-| `code/R/figures/TEMPLATE.md` | 3155 | `7e692560a9b90e2441692d8b56053fbb9cf0b8e12e153473103c55ed99811f45` |
+| `code/R/figures/TEMPLATE.md` | 3622 | `7104f6fe8eba35654417037cf946df16507a51fddbe9dd892bda113555065be5` |
 | `code/python/01_graphical_abstract.py` | 10749 | `5b0bcb306634fd5546b341617c2756faf525ed3f60e47f13e2be3d6e6e610e75` |
 | `data/README.md` | 3738 | `54245679b5254b1751229fb3df6b12696cdce653715b0f29d8ca594036f89b8b` |
 | `data/collectri_network.csv` | 2414371 | `f4706bde7185746f9263ff83ca2cc3a31078d2bb7580305cf53182fe08757f79` |
@@ -118,16 +118,16 @@ Files: 253 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/FigS8_crispr_volcano.png` | 96182 | `b8ce97408a41aded9360566700b11f87f2380ab01f3763ea716994c3a26bd739` |
 | `figures/FigS9_proliferation_mediation.pdf` | 68506 | `27f9fac7182dc083ee77dc2fa3bb6d04ec218bd0ffd726edcd4d0ab00587d79e` |
 | `figures/FigS9_proliferation_mediation.png` | 221207 | `129fdbaa68af3934649c089a3e0d9003fa74146b83619fddd16c72ad9b9ea84a` |
-| `manuscript/Author_Biosketches.md` | 9275 | `fa1cdac368fc179e08050cca1a1e0df9327a881edf7412828305e0c3f77f6115` |
+| `manuscript/Author_Biosketches.md` | 9206 | `f565358db73386237ee9ad977a963a2cf9b156369fea4e42e4388a7e16a3e48b` |
 | `manuscript/Cover_Letter.pdf` | 32512 | `00539ddcb568a12d965eb789b35aaf858354c030ba0af21282815068b7dce442` |
 | `manuscript/MANUSCRIPT_DRAFT.pdf` | 378760 | `b9c75bcda226f596bd90701bf5ae07ab1f456a520d708da4e181991e477ffb9b` |
-| `manuscript/REPORTING_SUMMARY.md` | 8432 | `db566745747a68fc0917679c51d6d492397100c61ba2120d53d9a6b13a73fd84` |
+| `manuscript/REPORTING_SUMMARY.md` | 8519 | `a4adc624bb948efac774322dc5d91247c3cedaa2ea6416c3bf977c402fb28e93` |
 | `manuscript/Supplementary_Information.pdf` | 3311967 | `cdd6eb83385c9716ce36105a9cf81f7ca25d620233cb00423172fda0ded98733` |
 | `manuscript/eTOC_blurb.md` | 724 | `56fb14da52703bfbf485c29613f6c4fcdfd4aaa5e86a04bcffa0f3c6dd9a79ee` |
 | `manuscript/graphical_abstract.pdf` | 49274 | `c8a0cd2a6b9c451d9080bfbc7d383b047dbac1cce9b375cdb3f59f9f0080060c` |
 | `manuscript/graphical_abstract.png` | 768351 | `a98ff9a9bf535db7b1b60c364002f66fdbcb0f2296d2a0ea3064c4e787d5632a` |
 | `results/focused_genes_collectri.txt` | 1353 | `fed5640e66ffc59547c0a17181721602d508e7e745915106e6abf074f0f1f122` |
-| `results/master_results.yaml` | 12816 | `53cdf864e0d93264973a797e758a3a7e4d6be2a463e4d5fb92eadddad64102e8` |
+| `results/master_results.yaml` | 12823 | `acb630aa714e1ce0aa189f1ef6cda479863fff2ffef065adba4b75a1c3a9f8d5` |
 | `scripts/00_data/01_preprocess_data.py` | 13170 | `17ff8ee71f75d8ac676ea6efeecbd40fb8b0132c542edbf2fe278eb691fb12f5` |
 | `scripts/00_download_data.sh` | 4831 | `b3df08a89a7b9ad93ed049b59a11d2326631afe70541cd895a32f5989421d93f` |
 | `scripts/01_core/01_crossplatform.py` | 17937 | `38560593b7329d26e23f9d87f9a733850cb5820280a13a12ba516c1a7a22bebe` |
@@ -221,7 +221,7 @@ Files: 253 (excluding this manifest). SHA-256 of each file at package build time
 | `scripts/08_tests/08_signed_permutation_1000.py` | 5935 | `acee8f4d214d9a6525eab1e82fdf5e01b4b50458b9ff7d0186887f0a31e01381` |
 | `scripts/08_tests/09_sweep_apple_double.sh` | 1488 | `0e2415f8ab73151672a9b3ae080f5310824bb3b7924d0b77fb39529df1376085` |
 | `scripts/08_tests/10_test_index_invariance.py` | 2991 | `dd8fd9c19584dd90670b9528a73852a1c4d4a4b770446a9a93dbe9722e2ff668` |
-| `scripts/08_tests/11_verify_consistency.py` | 9579 | `ad26beb07714a1d879ba86b0be09526d7d617df55e7b40ce86aa84d957727d28` |
+| `scripts/08_tests/11_verify_consistency.py` | 13127 | `1e8d25634b3a1e912941e8aab5c778c1c4d55a516d3efd42e52965a8d4fdf160` |
 | `scripts/08_tests/12_verify_r_figures.py` | 1985 | `6ffed1750d2e30775f683034c0e08c50c1caf594ea30f631dd003d8302f443f2` |
 | `scripts/08_tests/tex/README.md` | 740 | `87f415d8fb917cdbaeaaae93ca3a26cbc351e86998e7073b0768de366145d927` |
 | `scripts/08_tests/tex/newunicodechar.sty` | 4131 | `ba2b7810e73cc8a670f4e89b6f952d025152228496ead8dc2a92bfd77e05aae4` |
