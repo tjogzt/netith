@@ -137,7 +137,7 @@ def has_pair(p):
     return any(q == p for q in ling_pairs)
 
 out = {
-    "method": "DirectLiNGAM (lingam 1.13.0), same nine variables as ext_d1_causal_validation.py",
+    "method": "DirectLiNGAM (lingam 1.13.0), same nine variables as ext_d1_causal_validation.py / 02_ext_d1_causal_validation.py",
     "seed": SEED,
     "n_complete_cases": int(X.shape[0]),
     "variables": var_names,

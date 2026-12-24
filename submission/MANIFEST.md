@@ -29,7 +29,7 @@ Files: 253 (excluding this manifest). SHA-256 of each file at package build time
 | `code/R/21_tcga_continuous_meta.R` | 5262 | `04843be7cb83e035770954989034a206eaa4f4d8db48e8b0cab5dbde67ca2f4c` |
 | `code/R/22_doubling_time_adjustment.R` | 4589 | `0b37e7b4d7662cb3eb28ad714fa29b1b4ba4b9068ce0f95d56a29e454a91f8af` |
 | `code/R/23_ctrp_gr_metrics.R` | 8058 | `e6faa88b5da0866969c45073f857c40afa60a1a1b25ca892d0adceb26452423f` |
-| `code/R/24_run_all.R` | 5012 | `788a696f26e1530f25d64e42deed56458a54290dffde5d7742b94924eebcef4c` |
+| `code/R/24_run_all.R` | 5024 | `5559cd09d40a366751c2e116b93ca83e431abe901bf342f789ea4d2b1c220c18` |
 | `code/R/README.md` | 5157 | `4fb98d3918e509d1b70f4876174e99ee6d35ad8f30bf9ff36608c0e1d7395e3b` |
 | `code/R/environment_R.txt` | 223 | `dc3445b9e6db13770a7e6274e3d727be98d4045969e953bb799089301ea5b010` |
 | `code/R/figures/01_fig1_definition.R` | 7765 | `03c25c4258a0e085bde917b21e7eeaac13ac01adc9c29b0e880b14b0fa4c7c1b` |
@@ -53,13 +53,13 @@ Files: 253 (excluding this manifest). SHA-256 of each file at package build time
 | `code/R/figures/19_figS15_calibration.R` | 4828 | `95cd4a61d7891824f6e0ec3d04c992aec6c41c93342c38c0d07af616a51a88b6` |
 | `code/R/figures/TEMPLATE.md` | 3155 | `7e692560a9b90e2441692d8b56053fbb9cf0b8e12e153473103c55ed99811f45` |
 | `code/python/01_graphical_abstract.py` | 10749 | `5b0bcb306634fd5546b341617c2756faf525ed3f60e47f13e2be3d6e6e610e75` |
-| `data/README.md` | 3555 | `6db04627065c9bd7119f222d0cbe8bda5207bf5825a225312936bc9a4851cf29` |
+| `data/README.md` | 3738 | `54245679b5254b1751229fb3df6b12696cdce653715b0f29d8ca594036f89b8b` |
 | `data/collectri_network.csv` | 2414371 | `f4706bde7185746f9263ff83ca2cc3a31078d2bb7580305cf53182fe08757f79` |
-| `data/dataset_registry.json` | 4767 | `2827a14b3a3732929139c39377c76eda236365159bd11b3bc585210df467cbf2` |
+| `data/dataset_registry.json` | 4979 | `ebdc0165c24611acc0c7ecd726ba85d548fc3d480a0e9619ffe0febd61512f1c` |
 | `data/processed/tcga_immune_genes_tpm.csv` | 2276716 | `3e50b0fbfeeb384bab852a9954310f5370d6d00d56999e0992c8715217c592fb` |
 | `docs/CODE_COMMENT_AUDIT.md` | 2019 | `d456e1e371c99dadfc553f7af7707efddec81cb142d29d1857a65b097b88854e` |
 | `docs/CONFIGURATION_INVENTORY.md` | 10562 | `53bd39092581767b646beffde91c3e13f40a0340895e592f50a0dd4804481a14` |
-| `docs/DATASET_CLAIM_DEPENDENCY_2026-12-24.md` | 7023 | `2526115a2d731c3ba66163b9b76f31756b1f2a3b2fcedd18b479f119e375d81a` |
+| `docs/DATASET_CLAIM_DEPENDENCY_2026-12-24.md` | 7258 | `00c9c76ad5550772d33f9c0b0fbf09163ea446bd6c981f1055197a1c786e3cac` |
 | `docs/FILE_RENAMING_MAP.md` | 12647 | `e453c6819f9f0b6e8e64add68018414d6715c7252ef5208d5c0a0aa6faa9ece7` |
 | `docs/INCLUSION_EXCLUSION.md` | 3829 | `d653ab7ae8255d61f011b5548416f0f72b405163d4da6777aa25d5e18b507bfc` |
 | `docs/SYNTHETIC_PROCEDURES.md` | 1803 | `2a9d0ff4b7456d7831ccf1c23a6d4b4f28a7c428c672a0d4cf0e9d8e62086f00` |
@@ -155,7 +155,7 @@ Files: 253 (excluding this manifest). SHA-256 of each file at package build time
 | `scripts/02_controls/08_construction_selection_splits_full_menu.py` | 10211 | `fa45a299c4bbe4069ae7c634e9cb36a59cddd5ba5f26a615e1388234b9f04531` |
 | `scripts/02_controls/09_control_depth.py` | 3516 | `e6ef2faad07a23713ea8bda6c697a097b6083201b03adcfef8761dba6bfdd2d5` |
 | `scripts/02_controls/10_control_mad_purity.py` | 8737 | `d3c6181caa1706f3a3697c209bab1442265f823e0092dd97ec5997b126024f0d` |
-| `scripts/02_controls/11_control_netith_census_rewire_null.py` | 9605 | `d2f265b25b773d61ef89b9809ad8339f7c7cf80da9182fccc4c91cfdfc46e72e` |
+| `scripts/02_controls/11_control_netith_census_rewire_null.py` | 10060 | `9a82272024757e01b59653efe921700ba2c8e8d685a784608f43d72f45a03c0a` |
 | `scripts/02_controls/12_control_random_graph_null.py` | 7141 | `fea26d1f1479a84db018925a2304e500d1ab6c5f5741c863b09069390cd99132` |
 | `scripts/02_controls/13_depmap_26q1_differential.py` | 5418 | `1ac4614fb0da6066b7e431fc76562381c43aae54ec5bb924fbf6104f7efe6ca7` |
 | `scripts/02_controls/14_descriptor_census.py` | 22426 | `d04511d698ba372d7a6364c4016ff580fd106b2dc3fe3aa81afd5fc7c6de28fa` |
@@ -166,8 +166,8 @@ Files: 253 (excluding this manifest). SHA-256 of each file at package build time
 | `scripts/02_controls/19_matched_graph_entropy.py` | 5162 | `7d680608b3d5e8ade6866045b8af3e3738796778cdbb642e03a47120281cfeab` |
 | `scripts/02_controls/20_matched_sr_teschendorff.py` | 5233 | `ffb878df940b30b6dbe0a6be682e376f24617cbde5a6a07f1e4f87f5694a8933` |
 | `scripts/02_controls/21_mediation_bootstrap.py` | 6118 | `f6c411dfd54ac8ee3a22ef9d53feaec55e383f91c5736a0da0f80af8ef94541d` |
-| `scripts/02_controls/22_nomogram_bootstrap.py` | 5638 | `af513f97450a589df9e4ccf36f8568d4d3cbe65e1f8adfd28433b75d77ce1768` |
-| `scripts/02_controls/23_null_activity_500.py` | 3488 | `e54e1c5777b7d2be4857d5b8a8ae6d218321bc9d5cc65583c5a47172375074bd` |
+| `scripts/02_controls/22_nomogram_bootstrap.py` | 6294 | `6c6caaaf9220b9bbfcbcc70fe66a57e16115540d46645ebaa59f93fb756a4d9f` |
+| `scripts/02_controls/23_null_activity_500.py` | 4103 | `15f5da74455b27a838abbb52e8bbb0498048afb8837cf74bd5bb87d99845e103` |
 | `scripts/02_controls/24_prism_independent_reevaluation.py` | 8308 | `804030c9a8d47ee05f76bbf1c2be5bda9b897603f82038767977f625470fa4a3` |
 | `scripts/02_controls/25_prism_validation.py` | 5605 | `ca2c47fcded896ebc2b783a0824fc4f9d7e1cd1b59137eda6270e4180a266c39` |
 | `scripts/02_controls/26_reconstructability_common_cv.py` | 5298 | `9fad4652edf6b16af8bb5f817faf9154b35b5449b7e58cfabc283398ec936bac` |
@@ -178,7 +178,7 @@ Files: 253 (excluding this manifest). SHA-256 of each file at package build time
 | `scripts/02_controls/scent_external/README.md` | 1317 | `9f675383f208e82c29685667ae88a981f7942f856937226aa4c09d146821e086` |
 | `scripts/03_drugs_ner/01_complete_perturbation_analysis.py` | 8275 | `32e5afd87266b3052bf6cb969c03c055efa5e604cccd07f70a46fc94cedb9c77` |
 | `scripts/03_drugs_ner/02_ext_d1_causal_validation.py` | 25482 | `1b53ac9d506b36a86b325ec9c0f897cc93a4b76a27ee5b43bbd52bf4547fc2d1` |
-| `scripts/03_drugs_ner/03_ext_d1_directlingam_sensitivity.py` | 8781 | `0b24341e076fa6ee992faa756a4631956f969c71ce817b3ffe9f166dd917f035` |
+| `scripts/03_drugs_ner/03_ext_d1_directlingam_sensitivity.py` | 8814 | `40934bbb6294829e9ed52d53434bb2b8a03fe1a28d1d37402547fb641e74fcd4` |
 | `scripts/03_drugs_ner/04_ext_d5_perturb_seq.py` | 22937 | `ecff8c63063e93441dea3303a1d808a1a96b76892c8977fc2cee9a89d1885c7b` |
 | `scripts/03_drugs_ner/05_ext_d6_phospho_netith.py` | 22229 | `ce661d5b4213b813c519535b8054070da45ebb8400fd9f5108e93bf8629f516a` |
 | `scripts/03_drugs_ner/06_crispr_causality.py` | 30133 | `86462a87062658527ab9488a13d16ed7f9b27464d5575a9a753cc0d9bc6505a6` |
@@ -210,7 +210,7 @@ Files: 253 (excluding this manifest). SHA-256 of each file at package build time
 | `scripts/07_clinical/02_clinical_panel_optimization.py` | 8732 | `6ae86e7e6ccb577214b947029d8167545a15417d1ae5601e8ffcacf878d864f1` |
 | `scripts/07_clinical/03_dca_analysis.py` | 23836 | `ea6351d1508012939f59d1beca6ed6079c58e5935d59096dcb5ce4abec3f87f8` |
 | `scripts/07_clinical/04_neoadjuvant_validation.py` | 10339 | `7793bbc82fadddae195437c79da2231b3e2ff15b2f1d65e04c3d295732a5111f` |
-| `scripts/07_clinical/05_nomogram.py` | 26293 | `0f9038e40647dbf9894bb66bc36985f0df8b308d5726a7b4585cfc92bf99f229` |
+| `scripts/07_clinical/05_nomogram.py` | 26303 | `e6089f809987849c474f33031729b280a9c666ff73ade8f7aca634b607fbf471` |
 | `scripts/08_tests/01_build_submission_pdfs.py` | 6004 | `e82402e1253e67817e84c33fff4f0768c4804c1b6caf5f56cfd075aad71e15e2` |
 | `scripts/08_tests/02_compare_manuscript_numbers.py` | 3668 | `852939b383f3a4b788a5ba8e2577aaad0bd84745de1a6ee8b347060aedc4141e` |
 | `scripts/08_tests/03_compute_clip_mass.py` | 4003 | `153f942622e8486fdf113aa6dda617a8e27cc8c74fdc8af29f7e3c48e515f3a3` |

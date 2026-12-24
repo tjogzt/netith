@@ -24,9 +24,25 @@ import pandas as pd
 from pathlib import Path
 from scipy.stats import spearmanr
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from run_descriptor_census import (load_gdsc_expr, load_ic50, build_tf_targets,
-                                   activity_per_sample, drug_assoc)
+def _load_descriptor_census():
+    import importlib.util
+    here = Path(__file__).resolve().parent
+    for fname in ("run_descriptor_census.py", "14_descriptor_census.py"):
+        path = here / fname
+        if path.exists():
+            spec = importlib.util.spec_from_file_location("netith_descriptor_census", path)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            return mod
+    raise ImportError("descriptor census module not found next to this script")
+
+
+_descriptor_census = _load_descriptor_census()
+load_gdsc_expr = _descriptor_census.load_gdsc_expr
+load_ic50 = _descriptor_census.load_ic50
+build_tf_targets = _descriptor_census.build_tf_targets
+activity_per_sample = _descriptor_census.activity_per_sample
+drug_assoc = _descriptor_census.drug_assoc
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "results" / "control" / "census" / "null_activity_500draws.json"

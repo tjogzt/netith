@@ -98,7 +98,7 @@ if (file.exists(file.path(PROJECT_ROOT, "data", "external", "xue2022_hcc", "expr
 }
 
 # ---- 3) figures (each also exports per-panel files) ------------------------
-figs <- sort(list.files(FIG_DIR_R, pattern = "^fig.*\\.R$", full.names = TRUE))
+figs <- sort(list.files(FIG_DIR_R, pattern = "^([0-9]{2}_)?fig.*\\.R$", full.names = TRUE))
 run_r("19_readout_panels.R")
 run_r("20_random_subnetwork_control.R")
 run_r("21_tcga_continuous_meta.R")

@@ -10,6 +10,7 @@ Pipeline: clinical stage — see repository README
 """
 
 from pathlib import Path
+import os
 
 import pandas as pd
 import numpy as np
