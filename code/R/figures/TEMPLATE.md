@@ -36,8 +36,8 @@ NAME <- "FigX_..."   # 输出文件名(不含扩展名)
    python3 -c "import fitz; d=fitz.open('results/figures/r/NAME.pdf'); print(d[0].rect.width/72*25.4)" → ~180mm
    且所有 span size >= 7(用 Counter 检查)。
 9. 原始 Python 图代码:scripts/07_figures/generate_manuscript_figures_v2.py(Fig1-4,FigS1,EDFig10)、
-   scripts/archive/generate_manuscript_figures.py(EDFig1-5)、scripts/02_controls/benchmark_teschendorff_entropy.py(EDFig6)、
-   scripts/04_singlecell/analyze_emt_stemness_dtp.py(EDFig7)、scripts/06_clinical/run_chemo_subset_analysis.py(EDFig8)、
+   scripts/archive/generate_manuscript_figures.py(EDFig1-5)、scripts/02_controls/03_benchmark_teschendorff_entropy.py(EDFig6)、
+   scripts/04_singlecell/01_analyze_emt_stemness_dtp.py(EDFig7)、scripts/06_clinical/01_chemo_subset_analysis.py(EDFig8)、
    scripts/07_figures/generate_figS11_neoadjuvant.py(EDFig9)、scripts/archive/generate_figS14_sample_flow.py(FigS2)、
    scripts/07_figures/generate_tf_subset_figure.py(FigS3)
 10. 若某 panel 是示意图(纯文字/箭头),用 ggplot annotate 实现,保持简洁。

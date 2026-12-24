@@ -1,5 +1,5 @@
 {
- "scan_time": "2026-12-23T19:45:00+08:00",
+ "scan_time": "2026-12-24T08:58:13+08:00",
  "note": "Rebuilt 2026-12-22: previous 2026-07-27 registry had an empty all_found and stale scan roots. Only small inputs are committed; large matrices live on the external data disk (see data/README.md).",
  "data_roots": [
   "data/",
@@ -152,6 +152,7 @@
    "10x Visium / Xenium spatial sections"
   ]
  },
+ "by_category_note": "Categories describe the expected storage location, not current availability. Availability is recorded in datasets[].exists and all_found; a dataset listed under local_external may still be absent (exists=false).",
  "all_found": [
   "CollecTRI network snapshot",
   "GDSC2 expression/annotation/mutation",

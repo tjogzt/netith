@@ -25,6 +25,6 @@ Date: 2026-12-24. Scope: canonical root tree. Sources and versions are recorded 
 ## Summary
 
 - 11/17 datasets present (D01, D02, D04–D11, D17); 6/17 `BLOCKED_DATA_UNAVAILABLE` (D03, D12, D13, D14, D15, D16).
-- `data/dataset_registry.json` records sources, versions and `exists` flags; `data/README.md` gives acquisition routes and layout.
+- `data/dataset_registry.json` records sources, versions and `exists` flags; `data/README.md` gives acquisition routes and layout. Registry `by_category` is a storage-location grouping (not availability); use `datasets[].exists` / `all_found` for availability (DrugComb is `local_external` but currently absent).
 - No blocked dataset is replaced by simulated or imputed values. Historical manuscript values tied to blocked datasets remain as historical processed outputs, explicitly not rerun in this round.
 - A Tier 2 rerun of the 11 available datasets requires additional authorization (D4); Tier 1 does not require these six datasets.

@@ -12,8 +12,8 @@ curl -L https://codeload.github.com/aet21/SCENT/zip/149687320240c34d5b4818e1d598
   -o /tmp/SCENT.zip
 unzip -q /tmp/SCENT.zip -d /tmp/          # extracts /tmp/SCENT-1496873...
 SCENT_DIR=/tmp/SCENT-1496873... /opt/homebrew/bin/Rscript \
-  scripts/02_controls/scent_external/run_scent_external_pipeline.R
-/opt/anaconda3/bin/python scripts/02_controls/scent_external/analyze_scent_external.py
+  scripts/02_controls/scent_external/02_scent_external_pipeline.R
+/opt/anaconda3/bin/python scripts/02_controls/scent_external/01_analyze_scent_external.py
 ```
 
 Outputs: `results/control/scent_sr_gdsc.csv`, `scent_sr_drugs.csv`,

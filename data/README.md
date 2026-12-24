@@ -22,7 +22,9 @@ before running the pipeline (sizes in the tens of GB):
 - **CCLE cell-line annotations**: `data/external/ccle/Cell_lines_annotations_20181226.txt` (measured doubling times, `Doubling.Time.Calculated.hrs`; Broad Institute CCLE portal; md5 `4135a80259211b6cbb2a405be8d3fc87`);
 - **CTRPv2 PharmacoSet**: `PSet_CTRPv2.rds` on the external data disk (`$NETITH_DATA_DISK/data/PSet_CTRPv2.rds`; PharmacoDB/ORCESTRA PharmacoGx PharmacoSet; AAC and IC50; 887 cell lines, 544 compounds).
 
-**Availability (registry scan 2026-12-23):** 11/17 registered datasets are present in the current data roots; the six absent datasets are TCGA pan-cancer (Xena TOIL), CTRPv2 PharmacoSet, DepMap 26Q1 Chronos gene effect, DrugComb v1.4, GSE131907 and the 10x Visium/Xenium spatial sections. They are marked `BLOCKED_DATA_UNAVAILABLE` in `docs/DATASET_CLAIM_DEPENDENCY_2026-12-24.md`; no simulated/imputed values may replace them. They can be obtained from the public sources listed above and below.
+Registry `by_category` groups datasets by expected **storage location**, not current availability (`datasets[].exists` / `all_found` are authoritative; e.g. DrugComb is `local_external` but currently absent).
+
+**Availability (registry scan 2026-12-24):** 11/17 registered datasets are present in the current data roots; the six absent datasets are TCGA pan-cancer (Xena TOIL), CTRPv2 PharmacoSet, DepMap 26Q1 Chronos gene effect, DrugComb v1.4, GSE131907 and the 10x Visium/Xenium spatial sections. They are marked `BLOCKED_DATA_UNAVAILABLE` in `docs/DATASET_CLAIM_DEPENDENCY_2026-12-24.md`; no simulated/imputed values may replace them. They can be obtained from the public sources listed above and below.
 
 The exact file names, accessions, and download dates are recorded in
 `results/submission/ENVIRONMENT.txt` and in the manuscript's Online Methods
