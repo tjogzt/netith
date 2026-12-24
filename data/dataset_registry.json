@@ -1,6 +1,6 @@
 {
- "scan_time": "2026-12-24T08:58:13+08:00",
- "note": "Rebuilt 2026-12-22: previous 2026-07-27 registry had an empty all_found and stale scan roots. Only small inputs are committed; large matrices live on the external data disk (see data/README.md).",
+ "scan_time": "2026-12-24T15:33:09+08:00",
+ "note": "Rebuilt 2026-12-22; reconciled 2026-12-24 against /Volumes/Mac DS/data: 16/17 datasets present, only DrugComb v1.4 absent. Only small inputs are committed; large matrices live on the external data disk (see data/README.md).",
  "data_roots": [
   "data/",
   "data/external/",
@@ -23,8 +23,8 @@
   },
   {
    "name": "TCGA pan-cancer (Xena)",
-   "path": "data/xena/tcgapancan/",
-   "exists": false,
+   "path": "$NETITH_DATA_ROOT/xena/tcgapancan/",
+   "exists": true,
    "source": "UCSC Xena TOIL",
    "version": "downloaded on demand (not committed)"
   },
@@ -87,14 +87,14 @@
   {
    "name": "CTRPv2 PharmacoSet",
    "path": "$NETITH_DATA_DISK/data/PSet_CTRPv2.rds",
-   "exists": false,
+   "exists": true,
    "source": "ORCESTRA PharmacoGx",
    "version": "CTRPv2 (external disk; not committed)"
   },
   {
    "name": "DepMap 26Q1 Chronos gene effect",
-   "path": "data/CRISPRGeneEffect.csv (via NETITH_DATA_ROOT)",
-   "exists": false,
+   "path": "$NETITH_DATA_ROOT/CRISPRGeneEffect.csv",
+   "exists": true,
    "source": "DepMap 26Q1",
    "version": "Chronos gene-effect matrix, 18,530 genes x 1,208 cell lines"
   },
@@ -107,15 +107,15 @@
   },
   {
    "name": "GSE131907 (lung scRNA)",
-   "path": "data/geo/GSE131907/",
-   "exists": false,
+   "path": "$NETITH_DATA_ROOT/geo/GSE131907/",
+   "exists": true,
    "source": "GEO",
    "version": "GSE131907"
   },
   {
    "name": "10x Visium / Xenium spatial sections",
-   "path": "data/GraphHMM/processed/multi_cancer/BRCA_standardized.h5ad",
-   "exists": false,
+   "path": "$NETITH_DATA_ROOT/GraphHMM/processed/multi_cancer/BRCA_standardized.h5ad",
+   "exists": true,
    "source": "10x Genomics public sections",
    "version": "BRCA/OV Visium; breast IDC Xenium"
   },
@@ -156,6 +156,7 @@
  "all_found": [
   "CollecTRI network snapshot",
   "GDSC2 expression/annotation/mutation",
+  "TCGA pan-cancer (Xena)",
   "IMvigor210",
   "GSE25066 (neoadjuvant)",
   "GSE120575 (melanoma scRNA)",
@@ -164,6 +165,10 @@
   "PRISM Repurposing 19Q4 secondary screen",
   "STRING PPI v12 high-confidence",
   "DepMap metadata",
+  "CTRPv2 PharmacoSet",
+  "DepMap 26Q1 Chronos gene effect",
+  "GSE131907 (lung scRNA)",
+  "10x Visium / Xenium spatial sections",
   "GSE115978 (melanoma scRNA)"
  ]
 }

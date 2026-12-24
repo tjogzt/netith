@@ -45,9 +45,23 @@ from scipy.linalg import eigvalsh
 from scipy.stats import spearmanr
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "code" / "R"))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
 import replication_common as rc
-from run_descriptor_census import load_ic50
+
+
+def _load_descriptor_census():
+    import importlib.util
+    here = Path(__file__).resolve().parent
+    for fname in ("run_descriptor_census.py", "14_descriptor_census.py"):
+        path = here / fname
+        if path.exists():
+            spec = importlib.util.spec_from_file_location("netith_descriptor_census", path)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            return mod
+    raise ImportError("descriptor census module not found next to this script")
+
+
+_descriptor_census = _load_descriptor_census()
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT_DIR = ROOT / "results" / "control" / "census"
@@ -125,8 +139,7 @@ def rewire_preserving(A, rng, n_attempts=8000):
 
 def main():
     # ---- GDSC expression first (defines the gene universe) ----
-    from run_descriptor_census import load_gdsc_expr
-    expr = load_gdsc_expr()
+    expr = _descriptor_census.load_gdsc_expr()
     focused_all = sorted(rc.focused_gene_set())
     common = [g for g in focused_all if g in expr.index]
     print(f"[setup] focused genes present in GDSC: {len(common)}/{len(focused_all)}")
@@ -153,7 +166,7 @@ def main():
     print(f"[setup] GDSC cells={len(cells)}")
 
     # ---- IC50 matrix ----
-    ic50_mat, _ = load_ic50()
+    ic50_mat, _ = _descriptor_census.load_ic50()
 
     # ---- real network (pipeline formula) ----
     t0 = time.time()

@@ -16,7 +16,7 @@ Summary:
 Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
     - results/tcga/tcga_tri_modal_merged.csv: tri-modal TCGA table with netith_bulk
     - $DATA_ROOT/GraphHMM/clinical_real_tcga/: TCGA clinical files (AJCC stage, T, N, grade)
-    - scripts/06_clinical/run_nomogram.py: load_tri_modal / load_clinical_data / parse_* helpers
+    - scripts/07_clinical/run_nomogram.py (export name: 05_nomogram.py): load_tri_modal / load_clinical_data / parse_* helpers
 
 Outputs:
     - results/control/nomogram_bootstrap_summary.csv + .json: per-cancer C_apparent, C_oob, C_632 (D-06)
@@ -26,11 +26,31 @@ Usage:
 """
 from pathlib import Path
 import os
-import numpy as np, pandas as pd, sys, os, json, time
-sys.path.insert(0, 'scripts')
-from run_nomogram import load_tri_modal, load_clinical_data, parse_ajcc_stage, parse_ajcc_t, parse_ajcc_n, parse_grade
+import numpy as np, pandas as pd, sys, json, time
 from lifelines import CoxPHFitter
+
 ROOT = Path(__file__).resolve().parent.parent.parent
+
+
+def _load_nomogram_module():
+    import importlib.util
+    for rel in ("scripts/07_clinical/run_nomogram.py", "scripts/07_clinical/05_nomogram.py"):
+        path = ROOT / rel
+        if path.exists():
+            spec = importlib.util.spec_from_file_location("netith_nomogram", path)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            return mod
+    raise ImportError("nomogram helper module not found under scripts/07_clinical")
+
+
+_nomogram = _load_nomogram_module()
+load_tri_modal = _nomogram.load_tri_modal
+load_clinical_data = _nomogram.load_clinical_data
+parse_ajcc_stage = _nomogram.parse_ajcc_stage
+parse_ajcc_t = _nomogram.parse_ajcc_t
+parse_ajcc_n = _nomogram.parse_ajcc_n
+parse_grade = _nomogram.parse_grade
 DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
 
 CLINICAL_DIR = f'{DATA_ROOT}/GraphHMM/clinical_real_tcga'

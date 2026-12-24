@@ -24,7 +24,7 @@ before running the pipeline (sizes in the tens of GB):
 
 Registry `by_category` groups datasets by expected **storage location**, not current availability (`datasets[].exists` / `all_found` are authoritative; e.g. DrugComb is `local_external` but currently absent).
 
-**Availability (registry scan 2026-12-24):** 11/17 registered datasets are present in the current data roots; the six absent datasets are TCGA pan-cancer (Xena TOIL), CTRPv2 PharmacoSet, DepMap 26Q1 Chronos gene effect, DrugComb v1.4, GSE131907 and the 10x Visium/Xenium spatial sections. They are marked `BLOCKED_DATA_UNAVAILABLE` in `docs/DATASET_CLAIM_DEPENDENCY_2026-12-24.md`; no simulated/imputed values may replace them. They can be obtained from the public sources listed above and below.
+**Availability (registry scan 2026-12-24, reconciled against `/Volumes/Mac DS/data`):** 16/17 registered datasets are present. TCGA pan-cancer (`xena/tcgapancan/`), CTRPv2 (`PSet_CTRPv2.rds`), DepMap 26Q1 Chronos (`CRISPRGeneEffect.csv`), GSE131907 (`geo/GSE131907/`) and the 10x Visium/Xenium spatial input (`GraphHMM/processed/multi_cancer/BRCA_standardized.h5ad`) were verified on the external data disk. Only DrugComb v1.4 (`data/external/drugcomb/summary_table_v1.4.csv`) remains absent and `BLOCKED_DATA_UNAVAILABLE` in `docs/DATASET_CLAIM_DEPENDENCY_2026-12-24.md`; no simulated/imputed values may replace it. Obtain DrugComb from its public source listed above and below.
 
 The exact file names, accessions, and download dates are recorded in
 `results/submission/ENVIRONMENT.txt` and in the manuscript's Online Methods
