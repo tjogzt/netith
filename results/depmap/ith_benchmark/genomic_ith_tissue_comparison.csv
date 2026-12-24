@@ -1,6 +1,0 @@
-tissue,n_cells,n_drugs,netith_sig,tmb_sig,netith_win
-Lung,138,286,102,21,True
-Blood,87,272,19,13,True
-Other,44,272,21,28,False
-Breast,34,275,23,41,False
-Esophagus,30,270,9,16,False

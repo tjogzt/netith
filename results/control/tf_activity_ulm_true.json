@@ -1,9 +1,0 @@
-{
-  "ulm_true_var_vs_netith_rho": -0.28636803113423104,
-  "ulm_true_var_vs_netith_p": 1.423128772266636e-20,
-  "ulm_true_jun_rho": 0.03423798729803939,
-  "ulm_true_jun_p": 0.2762911381171585,
-  "ulm_true_var_drug_median": -0.10884609595152736,
-  "ulm_true_var_drug_pos": 9,
-  "n_drugs": 286
-}

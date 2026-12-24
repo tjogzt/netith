@@ -1,2 +1,0 @@
-cancer,n_spots,n_genes_focused,n_edges,n_tf,n_tgt,netith_mean,netith_std,netith_min,netith_max,gradient_rho,gradient_p,gradient_significant
-OV,4205,959,7081,732,300,7.0711917315495745,0.7129232677289276,4.092437218207302,7.701652618793876,-0.01650527645636589,0.2845943899056447,False

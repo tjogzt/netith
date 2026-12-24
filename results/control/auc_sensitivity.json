@@ -1,1 +1,0 @@
-{"n_drugs":286,"ic50_median_rho":0.231803,"ic50_pos":286,"auc_median_rho":0.022241,"auc_pos":160,"ic50_auc_rho":0.248241,"prism_raw_unavailable":true,"note":"PRISM_19Q4_secondary.csv on data disk is a 403 placeholder; root-cause limited to GDSC readout sensitivity (AUC vs IC50) plus published PRISM summary"}

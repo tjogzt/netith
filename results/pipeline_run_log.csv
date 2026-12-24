@@ -1,9 +1,0 @@
-script,start_time,end_time,status,key_metrics
-11_gse120575_replication.py,2026-09-05 01:00:18,2026-09-05 01:00:18,ok,d=0.091 p=0.714 identical to baseline
-12_gse72056_replication.py,2026-09-05 01:00:18,2026-09-05 01:00:18,ok,identical to baseline
-13_gse123139_replication.py,2026-09-05 01:00:18,2026-09-05 01:00:18,ok,~1e-3 drift vs 2026-08 baseline (noted); IT vs N p=0.778 unchanged
-14_gse123139_sensitivity.py,2026-09-05 01:00:18,2026-09-05 01:00:18,ok,identical to baseline (3 variants)
-15_gse120575_os_replication.py,2026-09-05 01:00:18,2026-09-05 01:00:18,ok,now uses R survival; matches authoritative R values
-17_gse115978_replication.py,2026-09-05 01:00:18,2026-09-05 01:00:18,ok,identical to baseline
-18_xue2022_hcc_replication.py,2026-09-05 01:00:18,2026-09-05 01:00:18,ok,"identical to baseline (223,117 cells)"
-07_signed_permutation_null.R,2026-09-05 01:00:18,2026-09-05 01:00:18,pending,reseed applied; rerun requires data-disk mount (GDSC2_IC50)

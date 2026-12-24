@@ -1,5 +1,0 @@
-Metric,Value,Clinical Use
-ITH_global,5.432,Overall tumor functional heterogeneity
-ITH_gradient (ρ),0.056 (p=7.51e-02),Spatial organization: invasive vs core
-ITH_heterogeneity,0.134,Intra-tumoral heterogeneity dispersion
-ITH_outlier_fraction,4.4%,Detection of extreme outlier subclones
