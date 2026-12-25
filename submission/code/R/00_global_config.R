@@ -103,6 +103,23 @@ theme_pub <- function(base_size = FONT_BASE, base_family = "Arial") {
     )
 }
 
+# ---- Figure 1 legend style: compact vertical top legend, no title -------------
+theme_fig1_legend <- function() {
+  theme(
+    legend.position     = "top",
+    legend.title        = element_blank(),
+    legend.direction    = "vertical",
+    legend.box.just     = "left",
+    legend.key.size     = unit(0.22, "cm"),
+    legend.key.height   = unit(0.12, "cm"),
+    legend.key.width    = unit(0.23, "cm"),
+    legend.key.spacing.y = unit(0.08, "cm"),
+    legend.margin       = margin(0, 0, 0, 0),
+    legend.spacing.y    = unit(0, "cm"),
+    legend.background   = element_blank()
+  )
+}
+
 # ---- device helpers ------------------------------------------------------------
 # Save a ggplot at real double-column size: vector PDF (cairo, embedded fonts)
 # + 300-dpi PNG. width_mm defaults to 180 mm; height_mm must be supplied.

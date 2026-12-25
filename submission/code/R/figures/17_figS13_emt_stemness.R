@@ -205,7 +205,7 @@ pC <- ggplot(vol, aes(rho, neglogp, colour = grp)) +
   labs(title = sprintf("C  DTP enrichment\nFisher p=%.3f, OR=%.2f",
                        res$dtp_fisher_p, res$dtp_odds_ratio),
        x = "Spearman \u03c1 (gene vs NetITH)", y = "-log10(p)") +
-  theme_pub() + theme(legend.position = "top", legend.title = element_blank())
+  theme_pub() + theme_fig1_legend()
 
 # ==============================================================================
 #  Panel D: biological anchoring summary bars (cached statistics)
@@ -220,13 +220,12 @@ bar_d[, sig := ifelse(p < 0.001, "***", ifelse(p < 0.01, "**", ifelse(p < 0.05, 
 pD <- ggplot(bar_d, aes(label, rho)) +
   geom_col(aes(fill = label), width = 0.6, alpha = 0.75, colour = "black", linewidth = 0.3) +
   scale_fill_manual(values = setNames(bar_d$col, bar_d$label), name = NULL) +
-  theme(legend.position = "top", legend.text = element_text(size = FONT_BASE)) +
   geom_hline(yintercept = 0, linewidth = 0.3) +
   geom_text(aes(y = rho + ifelse(rho >= 0, 0.012, -0.010),
                 label = sprintf("r=%.3f (%s)", rho, sig)),
             size = FONT_BASE/.pt, fontface = "bold") +
   labs(title = "D  Anchoring summary\n(*** p<0.001; ** p<0.01; * p<0.05; ns p\u22650.05)", x = NULL, y = "Spearman \u03c1 with NetITH") +
-  theme_pub()
+  theme_pub() + theme_fig1_legend()
 
 # ==============================================================================
 #  composite + save

@@ -103,7 +103,7 @@ pD <- ggplot(tc2, aes(netith_bulk, fill = treated_label)) +
                  linewidth = 0.2) +
   scale_fill_manual(values = c("Treated" = COL_GDSC, "Untreated/Unknown" = COL_NETITH)) +
   labs(title = "D  NetITH Distribution\nby Treatment", x = "NetITH", y = "Density") +
-  theme_pub() + theme(legend.position = "top", legend.title = element_blank())
+  theme_pub() + theme_fig1_legend()
 
 # ---- Panel E: NetITH HR in treated patients (by cancer) --------------------------
 trt <- pc[group == "Treated"][order(-n)][1:min(20, .N)]

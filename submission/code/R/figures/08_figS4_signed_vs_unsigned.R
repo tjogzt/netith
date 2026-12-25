@@ -66,7 +66,7 @@ pA <- ggplot(spec_df, aes(idx, lambda, colour = construction, linetype = constru
   scale_linetype_manual(values = c("signed" = "solid", "unsigned (|w|)" = "dashed")) +
   labs(title = "A  Normalised Laplacian eigenvalue spectra\n(representative GDSC cell lines)",
        x = "eigenvalue rank", y = "normalised eigenvalue (lambda/tr(L))") +
-  theme_pub() + theme(legend.position = "top", legend.title = element_blank())
+  theme_pub() + theme_fig1_legend()
 
 gain <- data.table(
   construction = factor(c("sign-null\n(signs randomised)", "unsigned (|w|)", "signed"),
@@ -96,7 +96,7 @@ pC <- ggplot(dist_df, aes(NetITH, fill = construction)) +
   scale_fill_manual(values = c("signed" = COL_NETITH, "unsigned (|w|)" = COL_GDSC)) +
   labs(title = "C  NetITH distributions\n(n=1,013 GDSC cell lines)",
        x = "NetITH", y = "Density") +
-  theme_pub() + theme(legend.position = "top", legend.title = element_blank())
+  theme_pub() + theme_fig1_legend()
 
 # ---- Panel D: channel decomposition (E2 amplitude-matched null) ---------------
 e2 <- jsonlite::fromJSON(file.path(RESULTS_DIR, "control", "amplitude_equalized_null.json"))

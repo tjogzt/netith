@@ -53,9 +53,10 @@ pA <- ggplot() +
   # AP-1-family edges (JUN/FOS/ATF sources) in COL_NER, matching the JUN/AP-1
   # emphasis colour used in Fig3F; COL_TCGA/COL_GDSC are reserved for cohorts.
   scale_colour_manual(values = c(`TRUE` = COL_NER, `FALSE` = COL_REF),
-                      name = "AP-1 edge",
-                      labels = c(`TRUE` = "AP-1 family", `FALSE` = "other")) +
-  scale_linewidth_continuous(range = c(0.3, 2.0), name = "|causal strength|",
+                      name = NULL,
+                      labels = c(`TRUE` = "AP-1 family edge", `FALSE` = "other edge")) +
+  scale_linewidth_continuous(range = c(0.3, 2.0), name = NULL,
+                             labels = function(x) sprintf("|r| = %.2f", x),
                              guide = guide_legend(override.aes = list(colour = "grey40"))) +
   geom_point(data = nd, aes(x, y), size = 7, shape = 21, fill = COL_NETITH,
              colour = COL_NETITH, alpha = 0.85) +
@@ -65,10 +66,11 @@ pA <- ggplot() +
   labs(title = sprintf("PC skeleton + LiNGAM-style ordering: %d edges\n(%d/%d with AP-1-family source)",
                       nrow(edges), sum(edges$ap1), nrow(edges))) +
   theme_void(base_size = FONT_BASE) +
-  theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5),
-        plot.margin = margin(2, 2, 2, 2, "mm"),
+  theme_fig1_legend() +
+  theme(legend.box = "horizontal", legend.spacing.x = unit(0.5, "cm"),
         legend.text = element_text(size = FONT_BASE),
-        legend.title = element_text(size = FONT_BASE))
+        plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5),
+        plot.margin = margin(2, 2, 2, 2, "mm"))
 
 save_fig(pA, NAME, height_mm = 110, width_mm = 174)
 save_panels(list(pA), NAME)

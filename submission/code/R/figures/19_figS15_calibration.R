@@ -73,7 +73,7 @@ pC <- ggplot(nmc, aes(cindex, cancer, shape = model, colour = model)) +
   scale_colour_manual(values = c(univariate = COL_NS, multivariable = COL_SIG)) +
   labs(title = "C  Nomogram C-index",
        x = "C-index", y = NULL) +
-  theme_pub() + theme(legend.position = "bottom", legend.title = element_blank())
+  theme_pub() + theme_fig1_legend()
 
 # ---- composite + save -------------------------------------------------------------------
 p <- pA | pB | pC

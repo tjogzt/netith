@@ -94,19 +94,21 @@ pA <- ggplot(stats_long) +
   scale_y_discrete(labels = DESC[levels(stats$descriptor)]) +
   labs(title = "A  Drug association (286 compounds)",
        x = "median Spearman \u03c1", y = NULL) +
-  theme_pub() + title_left + theme(legend.position = "top")
+  theme_pub() + title_left + theme_fig1_legend()
 
 # ---- Panel B: dynamic-range strata --------------------------------------------
 pB <- ggplot(strata_long, aes(descriptor, median_rho, fill = stratum)) +
   geom_col(position = position_dodge(0.7), width = 0.65, alpha = 0.9) +
   geom_hline(yintercept = 0, linewidth = 0.3) +
   scale_fill_manual(values = c(low = COL_REF, mid = COL_SIG, high = COL_GDSC),
-                    name = "IC50 range") +
+                    labels = c(low = "low IC50 IQR", mid = "mid IC50 IQR",
+                               high = "high IC50 IQR"),
+                    name = NULL) +
   scale_x_discrete(labels = DESC[levels(strata_long$descriptor)]) +
   coord_flip() +
   labs(title = "B  Dynamic-range strata (IC50 IQR tertiles)",
        x = NULL, y = "median Spearman \u03c1 (ln(IC50))") +
-  theme_pub() + title_left + theme(legend.position = "top")
+  theme_pub() + title_left + theme_fig1_legend()
 
 # ---- Panel C: Test-1 null ------------------------------------------------------
 pC <- ggplot(null_df) +
