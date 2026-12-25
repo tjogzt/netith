@@ -135,7 +135,7 @@ pD <- local({
                       guide = "none") +
     labs(title = "D  Drug-association strength vs.\ndegree-preserving null",
          x = NULL, y = "median Spearman \u03c1 (286 drugs)") +
-    scale_y_continuous(expand = expansion(mult = c(0, 0.28))) +
+    scale_y_continuous(expand = expansion(mult = c(0, 0.14))) +
     annotate("text", x = 1, y = null$real_median_rho, vjust = -0.8, size = FONT_BASE/.pt,
              label = sprintf("%.3f", null$real_median_rho)) +
     annotate("text", x = 2, y = null$null_median_rho_mean + null$null_median_rho_sd,
