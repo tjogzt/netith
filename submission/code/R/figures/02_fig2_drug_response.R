@@ -33,27 +33,39 @@ se_logHR <- abs(log(pmax(hrs, 0.01))) / pmax(qnorm(1 - pmin(pmax(surv$cox_p, 1e-
 surv[, ci_lo := exp(log(hrs) - 1.96 * se_logHR)][, ci_hi := exp(log(hrs) + 1.96 * se_logHR)]
 surv[, sig := (hrs < 1 & ci_hi < 1) | (hrs > 1 & ci_lo > 1)]
 surv[, cancer := factor(cancer_type, levels = rev(cancer_type))]
+surv[, sig_lab := factor(ifelse(sig, "p<0.05", "p\u22650.05"),
+                         levels = c("p<0.05", "p\u22650.05"))]
 
 meta <- fread(file.path(TCGA_D, "multicancer_meta_analysis.csv"))[1]
-pA <- ggplot(surv, aes(cox_hr, cancer, colour = sig)) +
+pA <- ggplot(surv, aes(cox_hr, cancer)) +
   geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50", linewidth = 0.3) +
-  geom_errorbarh(aes(xmin = ci_lo, xmax = ci_hi), height = 0.25, linewidth = 0.5) +
-  geom_point(size = 1.6) +
-  scale_colour_manual(values = c(`FALSE` = COL_NS, `TRUE` = COL_SIG), guide = "none") +
-  annotate("point", x = meta$re_hr, y = 0.3, shape = 23, size = 2.6, fill = COL_NER, colour = COL_NER) +
+  geom_errorbarh(aes(xmin = ci_lo, xmax = ci_hi, colour = sig_lab),
+                 height = 0.25, linewidth = 0.5, show.legend = FALSE) +
+  geom_point(aes(colour = sig_lab), size = 1.6) +
+  scale_colour_manual(values = setNames(c(COL_SIG, COL_NS), c("p<0.05", "p\u22650.05")),
+                      name = NULL) +
+  guides(colour = guide_legend(nrow = 1)) +
+  annotate("point", x = meta$re_hr, y = 0.3, shape = 23, size = 2.6,
+           fill = COL_NER, colour = COL_NER) +
   annotate("errorbarh", xmin = meta$re_ci_lower, xmax = meta$re_ci_upper, y = 0.3,
            height = 0.2, colour = COL_NER, linewidth = 0.9) +
-  annotate("text", x = meta$re_hr, y = 1.2, size = FONT_BASE/.pt, fontface = "bold", colour = COL_NER,
+  annotate("text", x = meta$re_ci_lower, y = 0.3, hjust = 1.05, vjust = 0.5,
+           size = FONT_BASE/.pt, fontface = "bold", colour = COL_NER,
            label = sprintf("RE HR=%.3f\nI\u00b2=%.1f%%", meta$re_hr, meta$I2)) +
-  annotate("text", x = 0.11, y = nrow(surv) + 4.8, hjust = 0, vjust = 1.0,
-           size = FONT_BASE/.pt, colour = "grey40",
-           label = sprintf("FE HR=%.3f, p=%.3f\nRE p=%.3f; n=%d cancers",
-                           meta$fe_hr, meta$fe_p, meta$re_p, nrow(surv))) +
   scale_x_log10(labels = scales::label_number(accuracy = 0.5)) +
-  coord_cartesian(xlim = c(0.1, 10), ylim = c(-1.0, nrow(surv) + 5.0)) +
+  coord_cartesian(xlim = c(0.1, 10), ylim = c(-1.0, nrow(surv) + 1.5)) +
   labs(title = "A  TCGA pan-cancer survival meta-analysis",
+       subtitle = sprintf("FE HR=%.3f, p=%.3f\nRE p=%.3f; n=%d cancers",
+                          meta$fe_hr, meta$fe_p, meta$re_p, nrow(surv)),
        x = "Hazard Ratio, per-unit NetITH (continuous Cox, per cancer)", y = NULL) +
-  theme_pub()
+  theme_pub() +
+  theme(plot.subtitle = element_text(size = FONT_BASE, colour = "grey40",
+                                     hjust = 0, lineheight = 1.0,
+                                     margin = margin(t = 0, b = -24, unit = "pt")),
+        legend.position = c(0.98, 0.98), legend.justification = c(1, 1),
+        legend.title = element_blank(), legend.direction = "horizontal",
+        legend.key.size = unit(0.22, "cm"), legend.margin = margin(0, 0, 0, 0),
+        legend.background = element_blank())
 
 # ---- Panel B: GDSC pan-drug resistance (pathway boxplots + drug points) -------
 dc <- fread(file.path(GDSC_D, "gdsc_drug_netith_correlations.csv"))
@@ -167,6 +179,6 @@ pD <- ggplot(rate2, aes(tert, rate, fill = tert)) +
 
 panels <- list(pA, pB, pC, pD)
 composite <- (pA | pB) / (pC | pD)
-save_fig(composite, NAME, height_mm = 200.0)   # 174 mm full width, 200 mm height
+save_fig(composite, NAME, height_mm = 230.0)   # 174 mm full width, 230 mm height
 save_panels(panels, NAME)
 cat(sprintf("[fig02] done; IMvigor210 OR=%.2f p=%.2f\n", or_d, p_d))
