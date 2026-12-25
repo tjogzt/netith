@@ -44,7 +44,7 @@ pA <- ggplot(surv, aes(cox_hr, cancer)) +
   geom_point(aes(colour = sig_lab), size = 1.6) +
   scale_colour_manual(values = setNames(c(COL_SIG, COL_NS), c("p<0.05", "p\u22650.05")),
                       name = NULL) +
-  guides(colour = guide_legend(nrow = 1)) +
+  guides(colour = guide_legend(ncol = 1)) +
   annotate("point", x = meta$re_hr, y = 0.3, shape = 23, size = 2.6,
            fill = COL_NER, colour = COL_NER) +
   annotate("errorbarh", xmin = meta$re_ci_lower, xmax = meta$re_ci_upper, y = 0.3,
@@ -63,7 +63,7 @@ pA <- ggplot(surv, aes(cox_hr, cancer)) +
                                      hjust = 0, lineheight = 1.0,
                                      margin = margin(t = 0, b = -24, unit = "pt")),
         legend.position = c(0.98, 0.98), legend.justification = c(1, 1),
-        legend.title = element_blank(), legend.direction = "horizontal",
+        legend.title = element_blank(), legend.direction = "vertical",
         legend.key.size = unit(0.22, "cm"), legend.margin = margin(0, 0, 0, 0),
         legend.background = element_blank())
 
@@ -85,7 +85,8 @@ dc[, display := factor(display, levels = ord)]
 pB <- ggplot(dc, aes(rho, display)) +
   geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50", linewidth = 0.3) +
   geom_boxplot(aes(fill = "Pathway"), width = 0.62, outlier.shape = NA,
-               alpha = 0.55, colour = "grey30", linewidth = 0.3, show.legend = TRUE) +
+               alpha = 0.55, colour = "grey30", linewidth = 0.3,
+               show.legend = c(fill = TRUE, colour = FALSE)) +
   geom_jitter(aes(colour = fdr < 0.05), height = 0.12, width = 0,
               size = 0.55, alpha = 0.65) +
   scale_fill_manual(values = setNames(COL_NETITH, "Pathway"),
@@ -97,7 +98,7 @@ pB <- ggplot(dc, aes(rho, display)) +
                `FALSE` = sprintf("FDR\u22650.05 (n=%d)", sum(dc$fdr >= 0.05))),
     name = NULL) +
   guides(fill = guide_legend(order = 1, override.aes = list(alpha = 0.55)),
-         colour = guide_legend(order = 2,
+         colour = guide_legend(order = 2, key_glyph = draw_key_point,
                                override.aes = list(size = 1.9, alpha = 1))) +
   labs(title = "B  GDSC pan-drug resistance",
        x = "Spearman \u03c1 (NetITH vs. ln IC50)", y = NULL) +
@@ -125,7 +126,7 @@ pC <- ggplot(rate, aes(tert, rate, fill = tert)) +
   geom_col(width = 0.6, alpha = 0.75) +
   geom_text(aes(label = sprintf("%.1f%%\n(n=%d)", rate, n)), vjust = -0.4, size = FONT_BASE/.pt) +
   scale_fill_manual(values = c(Low = COL_TCGA, Mid = COL_NS, High = COL_GDSC), guide = "none") +
-  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = COL_SIG,
+  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = "grey40",
            label = sprintf("OR=%.2f [%.2f-%.2f]\np=%.2f", nj$or_per_sd, nj$ci[1], nj$ci[2], nj$p)) +
   coord_cartesian(ylim = c(0, max(rate$rate) * 1.60)) +
   labs(title = "C  GSE25066 neoadjuvant pCR",
