@@ -209,7 +209,7 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `scripts/08_tests/08_signed_permutation_1000.py` | 5935 | `acee8f4d214d9a6525eab1e82fdf5e01b4b50458b9ff7d0186887f0a31e01381` |
 | `scripts/08_tests/09_sweep_apple_double.sh` | 1488 | `0e2415f8ab73151672a9b3ae080f5310824bb3b7924d0b77fb39529df1376085` |
 | `scripts/08_tests/10_test_index_invariance.py` | 2991 | `dd8fd9c19584dd90670b9528a73852a1c4d4a4b770446a9a93dbe9722e2ff668` |
-| `scripts/08_tests/11_verify_consistency.py` | 13722 | `96efa57aa28698b29bcdbbbd546d5f79cdc1f7f3506f0c54fceb42024b40ea02` |
+| `scripts/08_tests/11_verify_consistency.py` | 13739 | `44c383b99b84060fb93f66ec3fd2529ba60a5eb058123691cce3c94f3a73e351` |
 | `scripts/08_tests/12_verify_r_figures.py` | 1985 | `6ffed1750d2e30775f683034c0e08c50c1caf594ea30f631dd003d8302f443f2` |
 | `scripts/08_tests/tex/README.md` | 740 | `87f415d8fb917cdbaeaaae93ca3a26cbc351e86998e7073b0768de366145d927` |
 | `scripts/08_tests/tex/newunicodechar.sty` | 4131 | `ba2b7810e73cc8a670f4e89b6f952d025152228496ead8dc2a92bfd77e05aae4` |

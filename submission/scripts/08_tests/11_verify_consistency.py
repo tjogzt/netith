@@ -239,7 +239,7 @@ def run_release():
         dirnames[:] = [d for d in dirnames if d not in ignore_dirs]
         for fn in filenames:
             rel = os.path.relpath(os.path.join(dirpath, fn), ROOT).replace(os.sep, "/")
-            if rel == "MANIFEST.md" or fn == ".DS_Store" or rel.endswith(".pyc"):
+            if rel == "MANIFEST.md" or rel == ".git" or fn == ".DS_Store" or rel.endswith(".pyc"):
                 continue
             tree_files.append(rel)
     check(
