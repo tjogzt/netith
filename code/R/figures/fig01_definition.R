@@ -27,16 +27,16 @@ null <- jsonlite::fromJSON(file.path(RESULTS_DIR, "control", "random_graph_null_
 # 2 columns x 3 rows: boxes are wide enough for the 2-line labels at 8.5 pt.
 pA <- ggplot() + xlim(0, 7.6) + ylim(0, 6) +
   annotate("rect", xmin = c(0.15, 0.15), xmax = c(3.55, 3.55),
-           ymin = c(4.30, 2.35), ymax = c(5.50, 3.55),
+           ymin = c(4.25, 2.25), ymax = c(5.80, 3.80),
            fill = COL_NETITH, alpha = 0.12, colour = COL_NETITH, linewidth = 1.0) +
   annotate("rect", xmin = c(4.15, 4.15), xmax = c(7.55, 7.55),
-           ymin = c(4.30, 2.35), ymax = c(5.50, 3.55),
+           ymin = c(4.25, 2.25), ymax = c(5.80, 3.80),
            fill = COL_NETITH, alpha = 0.12, colour = COL_NETITH, linewidth = 1.0) +
   annotate("rect", xmin = c(0.15, 4.15), xmax = c(3.55, 7.55),
-           ymin = c(0.40, 0.40), ymax = c(1.60, 1.60),
+           ymin = c(0.25, 0.25), ymax = c(1.80, 1.80),
            fill = COL_NER, alpha = 0.12, colour = COL_NER, linewidth = 1.0) +
   annotate("text", x = c(1.85, 5.85, 1.85, 5.85, 1.85, 5.85),
-           y = c(4.90, 4.90, 2.95, 2.95, 1.00, 1.00),
+           y = c(5.025, 5.025, 3.025, 3.025, 1.025, 1.025),
            label = c("TF\u2192Target\n(CollecTRI)", "Weighted graph\nA = w\u00b7|z|\u00b7|z\u2032|",
                      "Laplacian\nL = D \u2212 A", "Eigendecomp.\n\u03bb\u2081 \u2026 \u03bb\u2099",
                      "vN entropy\nH = \u2212\u03a3 \u03bb\u0303\u1d62 log\u2082 \u03bb\u0303\u1d62", "NetITH"),
@@ -44,23 +44,23 @@ pA <- ggplot() + xlim(0, 7.6) + ylim(0, 6) +
                                                          COL_NETITH, COL_NETITH,
                                                          COL_NER, COL_NER)) +
   # row 1 left -> right
-  annotate("segment", x = 3.55, xend = 4.15, y = 4.90, yend = 4.90,
+  annotate("segment", x = 3.55, xend = 4.15, y = 5.025, yend = 5.025,
            arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = "grey50", linewidth = 0.5) +
   # wrap: row 1 right -> row 2 left
-  annotate("segment", x = 5.85, xend = 5.85, y = 4.30, yend = 3.95, colour = "grey50", linewidth = 0.5) +
-  annotate("segment", x = 5.85, xend = 1.85, y = 3.95, yend = 3.95, colour = "grey50", linewidth = 0.5) +
-  annotate("segment", x = 1.85, xend = 1.85, y = 3.95, yend = 3.55,
+  annotate("segment", x = 5.85, xend = 5.85, y = 4.25, yend = 4.025, colour = "grey50", linewidth = 0.5) +
+  annotate("segment", x = 5.85, xend = 1.85, y = 4.025, yend = 4.025, colour = "grey50", linewidth = 0.5) +
+  annotate("segment", x = 1.85, xend = 1.85, y = 4.025, yend = 3.80,
            arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = "grey50", linewidth = 0.5) +
   # row 2 left -> right
-  annotate("segment", x = 3.55, xend = 4.15, y = 2.95, yend = 2.95,
+  annotate("segment", x = 3.55, xend = 4.15, y = 3.025, yend = 3.025,
            arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = "grey50", linewidth = 0.5) +
   # wrap: row 2 right -> row 3 left
-  annotate("segment", x = 5.85, xend = 5.85, y = 2.35, yend = 2.00, colour = "grey50", linewidth = 0.5) +
-  annotate("segment", x = 5.85, xend = 1.85, y = 2.00, yend = 2.00, colour = "grey50", linewidth = 0.5) +
-  annotate("segment", x = 1.85, xend = 1.85, y = 2.00, yend = 1.60,
+  annotate("segment", x = 5.85, xend = 5.85, y = 2.25, yend = 2.025, colour = "grey50", linewidth = 0.5) +
+  annotate("segment", x = 5.85, xend = 1.85, y = 2.025, yend = 2.025, colour = "grey50", linewidth = 0.5) +
+  annotate("segment", x = 1.85, xend = 1.85, y = 2.025, yend = 1.80,
            arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = "grey50", linewidth = 0.5) +
   # row 3 left -> right
-  annotate("segment", x = 3.55, xend = 4.15, y = 1.00, yend = 1.00,
+  annotate("segment", x = 3.55, xend = 4.15, y = 1.025, yend = 1.025,
            arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = "grey50", linewidth = 0.5) +
   labs(title = "A  NetITH computation") +
   theme_void(base_size = FONT_BASE) +
@@ -74,6 +74,8 @@ pB <- ggplot() +
                  alpha = 0.45, colour = COL_GDSC, linewidth = 0.3) +
   geom_histogram(aes(t_vals, after_stat(density), fill = "TCGA"), bins = 60,
                  alpha = 0.45, colour = COL_TCGA, linewidth = 0.3, linetype = "dashed") +
+  geom_vline(xintercept = median(g_vals), colour = COL_GDSC, linetype = "dashed", linewidth = 0.55) +
+  geom_vline(xintercept = median(t_vals), colour = COL_TCGA, linetype = "dashed", linewidth = 0.55) +
   scale_fill_manual(
     values = c(GDSC = COL_GDSC, TCGA = COL_TCGA),
     labels = c(GDSC = sprintf("GDSC (n=%s cell lines), median %.2f",
@@ -107,7 +109,7 @@ pC <- ggplot() +
                normal = sprintf("normal code 11 (n=%s), median %.2f",
                                 format(length(nv), big.mark = ","), median(nv))),
     name = NULL) +
-  annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -0.6, size = FONT_BASE/.pt,
+  annotate("text", x = -Inf, y = Inf, hjust = -0.08, vjust = 1.2, size = FONT_BASE/.pt,
            colour = "dimgrey",
            label = if (mw_p < 0.001) sprintf("Mann-Whitney p=%.1e", mw_p) else sprintf("Mann-Whitney p=%.2f", mw_p)) +
   labs(title = "C  TCGA primary tumour vs. normal (code 11)",
