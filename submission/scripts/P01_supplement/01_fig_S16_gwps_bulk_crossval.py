@@ -143,9 +143,9 @@ plt.rcParams.update({'pdf.fonttype': 42, 'ps.fonttype': 42,
                      'font.family': 'Arial', 'font.size': 8.5, 'axes.linewidth': 0.5,
                      'xtick.direction': 'out', 'ytick.direction': 'out',
                      'axes.spines.top': False, 'axes.spines.right': False})
-C_AP1 = '#606C38'
-C_CTRL = '#A68A64'
-C_GREY = '#E4DFD6'
+C_AP1 = '#5B8C85'
+C_CTRL = '#7A7F83'
+C_GREY = '#E8E2D5'
 
 fig = plt.figure(figsize=(6.85, 4.35), facecolor='white')
 gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.05], width_ratios=[1.0, 1.10],
@@ -157,7 +157,7 @@ f = forest.iloc[::-1].reset_index(drop=True)
 y = np.arange(len(f))
 for i, r in f.iterrows():
     is_pool = r.target == 'AP-1 pooled'
-    col = '#4A5A2B' if is_pool else C_AP1
+    col = '#355C7D' if is_pool else C_AP1
     axA.errorbar(r.d, y[i], xerr=[[r.d - r.lo], [r.hi - r.d]],
                  fmt='o', ms=4.5 if is_pool else 3.5, color=col,
                  elinewidth=1.4 if is_pool else 0.9, capsize=2.5,

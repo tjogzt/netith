@@ -20,7 +20,7 @@ suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(
 
 NAME <- "FigS11_phospho_netith"
 DEP <- file.path(RESULTS_DIR, "depmap")
-COL_PHOSPHO <- NPG_COLORS[8]        # "#FF7F00" - phospho orange (manuscript colour)
+COL_PHOSPHO <- NPG_COLORS[8]        # palette A phospho purple (manuscript colour)
 
 cat("=== EDFig5: Phospho-NetITH ===\n")
 
