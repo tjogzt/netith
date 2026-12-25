@@ -88,7 +88,7 @@ pB <- ggplot(dc, aes(rho, display)) +
                alpha = 0.55, colour = "grey30", linewidth = 0.3,
                show.legend = c(fill = TRUE, colour = FALSE)) +
   geom_jitter(aes(colour = fdr < 0.05), height = 0.12, width = 0,
-              size = 0.55, alpha = 0.65) +
+              size = 0.95, alpha = 0.65) +
   scale_fill_manual(values = setNames(COL_NETITH, "Pathway"),
                     labels = c("Pathway (median, IQR)"), name = NULL) +
   scale_colour_manual(
@@ -184,7 +184,8 @@ pD <- ggplot(rate2, aes(tert, rate, fill = tert)) +
   theme_pub()
 
 panels <- list(pA, pB, pC, pD)
-composite <- ((pA | pB) / (pC | pD)) + plot_layout(heights = c(2, 1))
+composite <- (((pA | pB) / (pC | pD)) + plot_layout(heights = c(2, 1))) &
+  theme(plot.title.position = "plot")
 save_fig(composite, NAME, height_mm = 190.0)   # 174 mm full width; C/D compact row
 save_panels(panels, NAME)
 cat(sprintf("[fig02] done; IMvigor210 OR=%.2f p=%.2f\n", or_d, p_d))
