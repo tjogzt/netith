@@ -121,7 +121,7 @@ pD <- ggplot(chan, aes(channel, median_rho, fill = channel)) +
 
 panels <- list(pA, pB, pC, pD)
 composite <- (pA | pB) / (pC | pD)
-save_fig(composite, NAME, height_mm = 170, width_mm = 180)
+save_fig(composite, NAME, height_mm = 170, width_mm = 174)
 save_panels(panels, NAME)
 cat(sprintf("[figS4] done; signed median=%.4f | unsigned median=%.4f | gain=%.4f | equalized=%.4f\n",
             median(nt_signed), median(nt_abs), median(nt_signed) - median(nt_abs), e2$equalized_median_rho))

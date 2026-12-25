@@ -79,7 +79,7 @@ top20[, drug := factor(drug, levels = rev(drug))]     # largest slope on top
 pC <- ggplot(top20, aes(get(slope_col), drug)) +
   geom_col(fill = COL_GDSC, alpha = .bar_alpha, width = 0.7) +
   labs(title = sprintf("C  NER-3: drug sensitization\n(top 20 of %d drugs)", nrow(n3)),
-       x = slope_col, y = NULL) +
+       x = "Sensitization slope (ln IC50 per unit NetITH)", y = NULL) +
   theme_pub()
 
 # ---- Assemble (3-panel; panel D, DrugComb concordance 6/5/1, moved to

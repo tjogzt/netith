@@ -16,10 +16,10 @@ while (!file.exists(file.path(.d, "data", "collectri_network.csv")) && nchar(.d)
 PROJECT_ROOT <- .d
 CODE_DIR <- file.path(PROJECT_ROOT, "code", "R")
 source(file.path(CODE_DIR, "00_global_config.R"))
-suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork); library(jsonlite) })
+suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork); library(jsonlite); library(ggrepel) })
 
 NAME <- "FigS14_treatment_stratified"
-H_MM <- 5.3150 / 7.0866 * 180   # 135.0 mm (Python figsize 7.0866 x 5.3150 in)
+H_MM <- 160
 
 CHEMO_D <- file.path(RESULTS_DIR, "chemo_subset")
 pan <- fromJSON(file.path(CHEMO_D, "chemo_results.json"), simplifyVector = FALSE)
@@ -88,9 +88,10 @@ pC <- ggplot(pv, aes(Treated, Untreated)) +
   geom_abline(slope = 1, intercept = 0, linetype = "dashed", colour = "grey50", linewidth = 0.3) +
   geom_hline(yintercept = 1, linetype = "dotted", colour = "grey60", linewidth = 0.3) +
   geom_vline(xintercept = 1, linetype = "dotted", colour = "grey60", linewidth = 0.3) +
-  geom_point(aes(colour = col), size = 1.8, alpha = 0.7) +
-  scale_colour_identity() +
-  geom_text(aes(label = cancer), size = FONT_BASE/.pt, alpha = 0.7, vjust = -0.8) +
+  geom_point(colour = COL_NETITH, size = 1.8, alpha = 0.7) +
+  geom_text_repel(aes(label = cancer), size = FONT_BASE/.pt, alpha = 0.8,
+                  max.overlaps = Inf, min.segment.length = 0, segment.size = 0.2,
+                  box.padding = 0.25, seed = 49) +
   coord_cartesian(xlim = c(0.2, 2.0), ylim = c(0.2, 2.0)) +
   labs(title = "C  Per-Cancer: Treated vs\nUntreated HR",
        x = "HR Treated", y = "HR Untreated") +
@@ -114,39 +115,31 @@ pE <- ggplot(trt, aes(log2(pmin(pmax(HR, 0.125), 8)), y)) +
   geom_col(aes(fill = col), width = 0.7) +
   scale_fill_identity() +
   geom_vline(xintercept = 0, linewidth = 0.5) +
-  scale_y_continuous(breaks = trt$y, labels = sprintf("%s\n(n=%d)", trt$cancer, trt$n)) +
+  scale_y_continuous(breaks = trt$y, labels = sprintf("%s (n=%d)", trt$cancer, trt$n)) +
   labs(title = "E  NetITH HR in\nTreated Patients", x = "log2(HR)", y = NULL) +
   theme_pub()
 
 # ---- Panel F: summary text --------------------------------------------------------
 int_p <- as.numeric(pan$interaction_p)
 lines <- c(
-  "Chemotherapy-Stratified", "NetITH Survival Analysis", "",
-  sprintf("  All:     HR = %.3f", pan$All$hr),
-  sprintf("  Treated: HR = %.3f", pan$Treated$hr),
-  sprintf("  Untreated: HR = %.3f", pan$Untreated$hr),
-  sprintf("  Interaction p = %.2f", int_p), "",
-  "  Interpretation:")
-if (is.finite(int_p) && int_p < 0.05) {
-  lines <- c(lines, "  Significant treatment interaction,",
-             "  effect direction differs by group.")
-} else {
-  lines <- c(lines, "  No significant treatment",
-             "  interaction. NetITH survival",
-             "  effect is similar regardless of",
-             "  chemotherapy status. This supports",
-             "  the immune-mediated mechanism",
-             "  over chemosensitivity.")
-}
+  sprintf("All: HR = %.3f", pan$All$hr),
+  sprintf("Treated: HR = %.3f (p = %.3f)", pan$Treated$hr, pan$Treated$p),
+  sprintf("Untreated: HR = %.3f", pan$Untreated$hr),
+  sprintf("Interaction p = %.2f", int_p),
+  "",
+  "No significant treatment interaction;",
+  "the treated and untreated HRs are",
+  "not distinguishable. The analysis is",
+  "inconclusive.")
 pF <- ggplot() + xlim(0, 1) + ylim(0, 1) +
   annotate("text", x = 0.04, y = 0.96, hjust = 0, vjust = 1, size = FONT_BASE/.pt,
-           label = paste(lines, collapse = "\n")) +
-  theme_void()
+           lineheight = 1.0, label = paste(lines, collapse = "\n")) +
+  labs(title = "F  Summary interpretation") +
+  theme_void() +
+  theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0))
 
 # ---- composite + save --------------------------------------------------------------
-p <- (pA | pB | pC) / (pD | pE | pF) +
-  plot_annotation(title = "TCGA Chemotherapy-Stratified NetITH Survival Analysis",
-                  theme = theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5)))
+p <- (pA | pB | pC) / (pD | pE | pF)
 save_fig(p, NAME, height_mm = H_MM)
 save_panels(list(pA, pB, pC, pD, pE, pF), NAME)
 

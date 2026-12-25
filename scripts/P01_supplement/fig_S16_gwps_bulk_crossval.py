@@ -27,6 +27,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from pathlib import Path
 from scipy.stats import mannwhitneyu, spearmanr
+from adjustText import adjust_text
 
 ROOT = Path(str(REPO_ROOT))
 RES = ROOT / 'results' / 'P01_supplement'
@@ -139,18 +140,19 @@ print(forest.to_string(index=False))
 
 # ---------- figure ----------
 plt.rcParams.update({'pdf.fonttype': 42, 'ps.fonttype': 42,
-                     'font.family': 'Arial', 'font.size': 8.5, 'axes.linewidth': 0.6,
+                     'font.family': 'Arial', 'font.size': 8.5, 'axes.linewidth': 0.5,
                      'xtick.direction': 'out', 'ytick.direction': 'out',
                      'axes.spines.top': False, 'axes.spines.right': False})
 C_AP1 = '#606C38'
 C_CTRL = '#A68A64'
 C_GREY = '#E4DFD6'
 
-fig = plt.figure(figsize=(8.6, 3.0), facecolor='white')
-gs = fig.add_gridspec(1, 3, width_ratios=[1.35, 0.85, 1.2], wspace=0.45)
+fig = plt.figure(figsize=(6.85, 4.35), facecolor='white')
+gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.05], width_ratios=[1.0, 1.10],
+                      hspace=0.55, wspace=0.45, left=0.15, right=0.985, top=0.94, bottom=0.11)
 
 # (A) forest
-axA = fig.add_subplot(gs[0])
+axA = fig.add_subplot(gs[0, :])
 f = forest.iloc[::-1].reset_index(drop=True)
 y = np.arange(len(f))
 for i, r in f.iterrows():
@@ -165,16 +167,16 @@ rest_sd = np.std(rest_guides, ddof=1)
 axA.axvline(0, color='0.35', lw=0.9)
 axA.axvspan(-rest_sd, rest_sd, color='0.85', alpha=0.35, zorder=0)
 axA.set_yticks(y)
-axA.set_yticklabels([f'{r.target}  (n={r.n})' for _, r in f.iterrows()])
-axA.set_xlabel("$\\Delta$NetITH vs non-targeting controls (bits)")
+axA.set_yticklabels([f'{r.target}  (n={r.n})' for _, r in f.iterrows()], fontsize=8.0)
+axA.tick_params(axis='x', labelsize=8.0)
+axA.set_xlabel("$\\Delta$NetITH vs non-targeting controls (bits)\n"
+               f"grey band: ±1 SD of 10,663 other-gene guides ({rest_sd:.3f} bits)",
+               fontsize=8.0, labelpad=2)
+axA.text(0.02, 1.04, 'A', transform=axA.transAxes, fontsize=10, fontweight='bold', va='bottom')
 axA.set_xlim(-0.9, 0.9)
-axA.text(0.02, 1.02, 'A', transform=axA.transAxes, fontsize=10, fontweight='bold', va='bottom')
-axA.text(0.03, -0.24, f'grey band: \u00b11 SD of 10,663 other-gene guides '
-                       f'({rest_sd:.3f} bits)',
-         transform=axA.transAxes, fontsize=6, color='0.35')
 
 # (B) knockdown efficiency per guide
-axB = fig.add_subplot(gs[1])
+axB = fig.add_subplot(gs[1, 0])
 ap1_rows = np.isin(gene_of, AP1)
 guide_lab = [r.split('_')[1] + '_' + r.split('_')[2] for r in rownames[ap1_rows]]
 kd = 100 * (1 - fe[ap1_rows])
@@ -182,15 +184,16 @@ order = np.argsort(kd)
 axB.barh(np.arange(len(kd)), kd[order], height=0.62, color=C_AP1, alpha=0.85)
 axB.axvline(0, color='0.35', lw=0.9)
 axB.set_yticks(np.arange(len(kd)))
-axB.set_yticklabels([guide_lab[i] for i in order])
-axB.set_xlabel('Knockdown efficiency (%)')
+axB.set_yticklabels([guide_lab[i] for i in order], fontsize=8.0)
+axB.tick_params(axis='x', labelsize=8.0)
+axB.set_xlabel('Knockdown efficiency (%)', fontsize=8.5)
 axB.set_xlim(-80, 120)
 for j, i in enumerate(order):
-    axB.text(kd[i] + 3, j, f'{kd[i]:.0f}%', va='center', fontsize=6)
-axB.text(0.02, 1.02, 'B', transform=axB.transAxes, fontsize=10, fontweight='bold', va='bottom')
+    axB.text(kd[i] + 3, j, f'{kd[i]:.0f}%', va='center', fontsize=8.0)
+axB.text(0.02, 1.04, 'B', transform=axB.transAxes, fontsize=10, fontweight='bold', va='bottom')
 
 # (C) genome-wide calibration
-axC = fig.add_subplot(gs[2])
+axC = fig.add_subplot(gs[1, 1])
 gm = (gene_of != 'non-targeting') & ~np.isnan(fe) & np.isfinite(neth)
 xc = np.log10(fe[gm] + 1e-4)
 yc = neth[gm]
@@ -199,21 +202,33 @@ axC.grid(False)
 axB.grid(False)
 axC.scatter(np.log10(fe[ap1_rows] + 1e-4), neth[ap1_rows],
             s=26, facecolors='none', edgecolors=C_AP1, linewidths=1.1, zorder=5)
-for j, i in enumerate(np.where(ap1_rows)[0]):
-    axC.annotate(gene_of[i], (np.log10(fe[i] + 1e-4), neth[i]),
-                 fontsize=6, color=C_AP1, xytext=(3, 3), textcoords='offset points')
+# label each AP-1 gene once at the mean guide position, using adjustText to avoid collisions
+label_texts = []
+for gene in AP1:
+    m = ap1_rows & (gene_of == gene)
+    if m.any():
+        gx = float(np.mean(np.log10(fe[m] + 1e-4)))
+        gy = float(np.mean(neth[m]))
+        label_texts.append(axC.text(gx, gy, gene, fontsize=8.0, color=C_AP1, zorder=8))
+adjust_text(label_texts, ax=axC,
+            only_move={'text': 'y', 'points': 'y'},
+            arrowprops=dict(arrowstyle='-', color=C_AP1, lw=0.4),
+            expand=(1.15, 1.25), force_text=(0.15, 0.4), force_points=(0.0, 0.2),
+            lim=200)
 r_all, p_all = spearmanr(fe[gm], yc)
 m2 = gm & (fe < 0.5)
 r_kd, p_kd = spearmanr(fe[m2], neth[m2])
+axC.set_ylim(3.20, 4.75)
+axC.tick_params(axis='both', labelsize=8.0)
 axC.text(0.97, 0.03,
          f'all guides  $r=${r_all:.3f}, $p=${p_all:.2f}, $n$={int(gm.sum()):,}\n'
          f'effective KD (fold<0.5)  $r=${r_kd:.3f}, $p=${p_kd:.2f}, $n$={int(m2.sum()):,}',
-         transform=axC.transAxes, fontsize=6.2, va='bottom', ha='right',
-         bbox=dict(boxstyle='round,pad=0.35', fc='white', ec='0.8', lw=0.5))
-axC.set_xlabel('$\\log_{10}$(fold expression vs control)')
-axC.set_ylabel('Bulk-level NetITH (bits)')
-axC.text(0.02, 1.02, 'C', transform=axC.transAxes, fontsize=10, fontweight='bold', va='bottom')
+         transform=axC.transAxes, fontsize=8.0, va='bottom', ha='right',
+         bbox=dict(boxstyle='round,pad=0.30', fc='white', ec='0.8', lw=0.4, alpha=0.95))
+axC.set_xlabel('log10(fold expression vs control)', fontsize=8.5)
+axC.set_ylabel('Bulk-level NetITH (bits)', fontsize=8.5)
+axC.text(0.02, 1.04, 'C', transform=axC.transAxes, fontsize=10, fontweight='bold', va='bottom')
 
 for ext in ['png', 'pdf']:
-    fig.savefig(OUT / f'FigS16_gwps_bulk_crossval.{ext}', dpi=300, bbox_inches='tight', facecolor='white')
+    fig.savefig(OUT / f'FigS16_gwps_bulk_crossval.{ext}', dpi=300, facecolor='white')
 print('saved', OUT / 'FigS16_gwps_bulk_crossval.png')

@@ -70,7 +70,7 @@ pA <- ggplot() +
         legend.text = element_text(size = FONT_BASE),
         legend.title = element_text(size = FONT_BASE))
 
-save_fig(pA, NAME, height_mm = 110, width_mm = 180)
+save_fig(pA, NAME, height_mm = 110, width_mm = 174)
 save_panels(list(pA), NAME)
 
 cat(sprintf("  %d directed edges, %d nodes\n", nrow(edges), igraph::vcount(g)))

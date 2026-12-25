@@ -97,7 +97,7 @@ pD <- ggplot(db, aes(status, n, fill = status)) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.15)))
 
 p <- (pA | pB) / (pC | pD)
-save_fig(p, NAME, height_mm = 213.4)
+save_fig(p, NAME, height_mm = 195.0)
 save_panels(list(pA, pB, pC, pD), NAME)
 
 cat(sprintf("  A: %d perturbations; Bonferroni %.2e; significant %d (%.1f%%)\n",

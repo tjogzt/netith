@@ -202,9 +202,9 @@ pC <- ggplot(vol, aes(rho, neglogp, colour = grp)) +
   scale_colour_manual(values = c("All genes" = COL_GREY,
                                  "DTP-up (n=49)" = COL_EREG,
                                  "DTP-up (n=50)" = COL_EREG)) +
-  labs(title = sprintf("C  DTP Gene Enrichment Among NetITH-Correlated Targets\nFisher p=%.3f, OR=%.2f",
+  labs(title = sprintf("C  DTP enrichment\nFisher p=%.3f, OR=%.2f",
                        res$dtp_fisher_p, res$dtp_odds_ratio),
-       x = "Spearman ρ (gene vs NetITH)", y = "-log10(p)") +
+       x = "Spearman \u03c1 (gene vs NetITH)", y = "-log10(p)") +
   theme_pub() + theme(legend.position = "top", legend.title = element_blank())
 
 # ==============================================================================
@@ -222,19 +222,16 @@ pD <- ggplot(bar_d, aes(label, rho)) +
   scale_fill_manual(values = setNames(bar_d$col, bar_d$label), name = NULL) +
   theme(legend.position = "top", legend.text = element_text(size = FONT_BASE)) +
   geom_hline(yintercept = 0, linewidth = 0.3) +
-  geom_text(aes(y = rho + ifelse(rho >= 0, 0.012, -0.045),
-                label = sprintf("r=%.3f\n%s", rho, sig)),
+  geom_text(aes(y = rho + ifelse(rho >= 0, 0.012, -0.010),
+                label = sprintf("r=%.3f (%s)", rho, sig)),
             size = FONT_BASE/.pt, fontface = "bold") +
-  labs(title = "D  Biological Anchoring Summary\n(*** p<0.001, ** p<0.01, * p<0.05, ns p≥0.05)", x = NULL, y = "Spearman ρ with NetITH") +
+  labs(title = "D  Anchoring summary\n(*** p<0.001; ** p<0.01; * p<0.05; ns p\u22650.05)", x = NULL, y = "Spearman \u03c1 with NetITH") +
   theme_pub()
 
 # ==============================================================================
 #  composite + save
 # ==============================================================================
-p <- wrap_plots(list(pA, pB, pC, pD), design = "AB\nCD") +
-  plot_annotation(title = paste("NetITH Biological Anchoring: EMT, Stemness, and",
-                                "Drug-Tolerant Persister Connections"),
-                  theme = theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5)))
+p <- wrap_plots(list(pA, pB, pC, pD), design = "AB\nCD")
 save_fig(p, NAME, height_mm = H_MM)
 save_panels(list(pA, pB, pC, pD), NAME)
 

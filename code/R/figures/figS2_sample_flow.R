@@ -32,12 +32,12 @@ NAME <- "FigS2_sample_flow"
 flows <- list(
   "GDSC cell lines" = list(
     list("RNA expression", "1,018 profiled samples"),
-    list("Mapped cell lines", "1,013 with expression +\nNetITH"),
-    list("Drug screening", "286 drugs; 969 cell lines\nwith IC50; \u2265900 per drug"),
+    list("Mapped cell lines", "1,013 with expression\n+ NetITH"),
+    list("Drug screening", "286 drugs; 969 cell lines\nwith IC50;\n\u2265900 per drug"),
     list("Analysis", "1,013 lines, 286 drugs\n(per-drug n reported)")),
   "TCGA tumours" = list(
     list("RNA expression", "10,535 tumour samples\n(TOIL)"),
-    list("NetITH computed", "11,069 samples\n(9,710 tumours + 744 normal)"),
+    list("NetITH computed", "11,069 samples\n(9,710 tumours +\n744 normal)"),
     list("Survival annotation", "9,633 tumour samples\nwith OS"),
     list("Meta-analysis", "26 cancer types,\n3,073 events")),
   "GSE25066" = list(
@@ -49,8 +49,8 @@ flows <- list(
     list("Response annotation", "298 (68 CR/PR)"),
     list("Multivariable model", "205 complete cases")),
   "Single-cell compendium" = list(
-    list("Raw", "355,941 cells / 167 samples /\n223 patients / 9 cancer types"),
-    list("Post-QC", "24,943 cells / 113 patients\n/ 7 types"),
+    list("Raw", "355,941 cells\n167 samples / 223 patients\n9 cancer types"),
+    list("Post-QC", "24,943 cells / 113 patients\n(7 types)"),
     list("+ GSE131907", "6,834 cells / 58 patients\n(lung)"),
     list("Total", "31,777 cells reported"))
 )
@@ -58,8 +58,8 @@ flows <- list(
 # ---- one column: boxes + arrows via annotate (theme_void canvas) ------------
 col_plot <- function(title, stages) {
   n <- length(stages)
-  yc <- seq(0.92, by = -0.24, length.out = n)          # box centres (pitch 0.24)
-  p <- ggplot() + xlim(0, 1) + ylim(0.05, 1.14) +
+  yc <- seq(0.93, by = -0.27, length.out = n)          # box centres (pitch 0.27)
+  p <- ggplot() + xlim(0, 1) + ylim(0.02, 1.18) +
     labs(title = title) +
     theme_void(base_size = FONT_BASE) +
     theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5,
@@ -67,15 +67,15 @@ col_plot <- function(title, stages) {
   for (i in seq_len(n)) {
     p <- p +
       annotate("rect", xmin = 0.02, xmax = 0.98,
-               ymin = yc[i] - 0.10, ymax = yc[i] + 0.10,
+               ymin = yc[i] - 0.105, ymax = yc[i] + 0.105,
                fill = COL_NETITH, alpha = 0.10, colour = COL_NETITH, linewidth = 0.5) +
-      annotate("text", x = 0.5, y = yc[i] + 0.048, size = FONT_BASE/.pt, fontface = "bold",
+      annotate("text", x = 0.5, y = yc[i] + 0.070, size = FONT_BASE/.pt, fontface = "bold",
                label = stages[[i]][1]) +
-      annotate("text", x = 0.5, y = yc[i] - 0.055, size = FONT_BASE/.pt, colour = COL_SIG,
-               label = stages[[i]][2])
+      annotate("text", x = 0.5, y = yc[i] + 0.010, size = FONT_BASE/.pt, colour = COL_SIG,
+               vjust = 1, lineheight = 0.95, label = stages[[i]][2])
     if (i < n) {
       p <- p + annotate("segment", x = 0.5, xend = 0.5,
-                        y = yc[i] - 0.125, yend = yc[i + 1] + 0.125,
+                        y = yc[i] - 0.13, yend = yc[i + 1] + 0.13,
                         arrow = arrow(length = unit(1.2, "mm"), type = "closed"),
                         colour = "grey50", linewidth = 0.4)
     }
@@ -89,13 +89,12 @@ p3 <- col_plot("GSE25066", flows[["GSE25066"]])
 p4 <- col_plot("IMvigor210", flows[["IMvigor210"]])
 p5 <- col_plot("Single-cell compendium", flows[["Single-cell compendium"]])
 
-# ---- assemble: 5 columns, double-column 180 mm (original 7.0866 x 1.9931) ---
-# Unequal widths give the longest columns (GDSC, single-cell) more room.
+# ---- assemble: 5 columns, 174 mm full width, 95 mm tall --------------------
+# Unequal widths give the longest columns (Single-cell, TCGA) more room.
 panels <- list(p1, p2, p3, p4, p5)
-# Unequal widths: the long-text columns (GDSC, TCGA, single-cell) get more room.
 composite <- (p1 | p2 | p3 | p4 | p5) +
-  plot_layout(widths = c(1.15, 1.10, 1.00, 0.85, 1.15))
-HEIGHT_MM <- round(1.9931 / 7.0866 * 180, 1)           # 50.6 mm
+  plot_layout(widths = c(1.05, 1.05, 0.95, 0.85, 1.20))
+HEIGHT_MM <- 95
 save_fig(composite, NAME, height_mm = HEIGHT_MM)
 save_panels(panels, NAME)
 

@@ -135,7 +135,7 @@ pD <- ggplot(tr_df[!is.na(or)]) +
   theme_pub() + title_left
 
 composite <- (pA | pB) / (pC | pD)
-save_fig(composite, NAME, height_mm = 150, width_mm = 180)
+save_fig(composite, NAME, height_mm = 150, width_mm = 174)
 save_panels(list(pA, pB, pC, pD), NAME)
 
 cat("=== FigS6 key numbers ===\n")

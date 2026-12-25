@@ -23,7 +23,7 @@ find_project_root <- function() {
   d
 }
 PROJECT_ROOT <- find_project_root()
-DATA_DIR    <- file.path(PROJECT_ROOT, "data")
+DATA_DIR    <- Sys.getenv("NETITH_DATA_DIR", unset = file.path(PROJECT_ROOT, "data"))
 CODE_DIR    <- file.path(PROJECT_ROOT, "code", "R")
 RESULTS_DIR <- file.path(PROJECT_ROOT, "results")
 FIG_DIR     <- file.path(RESULTS_DIR, "figures", "r")           # R-generated figures
@@ -71,10 +71,10 @@ COL_EREG    <- "#936639"  # EREG persister marker + DTP-up points (figS13C/D)
 NPG_COLORS <- c(COL_NETITH, COL_GDSC, COL_TCGA, COL_SIG, COL_NER, COL_NS,
                 COL_MRNASI, COL_EREG, "#283618", "#7F4F24")
 
-# ---- journal canvas constants (double column = 180 mm, direct output) ------
+# ---- journal canvas constants (Patterns/Cell Press full width = 174 mm) ------
 # Rule: target size straight out; NEVER generate large then shrink.
 MM2IN      <- 1 / 25.4
-PANEL_W_FULL    <- 180 * MM2IN   # 7.0866 in double-column full width
+PANEL_W_FULL    <- 174 * MM2IN   # 6.8504 in full width (Cell Press maximum)
 PANEL_W_HALF    <-  85 * MM2IN   # single column
 PANEL_W_THIRD   <-  57 * MM2IN   # one third of double column
 PANEL_W_QUARTER <-  45 * MM2IN   # one quarter of double column
@@ -86,8 +86,8 @@ FONT_LABEL  <- 10   # panel letters (A/B/C, bold)
 theme_pub <- function(base_size = FONT_BASE, base_family = "Arial") {
   theme_minimal(base_size = base_size, base_family = base_family) +
     theme(
-      axis.line          = element_line(linewidth = 0.3, colour = "black"),
-      axis.ticks         = element_line(linewidth = 0.3, colour = "black"),
+      axis.line          = element_line(linewidth = 0.5, colour = "black"),
+      axis.ticks         = element_line(linewidth = 0.5, colour = "black"),
       axis.text          = element_text(size = base_size, colour = "black"),
       axis.title         = element_text(size = base_size),
       legend.text        = element_text(size = base_size),
@@ -106,7 +106,7 @@ theme_pub <- function(base_size = FONT_BASE, base_family = "Arial") {
 # ---- device helpers ------------------------------------------------------------
 # Save a ggplot at real double-column size: vector PDF (cairo, embedded fonts)
 # + 300-dpi PNG. width_mm defaults to 180 mm; height_mm must be supplied.
-save_fig <- function(plot, name, height_mm, width_mm = 180, dir = FIG_DIR) {
+save_fig <- function(plot, name, height_mm, width_mm = 174, dir = FIG_DIR) {
   stopifnot(is.numeric(height_mm), height_mm > 0, is.numeric(width_mm), width_mm > 0)
   dir.create(dir, showWarnings = FALSE)
   w_in <- width_mm * MM2IN
