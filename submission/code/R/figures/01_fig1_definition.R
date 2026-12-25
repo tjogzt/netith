@@ -61,16 +61,21 @@ pB <- ggplot() +
   geom_histogram(aes(t_vals, after_stat(density)), bins = 60, fill = COL_TCGA,
                  alpha = 0.45, colour = COL_TCGA, linewidth = 0.3, linetype = "dashed") +
   annotate("label", x = Inf, y = Inf, hjust = 1.05, vjust = 1.1, size = FONT_BASE/.pt,
-           label = sprintf("GDSC (n=%s cell lines)\nmedian=%.2f\n\nTCGA (n=%s tumour + normal samples)\nmedian=%.2f",
+           label = sprintf("GDSC (n=%s cell lines)\nmedian=%.2f\n\nTCGA (n=%s samples; all types)\nmedian=%.2f",
                            format(length(g_vals), big.mark = ","), median(g_vals),
                            format(length(t_vals), big.mark = ","), median(t_vals)),
            fill = "white") +
+  # direct colour key in the panel (no separate legend box)
+  annotate("rect", xmin = 1.75, xmax = 1.92, ymin = 1.36, ymax = 1.43, fill = COL_GDSC, colour = NA) +
+  annotate("text", x = 2.00, y = 1.395, label = "GDSC", hjust = 0, size = FONT_BASE/.pt, colour = COL_GDSC) +
+  annotate("rect", xmin = 1.75, xmax = 1.92, ymin = 1.13, ymax = 1.20, fill = COL_TCGA, colour = NA) +
+  annotate("text", x = 2.00, y = 1.165, label = "TCGA", hjust = 0, size = FONT_BASE/.pt, colour = COL_TCGA) +
   labs(title = "B  NetITH distribution", x = "NetITH", y = "Density") +
   theme_pub()
 
 # ---- Panel C: TCGA tumour vs normal -------------------------------------------
 samp <- as.character(tcga$sample)
-# Primary tumours = sample-type code "01", matched normals = "11"
+# Primary tumours = sample-type code "01", solid-tissue normals = "11"
 # (TCGA barcode positions 14-15; other codes (02/03/05/06/07 metastases/other) excluded)
 is_tum <- endsWith(samp, "01")
 is_norm <- endsWith(samp, "11")
@@ -82,14 +87,19 @@ pC <- ggplot() +
   geom_histogram(aes(nv, after_stat(density)), bins = 60, fill = COL_GDSC,
                  alpha = 0.5, colour = NA) +
   annotate("label", x = Inf, y = Inf, hjust = 1.05, vjust = 1.1, size = FONT_BASE/.pt,
-           label = sprintf("tumour (n=%s)\nmedian=%.2f\n\nnormal (n=%s)\nmedian=%.2f",
+           label = sprintf("tumour (n=%s)\nmedian=%.2f\n\nnormal code 11 (n=%s)\nmedian=%.2f",
                            format(length(tv), big.mark = ","), median(tv),
                            format(length(nv), big.mark = ","), median(nv)),
            fill = "white") +
+  # direct colour key in the panel (no separate legend box)
+  annotate("rect", xmin = 1.75, xmax = 1.92, ymin = 1.34, ymax = 1.41, fill = COL_TCGA, colour = NA) +
+  annotate("text", x = 2.00, y = 1.375, label = "tumour", hjust = 0, size = FONT_BASE/.pt, colour = COL_TCGA) +
+  annotate("rect", xmin = 1.75, xmax = 1.92, ymin = 1.11, ymax = 1.18, fill = COL_GDSC, colour = NA) +
+  annotate("text", x = 2.00, y = 1.145, label = "normal", hjust = 0, size = FONT_BASE/.pt, colour = COL_GDSC) +
   annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -0.6, size = FONT_BASE/.pt,
            colour = "dimgrey",
            label = if (mw_p < 0.001) sprintf("Mann-Whitney p=%.1e", mw_p) else sprintf("Mann-Whitney p=%.2f", mw_p)) +
-  labs(title = "C  TCGA primary tumour vs. matched normal",
+  labs(title = "C  TCGA primary tumour vs. normal (code 11)",
        x = "NetITH", y = "Density") +
   theme_pub()
 
@@ -112,7 +122,7 @@ pD <- local({
              label = sprintf("%.3f", null$real_median_rho)) +
     annotate("text", x = 2, y = null$null_median_rho_mean + null$null_median_rho_sd,
              vjust = -0.8, size = FONT_BASE/.pt,
-             label = sprintf("%.3f \u00b1 %.3f", null$null_median_rho_mean, null$null_median_rho_sd)) +
+             label = sprintf("%.3f \u00b1 %.3f (SD)", null$null_median_rho_mean, null$null_median_rho_sd)) +
     theme_pub()
 })
 
