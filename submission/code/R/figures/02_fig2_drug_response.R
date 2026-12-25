@@ -183,7 +183,7 @@ pD <- ggplot(rate2, aes(tert, rate, fill = tert)) +
   theme_pub()
 
 panels <- list(pA, pB, pC, pD)
-composite <- (pA | pB) / (pC | pD)
-save_fig(composite, NAME, height_mm = 230.0)   # 174 mm full width, 230 mm height
+composite <- ((pA | pB) / (pC | pD)) + plot_layout(heights = c(2, 1))
+save_fig(composite, NAME, height_mm = 190.0)   # 174 mm full width; C/D compact row
 save_panels(panels, NAME)
 cat(sprintf("[fig02] done; IMvigor210 OR=%.2f p=%.2f\n", or_d, p_d))
