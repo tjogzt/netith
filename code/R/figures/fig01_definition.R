@@ -41,7 +41,7 @@ pA <- ggplot() +
            y = c(5.10, 5.10, 3.00, 3.00, 0.90, 0.90),
            label = c("TF\u2192Target\n(CollecTRI)", "Weighted graph\nA = w\u00b7|z|\u00b7|z\u2032|",
                      "Laplacian\nL = D \u2212 A", "Eigendecomp.\n\u03bb_1 \u2026 \u03bb_n",
-                     "vN entropy\nH = \u2212\u03a3 \u03bb_i log2 \u03bb_i", "NetITH"),
+                     "vN entropy\nH = \u2212\u03a3 \u03bb_i\u00b7log2 \u03bb_i", "NetITH"),
            size = FONT_BASE/.pt, fontface = "bold", colour = c(COL_NETITH, COL_NETITH,
                                                          COL_NETITH, COL_NETITH,
                                                          COL_NER, COL_NER)) +
