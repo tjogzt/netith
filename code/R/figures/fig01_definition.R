@@ -105,16 +105,16 @@ pC <- ggplot() +
   geom_histogram(aes(nv, after_stat(density), fill = "normal"), bins = 60,
                  alpha = 0.5, colour = NA) +
   scale_fill_manual(
-    values = c(tumour = COL_TCGA, normal = COL_GDSC),
+    values = c(tumour = COL_TCGA, normal = COL_NER),
     labels = c(tumour = sprintf("tumour (n=%s), median %.2f",
                                 format(length(tv), big.mark = ","), median(tv)),
-               normal = sprintf("normal code 11 (n=%s), median %.2f",
+               normal = sprintf("normal (n=%s), median %.2f",
                                 format(length(nv), big.mark = ","), median(nv))),
     name = NULL) +
   annotate("text", x = -Inf, y = Inf, hjust = -0.08, vjust = 1.2, size = FONT_BASE/.pt,
            colour = "dimgrey",
            label = if (mw_p < 0.001) sprintf("Mann-Whitney p=%.1e", mw_p) else sprintf("Mann-Whitney p=%.2f", mw_p)) +
-  labs(title = "C  TCGA primary tumour vs. normal (code 11)",
+  labs(title = "C  TCGA primary tumour vs. normal",
        x = "NetITH", y = "Density") +
   theme_pub() +
   theme(legend.position = "top", legend.title = element_blank(),
@@ -146,9 +146,7 @@ pD <- local({
 
 # ---- assemble: 2x2 grid, double-column 180 mm ----------------------------------
 panels <- list(pA, pB, pC, pD)
-composite <- (free(pA) | pB) / (pC | pD) +
-  plot_layout(guides = "collect") &
-  theme(legend.position = "bottom", legend.box = "vertical")
+composite <- (free(pA) | pB) / (pC | pD)
 HEIGHT_MM <- 132.0   # further increased for taller 2x3 panel A boxes
 save_fig(composite, NAME, height_mm = HEIGHT_MM)
 save_panels(panels, NAME)
