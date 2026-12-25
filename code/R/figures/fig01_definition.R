@@ -117,7 +117,8 @@ pC <- ggplot() +
   labs(title = "C  TCGA primary tumour vs. normal",
        x = "NetITH", y = "Density") +
   theme_pub() +
-  theme(legend.position = "top", legend.title = element_blank(),
+  theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = -0.66),
+        legend.position = "top", legend.title = element_blank(),
         legend.direction = "vertical", legend.key.size = unit(0.25, "cm"),
         legend.margin = margin(0, 0, 0, 0), legend.spacing.y = unit(0, "cm"))
 
