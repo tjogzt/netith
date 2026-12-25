@@ -75,7 +75,7 @@ pB <- ggplot() +
   geom_histogram(aes(g_vals, after_stat(density), fill = "GDSC"), bins = 60,
                  alpha = 0.45, colour = COL_GDSC, linewidth = 0.3) +
   geom_histogram(aes(t_vals, after_stat(density), fill = "TCGA"), bins = 60,
-                 alpha = 0.45, colour = COL_TCGA, linewidth = 0.3, linetype = "dashed") +
+                 alpha = 0.45, colour = COL_TCGA, linewidth = 0.3, linetype = "solid") +
   geom_vline(xintercept = median(g_vals), colour = COL_GDSC, linetype = "dashed", linewidth = 0.55) +
   geom_vline(xintercept = median(t_vals), colour = COL_TCGA, linetype = "dashed", linewidth = 0.55) +
   scale_fill_manual(
