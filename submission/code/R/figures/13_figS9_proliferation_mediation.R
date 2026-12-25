@@ -41,8 +41,6 @@ pA <- ggplot(cp, aes(pathway, 100 * m)) +
   geom_col(fill = COL_NER, alpha = 0.85, width = 0.6) +
   geom_hline(yintercept = 100 * overall, linetype = "dashed", colour = COL_SIG, linewidth = 0.4) +
   coord_flip() +
-  annotate("text", x = 0.6, y = Inf, hjust = 1.05, vjust = 1.1, size = FONT_BASE/.pt,
-           label = sprintf("Overall median = %.1f%%", 100 * overall)) +
   labs(title = "A  Bootstrap median mediated proportion by drug class",
        x = NULL, y = "Median mediated proportion (%)") +
   theme_pub() +
@@ -60,7 +58,7 @@ pB <- ggplot(ms, aes(rank, 100 * prop_median)) +
   annotate("text", x = 0.02 * nrow(ms), y = Inf, hjust = 0, vjust = 1.4,
            size = FONT_BASE/.pt, colour = COL_SIG,
            label = sprintf("%d/286 CI excludes zero", sum(ms$ci0))) +
-  labs(title = "B  Per-drug bootstrap indirect-effect estimates",
+  labs(title = "B  Per-drug indirect effects",
        x = "Drug rank", y = "Bootstrap median mediated proportion (%)") +
   theme_pub()
 
@@ -75,12 +73,12 @@ pC <- ggplot(data.frame(rho = rho_b), aes(rho)) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt,
            fontface = "bold",
            label = sprintf("%d/%d positive\nmean \u03c1=%.3f", n_pos, length(rho_b), mean_rho)) +
-  labs(title = "C  NetITH\u2013IC\u2085\u2080 \u03c1: before vs. after proliferation adjustment",
+  labs(title = "C  NetITH\u2013IC\u2085\u2080 correlation",
        x = "Spearman \u03c1 (NetITH vs. ln IC\u2085\u2080)", y = "Drug count") +
   theme_pub()
 
-p <- pA / pB / pC
-save_fig(p, NAME, height_mm = 185.7)
+p <- pA / (pB | pC)
+save_fig(p, NAME, height_mm = 190)
 save_panels(list(pA, pB, pC), NAME)
 
 cat(sprintf("  A: %d drugs, %d pathways; overall bootstrap median = %.1f%%\n",

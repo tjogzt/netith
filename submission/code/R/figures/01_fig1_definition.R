@@ -34,7 +34,7 @@ pA <- ggplot() + xlim(0, 7.6) + ylim(0, 6) +
            colour = c(COL_NETITH, COL_NER, COL_NER), linewidth = 1.0) +
   annotate("text", x = c(1.2, 3.8, 6.4, 1.2, 3.8, 6.4),
            y = c(4.77, 4.77, 4.77, 1.77, 1.77, 1.77),
-           label = c("TF\u2192Target\n(CollecTRI)", "Weighted graph\nA = |z|\u00b7|z\u2032|",
+           label = c("TF\u2192Target\n(CollecTRI)", "Weighted graph\nA = w\u00b7|z|\u00b7|z\u2032|",
                      "Laplacian\nL = D \u2212 A", "Eigendecomp.\n\u03bb\u2081 \u2026 \u03bb\u2099",
                      "vN entropy\nH = \u2212\u03a3 \u03bb\u0303\u1d62 log\u2082 \u03bb\u0303\u1d62", "NetITH"),
            size = FONT_BASE/.pt, fontface = "bold", colour = c(COL_NETITH, COL_NETITH, COL_NETITH,
@@ -105,7 +105,7 @@ pD <- local({
     geom_errorbar(aes(ymin = y - sd, ymax = y + sd), width = 0.15, linewidth = 0.3) +
     scale_fill_manual(values = c("CollecTRI\nnetwork" = COL_NER, "1,000 rewired\nnetworks" = "grey75"),
                       guide = "none") +
-    labs(title = "D  Drug-association strength vs. degree-preserving null",
+    labs(title = "D  Drug-association strength vs.\ndegree-preserving null",
          x = NULL, y = "median Spearman \u03c1 (286 drugs)") +
     scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
     annotate("text", x = 1, y = null$real_median_rho, vjust = -0.8, size = FONT_BASE/.pt,

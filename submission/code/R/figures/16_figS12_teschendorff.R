@@ -94,9 +94,7 @@ pC <- ggplot() + xlim(0, 1) + ylim(0, 1) +
         plot.margin = margin(2, 2, 2, 2, "mm"))
 
 # ---- composite + save -----------------------------------------------------------
-p <- (pA | pB) / pC +
-  plot_annotation(title = "NetITH vs Teschendorff Signaling Entropy Benchmark",
-                  theme = theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5)))
+p <- (pA | pB) / pC
 save_fig(p, NAME, height_mm = H_MM)
 save_panels(list(pA, pB, pC), NAME)
 

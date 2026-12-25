@@ -19,7 +19,7 @@ source(file.path(CODE_DIR, "00_global_config.R"))
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork) })
 
 NAME <- "FigS15_calibration_dca_nomogram"
-H_MM <- 2.4297 / 7.0866 * 180   # 61.7 mm (Python figsize 7.0866 x 2.4297 in)
+H_MM <- 70
 
 cal <- fread(file.path(RESULTS_DIR, "depmap", "crossplatform_calibration_stats.csv"))
 qn  <- cal[grepl("quantile", method, ignore.case = TRUE)]
@@ -41,6 +41,7 @@ pA <- ggplot(cal_d, aes(x, w)) +
   scale_x_discrete(labels = c("raw", "quantile\nnormalized")) +
   geom_text(aes(label = ifelse(w >= 1, sprintf("%.2f", w), sprintf("%.3f", w))),
             vjust = -0.4, size = FONT_BASE/.pt) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.18))) +
   labs(title = "A  Cross-platform calibration\n(GDSC to TCGA)",
        x = NULL, y = "Wasserstein distance") +
   theme_pub()
@@ -70,7 +71,7 @@ pC <- ggplot(nmc, aes(cindex, cancer, shape = model, colour = model)) +
   geom_point(size = 2.2) +
   scale_shape_manual(values = c(univariate = 16, multivariable = 15)) +
   scale_colour_manual(values = c(univariate = COL_NS, multivariable = COL_SIG)) +
-  labs(title = "C  Nomogram discrimination\n(7 cancers; NetITH not\nindependently prognostic)",
+  labs(title = "C  Nomogram C-index",
        x = "C-index", y = NULL) +
   theme_pub() + theme(legend.position = "bottom", legend.title = element_blank())
 

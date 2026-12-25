@@ -67,7 +67,7 @@ bar_df <- data.frame(
   median = c(median(tu), median(nt)),
   sdev   = c(sd(tu), sd(nt)))
 ymin <- min(bar_df$median - bar_df$sdev) - 0.01
-ymax <- max(bar_df$median + bar_df$sdev) + 0.035
+ymax <- max(bar_df$median + bar_df$sdev) + 0.085
 pB <- ggplot(bar_df, aes(group, median, fill = group)) +
   geom_col(width = 0.5, alpha = 0.75) +
   geom_errorbar(aes(ymin = median - sdev, ymax = median + sdev),
@@ -77,7 +77,7 @@ pB <- ggplot(bar_df, aes(group, median, fill = group)) +
                               sprintf("non-tumor\n(n=%s)", format(length(nt), big.mark = ",")))) +
   coord_cartesian(ylim = c(ymin, ymax)) +
   annotate("text", x = 1.5, y = ymax - 0.004, size = FONT_BASE/.pt, colour = COL_SIG,
-           label = sprintf("tumor > non-tumor\np=%s (Mann-Whitney)", fmt_exp(mw_p, 0))) +
+           vjust = 1, label = sprintf("tumor > non-tumor\np=%s (Mann-Whitney)", fmt_exp(mw_p, 0))) +
   labs(title = "B  Xenium (1 IDC section;\n30,000-cell sample: 15k+15k)",
        x = NULL, y = "NetITH (per-cell)") +
   theme_pub()

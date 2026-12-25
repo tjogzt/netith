@@ -50,7 +50,7 @@ pA <- ggplot(subA, aes(metric_1, spearman_r)) +
             size = .base_fs / .pt) +
   coord_cartesian(ylim = c(-0.02, 0.03)) +
   labs(title = "A  Genomic ITH vs. NetITH (orthogonal)",
-       x = NULL, y = "Spearman \u03c1 (vs. NetITH, n=681)") +
+       x = NULL, y = "Spearman \u03c1 (n=681)") +
   theme_pub() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
@@ -64,8 +64,7 @@ n_fdr_b    <- dep[, sum(fdr < 0.05)]
 pB <- ggplot(dep, aes(cohens_d)) +
   geom_histogram(bins = 60, fill = COL_GDSC, alpha = .hist_alpha, colour = NA) +
   geom_vline(xintercept = 0, colour = "grey50", linewidth = 0.3) +
-  labs(title = sprintf("B  CRISPR essentiality (DepMap 26Q1;\n%d/%s genes FDR<0.05)",
-                       n_fdr_b, format(n_tested_b, big.mark = ",")),
+  labs(title = "B  CRISPR essentiality\n(DepMap 26Q1)",
        x = "differential dependency (cohens_d)", y = "genes") +
   theme_pub()
 
@@ -76,7 +75,7 @@ pC <- ggplot(vp, aes(delta_netith)) +
   geom_histogram(bins = 80, fill = COL_NETITH, alpha = .hist_alpha, colour = NA) +
   geom_vline(xintercept = 0, colour = "grey50", linewidth = 0.3) +
   geom_vline(xintercept = c(-0.5, 0.5), colour = COL_REF, linetype = "dashed", linewidth = 0.4) +
-  labs(title = sprintf("C  Virtual perturbation (%s genes)\n(none |\u0394|>0.5)",
+  labs(title = sprintf("C  Expression-tertile stratification (%s genes)\n(none |\u0394|>0.5)",
                        format(nrow(vp), big.mark = ",")),
        x = "\u0394NetITH (expression-tertile stratification)", y = "genes") +
   theme_pub()
@@ -103,21 +102,21 @@ pD <- ggplot() +
 #   4-TF RF in-sample = 0.71 (FOURTF_RF_IN), nested-CV OOF = 0.041
 #   (FOURTF_OOF, verified), top-1,000 Lasso in-sample = 0.34 (TOP1K_LASSO_IN).
 r2 <- data.table(
-  model = c("4-TF in-sample", "4-TF nested-CV", "top-1k Lasso"),
-  r2    = c(0.71, 0.041, 0.34))
-pE <- ggplot(r2, aes(model, r2, fill = model)) +
-  geom_col(width = 0.55, alpha = .bar_alpha) +
+  model = c("4-TF in-sample", "4-TF nested-CV", "top-1k Lasso in-sample", "top-1k Lasso CV"),
+  r2    = c(0.71, 0.041, 0.34, 0.21))
+pE <- ggplot(r2, aes(model, r2)) +
+  geom_col(width = 0.55, alpha = .bar_alpha, aes(fill = model)) +
   scale_fill_manual(values = c("4-TF in-sample" = COL_GDSC,
                                "4-TF nested-CV" = COL_ACCENT,
-                               "top-1k Lasso" = COL_NS), guide = "none") +
-  geom_text(aes(label = sprintf("%.2f", r2)), vjust = -0.5, size = .base_fs / .pt) +
+                               "top-1k Lasso in-sample" = COL_NS,
+                               "top-1k Lasso CV" = COL_GREY), guide = "none") +
+  geom_text(aes(label = sprintf("%.2f", r2)), hjust = -0.2, size = .base_fs / .pt) +
+  coord_flip() +
   scale_y_continuous(limits = c(0, 0.85), breaks = seq(0, 0.8, 0.2)) +
-  annotate("text", x = "4-TF nested-CV", y = 0.30, hjust = 0.5, vjust = 0,
-           size = .base_fs / .pt, colour = "dimgrey", label = "in-sample optimistic") +
-  labs(title = "E  Predictive insufficiency (4-TF models)",
+  labs(title = "E  Predictive insufficiency",
        x = NULL, y = "R\u00b2 (predicting NetITH)") +
   theme_pub() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1))
+  theme(axis.text.y = element_text(size = .base_fs, lineheight = 0.95))
 
 # ---- Panel F: GRN ablation (in silico TF removal), top 10 ----------------
 abl <- fread(file.path(DEP_D, "grn_ablation_results.csv"))
@@ -128,7 +127,7 @@ pF <- ggplot(abl10, aes(tf, pct_change)) +
   geom_col(aes(fill = tf), alpha = .bar_alpha, width = 0.7) +
   scale_fill_manual(values = setNames(abl10$col, as.character(abl10$tf)), guide = "none") +
   geom_hline(yintercept = 0, colour = "grey50", linewidth = 0.3) +
-  labs(title = "F  GRN ablation (in silico TF removal)",
+  labs(title = "F  GRN ablation",
        x = NULL, y = "\u0394NetITH (%)") +
   theme_pub() +
   theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
@@ -182,8 +181,9 @@ pH <- ggplot() +
 
 # ---- Assemble (4 rows x 2 cols; Python gridspec 4x2) ----------------------
 panels <- list(pA, pB, pC, pD, pE, pF, pG, pH)
-composite <- (pA | pB) / (pC | pD) / (pE | pF) / (pG | pH)
-save_fig(composite, NAME, height_mm = 180.0)   # 7.0866 x 7.0866 in -> 180 mm
+composite <- (pA | pB) / (pC | pD) / (pE | pF) / (pG | pH) +
+  plot_layout(heights = c(1, 1, 1, 1.45))
+save_fig(composite, NAME, height_mm = 195.0)
 save_panels(panels, NAME)
 
 # ---- Key numbers per panel (cross-checked against cached CSVs) ------------

@@ -104,7 +104,7 @@ pB <- ggplot(hr_cohorts, aes(x = hr, y = cohort, colour = class)) +
 
 # ---- assemble: side-by-side, full width --------------------------------------
 composite <- pA | pB
-save_fig(composite, NAME, height_mm = 62, width_mm = 180)
+save_fig(composite, NAME, height_mm = 62, width_mm = 174)
 save_panels(list(pA, pB), NAME)
 
 cat("=== FigS5 key numbers ===\n")
