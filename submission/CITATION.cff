@@ -18,6 +18,7 @@ authors:
     given-names: Tao
     email: zhutao@tjh.tjmu.edu.cn
 license: MIT
-version: "v5.8-2026-12-23"
+version: "v5.8.1"
+date-released: "2026-12-26"
 repository-code: "https://github.com/tjogzt/netith"
 doi: "10.5281/zenodo.25533767"

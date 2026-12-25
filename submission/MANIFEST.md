@@ -4,7 +4,7 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
-| `CITATION.cff` | 709 | `f317cce3f7e9317fd50e911b787b34d900c77397af0eba0afbff956b3c72702c` |
+| `CITATION.cff` | 728 | `f1aaa2a988d7bf50218712e7be4bd670d3e6a7573ae81049fafd1d3457a6a5cb` |
 | `LICENSE` | 1064 | `06f4da70afdebe7e658ab3951b0733a12fc1636e74aabb0899f5f2072070b333` |
 | `README.md` | 8127 | `6b23da08c87b3246e5f6dd5b93b4a11090ec01fc791170572ba8bd92853c5b6c` |
 | `code/R/00_global_config.R` | 8046 | `a195a8bd0dbc2737cf92e8ce4d6b87c03a4bcb0a89afb3b1fb0acfb9da62b73d` |
