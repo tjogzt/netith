@@ -49,11 +49,11 @@ pA <- ggplot(surv, aes(cox_hr, cancer)) +
            fill = COL_NER, colour = COL_NER) +
   annotate("errorbarh", xmin = meta$re_ci_lower, xmax = meta$re_ci_upper, y = 0.3,
            height = 0.2, colour = COL_NER, linewidth = 0.9) +
-  annotate("text", x = meta$re_ci_lower, y = 0.3, hjust = 1.05, vjust = 0.5,
+  annotate("text", x = 10, y = -1.65, hjust = 1.05, vjust = 0,
            size = FONT_BASE/.pt, fontface = "bold", colour = COL_NER,
-           label = sprintf("RE HR=%.3f\nI\u00b2=%.1f%%", meta$re_hr, meta$I2)) +
+           label = sprintf("RE HR=%.3f, I\u00b2=%.1f%%", meta$re_hr, meta$I2)) +
   scale_x_log10(labels = scales::label_number(accuracy = 0.5)) +
-  coord_cartesian(xlim = c(0.1, 10), ylim = c(-1.0, nrow(surv) + 1.5)) +
+  coord_cartesian(xlim = c(0.1, 10), ylim = c(-1.8, nrow(surv) + 1.5)) +
   labs(title = "A  TCGA pan-cancer survival meta-analysis",
        subtitle = sprintf("FE HR=%.3f, p=%.3f\nRE p=%.3f; n=%d cancers",
                           meta$fe_hr, meta$fe_p, meta$re_p, nrow(surv)),
@@ -84,24 +84,29 @@ ord <- dc[, .(m = median(rho, na.rm = TRUE)), by = display][order(m), display]
 dc[, display := factor(display, levels = ord)]
 pB <- ggplot(dc, aes(rho, display)) +
   geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50", linewidth = 0.3) +
-  geom_boxplot(aes(fill = display), width = 0.62, outlier.shape = NA,
-               alpha = 0.55, colour = "grey30", linewidth = 0.3, show.legend = FALSE) +
+  geom_boxplot(aes(fill = "Pathway"), width = 0.62, outlier.shape = NA,
+               alpha = 0.55, colour = "grey30", linewidth = 0.3, show.legend = TRUE) +
   geom_jitter(aes(colour = fdr < 0.05), height = 0.12, width = 0,
               size = 0.55, alpha = 0.65) +
-  scale_fill_manual(values = rep(NPG_COLORS, length.out = uniqueN(dc$display)),
-                    guide = "none") +
+  scale_fill_manual(values = setNames(COL_NETITH, "Pathway"),
+                    labels = c("Pathway (median, IQR)"), name = NULL) +
   scale_colour_manual(
-    values = c(`TRUE` = COL_SIG, `FALSE` = COL_NS),
+    values = setNames(c(COL_GDSC, COL_TCGA), c("TRUE", "FALSE")),
     breaks = c(TRUE, FALSE),
     labels = c(`TRUE` = sprintf("FDR<0.05 (n=%d)", sum(dc$fdr < 0.05)),
                `FALSE` = sprintf("FDR\u22650.05 (n=%d)", sum(dc$fdr >= 0.05))),
     name = NULL) +
+  guides(fill = guide_legend(order = 1, override.aes = list(alpha = 0.55)),
+         colour = guide_legend(order = 2,
+                               override.aes = list(size = 1.9, alpha = 1))) +
   labs(title = "B  GDSC pan-drug resistance",
        x = "Spearman \u03c1 (NetITH vs. ln IC50)", y = NULL) +
   theme_pub() +
   theme(legend.position = "top", legend.title = element_blank(),
-        legend.direction = "vertical", legend.key.size = unit(0.22, "cm"),
-        legend.margin = margin(0, 0, 0, 0), legend.spacing.y = unit(0, "cm"))
+        legend.direction = "vertical", legend.box = "vertical",
+        legend.spacing.y = unit(0.08, "cm"), legend.key.size = unit(0.22, "cm"),
+        legend.key = element_rect(fill = "transparent", colour = "transparent"),
+        legend.margin = margin(0, 0, 0, 0))
 
 # ---- Panel C: GSE25066 neoadjuvant pCR ----------------------------------------
 pcr <- fread(file.path(RESULTS_DIR, "neoadjuvant", "gse25066_netith_pcr.csv"))
