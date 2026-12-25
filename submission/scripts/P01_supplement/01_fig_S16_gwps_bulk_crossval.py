@@ -169,7 +169,7 @@ axA.axvspan(-rest_sd, rest_sd, color='0.85', alpha=0.35, zorder=0)
 axA.set_yticks(y)
 axA.set_yticklabels([f'{r.target}  (n={r.n})' for _, r in f.iterrows()], fontsize=8.0)
 axA.tick_params(axis='x', labelsize=8.0)
-axA.set_xlabel("$\\Delta$NetITH vs non-targeting controls (bits)\n"
+axA.set_xlabel("ΔNetITH vs non-targeting controls (bits)\n"
                f"grey band: ±1 SD of 10,663 other-gene guides ({rest_sd:.3f} bits)",
                fontsize=8.0, labelpad=2)
 axA.text(0.02, 1.04, 'A', transform=axA.transAxes, fontsize=10, fontweight='bold', va='bottom')
@@ -221,8 +221,8 @@ r_kd, p_kd = spearmanr(fe[m2], neth[m2])
 axC.set_ylim(3.20, 4.75)
 axC.tick_params(axis='both', labelsize=8.0)
 axC.text(0.97, 0.03,
-         f'all guides  $r=${r_all:.3f}, $p=${p_all:.2f}, $n$={int(gm.sum()):,}\n'
-         f'effective KD (fold<0.5)  $r=${r_kd:.3f}, $p=${p_kd:.2f}, $n$={int(m2.sum()):,}',
+         f'all guides  r={r_all:.3f}, p={p_all:.2f}, n={int(gm.sum()):,}\n'
+         f'effective KD (fold<0.5)  r={r_kd:.3f}, p={p_kd:.2f}, n={int(m2.sum()):,}',
          transform=axC.transAxes, fontsize=8.0, va='bottom', ha='right',
          bbox=dict(boxstyle='round,pad=0.30', fc='white', ec='0.8', lw=0.4, alpha=0.95))
 axC.set_xlabel('log10(fold expression vs control)', fontsize=8.5)

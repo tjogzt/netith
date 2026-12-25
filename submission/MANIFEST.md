@@ -32,7 +32,7 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `code/R/24_run_all.R` | 5024 | `5559cd09d40a366751c2e116b93ca83e431abe901bf342f789ea4d2b1c220c18` |
 | `code/R/README.md` | 5157 | `4fb98d3918e509d1b70f4876174e99ee6d35ad8f30bf9ff36608c0e1d7395e3b` |
 | `code/R/environment_R.txt` | 223 | `dc3445b9e6db13770a7e6274e3d727be98d4045969e953bb799089301ea5b010` |
-| `code/R/figures/01_fig1_definition.R` | 9801 | `7af26f90bd4f330e2bfa515de3486f6c9c11f0fca7f6cc6f7cbef60f77f49615` |
+| `code/R/figures/01_fig1_definition.R` | 9806 | `3cf9170f486581f17478700af5ac2702de79f2f5b918201dcd292114633337c4` |
 | `code/R/figures/02_fig2_drug_response.R` | 9839 | `29c374879917b700d6f5a34e1be95f49b660e79e2385cf12a62ce44beb14b2b1` |
 | `code/R/figures/03_fig3_robustness.R` | 12269 | `62402019e3cdb35d555047253e263b8fef33e83f4ae3047299d07aace1c6324e` |
 | `code/R/figures/04_fig4_ner_hypothesis.R` | 5785 | `3ed11c2da7da8151630163761e53a691ad1fff0ac62373d6dfb1dd874fa5e828` |
@@ -66,8 +66,8 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `docs/VALIDATION_LOG.md` | 2096 | `1643cdc00759f1b0697e8e86085e4bebdf051a81bd96e51c44ec15a6ada732be` |
 | `docs/WORKFLOW.md` | 2884 | `258601d012f302c73d56adce06362c40af1055a13147494099da74c107151899` |
 | `environment.yml` | 401 | `2ebdd87d8ca4b24929f7ea8ec31e22bf0d369824943c240e6a6ca0ae9359c4c3` |
-| `figures/Fig1_netith_definition_distribution.pdf` | 58590 | `333c7d9056a31b64fff6e7030943c0849ef7c2bf6b8ff3214c32e1c1918d87b5` |
-| `figures/Fig1_netith_definition_distribution.png` | 179064 | `8101dccf6c470bbc85c8f6d6952399d4cb73a99ef502e864b88dd23ff5087fc5` |
+| `figures/Fig1_netith_definition_distribution.pdf` | 58600 | `2c636cb84d6fc577125f39902f1897b2d94a9188a685fe0c24fa620a222434a3` |
+| `figures/Fig1_netith_definition_distribution.png` | 179178 | `cb6d419e5b99d534b8dc4ea859a816cb3a3f019e4f9c6e79278147e044a7cd68` |
 | `figures/Fig2_drug_response_clinical.pdf` | 57612 | `e56573873b749320eb7ce0ba9c0936ba9a014aa171dcc925cc34ecca3674d357` |
 | `figures/Fig2_drug_response_clinical.png` | 233175 | `be10265d41be17e4a9547d703dfca03a25961e16abd813f80563b4548beff05d` |
 | `figures/Fig3_robustness_construct_validity.pdf` | 65059 | `ef37b8d339e8e44ac6278fb5bd014f549964ba5e03a6e258454ae4f588445d9c` |
@@ -86,8 +86,8 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/FigS14_treatment_stratified.png` | 274573 | `60effc5b4b02ebfc2320b71e72d71fe1b9929bc65ad980309604517f297fd711` |
 | `figures/FigS15_calibration_dca_nomogram.pdf` | 39462 | `81562eddad165ece2d87441b715a781d5bfc1088af0814fca59d9886c4999460` |
 | `figures/FigS15_calibration_dca_nomogram.png` | 115400 | `782d04d8b3672afd7cef1b4f2c3840e1e4254809f0b0e54edab06b63e7ba2dd4` |
-| `figures/FigS16_gwps_bulk_crossval.pdf` | 52725 | `5a8bcfb4eb65dcd37507c77f015d2eaf4c5ce4ff6c98b21d27b7b7225ede28a2` |
-| `figures/FigS16_gwps_bulk_crossval.png` | 236263 | `09f41ac46844c6cfb12ba4b71eca5e8b2b02d8262864b7b56dcd54e2f6d01542` |
+| `figures/FigS16_gwps_bulk_crossval.pdf` | 44970 | `ed305bdc055b1e94ffea562f0dc77bf51808ff0db4c8a77b1b464166525c42bb` |
+| `figures/FigS16_gwps_bulk_crossval.png` | 242996 | `e2fd3c4fa9103d3c5705fb9bbc8592a71a5db00e750da17f32d7921ea8d95160` |
 | `figures/FigS1_spatial_transcriptomics.pdf` | 201199 | `ff6ca381e330016fc60ab5973cebd392c9ed9e4b5a66472c30aa25071d3ca5db` |
 | `figures/FigS1_spatial_transcriptomics.png` | 215179 | `3995d5e39f626c7d2f1271b284f8ed89a881d794529aa80c4fedfc526379ddad` |
 | `figures/FigS2_sample_flow.pdf` | 48930 | `8a54ee97100eb14355a8f619ed823fe8d27380abae6cad5b3a54be29d529c2c3` |
@@ -108,9 +108,9 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/FigS9_proliferation_mediation.png` | 215451 | `6414fd307ea10ae0e35aa7427d479d043ac9b84777bb35e886c312deeb0f2125` |
 | `manuscript/Author_Biosketches.md` | 9206 | `f565358db73386237ee9ad977a963a2cf9b156369fea4e42e4388a7e16a3e48b` |
 | `manuscript/Cover_Letter.pdf` | 69696 | `eebd16a49ab0dc1061cfb66c74e3688b8077fcb17273c869586a68b8c8bad963` |
-| `manuscript/MANUSCRIPT_DRAFT.pdf` | 357828 | `241d7fc8a360ab944fe10ff38a63cde5124df9011b86c1d4e0afc133b61ed73f` |
+| `manuscript/MANUSCRIPT_DRAFT.pdf` | 357841 | `83aa2c5da92de64fb1121e9f4b01583090dc51ff193f6285f4796384c14f923b` |
 | `manuscript/REPORTING_SUMMARY.md` | 8532 | `e62bc9efcd328b706c9be929f833e70b5679045e373a82f89dc31e2639b375da` |
-| `manuscript/Supplementary_Information.pdf` | 3610982 | `b0e82fe5ee42f02af72cd171ddec8ce8cf4039f9ba37474cfa7f06570e34c39b` |
+| `manuscript/Supplementary_Information.pdf` | 3618916 | `277becb74e335c51c87b95107a1cc8f531d08c20f567f6787e45cfbcd318530c` |
 | `manuscript/eTOC_blurb.md` | 724 | `56fb14da52703bfbf485c29613f6c4fcdfd4aaa5e86a04bcffa0f3c6dd9a79ee` |
 | `manuscript/graphical_abstract.pdf` | 49274 | `c8a0cd2a6b9c451d9080bfbc7d383b047dbac1cce9b375cdb3f59f9f0080060c` |
 | `manuscript/graphical_abstract.png` | 768351 | `a98ff9a9bf535db7b1b60c364002f66fdbcb0f2296d2a0ea3064c4e787d5632a` |
@@ -213,7 +213,7 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `scripts/08_tests/12_verify_r_figures.py` | 1985 | `6ffed1750d2e30775f683034c0e08c50c1caf594ea30f631dd003d8302f443f2` |
 | `scripts/08_tests/tex/README.md` | 740 | `87f415d8fb917cdbaeaaae93ca3a26cbc351e86998e7073b0768de366145d927` |
 | `scripts/08_tests/tex/newunicodechar.sty` | 4131 | `ba2b7810e73cc8a670f4e89b6f952d025152228496ead8dc2a92bfd77e05aae4` |
-| `scripts/P01_supplement/01_fig_S16_gwps_bulk_crossval.py` | 9321 | `fd76a0a9ba1b2bcb01afb6109f8af5a96117bcc43d26dca9be54431f46d92aea` |
+| `scripts/P01_supplement/01_fig_S16_gwps_bulk_crossval.py` | 9302 | `c2f6dc26c7d188e6c5325a9ad7464dc76ebe80764e5bae30fb815986ec24a507` |
 | `scripts/P01_supplement/02_crispr_observational.py` | 3905 | `87c235a687afad5dff4a3597ef90dfee4eb55eb687e46d5e84b74772e2a74484` |
 | `scripts/P01_supplement/03_dixit_tf_perturbation.py` | 3543 | `d10df0bb519a015d7c535d3c590b5c61b76b1f11500252993a7d87b1068444ce` |
 | `scripts/P01_supplement/04_gse20194_reduced_construction.py` | 5006 | `544e7e3245a339a2ae408bc1699edc1c425635e2e8dec0281c97fccb2859094f` |
