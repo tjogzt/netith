@@ -28,7 +28,11 @@ ROOT = Path(__file__).resolve().parents[2]
 SUB = ROOT / "submission"
 CODE_DIRS = ("code", "scripts", "src", "tests")
 CODE_EXTS = (".py", ".R", ".sh")
-EXCLUDED_CODE = {"scripts/08_tests/export_submission.py"}
+EXCLUDED_CODE = {
+    "scripts/08_tests/export_submission.py",
+    # Review-only TCGA subgroup analysis retained outside the release snapshot.
+    "code/R/25_tcga_persd_subgroup.R",
+}
 PACKAGE_DOCS = (
     "CODE_COMMENT_AUDIT.md",
     "CONFIGURATION_INVENTORY.md",

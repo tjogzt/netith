@@ -233,7 +233,20 @@ def run_release():
     if os.path.exists(manifest_path):
         manifest_text = open(manifest_path).read()
         rows = re.findall(r"^\| `([^`]+)` \| (\d+) \| `([0-9a-f]{64})` \|$", manifest_text, re.M)
-    check("release/MANIFEST.md exists and has 253 entries", len(rows) == 253, f"(entries={len(rows)})")
+    ignore_dirs = {".git", ".pytest_cache", "__pycache__", ".checkpoint"}
+    tree_files = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in ignore_dirs]
+        for fn in filenames:
+            rel = os.path.relpath(os.path.join(dirpath, fn), ROOT).replace(os.sep, "/")
+            if rel == "MANIFEST.md" or fn == ".DS_Store" or rel.endswith(".pyc"):
+                continue
+            tree_files.append(rel)
+    check(
+        "release/MANIFEST.md entries match tree files minus 1",
+        len(rows) == len(tree_files),
+        f"(entries={len(rows)}, tree_files={len(tree_files) + 1}, expected_entries={len(tree_files)})",
+    )
 
     missing = [rel for rel, _, _ in rows if not os.path.exists(os.path.join(ROOT, rel))]
     check("release/MANIFEST.md listed files exist", len(rows) > 0 and len(missing) == 0, str(missing[:5]))
