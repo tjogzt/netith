@@ -61,7 +61,7 @@ pA <- ggplot(surv, aes(cox_hr, cancer)) +
   theme_pub() +
   theme(plot.subtitle = element_text(size = FONT_BASE, colour = "grey40",
                                      hjust = 0, lineheight = 1.0,
-                                     margin = margin(t = 0, b = -24, unit = "pt")),
+                                     margin = margin(t = 0, b = -24, l = 43.1, unit = "pt")),
         legend.position = c(0.98, 0.98), legend.justification = c(1, 1),
         legend.title = element_blank(), legend.direction = "vertical",
         legend.key.size = unit(0.22, "cm"), legend.margin = margin(0, 0, 0, 0),
@@ -107,6 +107,7 @@ pB <- ggplot(dc, aes(rho, display)) +
                                   margin = margin(l = 32.5, unit = "pt")),
         legend.position = "top", legend.title = element_blank(),
         legend.direction = "vertical", legend.box = "vertical",
+        legend.box.just = "left", legend.key.width = unit(0.50, "cm"),
         legend.spacing.y = unit(0.08, "cm"), legend.key.size = unit(0.22, "cm"),
         legend.key = element_rect(fill = "transparent", colour = "transparent"),
         legend.margin = margin(0, 0, 0, 0))
