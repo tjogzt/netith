@@ -61,9 +61,9 @@ pB <- ggplot(top12) +
                     breaks = c("Phospho-NetITH |\u03c1|", "Expression NetITH |\u03c1|"),
                     name = NULL) +
   labs(title = "B  Top drugs: |\u03c1| improvement with Phospho-NetITH",
-       x = "|Spearman \u03c1| with IC\u2085\u2080", y = NULL) +
+       x = "|Spearman \u03c1| with IC50", y = NULL) +
   theme_pub() +
-  theme(legend.position = "bottom")
+  theme_fig1_legend()
 
 # ---- Panel C: pathway-level kinase counts (phosphosite decomposition) --------
 kp <- fread(file.path(DEP, "ext_d6_kinase_pathway_netith.csv"))

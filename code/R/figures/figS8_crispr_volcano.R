@@ -48,8 +48,8 @@ pA <- ggplot(cr, aes(rho_crispr_netith, neg_log_p, colour = grp)) +
            label = sprintf("%d / %d genes FDR<0.05", n_sig, n_g)) +
   labs(title = "CRISPR\u2013NetITH genome-wide (DepMap)",
        x = "\u03c1 (CRISPR CERES vs. NetITH)",
-       y = "-log\u2081\u2080(p)") +
-  theme_pub() + theme(legend.position = "top", legend.text = element_text(size = FONT_BASE))
+       y = "-log10(p)") +
+  theme_pub() + theme_fig1_legend()
 
 save_fig(pA, NAME, height_mm = 90, width_mm = 174)
 save_panels(list(pA), NAME)

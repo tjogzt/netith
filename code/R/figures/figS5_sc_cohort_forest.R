@@ -96,10 +96,11 @@ pB <- ggplot(hr_cohorts, aes(x = hr, y = cohort, colour = class)) +
   geom_point(size = 2.4) +
   geom_text(aes(x = 9.5, label = lab), hjust = 1, size = FONT_BASE/.pt, colour = "black",
             family = "Arial") +
-  scale_colour_manual(values = CLASS_COL, name = "Cohort class") +
+  scale_colour_manual(values = CLASS_COL, name = NULL) +
   scale_x_log10(limits = c(0.5, 10), breaks = c(0.5, 1, 2, 4, 8)) +
   labs(title = "B  Overall survival", x = "HR per SD (95% CI, log scale)", y = NULL) +
   theme_pub() +
+  theme_fig1_legend() +
   theme(axis.text.y = element_text(size = 8))
 
 # ---- assemble: side-by-side, full width --------------------------------------

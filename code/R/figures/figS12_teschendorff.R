@@ -56,8 +56,10 @@ pB <- ggplot(db, aes(value, fill = metric, colour = metric)) +
                  position = "identity", linewidth = 0.2) +
   scale_fill_manual(values = c("NetITH" = COL_NETITH, "SR (STRING)" = COL_GDSC)) +
   scale_colour_manual(values = c("NetITH" = COL_NETITH, "SR (STRING)" = COL_GDSC)) +
+  guides(fill = guide_legend(override.aes = list(colour = NA, linewidth = 0.2)),
+         colour = "none") +
   labs(title = "B  Distribution Comparison", x = "Entropy Value", y = "Density") +
-  theme_pub() + theme(legend.position = "top", legend.title = element_blank())
+  theme_pub() + theme_fig1_legend()
 
 # BH-corrected FDR (the cached CSV fdr column was computed as Bonferroni p*n by
 # the legacy Python pipeline; manuscript reports BH=276 -- recompute properly)
