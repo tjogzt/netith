@@ -103,7 +103,9 @@ pB <- ggplot(dc, aes(rho, display)) +
   labs(title = "B  GDSC pan-drug resistance",
        x = "Spearman \u03c1 (NetITH vs. ln IC50)", y = NULL) +
   theme_pub() +
-  theme(legend.position = "top", legend.title = element_blank(),
+  theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0,
+                                  margin = margin(l = 32.5, unit = "pt")),
+        legend.position = "top", legend.title = element_blank(),
         legend.direction = "vertical", legend.box = "vertical",
         legend.spacing.y = unit(0.08, "cm"), legend.key.size = unit(0.22, "cm"),
         legend.key = element_rect(fill = "transparent", colour = "transparent"),
