@@ -40,8 +40,8 @@ pA <- ggplot() +
   annotate("text", x = c(1.85, 5.85, 1.85, 5.85, 1.85, 5.85),
            y = c(5.10, 5.10, 3.00, 3.00, 0.90, 0.90),
            label = c("TF\u2192Target\n(CollecTRI)", "Weighted graph\nA = w\u00b7|z|\u00b7|z\u2032|",
-                     "Laplacian\nL = D \u2212 A", "Eigendecomp.\n\u03bb\u2081 \u2026 \u03bb\u2099",
-                     "vN entropy\nH = \u2212\u03a3 \u03bb\u0303\u1d62 log\u2082 \u03bb\u0303\u1d62", "NetITH"),
+                     "Laplacian\nL = D \u2212 A", "Eigendecomp.\n\u03bb_1 \u2026 \u03bb_n",
+                     "vN entropy\nH = \u2212\u03a3 \u03bb_i log2 \u03bb_i", "NetITH"),
            size = FONT_BASE/.pt, fontface = "bold", colour = c(COL_NETITH, COL_NETITH,
                                                          COL_NETITH, COL_NETITH,
                                                          COL_NER, COL_NER)) +
