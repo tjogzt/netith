@@ -685,7 +685,7 @@ Assumptions}\label{data-provenance-quality-control-and-statistical-assumptions}
 in ENVIRONMENT.txt).} GDSC: GDSC2 panel (expression, IC50:
 GDSC2\_IC50\_all.csv, 286 drugs); TCGA: NetITH computed on the Xena
 pan-cancer EB++AdjustPANCAN RNA-seq matrix (11,069 samples including 737
-matched normals); MC3 v0.2.8 non-silent mutations (Synapse
+code-11 solid-tissue normals); MC3 v0.2.8 non-silent mutations (Synapse
 syn7824274){[}S30{]} , GISTIC2 CNV, Illumina 450K methylation; DepMap
 26Q1 Chronos gene effect (18,530-gene library, 1,208 cell lines; version
 audit in SI-N17); DrugComb v1.4 (Zenodo release); GSE25066 (GEO,
@@ -699,7 +699,8 @@ OV) and Xenium (breast IDC) public sections.
 
 \textbf{Sample inclusion/exclusion and duplicates.} TCGA: NetITH
 computed on all samples with expression, CNV, methylation, or clinical
-annotation (11,069; 9,702 primary tumours, 737 matched normals,
+annotation (11,069; 9,702 primary tumours, 737 code-11 solid-tissue
+normals {[}712 with a same-patient primary tumour; 25 without{]},
 remainder metastases/other); duplicate aliquots of the same patient were
 collapsed by sample type (primary preferred). Survival analysis
 restricted to tumour samples with OS annotation (9,633). GSE25066: 306
