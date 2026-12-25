@@ -127,7 +127,7 @@ pC <- ggplot(rate, aes(tert, rate, fill = tert)) +
   scale_fill_manual(values = c(Low = COL_TCGA, Mid = COL_NS, High = COL_GDSC), guide = "none") +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = COL_SIG,
            label = sprintf("OR=%.2f [%.2f-%.2f]\np=%.2f", nj$or_per_sd, nj$ci[1], nj$ci[2], nj$p)) +
-  coord_cartesian(ylim = c(0, max(rate$rate) * 1.35)) +
+  coord_cartesian(ylim = c(0, max(rate$rate) * 1.60)) +
   labs(title = "C  GSE25066 neoadjuvant pCR",
        x = "NetITH tertile", y = "pCR rate (%)") +
   theme_pub()
@@ -177,7 +177,7 @@ pD <- ggplot(rate2, aes(tert, rate, fill = tert)) +
   scale_fill_manual(values = c(Low = COL_TCGA, Mid = COL_NS, High = COL_GDSC), guide = "none") +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = "grey40",
            label = sprintf("OR=%.2f per SD [%.2f-%.2f]\np=%.2f", or_d, or_d_lo, or_d_hi, p_d)) +
-  coord_cartesian(ylim = c(0, max(rate2$rate) * 1.35)) +
+  coord_cartesian(ylim = c(0, max(rate2$rate) * 1.60)) +
   labs(title = "D  IMvigor210 anti-PD-L1 response",
        x = "NetITH tertile", y = "Response rate (%)") +
   theme_pub()
