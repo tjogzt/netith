@@ -45,32 +45,51 @@ pA <- ggplot(surv, aes(cox_hr, cancer, colour = sig)) +
            height = 0.2, colour = COL_NER, linewidth = 0.9) +
   annotate("text", x = meta$re_hr, y = 1.2, size = FONT_BASE/.pt, fontface = "bold", colour = COL_NER,
            label = sprintf("RE HR=%.3f\nI\u00b2=%.1f%%", meta$re_hr, meta$I2)) +
-  annotate("text", x = 0.11, y = -0.55, hjust = 0, size = FONT_BASE/.pt, colour = "grey40",
-           label = sprintf("FE HR=%.3f, p=%.3f\nRE p=%.3f; n=%d cancers", meta$fe_hr, meta$fe_p, meta$re_p, nrow(surv))) +
+  annotate("text", x = 0.11, y = nrow(surv) + 4.8, hjust = 0, vjust = 1.0,
+           size = FONT_BASE/.pt, colour = "grey40",
+           label = sprintf("FE HR=%.3f, p=%.3f\nRE p=%.3f; n=%d cancers",
+                           meta$fe_hr, meta$fe_p, meta$re_p, nrow(surv))) +
   scale_x_log10(labels = scales::label_number(accuracy = 0.5)) +
-  coord_cartesian(xlim = c(0.1, 10), ylim = c(-1.0, length(surv) + 1.5)) +
+  coord_cartesian(xlim = c(0.1, 10), ylim = c(-1.0, nrow(surv) + 5.0)) +
   labs(title = "A  TCGA pan-cancer survival meta-analysis",
        x = "Hazard Ratio, per-unit NetITH (continuous Cox, per cancer)", y = NULL) +
   theme_pub()
 
-# ---- Panel B: GDSC pan-drug resistance (pathway-grouped horizontal bars) ------
+# ---- Panel B: GDSC pan-drug resistance (pathway boxplots + drug points) -------
 dc <- fread(file.path(GDSC_D, "gdsc_drug_netith_correlations.csv"))
 dc[is.na(pathway), pathway := "Unclassified"]
-ord <- dc[, .(m = mean(rho, na.rm = TRUE)), by = pathway][order(-m), pathway]
-dc[, pathway := factor(pathway, levels = ord)]
-dc <- dc[order(pathway, rho)]
-dc[, y := seq_len(.N)]
-pB <- ggplot(dc, aes(rho, y, fill = pathway)) +
-  geom_col(width = 0.8, alpha = 0.55) +
+keep <- dc[, .N, by = pathway][N >= 10, pathway]
+n_minor <- dc[!pathway %in% keep, .N]
+dc[, display := fcase(
+  !pathway %in% keep, sprintf("Other/rare (n=%d)", n_minor),
+  pathway == "Chromatin histone methylation", "Chromatin methylation",
+  pathway == "Chromatin histone acetylation", "Chromatin acetylation",
+  pathway == "Other, kinases", "Other kinases",
+  pathway == "PI3K/MTOR signaling", "PI3K/MTOR",
+  pathway == "ERK MAPK signaling", "ERK/MAPK",
+  default = pathway)]
+ord <- dc[, .(m = median(rho, na.rm = TRUE)), by = display][order(m), display]
+dc[, display := factor(display, levels = ord)]
+pB <- ggplot(dc, aes(rho, display)) +
   geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50", linewidth = 0.3) +
-  scale_fill_manual(values = rep(NPG_COLORS, length.out = uniqueN(dc$pathway)), guide = "none") +
-  annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -0.6, size = FONT_BASE/.pt,
-           fontface = "bold", colour = COL_NER,
-           label = sprintf("%.0f%% positive\ndirection", 100 * mean(dc$rho > 0))) +
-  labs(title = sprintf("B  GDSC pan-drug resistance\n(n=%d drugs; %d FDR<0.05)", nrow(dc), sum(dc$fdr < 0.05)),
-       x = "Spearman \u03c1 (NetITH vs. ln IC\u2085\u2080)", y = "Drugs (ordered by pathway)") +
+  geom_boxplot(aes(fill = display), width = 0.62, outlier.shape = NA,
+               alpha = 0.55, colour = "grey30", linewidth = 0.3, show.legend = FALSE) +
+  geom_jitter(aes(colour = fdr < 0.05), height = 0.12, width = 0,
+              size = 0.55, alpha = 0.65) +
+  scale_fill_manual(values = rep(NPG_COLORS, length.out = uniqueN(dc$display)),
+                    guide = "none") +
+  scale_colour_manual(
+    values = c(`TRUE` = COL_SIG, `FALSE` = COL_NS),
+    breaks = c(TRUE, FALSE),
+    labels = c(`TRUE` = sprintf("FDR<0.05 (n=%d)", sum(dc$fdr < 0.05)),
+               `FALSE` = sprintf("FDR\u22650.05 (n=%d)", sum(dc$fdr >= 0.05))),
+    name = NULL) +
+  labs(title = "B  GDSC pan-drug resistance",
+       x = "Spearman \u03c1 (NetITH vs. ln IC50)", y = NULL) +
   theme_pub() +
-  theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
+  theme(legend.position = "top", legend.title = element_blank(),
+        legend.direction = "vertical", legend.key.size = unit(0.22, "cm"),
+        legend.margin = margin(0, 0, 0, 0), legend.spacing.y = unit(0, "cm"))
 
 # ---- Panel C: GSE25066 neoadjuvant pCR ----------------------------------------
 pcr <- fread(file.path(RESULTS_DIR, "neoadjuvant", "gse25066_netith_pcr.csv"))
@@ -92,7 +111,7 @@ pC <- ggplot(rate, aes(tert, rate, fill = tert)) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = COL_SIG,
            label = sprintf("OR=%.2f [%.2f-%.2f]\np=%.2f", nj$or_per_sd, nj$ci[1], nj$ci[2], nj$p)) +
   coord_cartesian(ylim = c(0, max(rate$rate) * 1.35)) +
-  labs(title = "C  GSE25066 neoadjuvant\n(n=306; fixed network)",
+  labs(title = "C  GSE25066 neoadjuvant pCR",
        x = "NetITH tertile", y = "pCR rate (%)") +
   theme_pub()
 
@@ -142,12 +161,12 @@ pD <- ggplot(rate2, aes(tert, rate, fill = tert)) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = "grey40",
            label = sprintf("OR=%.2f per SD [%.2f-%.2f]\np=%.2f", or_d, or_d_lo, or_d_hi, p_d)) +
   coord_cartesian(ylim = c(0, max(rate2$rate) * 1.35)) +
-  labs(title = "D  IMvigor210 anti-PD-L1\n(n=298 with response)",
+  labs(title = "D  IMvigor210 anti-PD-L1 response",
        x = "NetITH tertile", y = "Response rate (%)") +
   theme_pub()
 
 panels <- list(pA, pB, pC, pD)
 composite <- (pA | pB) / (pC | pD)
-save_fig(composite, NAME, height_mm = 185.0)   # 174 mm full width, 185 mm height
+save_fig(composite, NAME, height_mm = 200.0)   # 174 mm full width, 200 mm height
 save_panels(panels, NAME)
 cat(sprintf("[fig02] done; IMvigor210 OR=%.2f p=%.2f\n", or_d, p_d))
