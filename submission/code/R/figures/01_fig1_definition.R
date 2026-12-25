@@ -85,10 +85,13 @@ pB <- ggplot() +
                TCGA = sprintf("TCGA (n=%s samples; all types), median %.2f",
                               format(length(t_vals), big.mark = ","), median(t_vals))),
     name = NULL) +
+  guides(fill = guide_legend(override.aes = list(colour = NA, linewidth = 0.2))) +
   labs(title = "B  NetITH distribution", x = "NetITH", y = "Density") +
   theme_pub() +
   theme(legend.position = "top", legend.title = element_blank(),
-        legend.direction = "vertical", legend.key.size = unit(0.25, "cm"),
+        legend.direction = "vertical", legend.key.size = unit(0.22, "cm"),
+        legend.key.height = unit(0.12, "cm"), legend.key.width = unit(0.23, "cm"),
+        legend.key.spacing.y = unit(0.08, "cm"),
         legend.margin = margin(0, 0, 0, 0), legend.spacing.y = unit(0, "cm"))
 
 # ---- Panel C: TCGA tumour vs normal -------------------------------------------
