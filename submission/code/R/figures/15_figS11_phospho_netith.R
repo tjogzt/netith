@@ -48,6 +48,7 @@ stopifnot(all(c("drug", "rho_original", "rho_phospho") %in% names(dcomp)))
 dcomp[, improvement := (abs(rho_phospho) - abs(rho_original)) /
         pmax(abs(rho_original), 0.001) * 100]
 top12 <- dcomp[order(-improvement)][1:12]
+top12 <- top12[order(-abs(rho_phospho))]  # display sorted by phospho-layer |rho|
 top12[, drug := factor(drug, levels = rev(drug))]
 top12[, ymax := pmax(abs(rho_phospho), abs(rho_original))]
 
