@@ -527,7 +527,7 @@ Per-dataset funnel of sample numbers from raw profiling to final analysis (GDSC,
 
 ![Supplementary Figure 13](figures/FigS13_emt_stemness_dtp.png)
 
-**Supplementary Fig. 13: Biological anchoring: EMT, stemness, and drug-tolerant persisters.** (A) EMT score vs. NetITH (GDSC; n=1,013; ρ=0.03, p=0.37). (B) mRNAsi stemness vs. NetITH (TCGA; n=9,547; ρ=−0.14, p=2e-43). (C) DTP-up marker enrichment among NetITH-correlated targets (volcano; Fisher p=0.96); all genes in grey, DTP-up genes in green, and DTP-down markers (n=19) in ochre for comparison (2/19 overlap the top-decile |ρ| set; Fisher p=0.58, OR=1.06); the five most significant DTP-up genes (*KDM5A*, *MET*, *GDF15*, *SUZ12*, *IGFBP3*) are labelled. (D) Summary of anchoring correlations (EMT GDSC, mRNAsi, *EREG*/*EXPSS* ρ=−0.16). NetITH captures regulatory-graph spectral dispersion rather than a plasticity pathway.
+**Supplementary Fig. 13: Biological anchoring: EMT, stemness, and drug-tolerant persisters.** (A) EMT score vs. NetITH (GDSC; n=1,013; ρ=0.03, p=0.37). (B) mRNAsi stemness vs. NetITH (TCGA; n=9,547; ρ=−0.14, p=2e-43). (C) DTP-up marker enrichment among NetITH-correlated targets (volcano; Fisher p=0.96); all genes in grey, DTP-up genes in green, and DTP-down markers (n=19) in ochre for comparison (2/19 overlap the top-decile |ρ| set; Fisher p=0.58, OR=1.06); the five most significant DTP-up genes (*KDM5A*, *MET*, *GDF15*, *SUZ12*, *IGFBP3*) and three most significant DTP-down genes (*MYC*, *E2F2*, *RAD51*) are labelled and coloured by category. (D) Summary of anchoring correlations (EMT GDSC, mRNAsi, *EREG*/*EXPSS* ρ=−0.16). NetITH captures regulatory-graph spectral dispersion rather than a plasticity pathway.
 
 ![Supplementary Figure 14](figures/FigS14_treatment_stratified.png)
 
