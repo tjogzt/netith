@@ -203,8 +203,10 @@ pH <- ggplot() +
 # versions back toward the y axis.
 pA_c <- pA + labs(y = " ")
 pC_c <- pC + labs(y = " ")
+pE_c <- pE + labs(y = " ")
+pG_c <- pG + labs(x = " ")
 panels <- list(pA, pB, pC, pD, pE, pF, pG, pH)
-composite <- (pA_c | pB) / (pC_c | pD) / (pE | pF) / (pG | pH) +
+composite <- (pA_c | pB) / (pC_c | pD) / (pE_c | pF) / (pG_c | pH) +
   plot_layout(heights = c(1, 1, 1, 1.45))
 # Overlay A/C y-axis labels near their tick labels; patchwork otherwise aligns
 # left-column y titles to the wide row labels of Panels E/G.
@@ -214,7 +216,11 @@ composite <- cowplot::ggdraw(composite) +
                       fontfamily = "Arial", colour = "black") +
   cowplot::draw_label("genes", x = 0.223, y = 0.626,
                       angle = 90, size = FONT_BASE,
-                      fontfamily = "Arial", colour = "black")
+                      fontfamily = "Arial", colour = "black") +
+  cowplot::draw_label("R\u00b2 (predicting NetITH)", x = 0.443, y = 0.3475,
+                      size = FONT_BASE, fontfamily = "Arial", colour = "black") +
+  cowplot::draw_label("# drugs FDR<0.05 (of 286)", x = 0.443, y = 0.0524,
+                      size = FONT_BASE, fontfamily = "Arial", colour = "black")
 save_fig(composite, NAME, height_mm = 195.0)
 save_panels(panels, NAME)
 
