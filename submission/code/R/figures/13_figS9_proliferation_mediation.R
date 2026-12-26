@@ -77,7 +77,8 @@ pC <- ggplot(data.frame(rho = rho_b), aes(rho)) +
        x = "Spearman \u03c1 (NetITH vs. ln IC\u2085\u2080)", y = "Drug count") +
   theme_pub()
 
-p <- pA / (pB | pC)
+# keep A independent of B/C axis alignment so B and C each take half the width
+p <- wrap_elements(pA) / (pB | pC)
 save_fig(p, NAME, height_mm = 190)
 save_panels(list(pA, pB, pC), NAME)
 
