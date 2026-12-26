@@ -72,7 +72,7 @@ cat(sprintf("  [B] 3-year survival groups: %s\n",
 pB <- ggplot(g, aes(lbl, surv3)) +
   geom_col(aes(fill = lbl), width = 0.6) +
   scale_fill_manual(values = setNames(g$col, g$lbl), guide = "none") +
-  geom_text(aes(label = sprintf("%.2f", surv3)), vjust = -0.4, size = FONT_BASE/.pt) +
+  geom_text(aes(label = sprintf("%.0f%%", 100 * surv3)), vjust = -0.4, size = FONT_BASE/.pt) +
   scale_x_discrete(labels = c("Trt-Low" = "Trt\nLow", "Trt-High" = "Trt\nHigh",
                               "Unt-Low" = "Unt\nLow", "Unt-High" = "Unt\nHigh")) +
   scale_y_continuous(limits = c(0, 1), labels = scales::percent_format(accuracy = 1)) +
@@ -121,35 +121,14 @@ pE <- ggplot(trt, aes(log2(pmin(pmax(HR, 0.125), 8)), y)) +
   labs(title = "E  NetITH HR in\nTreated Patients", x = "log2(HR)", y = NULL) +
   theme_pub()
 
-# ---- Panel F: summary text --------------------------------------------------------
-int_p <- as.numeric(pan$interaction_p)
-lines <- c(
-  sprintf("All: HR = %.3f", pan$All$hr),
-  sprintf("Treated: HR = %.3f", pan$Treated$hr),
-  sprintf("  (p = %.3f)", pan$Treated$p),
-  sprintf("Untreated: HR = %.3f", pan$Untreated$hr),
-  sprintf("Interaction p = %.2f", int_p),
-  "",
-  "No significant treatment",
-  "interaction; treated and",
-  "untreated HRs are not",
-  "distinguishable. The",
-  "analysis is inconclusive.")
-pF <- ggplot() + xlim(0, 1) + ylim(0, 1) +
-  annotate("text", x = 0.03, y = 0.97, hjust = 0, vjust = 1, size = FONT_BASE/.pt,
-           lineheight = 0.98, label = paste(lines, collapse = "\n")) +
-  labs(title = "F  Summary interpretation") +
-  coord_cartesian(clip = "off") +
-  theme_void() +
-  theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0),
-        plot.margin = margin(0, 4, 4, 4))
-
 # ---- composite + save --------------------------------------------------------------
-p <- (pA | pB | pC) / (pD | pE | pF)
+# Five panels: A/B/C on top, D/E below; F (text-only) removed.
+p <- (pA | pB | pC) / (pD | pE) + plot_layout(heights = c(1, 1.5))
 save_fig(p, NAME, height_mm = H_MM)
-save_panels(list(pA, pB, pC, pD, pE, pF), NAME)
+save_panels(list(pA, pB, pC, pD, pE), NAME)
 
 # ---- print key numbers ---------------------------------------------------------------
+int_p <- as.numeric(pan$interaction_p)
 cat("\n=== EDFig8 key numbers ===\n")
 cat(sprintf("  All:      HR=%.3f [%.3f-%.3f], p=%.3f, n=%d\n",
             pan$All$hr, pan$All$ci_lower, pan$All$ci_upper, pan$All$p, pan$All$n))
