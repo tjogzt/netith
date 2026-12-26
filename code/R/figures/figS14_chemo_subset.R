@@ -91,7 +91,7 @@ pC <- ggplot(pv, aes(Treated, Untreated)) +
   geom_hline(yintercept = 1, linetype = "dotted", colour = "#89918A", linewidth = 0.3) +
   geom_vline(xintercept = 1, linetype = "dotted", colour = "#89918A", linewidth = 0.3) +
   geom_point(colour = COL_NETITH, size = 1.8, alpha = 0.7) +
-  geom_text_repel(aes(label = cancer), size = FONT_BASE/.pt, alpha = 0.8,
+  geom_text_repel(aes(label = cancer), size = 8.0/.pt, alpha = 0.85,
                   max.overlaps = Inf, min.segment.length = 0, segment.size = 0.2,
                   box.padding = 0.25, seed = 49) +
   coord_cartesian(xlim = c(0.2, 2.0), ylim = c(0.2, 2.0)) +
@@ -122,8 +122,8 @@ pE <- ggplot(trt, aes(log2(pmin(pmax(HR, 0.125), 8)), y)) +
   theme_pub()
 
 # ---- composite + save --------------------------------------------------------------
-# Five panels: A/B/C on top, D/E below; F (text-only) removed.
-p <- (pA | pB | pC) / (pD | pE) + plot_layout(heights = c(1, 1.5))
+# Five panels: A/B/C on top, D/E below at their original panel size; F removed.
+p <- (pA | pB | pC) / (pD | pE | plot_spacer()) + plot_layout(heights = c(1, 1))
 save_fig(p, NAME, height_mm = H_MM)
 save_panels(list(pA, pB, pC, pD, pE), NAME)
 
