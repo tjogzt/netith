@@ -195,12 +195,17 @@ axB.text(0.02, 1.04, 'B', transform=axB.transAxes, fontsize=10, fontweight='bold
 # (C) genome-wide calibration
 axC = fig.add_subplot(gs[0, 2])
 gm = (gene_of != 'non-targeting') & ~np.isnan(fe) & np.isfinite(neth)
-xc = np.log10(fe[gm] + 1e-4)
-yc = neth[gm]
+zero_mask = gm & (fe == 0)
+n_zero = int(zero_mask.sum())
+pos_mask = gm & (fe > 0)
+xc = np.log10(fe[pos_mask] + 1e-4)
+yc = neth[pos_mask]
 from matplotlib.colors import LinearSegmentedColormap
 CMAP_MOLV = LinearSegmentedColormap.from_list(
     'molv_jin', ['#F6F2E4', '#EFE1A2', '#B6C8B4', '#7B9D83', '#244E45'])
 
+axC.scatter(np.full(n_zero, -4.0), neth[zero_mask], s=5,
+            color=C_CTRL, alpha=0.16, linewidths=0, zorder=1)
 hb = axC.hexbin(xc, yc, gridsize=42, bins='log', cmap=CMAP_MOLV, mincnt=1)
 axC.grid(False)
 axB.grid(False)
@@ -219,16 +224,18 @@ adjust_text(label_texts, ax=axC,
             arrowprops=dict(arrowstyle='-', color=C_AP1, lw=0.4),
             expand=(1.15, 1.25), force_text=(0.15, 0.4), force_points=(0.0, 0.2),
             lim=200)
-r_all, p_all = spearmanr(fe[gm], yc)
+r_all, p_all = spearmanr(fe[gm], neth[gm])
 m2 = gm & (fe < 0.5)
 r_kd, p_kd = spearmanr(fe[m2], neth[m2])
 axC.set_ylim(3.20, 4.75)
+axC.set_xlim(left=-4.6)
 axC.tick_params(axis='both', labelsize=8.0)
-axC.text(0.97, 0.03,
-         f'all guides  r={r_all:.3f}, p={p_all:.2f}, n={int(gm.sum()):,}\n'
-         f'effective KD (fold<0.5)  r={r_kd:.3f}, p={p_kd:.2f}, n={int(m2.sum()):,}',
+axC.text(0.975, 0.035,
+         f'all: r={r_all:.3f}, p={p_all:.2f}, n={int(gm.sum()):,}\n'
+         f'fold<0.5: r={r_kd:.3f}, p={p_kd:.2f}, n={int(m2.sum()):,}',
          transform=axC.transAxes, fontsize=8.0, va='bottom', ha='right',
-         bbox=dict(boxstyle='round,pad=0.30', fc='white', ec='#89918A', lw=0.4, alpha=0.95))
+         linespacing=1.05,
+         bbox=dict(boxstyle='round,pad=0.25', fc='white', ec='#89918A', lw=0.4, alpha=0.95))
 axC.set_xlabel('log10(fold vs control)', fontsize=8.5)
 axC.set_ylabel('Bulk-level NetITH (bits)', fontsize=8.5)
 axC.text(0.02, 1.04, 'C', transform=axC.transAxes, fontsize=10, fontweight='bold', va='bottom')
