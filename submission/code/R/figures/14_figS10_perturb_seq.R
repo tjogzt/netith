@@ -39,7 +39,7 @@ pA <- ggplot(vp, aes(cohens_d, neg_log_p)) +
   geom_point(data = vp[sig == FALSE], colour = COL_NS, size = 0.3, alpha = 0.15, shape = 16) +
   geom_point(data = vp[sig == TRUE], colour = COL_SIG, size = 1.2, alpha = 0.6, shape = 16) +
   geom_vline(xintercept = c(-0.5, 0.5), linetype = "dashed", colour = COL_NER, linewidth = 0.4) +
-  geom_hline(yintercept = -log10(bonf_vp), linetype = "dashed", colour = "grey50", linewidth = 0.3) +
+  geom_hline(yintercept = -log10(bonf_vp), linetype = "dashed", colour = "#89918A", linewidth = 0.3) +
   labs(title = "A  Virtual perturbation effect sizes",
        x = "Cohen's d", y = "-log\u2081\u2080(p)") +
   theme_pub()

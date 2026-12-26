@@ -48,28 +48,28 @@ if (!nzchar(DATA_DISK)) {
 }
 
 
-# ---- unified Chinese palette: 青瓷—紫檀—藤黄—黛蓝 -----------------------
-# Palette A (2026-12-26): one semantic palette for all source figures and Atlas.
-# 青瓷 = NetITH / structural; 藤黄 = GDSC / drug; 紫檀 = TCGA / clinical;
-# 黛蓝 = NER / AP-1; 烟灰 = neutral; 宣纸 = paper background.
-COL_NETITH <- "#5B8C85"   # NetITH (main) - 青瓷
-COL_GDSC   <- "#D7A33D"   # GDSC / drug-response datasets - 藤黄
-COL_TCGA   <- "#6B3F4B"   # TCGA / clinical datasets - 紫檀
-COL_SIG    <- "#4A6C6F"   # signature / comparison methods - deep teal
-COL_NER    <- "#355C7D"   # NER / AP-1 related - 黛蓝
-COL_NS     <- "#7A7F83"   # non-significant / neutral - 烟灰
-COL_REF    <- "#8C9296"   # reference line / secondary - slate grey
-COL_GREY   <- "#E8E2D5"   # background points - 宣纸
-COL_ACCENT <- "#8C5A6B"   # semantic-free emphasis - 紫檀浅
+# ---- unified Chinese palette: 墨绿—柠金 (2026-12-26) ------------------------
+# Palette B (2026-12-26): one semantic palette for all source figures and Atlas.
+# 墨绿 = NetITH / structural; 柠金 = GDSC / drug; 鼠尾草绿 = TCGA / clinical;
+# 赭金 = NER / AP-1; 灰绿 = neutral; 浅柠金 = background points.
+COL_NETITH <- "#244E45"   # NetITH (main) - 墨绿
+COL_GDSC   <- "#D8B84C"   # GDSC / drug-response datasets - 柠金
+COL_TCGA   <- "#7B9D83"   # TCGA / clinical datasets - 鼠尾草绿
+COL_SIG    <- "#4F7264"   # signature / comparison methods - 深鼠尾草绿 (derived)
+COL_NER    <- "#A9832F"   # NER / AP-1 related - 赭金 (derived)
+COL_NS     <- "#89918A"   # non-significant / neutral - 灰绿
+COL_REF    <- "#6F7A73"   # reference line / secondary - 深灰绿 (derived)
+COL_GREY   <- "#EFE1A2"   # background points - 浅柠金
+COL_ACCENT <- "#8A7A43"   # semantic-free emphasis - 橄榄金 (derived)
 COL_BLACK  <- "#000000"
 
 # ---- named extension colours (formerly NPG_COLORS[7]/[8] direct indices) ----
-COL_PHOSPHO <- "#7A6A9A"  # phospho layer (figS11)
-COL_MRNASI  <- "#355C7D"  # mRNAsi stemness (figS13D)
-COL_EREG    <- "#7A6A9A"  # EREG persister marker + DTP-up points (figS13C/D)
+COL_PHOSPHO <- "#D8B84C"  # phospho layer (figS11)
+COL_MRNASI  <- "#A9832F"  # mRNAsi stemness (figS13D)
+COL_EREG    <- "#7B9D83"  # EREG persister marker + DTP-up points (figS13C/D)
 
 NPG_COLORS <- c(COL_NETITH, COL_GDSC, COL_TCGA, COL_SIG, COL_NER, COL_NS,
-                COL_MRNASI, COL_EREG, "#4A6C6F", "#8C5A6B")
+                COL_MRNASI, COL_EREG, COL_SIG, COL_ACCENT)
 
 # ---- journal canvas constants (Patterns/Cell Press full width = 174 mm) ------
 # Rule: target size straight out; NEVER generate large then shrink.

@@ -19,8 +19,9 @@ NAME <- "FigX_..."   # output file name (without extension)
 ## Available API (provided by 00_global_config.R)
 
 - Path: `RESULTS_DIR` (the project `results/` directory)
-- Colours: `COL_NETITH=#5B8C85`, `COL_GDSC=#D7A33D`, `COL_TCGA=#6B3F4B`, `COL_SIG=#4A6C6F`,
-  `COL_NER=#355C7D`, `COL_NS=#7A7F83`, `COL_GREY=#E8E2D5`, `NPG_COLORS` (10 colours)
+- Colours (palette B, 墨绿—柠金): `COL_NETITH=#244E45`, `COL_GDSC=#D8B84C`,
+  `COL_TCGA=#7B9D83`, `COL_SIG=#4F7264`, `COL_NER=#A9832F`, `COL_NS=#89918A`,
+  `COL_REF=#6F7A73`, `COL_GREY=#EFE1A2`, `COL_ACCENT=#8A7A43`, `NPG_COLORS` (10 colours)
 - Theme: `theme_pub()` — 7 pt base font size, 0.3 pt axis lines, no frame
 - Saving: `save_fig(composite, NAME, height_mm, width_mm=180)` → `results/figures/r/{NAME}.pdf/.png`
   `save_panels(panel_list, NAME)` → `results/figures/r/panels/{NAME}_panel{A,B,...}.pdf/.png`

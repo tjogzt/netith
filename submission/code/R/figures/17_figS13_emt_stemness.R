@@ -104,7 +104,7 @@ pA <- ggplot(emt_d, aes(emt, NetITH)) +
   geom_point(colour = COL_SIG, alpha = 0.4, size = 1.2) +
   geom_smooth(method = "lm", se = FALSE, colour = COL_GDSC, linewidth = 0.5) +
   annotate("text", x = quantile(emt_d$emt, 0.97), y = quantile(emt_d$NetITH, 0.02),
-           hjust = 1, size = FONT_BASE/.pt, colour = "grey40",
+           hjust = 1, size = FONT_BASE/.pt, colour = "#6F7A73",
            label = sprintf("n=%d", st_emt["n"])) +
   labs(title = sprintf("A  GDSC: EMT vs NetITH\nρ=%.2f, p=%s", st_emt["rho"],
           ifelse(st_emt["p"] < 0.001, sprintf("%.1e", st_emt["p"]), sprintf("%.2f", st_emt["p"]))),
@@ -151,7 +151,7 @@ pB <- ggplot(md, aes(RNAss, netith_bulk)) +
   geom_point(colour = COL_MRNASI, alpha = 0.3, size = 0.8) +
   geom_smooth(method = "lm", se = FALSE, colour = COL_GDSC, linewidth = 0.5) +
   annotate("text", x = quantile(md$RNAss, 0.97), y = quantile(md$netith_bulk, 0.02),
-           hjust = 1, size = FONT_BASE/.pt, colour = "grey40",
+           hjust = 1, size = FONT_BASE/.pt, colour = "#6F7A73",
            label = sprintf("n=%d", st_m["n"])) +
   labs(title = sprintf("B  TCGA: Stemness vs NetITH\nρ=%.2f, p=%s", st_m["rho"],
           ifelse(st_m["p"] < 0.001, sprintf("%.1e", st_m["p"]), sprintf("%.2f", st_m["p"]))),
@@ -195,8 +195,8 @@ vol <- rbind(
 vol[, neglogp := -log10(pmax(pval, 1e-300))]
 
 pC <- ggplot(vol, aes(rho, neglogp, colour = grp)) +
-  geom_hline(yintercept = -log10(0.05), linetype = "dashed", colour = "grey50", linewidth = 0.3) +
-  geom_vline(xintercept = 0, colour = "grey50", linewidth = 0.3) +
+  geom_hline(yintercept = -log10(0.05), linetype = "dashed", colour = "#89918A", linewidth = 0.3) +
+  geom_vline(xintercept = 0, colour = "#89918A", linewidth = 0.3) +
   geom_point(data = vol[grp == "All genes"], alpha = 0.3, size = 0.4) +
   geom_point(data = vol[grp != "All genes"], alpha = 0.85, size = 1.6) +
   scale_colour_manual(values = c("All genes" = COL_GREY,

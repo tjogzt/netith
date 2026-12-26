@@ -77,7 +77,7 @@ col_plot <- function(title, stages) {
       p <- p + annotate("segment", x = 0.5, xend = 0.5,
                         y = yc[i] - 0.125, yend = yc[i + 1] + 0.125,
                         arrow = arrow(length = unit(1.2, "mm"), type = "closed"),
-                        colour = "grey50", linewidth = 0.4)
+                        colour = "#89918A", linewidth = 0.4)
     }
   }
   p

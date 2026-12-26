@@ -41,7 +41,7 @@ stopifnot(abs(rho - bm$sr_netith_rho[1]) < 1e-3)
 pA <- ggplot(d, aes(NetITH, signaling_entropy)) +
   geom_point(colour = COL_SIG, alpha = 0.4, size = 1.2) +
   annotate("text", x = quantile(d$NetITH, 0.97), y = quantile(d$signaling_entropy, 0.03),
-           hjust = 1, size = FONT_BASE/.pt, colour = "grey40", label = sprintf("n=%d", nn)) +
+           hjust = 1, size = FONT_BASE/.pt, colour = "#6F7A73", label = sprintf("n=%d", nn)) +
   labs(title = sprintf("A  SR vs NetITH\nρ=%.3f, p=%.1e", rho, pv),
        x = "NetITH (CollecTRI)", y = "Signaling Entropy (STRING PPI)") +
   theme_pub()
