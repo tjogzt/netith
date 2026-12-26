@@ -36,6 +36,7 @@ medb[, drug_upper := toupper(drug)]
 dc[, drug_upper := toupper(drug)]
 mb <- merge(medb, dc[, .(drug_upper, pathway)], by = "drug_upper", allow.cartesian = TRUE)
 cp <- mb[, .(m = median(prop_median)), by = pathway][order(-m)]
+cp[, pathway := factor(pathway, levels = rev(pathway))]  # descending, largest at top after coord_flip
 overall <- median(mb$prop_median)
 pA <- ggplot(cp, aes(pathway, 100 * m)) +
   geom_col(fill = COL_NER, alpha = 0.85, width = 0.6) +
@@ -56,7 +57,7 @@ pB <- ggplot(ms, aes(rank, 100 * prop_median)) +
   scale_fill_identity() +
   geom_hline(yintercept = 0, linewidth = 0.3, colour = "#4F5E57") +
   annotate("text", x = 0.02 * nrow(ms), y = Inf, hjust = 0, vjust = 1.4,
-           size = FONT_BASE/.pt, colour = COL_SIG,
+           size = FONT_BASE/.pt, colour = COL_NER, family = "Arial",
            label = sprintf("%d/286 CI excludes zero", sum(ms$ci0))) +
   labs(title = "B  Per-drug indirect effects",
        x = "Drug rank", y = "Bootstrap median mediated proportion (%)") +
@@ -71,7 +72,7 @@ pC <- ggplot(data.frame(rho = rho_b), aes(rho)) +
   geom_histogram(bins = 40, fill = COL_NETITH, alpha = 0.6, colour = "white", linewidth = 0.2) +
   geom_vline(xintercept = mean_rho, linetype = "dashed", colour = COL_NER, linewidth = 0.5) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt,
-           fontface = "bold",
+           colour = COL_NER, family = "Arial",
            label = sprintf("%d/%d positive\nmean \u03c1=%.3f", n_pos, length(rho_b), mean_rho)) +
   labs(title = "C  NetITH\u2013IC\u2085\u2080 correlation",
        x = "Spearman \u03c1 (NetITH vs. ln IC\u2085\u2080)", y = "Drug count") +
