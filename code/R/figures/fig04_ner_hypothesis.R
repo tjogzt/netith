@@ -25,8 +25,8 @@ NAME <- "Fig4_ner_hypothesis_generation"
 DEP_D <- file.path(RESULTS_DIR, "depmap")
 
 # === Figure parameters (fixed block) =====================================
-.base_fs  <- 8            # pt: axis/legend text (theme_pub default)
-.title_fs <- 8            # pt: panel titles
+.base_fs  <- 8.5          # pt: axis/legend text (theme_pub default)
+.title_fs <- 9            # pt: panel titles
 .annot7   <- FONT_BASE/.pt      # in-panel annotation (~7 pt)
 .hist_alpha <- 0.6
 .bar_alpha  <- 0.7
@@ -48,11 +48,11 @@ pA <- ggplot() +
   annotate("segment", x = steps$x[-5] + 0.9, xend = steps$x[-1] - 0.9,
            y = 3.3, yend = 3.3, colour = "grey55", linewidth = 0.5,
            arrow = arrow(length = unit(1.5, "mm"), type = "closed")) +
-  annotate("text", x = 5.8, y = 1.15, hjust = 0.5, size = .annot7,
+  annotate("text", x = 5.8, y = 2.23, hjust = 0.5, size = .annot7,
            fontface = "italic", colour = "grey45",
            label = "All outputs are hypotheses for prospective experimental testing") +
   labs(title = "A  NER five-module workflow (hypothesis-generating)") +
-  coord_cartesian(xlim = c(0, 11.6), ylim = c(0.5, 4.6), clip = "off") +
+  coord_cartesian(xlim = c(0, 11.6), ylim = c(1.75, 4.52), clip = "off") +
   theme_void() +
   theme(plot.title = element_text(size = .title_fs, face = "bold", hjust = 0),
         plot.margin = margin(2, 2, 2, 2, "mm"))
@@ -85,7 +85,7 @@ pC <- ggplot(top20, aes(get(slope_col), drug)) +
 # ---- Assemble (3-panel; panel D, DrugComb concordance 6/5/1, moved to
 # Supplementary Table 6; see SI-M4 NER-5 and Fig. 4 legend) -----------------
 panels <- list(pA, pB, pC)
-composite <- pA + pB + pC + plot_layout(design = "AA\nBC")
+composite <- pA + pB + pC + plot_layout(design = "AA\nBC", heights = c(1, 0.9))
 save_fig(composite, NAME, height_mm = 158.8)
 save_panels(panels, NAME)
 
