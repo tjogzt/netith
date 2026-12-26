@@ -198,9 +198,23 @@ pH <- ggplot() +
   theme(axis.text.x = element_text(size = .base_fs, lineheight = 0.95))
 
 # ---- Assemble (4 rows x 2 cols; Python gridspec 4x2) ----------------------
+# Patchwork aligns left-column y titles to the widest row label (Panels E/G),
+# which leaves A/C y titles far from their tick labels; pull only the composite
+# versions back toward the y axis.
+pA_c <- pA + labs(y = " ")
+pC_c <- pC + labs(y = " ")
 panels <- list(pA, pB, pC, pD, pE, pF, pG, pH)
-composite <- (pA | pB) / (pC | pD) / (pE | pF) / (pG | pH) +
+composite <- (pA_c | pB) / (pC_c | pD) / (pE | pF) / (pG | pH) +
   plot_layout(heights = c(1, 1, 1, 1.45))
+# Overlay A/C y-axis labels near their tick labels; patchwork otherwise aligns
+# left-column y titles to the wide row labels of Panels E/G.
+composite <- cowplot::ggdraw(composite) +
+  cowplot::draw_label("Spearman \u03c1 (n=681)", x = 0.223, y = 0.893,
+                      angle = 90, size = FONT_BASE,
+                      fontfamily = "Arial", colour = "black") +
+  cowplot::draw_label("genes", x = 0.223, y = 0.626,
+                      angle = 90, size = FONT_BASE,
+                      fontfamily = "Arial", colour = "black")
 save_fig(composite, NAME, height_mm = 195.0)
 save_panels(panels, NAME)
 
