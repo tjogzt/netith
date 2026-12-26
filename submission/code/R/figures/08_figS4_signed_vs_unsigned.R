@@ -66,7 +66,8 @@ pA <- ggplot(spec_df, aes(idx, lambda, colour = construction, linetype = constru
   scale_linetype_manual(values = c("signed" = "solid", "unsigned (|w|)" = "dashed")) +
   labs(title = "A  Normalised Laplacian eigenvalue spectra\n(representative GDSC cell lines)",
        x = "eigenvalue rank", y = "normalised eigenvalue (lambda/tr(L))") +
-  theme_pub() + theme_fig1_legend()
+  theme_pub() + theme_fig1_legend() +
+  theme(legend.direction = "horizontal", legend.box = "horizontal")
 
 gain <- data.table(
   construction = factor(c("sign-null\n(signs randomised)", "unsigned (|w|)", "signed"),
@@ -77,8 +78,9 @@ pB <- ggplot(gain, aes(construction, median_rho, fill = construction)) +
   geom_text(aes(label = sprintf("%.3f", median_rho)), vjust = -0.5, size = FONT_BASE/.pt) +
   scale_fill_manual(values = c("sign-null\n(signs randomised)" = COL_NS, "unsigned (|w|)" = COL_GDSC,
                                "signed" = COL_NETITH), guide = "none") +
-  coord_cartesian(ylim = c(0, 0.27)) +
-  annotate("text", x = 2.0, y = 0.255, hjust = 0.5, size = FONT_BASE/.pt, colour = COL_SIG,
+  coord_cartesian(ylim = c(0, 0.345)) +
+  annotate("text", x = 0.55, y = 0.335, hjust = 0, vjust = 1, size = FONT_BASE/.pt,
+           colour = COL_SIG,
            label = "signed - unsigned = 0.058\n(~25% of association strength\nattributable to edge signs)") +
   labs(title = "B  Information-gain decomposition\n(286 GDSC drugs)",
        x = NULL, y = "median Spearman \u03c1 (NetITH vs ln(IC50))") +
@@ -96,14 +98,15 @@ pC <- ggplot(dist_df, aes(NetITH, fill = construction)) +
   scale_fill_manual(values = c("signed" = COL_NETITH, "unsigned (|w|)" = COL_GDSC)) +
   labs(title = "C  NetITH distributions\n(n=1,013 GDSC cell lines)",
        x = "NetITH", y = "Density") +
-  theme_pub() + theme_fig1_legend()
+  theme_pub() + theme_fig1_legend() +
+  theme(legend.direction = "horizontal", legend.box = "horizontal")
 
 # ---- Panel D: channel decomposition (E2 amplitude-matched null) ---------------
 e2 <- jsonlite::fromJSON(file.path(RESULTS_DIR, "control", "amplitude_equalized_null.json"))
 mad_ref <- jsonlite::fromJSON(file.path(RESULTS_DIR, "control", "focused_mad_baseline.json"))
 chan <- data.table(
-  channel = factor(c("MAD\n(amplitude-only)", "NetITH\n(full)", "amplitude-equalized\n(wiring+sign)", "rewired\nequalized null"),
-                   levels = c("MAD\n(amplitude-only)", "NetITH\n(full)", "amplitude-equalized\n(wiring+sign)", "rewired\nequalized null")),
+  channel = factor(c("MAD\n(amplitude-only)", "NetITH\n(full)", "amplitude-\nequalized\n(wiring+sign)", "rewired\nequalized\nnull"),
+                   levels = c("MAD\n(amplitude-only)", "NetITH\n(full)", "amplitude-\nequalized\n(wiring+sign)", "rewired\nequalized\nnull")),
   median_rho = c(mad_ref$median_rho, e2$full_median_rho, e2$equalized_median_rho, e2$rewire_null_mean),
   sd = c(NA, NA, NA, e2$rewire_null_sd))
 pD <- ggplot(chan, aes(channel, median_rho, fill = channel)) +
@@ -112,7 +115,7 @@ pD <- ggplot(chan, aes(channel, median_rho, fill = channel)) +
                     ymax = median_rho + ifelse(is.na(sd), 0, sd)), width = 0.15) +
   geom_text(aes(label = sprintf("%.3f", median_rho)), vjust = -0.6, size = FONT_BASE/.pt) +
   scale_fill_manual(values = c("MAD\n(amplitude-only)" = COL_NS, "NetITH\n(full)" = COL_NETITH,
-                               "amplitude-equalized\n(wiring+sign)" = COL_NER, "rewired\nequalized null" = COL_REF),
+                               "amplitude-\nequalized\n(wiring+sign)" = COL_NER, "rewired\nequalized\nnull" = COL_REF),
                     guide = "none") +
   coord_cartesian(ylim = c(0, 0.32)) +
   labs(title = "D  Channel decomposition\n(286 GDSC drugs)",
