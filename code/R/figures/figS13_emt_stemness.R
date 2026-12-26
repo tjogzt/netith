@@ -199,13 +199,15 @@ pC <- ggplot(vol, aes(rho, neglogp, colour = grp)) +
   geom_vline(xintercept = 0, colour = "#89918A", linewidth = 0.3) +
   geom_point(data = vol[grp == "All genes"], alpha = 0.3, size = 0.4) +
   geom_point(data = vol[grp != "All genes"], alpha = 0.85, size = 1.6) +
-  scale_colour_manual(values = c("All genes" = COL_GREY,
-                                 "DTP-up (n=49)" = COL_EREG,
-                                 "DTP-up (n=50)" = COL_EREG)) +
+  scale_colour_manual(values = setNames(c(COL_NS, COL_EREG),
+                                          c("All genes", sprintf("DTP-up (n=%d)", length(dtp_expr))))) +
   labs(title = sprintf("C  DTP enrichment\nFisher p=%.3f, OR=%.2f",
                        res$dtp_fisher_p, res$dtp_odds_ratio),
        x = "Spearman \u03c1 (gene vs NetITH)", y = "-log10(p)") +
-  theme_pub() + theme_fig1_legend()
+  theme_pub() + theme_fig1_legend() +
+  theme(legend.direction = "horizontal", legend.box = "horizontal",
+        legend.spacing.x = unit(0.25, "cm"), legend.spacing.y = unit(0, "pt"),
+        legend.key.spacing.x = unit(0.08, "cm"))
 
 # ==============================================================================
 #  Panel D: biological anchoring summary bars (cached statistics)
@@ -219,13 +221,18 @@ bar_d[, sig := ifelse(p < 0.001, "***", ifelse(p < 0.01, "**", ifelse(p < 0.05, 
 
 pD <- ggplot(bar_d, aes(label, rho)) +
   geom_col(aes(fill = label), width = 0.6, alpha = 0.75, colour = "black", linewidth = 0.3) +
-  scale_fill_manual(values = setNames(bar_d$col, bar_d$label), name = NULL) +
+  scale_fill_manual(values = setNames(bar_d$col, bar_d$label), name = NULL,
+                    breaks = bar_d$label,
+                    labels = c("EMT (GDSC)", "mRNAsi (TCGA)", "EREG (TCGA)")) +
   geom_hline(yintercept = 0, linewidth = 0.3) +
   geom_text(aes(y = rho + ifelse(rho >= 0, 0.012, -0.010),
                 label = sprintf("r=%.3f (%s)", rho, sig)),
             size = FONT_BASE/.pt, fontface = "bold") +
   labs(title = "D  Anchoring summary\n(*** p<0.001; ** p<0.01; * p<0.05; ns p\u22650.05)", x = NULL, y = "Spearman \u03c1 with NetITH") +
-  theme_pub() + theme_fig1_legend()
+  theme_pub() + theme_fig1_legend() +
+  theme(legend.direction = "horizontal", legend.box = "horizontal",
+        legend.spacing.x = unit(0.16, "cm"), legend.spacing.y = unit(0, "pt"),
+        legend.key.spacing.x = unit(0.02, "cm"), legend.key.width = unit(0.18, "cm"))
 
 # ==============================================================================
 #  composite + save
