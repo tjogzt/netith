@@ -17,7 +17,7 @@ while (!file.exists(file.path(.d, "data", "collectri_network.csv")) && nchar(.d)
 PROJECT_ROOT <- .d
 CODE_DIR <- file.path(PROJECT_ROOT, "code", "R")
 source(file.path(CODE_DIR, "00_global_config.R"))
-suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork) })
+suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork); library(ggrepel) })
 
 NAME <- "FigS10_perturb_seq"
 DEP <- file.path(RESULTS_DIR, "depmap")
@@ -40,8 +40,15 @@ vp[, sig_class := factor(ifelse(!sig, "n.s.",
                          levels = c("Sig. d > 0", "Sig. d < 0", "n.s."))]
 vp <- vp[order(sig)]
 
+labA <- head(vp[order(fdr)], 6)
 pA <- ggplot(vp, aes(cohens_d, neg_log_p, colour = sig_class)) +
   geom_point(aes(size = sig, alpha = sig), shape = 16) +
+  geom_text_repel(data = labA, aes(x = cohens_d, y = neg_log_p, label = gene),
+                  inherit.aes = FALSE, size = FONT_BASE / .pt, fontface = "italic",
+                  family = "Arial", colour = COL_NETITH,
+                  box.padding = 0.30, point.padding = 0.25, min.segment.length = 0,
+                  segment.colour = "#6F7A73", segment.size = 0.25,
+                  bg.colour = "white", bg.r = 0.10, max.overlaps = Inf, seed = SEED) +
   scale_size_manual(values = c(`FALSE` = 0.3, `TRUE` = 1.2), guide = "none") +
   scale_alpha_manual(values = c(`FALSE` = 0.15, `TRUE` = 0.6), guide = "none") +
   scale_colour_manual(values = c("Sig. d > 0" = COL_NER, "Sig. d < 0" = COL_SIG,
@@ -75,11 +82,13 @@ pB <- ggplot(tb, aes(indirect_ab, tf, colour = direction)) +
                                  "CI crosses 0" = COL_NS), name = NULL) +
   scale_x_continuous(expand = expansion(mult = c(0.08, 0.32))) +
   labs(title = "B  TF perturbation mediation",
+       subtitle = "right labels: proportion mediated (%)",
        x = "Indirect effect (a \u00d7 b), bootstrap 95% CI", y = NULL) +
   theme_pub() +
   theme(legend.position = "top", legend.direction = "horizontal",
         legend.key.width = unit(0.20, "cm"), legend.key.height = unit(0.15, "cm"),
-        legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(1, "pt"))
+        legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(1, "pt"),
+        plot.subtitle = element_text(size = FONT_BASE, colour = COL_REF))
 
 # ---- Panel C: perturbation-drug signature coherence ---------------------------
 pds <- fread(file.path(DEP, "ext_d5_perturb_drug_signature.csv"))
