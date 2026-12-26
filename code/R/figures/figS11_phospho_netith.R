@@ -30,6 +30,9 @@ stopifnot(all(c("cell_line", "phospho_netith", "original_netith") %in% names(ph)
 ph <- ph[is.finite(phospho_netith) & is.finite(original_netith)]
 rho5 <- cor(ph$original_netith, ph$phospho_netith, method = "spearman")
 n_ph <- nrow(ph)
+fitA <- lm(phospho_netith ~ original_netith, data = ph)
+bA <- coef(fitA)
+r2A <- summary(fitA)$r.squared
 
 pA <- ggplot(ph, aes(original_netith, phospho_netith)) +
   geom_smooth(method = "lm", formula = y ~ x, se = TRUE,
@@ -37,7 +40,8 @@ pA <- ggplot(ph, aes(original_netith, phospho_netith)) +
   geom_point(colour = COL_NETITH, size = 0.5, alpha = 0.3, shape = 16) +
   annotate("text", x = Inf, y = -Inf, hjust = 1.1, vjust = -0.8, size = FONT_BASE/.pt,
            fontface = "bold",
-           label = sprintf("\u03c1=%.2f\nn=%d", rho5, n_ph)) +
+           label = sprintf("\u03c1=%.2f\nn=%d\nOLS: y=%.2fx + %.2f\nR\u00b2=%.2f",
+                           rho5, n_ph, unname(bA[2]), unname(bA[1]), r2A)) +
   labs(title = "A  Phospho-NetITH vs. expression NetITH",
        x = "Expression NetITH", y = "Phospho-NetITH") +
   theme_pub()
@@ -79,6 +83,9 @@ kp[, pathway := factor(pathway, levels = pathway[order(n_kinases)])]  # ascendin
 
 pC <- ggplot(kp, aes(n_kinases, pathway)) +
   geom_col(fill = COL_PHOSPHO, alpha = 0.6, width = 0.6) +
+  geom_text(aes(label = n_kinases), hjust = -0.20, size = FONT_BASE/.pt,
+            colour = COL_REF) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.18))) +
   labs(title = "C  Pathway-level phosphosite variance decomposition",
        x = "Kinases per pathway (n)", y = NULL) +
   theme_pub()
