@@ -61,7 +61,8 @@ pB <- ggplot(dca, aes(delta_vs_treatall_tau20, y)) +
                 label = lab, hjust = ifelse(delta_vs_treatall_tau20 >= 0, 0, 1)),
             size = FONT_BASE/.pt) +
   scale_x_continuous(expand = expansion(mult = c(0.55, 0.55))) +
-  scale_y_continuous(breaks = dca$y, labels = sprintf("%s (%d)", dca$cancer, dca$n)) +
+  scale_y_continuous(breaks = dca$y, labels = sprintf("%s (%d)", dca$cancer, dca$n),
+                     expand = expansion(add = c(1.0, 0.5))) +
   labs(title = "B  DCA: delta net benefit\nvs treat-all (tau=0.20)",
        x = "Delta net benefit (NetITH model vs. treat-all)", y = NULL) +
   theme_pub()
