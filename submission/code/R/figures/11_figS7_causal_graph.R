@@ -39,6 +39,7 @@ set.seed(SEED)
 g <- igraph::graph_from_data_frame(edges[, .(from, to, w, ap1)], directed = TRUE)
 lo <- igraph::layout_with_fr(g, niter = 1000)
 nd <- data.frame(name = igraph::V(g)$name, x = lo[, 1], y = lo[, 2])
+nd$degree <- as.integer(igraph::degree(g)[nd$name])
 edf <- igraph::as_data_frame(g, what = "edges")
 edf <- data.table::as.data.table(edf)
 edf$x <- nd$x[match(edf$from, nd$name)]
@@ -56,21 +57,22 @@ edf[, `:=`(xs = x + dx / len * rad, ys = y + dy / len * rad,
 
 pA <- ggplot() +
   geom_curve(data = edf, aes(xs, ys, xend = xe, yend = ye, colour = ap1, linewidth = w),
-             curvature = 0.15, alpha = 0.80, lineend = "round",
-             arrow = arrow(type = "closed", length = unit(0.12, "inches"), angle = 25)) +
+             curvature = 0.15, alpha = 0.90, lineend = "round",
+             arrow = arrow(type = "closed", length = unit(0.14, "inches"), angle = 28)) +
   # AP-1-family edges (JUN/FOS/ATF sources) in COL_NER, matching the JUN/AP-1
   # emphasis colour used in Fig3F; COL_TCGA/COL_GDSC are reserved for cohorts.
-  scale_colour_manual(values = c(`TRUE` = COL_NER, `FALSE` = COL_REF),
+  scale_colour_manual(values = c(`TRUE` = COL_NER, `FALSE` = COL_ACCENT),
                       name = NULL,
                       labels = c(`TRUE` = "AP-1 family edge", `FALSE` = "other edge")) +
-  scale_linewidth_continuous(range = c(0.3, 2.0), name = NULL,
+  scale_linewidth_continuous(range = c(0.45, 2.2), name = NULL,
                              labels = function(x) sprintf("|r| = %.2f", x),
                              guide = guide_legend(override.aes = list(colour = "grey40"))) +
-  geom_point(data = nd, aes(x, y), size = 8, shape = 21, fill = COL_NETITH,
+  geom_point(data = nd, aes(x, y, size = degree), shape = 21, fill = COL_NETITH,
              colour = COL_NETITH, alpha = 0.85) +
+  scale_size_continuous(range = c(4, 10), breaks = c(2, 4, 6), name = "Node degree") +
   geom_text_repel(data = nd, aes(x, y, label = name), size = FONT_BASE/.pt,
                   fontface = "bold", seed = SEED, box.padding = 0.55,
-                  point.padding = 0.55, point.size = 5.5,
+                  point.padding = 0.55, point.size = 7.0,
                   force = 8, force_pull = 0,
                   min.segment.length = 0,
                   segment.colour = "grey65", segment.size = 0.3,
@@ -83,6 +85,7 @@ pA <- ggplot() +
   theme_fig1_legend() +
   theme(legend.position = "right", legend.direction = "vertical",
         legend.box = "vertical", legend.spacing.y = unit(0.25, "cm"),
+        legend.title = element_text(size = FONT_BASE),
         legend.text = element_text(size = FONT_BASE),
         plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5),
         plot.margin = margin(2, 2, 2, 2, "mm"))
