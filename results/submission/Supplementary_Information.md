@@ -523,7 +523,7 @@ Per-dataset funnel of sample numbers from raw profiling to final analysis (GDSC,
 
 ![Supplementary Figure 12](figures/FigS12_teschendorff_benchmark.png)
 
-**Supplementary Fig. 12: Teschendorff signaling entropy benchmark.** (A) Signaling entropy vs. NetITH (n=507 GDSC cell lines; Spearman ρ=0.193, p=1.2×10⁻⁵); weakly correlated, distinct construct. (B) Distribution comparison (NetITH vs. signaling entropy). (C) Benchmark summary statistics. (Directional consistency, 286/286 drugs ρ≥0, is reported in the text and shown in main Fig. 2B.) Signaling entropy computed on the 800 most variable GDSC genes with a correlation-derived adjacency matrix (|Pearson r| thresholded at the 97th percentile of |r|, the top 3%; correlation-weighted; SI-M3).
+**Supplementary Fig. 12: Teschendorff signaling entropy benchmark.** (A) Signaling entropy vs. NetITH (n=507 GDSC cell lines; Spearman ρ=0.193, p=1.2×10⁻⁵); weakly correlated, distinct construct. (B) Distribution comparison (NetITH vs. signaling entropy). (C) Benchmark summary table: cell lines compared, SR–NetITH correlation, NetITH directional consistency, and the number of NetITH FDR<0.05 drugs (BH). (Directional consistency, 286/286 drugs ρ≥0, is reported in the text and shown in main Fig. 2B.) Signaling entropy computed on the 800 most variable GDSC genes with a correlation-derived adjacency matrix (|Pearson r| thresholded at the 97th percentile of |r|, the top 3%; correlation-weighted; SI-M3).
 
 ![Supplementary Figure 13](figures/FigS13_emt_stemness_dtp.png)
 

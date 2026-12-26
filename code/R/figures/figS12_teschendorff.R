@@ -59,7 +59,10 @@ pB <- ggplot(db, aes(value, fill = metric, colour = metric)) +
   guides(fill = guide_legend(override.aes = list(colour = NA, linewidth = 0.2)),
          colour = "none") +
   labs(title = "B  Distribution Comparison", x = "Entropy Value", y = "Density") +
-  theme_pub() + theme_fig1_legend()
+  theme_pub() + theme_fig1_legend() +
+  theme(legend.direction = "horizontal", legend.box = "horizontal",
+        legend.spacing.x = unit(0.25, "cm"), legend.spacing.y = unit(0, "pt"),
+        legend.key.spacing.x = unit(0.08, "cm"))
 
 # BH-corrected FDR (the cached CSV fdr column was computed as Bonferroni p*n by
 # the legacy Python pipeline; manuscript reports BH=276 -- recompute properly)
@@ -75,23 +78,31 @@ dc <- data.table(
 # Panel C (directional consistency bar chart) removed: redundant with the
 # 286/286 positive-direction result shown in Fig. 2B and reported in the text.
 
-# ---- Panel D: benchmark summary (text) -----------------------------------------
-lines <- c(
-  sprintf("Cell lines compared: %d", nn),
-  sprintf("SR-NetITH correlation: ρ=%.3f", rho),
-  "NetITH directional consistency: 100%",
-  sprintf("NetITH FDR<0.05 drugs: %d/%d (BH)", bh_n, bm$netith_total_drugs[1]),
-  "",
-  "Key Finding:",
-  "NetITH (CollecTRI TF-target)",
-  "and Signaling Entropy (STRING PPI)",
-  "represent complementary network views",
-  "of tumor functional heterogeneity.")
-pC <- ggplot() + xlim(0, 1) + ylim(0, 1) +
-  annotate("text", x = 0.04, y = 0.96, hjust = 0, vjust = 1, size = FONT_BASE/.pt,
-           label = paste(lines, collapse = "\n")) +
-  theme_void() +
-  labs(title = "C  Benchmark Summary") +
+# ---- Panel C: benchmark summary (compact table) ---------------------------------
+sm <- data.table(
+  metric = c("Cell lines compared",
+             "SR\u2013NetITH correlation",
+             "NetITH directional consistency",
+             "NetITH drugs FDR<0.05 (BH)"),
+  value  = c(sprintf("%d", nn),
+             sprintf("\u03c1=%.3f (p=%.1e)", rho, pv),
+             sprintf("100%% (%d/%d)", bm$netith_total_drugs[1], bm$netith_total_drugs[1]),
+             sprintf("%d/%d (%.1f%%)", bh_n, bm$netith_total_drugs[1],
+                     100 * bh_n / bm$netith_total_drugs[1])))
+sm[, y := rev(seq_len(.N))]
+
+pC <- ggplot(sm, aes(y = y)) +
+  geom_text(aes(x = 0.02, label = metric), hjust = 0, size = FONT_BASE/.pt,
+            family = "Arial", colour = COL_REF) +
+  geom_text(aes(x = 0.62, label = value), hjust = 0, size = FONT_BASE/.pt,
+            family = "Arial", fontface = "bold", colour = COL_NETITH) +
+  annotate("text", x = 0.02, y = 5.05, label = "Metric", hjust = 0,
+           size = FONT_BASE/.pt, family = "Arial", fontface = "bold", colour = "black") +
+  annotate("text", x = 0.62, y = 5.05, label = "Value", hjust = 0,
+           size = FONT_BASE/.pt, family = "Arial", fontface = "bold", colour = "black") +
+  xlim(0, 1) + ylim(0.45, 5.45) +
+  labs(title = "C  Benchmark summary") +
+  theme_void(base_size = FONT_BASE, base_family = "Arial") +
   theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5),
         plot.margin = margin(2, 2, 2, 2, "mm"))
 
