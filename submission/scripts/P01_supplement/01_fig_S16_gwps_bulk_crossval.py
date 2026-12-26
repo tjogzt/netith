@@ -147,9 +147,9 @@ C_AP1 = '#A9832F'
 C_CTRL = '#89918A'
 C_GREY = '#EFE1A2'
 
-fig = plt.figure(figsize=(6.85, 3.35), facecolor='white')
-gs = fig.add_gridspec(1, 3, width_ratios=[1.15, 0.95, 1.12],
-                      wspace=0.55, left=0.16, right=0.985, top=0.90, bottom=0.24)
+fig = plt.figure(figsize=(6.85, 4.30), facecolor='white')
+gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.12],
+                      wspace=0.38, hspace=0.55, left=0.19, right=0.985, top=0.94, bottom=0.11)
 
 # (A) forest
 axA = fig.add_subplot(gs[0, 0])
@@ -193,7 +193,7 @@ for j, i in enumerate(order):
 axB.text(0.02, 1.04, 'B', transform=axB.transAxes, fontsize=10, fontweight='bold', va='bottom')
 
 # (C) genome-wide calibration
-axC = fig.add_subplot(gs[0, 2])
+axC = fig.add_subplot(gs[1, :])
 gm = (gene_of != 'non-targeting') & ~np.isnan(fe) & np.isfinite(neth)
 zero_mask = gm & (fe == 0)
 n_zero = int(zero_mask.sum())
