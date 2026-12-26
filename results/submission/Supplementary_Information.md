@@ -519,7 +519,7 @@ Per-dataset funnel of sample numbers from raw profiling to final analysis (GDSC,
 
 ![Supplementary Figure 11](figures/FigS11_phospho_netith.png)
 
-**Supplementary Fig. 11: Phospho-NetITH (signaling-layer extension).** (A) Phospho-NetITH vs. expression NetITH (n=911 cell lines; Spearman ρ=0.52). (B) Top 12 drugs with the largest change in |ρ| between the phospho- and expression-layer correlations (best: *Sepantronium bromide*, |ρ| 0.001→0.016, +1,474%). (C) Pathway-level phosphosite coverage (kinases per pathway). Phospho-NetITH adds no pharmacologically actionable signal beyond the transcriptomic layer (1/286 drugs improved).
+**Supplementary Fig. 11: Phospho-NetITH (signaling-layer extension).** (A) Phospho-NetITH vs. expression NetITH (n=911 cell lines; Spearman ρ=0.52); points are cell lines and the ochre line is the ordinary least-squares fit with 95% confidence band (linear R²=0.23; a quadratic fit did not improve this, R²=0.23). (B) Top 12 drugs with the largest change in |ρ| between the phospho- and expression-layer correlations, ordered by improvement (best: *Sepantronium bromide*, |ρ| 0.001→0.016, +1,474%); bars show expression-layer (grey) and phospho-layer (ochre) |ρ|. (C) Pathway-level phosphosite coverage (kinases per pathway), sorted by kinase count. Phospho-NetITH adds no pharmacologically actionable signal beyond the transcriptomic layer (1/286 drugs improved).
 
 ![Supplementary Figure 12](figures/FigS12_teschendorff_benchmark.png)
 

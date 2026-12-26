@@ -32,6 +32,8 @@ rho5 <- cor(ph$original_netith, ph$phospho_netith, method = "spearman")
 n_ph <- nrow(ph)
 
 pA <- ggplot(ph, aes(original_netith, phospho_netith)) +
+  geom_smooth(method = "lm", formula = y ~ x, se = TRUE,
+              colour = COL_NER, fill = COL_NER, alpha = 0.15, linewidth = 0.55) +
   geom_point(colour = COL_NETITH, size = 0.5, alpha = 0.3, shape = 16) +
   annotate("text", x = Inf, y = -Inf, hjust = 1.1, vjust = -0.8, size = FONT_BASE/.pt,
            fontface = "bold",
@@ -63,13 +65,16 @@ pB <- ggplot(top12) +
   labs(title = "B  Top drugs: |\u03c1| improvement with Phospho-NetITH",
        x = "|Spearman \u03c1| with IC50", y = NULL) +
   theme_pub() +
-  theme_fig1_legend()
+  theme_fig1_legend() +
+  theme(legend.direction = "horizontal", legend.box = "horizontal",
+        legend.spacing.x = unit(0.25, "cm"), legend.spacing.y = unit(0, "pt"),
+        legend.key.spacing.x = unit(0.08, "cm"))
 
 # ---- Panel C: pathway-level kinase counts (phosphosite decomposition) --------
 kp <- fread(file.path(DEP, "ext_d6_kinase_pathway_netith.csv"))
 stopifnot(all(c("n_kinases", "mean_phospho_netith", "rho_with_original") %in% names(kp)))
 kp[, pathway := V1]                       # unnamed first column = pathway name
-kp[, pathway := factor(pathway, levels = rev(V1))]   # file order: top = last (barh-like)
+kp[, pathway := factor(pathway, levels = pathway[order(n_kinases)])]  # ascending levels -> largest on top
 
 pC <- ggplot(kp, aes(n_kinases, pathway)) +
   geom_col(fill = COL_PHOSPHO, alpha = 0.6, width = 0.6) +
