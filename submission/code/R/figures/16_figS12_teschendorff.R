@@ -64,57 +64,15 @@ pB <- ggplot(db, aes(value, fill = metric, colour = metric)) +
         legend.spacing.x = unit(0.25, "cm"), legend.spacing.y = unit(0, "pt"),
         legend.key.spacing.x = unit(0.08, "cm"))
 
-# BH-corrected FDR (the cached CSV fdr column was computed as Bonferroni p*n by
-# the legacy Python pipeline; manuscript reports BH=276 -- recompute properly)
-drug_corr_full <- data.table::fread(file.path(RESULTS_DIR, "gdsc", "gdsc_drug_netith_correlations.csv"))
-bh_n <- sum(p.adjust(drug_corr_full$p_spearman, method = "BH") < 0.05)
-
-# ---- Panel C: directional consistency (286 GDSC drugs) -------------------------
-dc <- data.table(
-  y     = 0:1,
-  label = c("NetITH\n(CollecTRI)", "Signaling\nEntropy\n(STRING)"),
-  pct   = 100,
-  col   = c(COL_NETITH, COL_GREY))
-# Panel C (directional consistency bar chart) removed: redundant with the
-# 286/286 positive-direction result shown in Fig. 2B and reported in the text.
-
-# ---- Panel C: benchmark summary (compact table) ---------------------------------
-sm <- data.table(
-  metric = c("Cell lines compared",
-             "SR\u2013NetITH correlation",
-             "NetITH directional consistency",
-             "NetITH drugs FDR<0.05 (BH)"),
-  value  = c(sprintf("%d", nn),
-             sprintf("\u03c1=%.3f (p=%.1e)", rho, pv),
-             sprintf("100%% (%d/%d)", bm$netith_total_drugs[1], bm$netith_total_drugs[1]),
-             sprintf("%d/%d (%.1f%%)", bh_n, bm$netith_total_drugs[1],
-                     100 * bh_n / bm$netith_total_drugs[1])))
-sm[, y := rev(seq_len(.N))]
-
-pC <- ggplot(sm, aes(y = y)) +
-  geom_text(aes(x = 0.02, label = metric), hjust = 0, size = FONT_BASE/.pt,
-            family = "Arial", colour = COL_REF) +
-  geom_text(aes(x = 0.62, label = value), hjust = 0, size = FONT_BASE/.pt,
-            family = "Arial", fontface = "bold", colour = COL_NETITH) +
-  annotate("text", x = 0.02, y = 5.05, label = "Metric", hjust = 0,
-           size = FONT_BASE/.pt, family = "Arial", fontface = "bold", colour = "black") +
-  annotate("text", x = 0.62, y = 5.05, label = "Value", hjust = 0,
-           size = FONT_BASE/.pt, family = "Arial", fontface = "bold", colour = "black") +
-  xlim(0, 1) + ylim(0.45, 5.45) +
-  labs(title = "C  Benchmark summary") +
-  theme_void(base_size = FONT_BASE, base_family = "Arial") +
-  theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5),
-        plot.margin = margin(2, 2, 2, 2, "mm"))
-
-# ---- composite + save -----------------------------------------------------------
-p <- (pA | pB) / pC
-save_fig(p, NAME, height_mm = H_MM)
-save_panels(list(pA, pB, pC), NAME)
+# ---- composite + save (panels A and B only; no text-only panel) ------------------
+p <- pA | pB
+save_fig(p, NAME, height_mm = 64.0)
+save_panels(list(pA, pB), NAME)
 
 # ---- print key numbers (must match cached CSV) -----------------------------------
 cat("=== EDFig6 key numbers ===\n")
 cat(sprintf("SR vs NetITH (recomputed): rho=%.4f, p=%.2e, n=%d\n", rho, pv, nn))
 cat(sprintf("Cached benchmark CSV    : rho=%.4f, p=%.2e, n_common=%d\n",
             bm$sr_netith_rho[1], bm$sr_netith_p[1], bm$n_common[1]))
-cat(sprintf("NetITH directional consistency: %.0f%% | FDR<0.05 drugs (BH): %d/%d\n",
-            bm$netith_directional_consistency[1] * 100, bh_n, bm$netith_total_drugs[1]))
+cat(sprintf("NetITH directional consistency: %.0f%%\n",
+            bm$netith_directional_consistency[1] * 100))
