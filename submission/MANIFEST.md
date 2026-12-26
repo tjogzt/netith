@@ -34,7 +34,7 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `code/R/environment_R.txt` | 223 | `dc3445b9e6db13770a7e6274e3d727be98d4045969e953bb799089301ea5b010` |
 | `code/R/figures/01_fig1_definition.R` | 9806 | `3cf9170f486581f17478700af5ac2702de79f2f5b918201dcd292114633337c4` |
 | `code/R/figures/02_fig2_drug_response.R` | 12037 | `3e41c16f9b9b8f755a99ef7f9bfa6030d0a979a327674eda5a080340365f78cc` |
-| `code/R/figures/03_fig3_robustness.R` | 14832 | `699f08cfd3f666cc71c440691303905332d0ba15dafd8a04f40e2ba1a70ed62f` |
+| `code/R/figures/03_fig3_robustness.R` | 15215 | `3e9e7c6e5f23e1e9a3ccc1d240006a3cf1924baaaa31e178dfa6db1b36176971` |
 | `code/R/figures/04_fig4_ner_hypothesis.R` | 5742 | `2c05ddf3e8eb3f44100d1fe8cedd0bd20ce88b7257da332fcbac456173aa773c` |
 | `code/R/figures/05_figS1_spatial.R` | 5623 | `611f5548efa1f87aa4483e4c6d5e0bf23c3859bad71a80b43b6699d480ba1581` |
 | `code/R/figures/06_figS2_sample_flow.R` | 6915 | `190eee66c02a5753bf19fa1f1e24090430d98b2537186908f13db8955e0f8c11` |
@@ -70,8 +70,8 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/Fig1_netith_definition_distribution.png` | 179178 | `cb6d419e5b99d534b8dc4ea859a816cb3a3f019e4f9c6e79278147e044a7cd68` |
 | `figures/Fig2_drug_response_clinical.pdf` | 67398 | `a41e25edff5452d07ff6c85590b67a33e345d6d32ec8c1d2ee654c033e02ad06` |
 | `figures/Fig2_drug_response_clinical.png` | 390132 | `a91276a7b486b7b539de0b70f255b4043f7d4538eecda532cacf14e0f070d625` |
-| `figures/Fig3_robustness_construct_validity.pdf` | 159586 | `13604db0236e3ef4235d1184ec953b667661d27efa167e45723dd68bd1531416` |
-| `figures/Fig3_robustness_construct_validity.png` | 397367 | `70dccc02d62815127a4fe0351c4e2b4964c0549c19c5a442e056a0c4b2ee1e76` |
+| `figures/Fig3_robustness_construct_validity.pdf` | 166620 | `20766a355af6236b2bc3cc25f71bc485d5ae44599b54896019354af3cac86976` |
+| `figures/Fig3_robustness_construct_validity.png` | 402077 | `020d59e85b4e9aa349086f5a964874a3a7a33730a348619e2ab4a22026002c75` |
 | `figures/Fig4_ner_hypothesis_generation.pdf` | 60082 | `bb8aa4af8189a2fa68183192d6fcdc5b97ac24c73e4ce68911f97f4ea4147f07` |
 | `figures/Fig4_ner_hypothesis_generation.png` | 161694 | `716ab8358aeab5349215e61aee38d4de35f5fe2363ecadae7561f8e5dc98c0dd` |
 | `figures/FigS10_perturb_seq.pdf` | 530421 | `6b91b6949c0aa0271e7c894024671ad33ab89eee16e6332d3750cc731a743717` |
@@ -108,9 +108,9 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/FigS9_proliferation_mediation.png` | 215451 | `6414fd307ea10ae0e35aa7427d479d043ac9b84777bb35e886c312deeb0f2125` |
 | `manuscript/Author_Biosketches.md` | 9206 | `f565358db73386237ee9ad977a963a2cf9b156369fea4e42e4388a7e16a3e48b` |
 | `manuscript/Cover_Letter.pdf` | 69696 | `eebd16a49ab0dc1061cfb66c74e3688b8077fcb17273c869586a68b8c8bad963` |
-| `manuscript/MANUSCRIPT_DRAFT.pdf` | 462568 | `b3e0aa8ec39e018d1b37adbba9b245b945853f788cdcb6ec6a735d706b5c281d` |
+| `manuscript/MANUSCRIPT_DRAFT.pdf` | 468949 | `d85018863e163f1eefea44119199dace3b7239e7af77d4ac8975a3d7f9e339be` |
 | `manuscript/REPORTING_SUMMARY.md` | 8532 | `e62bc9efcd328b706c9be929f833e70b5679045e373a82f89dc31e2639b375da` |
-| `manuscript/Supplementary_Information.pdf` | 3679151 | `a866ca96a10eef318be6070e00f7b2c8fbe431a6ae834988ce6cd1465ca9b447` |
+| `manuscript/Supplementary_Information.pdf` | 3679149 | `c6ef353dc21b33cfce13ba6cd5ef2543f0cf208eed028b5475d8cd6bed41f678` |
 | `manuscript/eTOC_blurb.md` | 724 | `56fb14da52703bfbf485c29613f6c4fcdfd4aaa5e86a04bcffa0f3c6dd9a79ee` |
 | `manuscript/graphical_abstract.pdf` | 49274 | `c8a0cd2a6b9c451d9080bfbc7d383b047dbac1cce9b375cdb3f59f9f0080060c` |
 | `manuscript/graphical_abstract.png` | 768351 | `a98ff9a9bf535db7b1b60c364002f66fdbcb0f2296d2a0ea3064c4e787d5632a` |

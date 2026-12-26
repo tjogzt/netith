@@ -88,25 +88,31 @@ cv[, grp := fifelse(both_sig == TRUE & concordant == TRUE,
 cv[, grp := factor(grp, levels = c(sprintf("Concordant significant (n=%d)", sum(both_sig == TRUE & concordant == TRUE)),
                                    sprintf("Other tested (n=%s)", format(sum(!(both_sig == TRUE & concordant == TRUE)), big.mark = ","))))]
 sel_d <- cv[both_sig == TRUE & concordant == TRUE]
-sel_tf <- sel_d[is_tf == TRUE]
+sel_tf <- sel_d[is_tf == TRUE][order(match(gene, c("PAX5", "SPI1", "IRF2")))]
 stopifnot(nrow(sel_d) == 62L, nrow(sel_tf) == 3L,
           setequal(as.character(sel_tf$gene), c("IRF2", "PAX5", "SPI1")))
 n_conc_d <- nrow(sel_d)
 max_d_expr <- cv[, max(abs(dnetith_expr))]
-pD <- ggplot(cv, aes(d_expr, d_ceres)) +
+cv[, sel_d := both_sig == TRUE & concordant == TRUE]
+cv[, pt_size := ifelse(sel_d, 1.5, 0.45)]
+cv[, pt_alpha := ifelse(sel_d, 0.90, 0.28)]
+cv <- cv[order(sel_d)]   # draw non-significant cloud first, significant points last
+pD <- ggplot(cv, aes(d_expr, d_ceres, colour = grp)) +
   geom_hline(yintercept = 0, colour = "grey60", linetype = "dashed", linewidth = 0.3) +
   geom_vline(xintercept = 0, colour = "grey60", linetype = "dashed", linewidth = 0.3) +
-  geom_point(data = cv[grp == levels(cv$grp)[2]],
-             aes(colour = grp), size = 0.45, alpha = 0.28, shape = 16) +
-  geom_point(data = cv[grp == levels(cv$grp)[1]],
-             aes(colour = grp), size = 1.5, alpha = 0.9, shape = 16) +
+  geom_point(size = cv$pt_size, alpha = cv$pt_alpha, shape = 16) +
   geom_text_repel(data = sel_tf, aes(label = gene), size = FONT_BASE/.pt,
-                  fontface = "bold", colour = COL_NER, box.padding = 0.25,
-                  point.padding = 0.15, min.segment.length = 0, segment.size = 0.2,
-                  max.overlaps = Inf, seed = 49) +
-  scale_colour_manual(values = setNames(c(COL_NER, COL_REF), levels(cv$grp)), name = NULL) +
+                  fontface = "italic", colour = COL_NER,
+                  bg.colour = "white", bg.r = 0.18,
+                  nudge_x = c(-0.15, -0.15, 0.0), nudge_y = c(0, 0, -0.10),
+                  box.padding = 0.35, point.padding = 0.25,
+                  min.segment.length = 0, segment.size = 0.2,
+                  segment.colour = "grey40", max.overlaps = Inf, seed = 49) +
+  scale_colour_manual(values = setNames(c(COL_NER, COL_REF), levels(cv$grp)),
+                      breaks = levels(cv$grp), name = NULL) +
   guides(colour = guide_legend(order = 1,
-                               override.aes = list(size = c(1.5, 0.7), alpha = c(0.9, 0.35)))) +
+                               override.aes = list(size = c(1.5, 0.45),
+                                                   alpha = c(0.90, 0.28)))) +
   labs(title = "D  CRISPR\u2013expression convergence",
        x = "d (expression stratification)", y = "d (CRISPR essentiality)") +
   theme_pub() +
