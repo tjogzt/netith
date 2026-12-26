@@ -33,24 +33,24 @@ flows <- list(
   "GDSC cell lines" = list(
     list("RNA expression", "1,018 profiled samples"),
     list("Mapped cell lines", "1,013 with expression\n+ NetITH"),
-    list("Drug screening", "286 drugs; 969 cell lines\nwith IC50;\n\u2265900 per drug"),
+    list("Drug screening", "286 drugs; 969 lines\nwith IC50;\n\u2265900 per drug"),
     list("Analysis", "1,013 lines, 286 drugs\n(per-drug n reported)")),
   "TCGA tumours" = list(
-    list("RNA expression", "10,535 tumour samples\n(TOIL)"),
+    list("RNA expression", "10,535 tumour\nsamples (TOIL)"),
     list("NetITH computed", "11,069 samples\n(9,710 tumours +\n744 normal)"),
     list("Survival annotation", "9,633 tumour samples\nwith OS"),
     list("Meta-analysis", "26 cancer types,\n3,073 events")),
   "GSE25066" = list(
-    list("Profiled", "508 patients\n(Affymetrix HG-U133A)"),
-    list("NetITH + pCR annotation", "306 patients"),
+    list("Profiled", "508 patients\n(Affymetrix\nHG-U133A)"),
+    list("NetITH + pCR", "306 patients\n(annotated)"),
     list("pCR events", "57 pCR (18.6%)")),
   "IMvigor210" = list(
     list("RNA-seq", "348 patients"),
-    list("Response annotation", "298 (68 CR/PR)"),
-    list("Multivariable model", "205 complete cases")),
+    list("Response", "298 (68 CR/PR)"),
+    list("Multivariable", "205 complete\ncases")),
   "Single-cell compendium" = list(
-    list("Raw", "355,941 cells\n167 samples / 223 patients\n9 cancer types"),
-    list("Post-QC", "24,943 cells / 113 patients\n(7 types)"),
+    list("Raw", "355,941 cells\n167 samples / 223 pts\n9 cancer types"),
+    list("Post-QC", "24,943 cells /\n113 patients\n(7 types)"),
     list("+ GSE131907", "6,834 cells / 58 patients\n(lung)"),
     list("Total", "31,777 cells reported"))
 )
@@ -59,23 +59,23 @@ flows <- list(
 col_plot <- function(title, stages) {
   n <- length(stages)
   yc <- seq(0.93, by = -0.27, length.out = n)          # box centres (pitch 0.27)
-  p <- ggplot() + xlim(0, 1) + ylim(0.02, 1.18) +
+  p <- ggplot() + xlim(0, 1) + ylim(-0.02, 1.06) +
     labs(title = title) +
     theme_void(base_size = FONT_BASE) +
     theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5,
-                                    margin = margin(b = 3, unit = "mm")))
+                                    margin = margin(b = 0.8, unit = "mm")))
   for (i in seq_len(n)) {
     p <- p +
       annotate("rect", xmin = 0.02, xmax = 0.98,
-               ymin = yc[i] - 0.105, ymax = yc[i] + 0.105,
+               ymin = yc[i] - 0.12, ymax = yc[i] + 0.12,
                fill = COL_NETITH, alpha = 0.10, colour = COL_NETITH, linewidth = 0.5) +
       annotate("text", x = 0.5, y = yc[i] + 0.070, size = FONT_BASE/.pt, fontface = "bold",
                label = stages[[i]][1]) +
-      annotate("text", x = 0.5, y = yc[i] + 0.010, size = FONT_BASE/.pt, colour = COL_SIG,
+      annotate("text", x = 0.5, y = yc[i] + 0.018, size = FONT_BASE/.pt, colour = COL_SIG,
                vjust = 1, lineheight = 0.95, label = stages[[i]][2])
     if (i < n) {
       p <- p + annotate("segment", x = 0.5, xend = 0.5,
-                        y = yc[i] - 0.13, yend = yc[i + 1] + 0.13,
+                        y = yc[i] - 0.125, yend = yc[i + 1] + 0.125,
                         arrow = arrow(length = unit(1.2, "mm"), type = "closed"),
                         colour = "grey50", linewidth = 0.4)
     }
