@@ -507,7 +507,7 @@ Per-dataset funnel of sample numbers from raw profiling to final analysis (GDSC,
 
 ![Supplementary Figure 8](figures/FigS8_crispr_volcano.png)
 
-**Supplementary Fig. 8: CRISPR–NetITH correlation landscape (DepMap 26Q1 Chronos).** Volcano of per-gene Spearman correlations between NetITH and CRISPR gene effect (Chronos) across 605 GDSC cell lines matched to DepMap: 17,931 genes with per-gene Spearman estimates (18,435 genes tested in the differential-dependency analysis of Fig. 3b; SI-N17); 21 genes exceed the Bonferroni threshold (p<2.8×10⁻⁶ = 0.05/17,931; dashed line); ρ ranges from −0.35 to +0.28. Even the strongest single-gene dependencies leave NetITH largely unexplained (|ρ|≤0.35), consistent with the network-level nature of the score (Fig. 3b).
+**Supplementary Fig. 8: CRISPR–NetITH correlation landscape (DepMap 26Q1 Chronos).** Volcano of per-gene Spearman correlations between NetITH and CRISPR gene effect (Chronos) across 605 GDSC cell lines matched to DepMap: 17,931 genes with per-gene Spearman estimates (18,435 genes tested in the differential-dependency analysis of Fig. 3b; SI-N17); 21 genes exceed the Bonferroni threshold (p<2.8×10⁻⁶ = 0.05/17,931; dashed line); ρ ranges from −0.35 to +0.28. Points are coloured by the sign of ρ (red, ρ>0; blue, ρ<0), and the eight genes with the smallest P values are labelled (Bonferroni-significant points are shown larger). Even the strongest single-gene dependencies leave NetITH largely unexplained (|ρ|≤0.35), consistent with the network-level nature of the score (Fig. 3b).
 
 ![Supplementary Figure 9](figures/FigS9_proliferation_mediation.png)
 
