@@ -54,7 +54,7 @@ ms[, col := ifelse(ci0, COL_SIG, COL_NS)]
 pB <- ggplot(ms, aes(rank, 100 * prop_median)) +
   geom_col(aes(fill = col), width = 0.8) +
   scale_fill_identity() +
-  geom_hline(yintercept = 0, linewidth = 0.3, colour = "grey30") +
+  geom_hline(yintercept = 0, linewidth = 0.3, colour = "#4F5E57") +
   annotate("text", x = 0.02 * nrow(ms), y = Inf, hjust = 0, vjust = 1.4,
            size = FONT_BASE/.pt, colour = COL_SIG,
            label = sprintf("%d/286 CI excludes zero", sum(ms$ci0))) +

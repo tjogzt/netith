@@ -143,9 +143,9 @@ plt.rcParams.update({'pdf.fonttype': 42, 'ps.fonttype': 42,
                      'font.family': 'Arial', 'font.size': 8.5, 'axes.linewidth': 0.5,
                      'xtick.direction': 'out', 'ytick.direction': 'out',
                      'axes.spines.top': False, 'axes.spines.right': False})
-C_AP1 = '#5B8C85'
-C_CTRL = '#7A7F83'
-C_GREY = '#E8E2D5'
+C_AP1 = '#A9832F'
+C_CTRL = '#89918A'
+C_GREY = '#EFE1A2'
 
 fig = plt.figure(figsize=(6.85, 4.35), facecolor='white')
 gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.05], width_ratios=[1.0, 1.10],
@@ -157,15 +157,15 @@ f = forest.iloc[::-1].reset_index(drop=True)
 y = np.arange(len(f))
 for i, r in f.iterrows():
     is_pool = r.target == 'AP-1 pooled'
-    col = '#355C7D' if is_pool else C_AP1
+    col = '#244E45' if is_pool else C_AP1
     axA.errorbar(r.d, y[i], xerr=[[r.d - r.lo], [r.hi - r.d]],
                  fmt='o', ms=4.5 if is_pool else 3.5, color=col,
                  elinewidth=1.4 if is_pool else 0.9, capsize=2.5,
                  zorder=3, markeredgecolor='white', markeredgewidth=0.4)
 rest_guides = neth[(gene_of != 'non-targeting') & ~np.isin(gene_of, AP1)]
 rest_sd = np.std(rest_guides, ddof=1)
-axA.axvline(0, color='0.35', lw=0.9)
-axA.axvspan(-rest_sd, rest_sd, color='0.85', alpha=0.35, zorder=0)
+axA.axvline(0, color='#6F7A73', lw=0.9)
+axA.axvspan(-rest_sd, rest_sd, color='#B6C8B4', alpha=0.35, zorder=0)
 axA.set_yticks(y)
 axA.set_yticklabels([f'{r.target}  (n={r.n})' for _, r in f.iterrows()], fontsize=8.0)
 axA.tick_params(axis='x', labelsize=8.0)
@@ -182,7 +182,7 @@ guide_lab = [r.split('_')[1] + '_' + r.split('_')[2] for r in rownames[ap1_rows]
 kd = 100 * (1 - fe[ap1_rows])
 order = np.argsort(kd)
 axB.barh(np.arange(len(kd)), kd[order], height=0.62, color=C_AP1, alpha=0.85)
-axB.axvline(0, color='0.35', lw=0.9)
+axB.axvline(0, color='#6F7A73', lw=0.9)
 axB.set_yticks(np.arange(len(kd)))
 axB.set_yticklabels([guide_lab[i] for i in order], fontsize=8.0)
 axB.tick_params(axis='x', labelsize=8.0)
@@ -197,7 +197,11 @@ axC = fig.add_subplot(gs[1, 1])
 gm = (gene_of != 'non-targeting') & ~np.isnan(fe) & np.isfinite(neth)
 xc = np.log10(fe[gm] + 1e-4)
 yc = neth[gm]
-hb = axC.hexbin(xc, yc, gridsize=42, bins='log', cmap='Greys', mincnt=1)
+from matplotlib.colors import LinearSegmentedColormap
+CMAP_MOLV = LinearSegmentedColormap.from_list(
+    'molv_jin', ['#F6F2E4', '#EFE1A2', '#B6C8B4', '#7B9D83', '#244E45'])
+
+hb = axC.hexbin(xc, yc, gridsize=42, bins='log', cmap=CMAP_MOLV, mincnt=1)
 axC.grid(False)
 axB.grid(False)
 axC.scatter(np.log10(fe[ap1_rows] + 1e-4), neth[ap1_rows],
@@ -224,7 +228,7 @@ axC.text(0.97, 0.03,
          f'all guides  r={r_all:.3f}, p={p_all:.2f}, n={int(gm.sum()):,}\n'
          f'effective KD (fold<0.5)  r={r_kd:.3f}, p={p_kd:.2f}, n={int(m2.sum()):,}',
          transform=axC.transAxes, fontsize=8.0, va='bottom', ha='right',
-         bbox=dict(boxstyle='round,pad=0.30', fc='white', ec='0.8', lw=0.4, alpha=0.95))
+         bbox=dict(boxstyle='round,pad=0.30', fc='white', ec='#89918A', lw=0.4, alpha=0.95))
 axC.set_xlabel('log10(fold expression vs control)', fontsize=8.5)
 axC.set_ylabel('Bulk-level NetITH (bits)', fontsize=8.5)
 axC.text(0.02, 1.04, 'C', transform=axC.transAxes, fontsize=10, fontweight='bold', va='bottom')

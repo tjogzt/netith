@@ -52,7 +52,7 @@ dca[, y := seq_len(.N)]
 pB <- ggplot(dca, aes(delta_vs_treatall_tau20, y)) +
   geom_col(aes(fill = col), width = 0.7, alpha = 0.75) +
   scale_fill_identity() +
-  geom_vline(xintercept = 0, colour = "grey50", linewidth = 0.3) +
+  geom_vline(xintercept = 0, colour = "#89918A", linewidth = 0.3) +
   scale_y_continuous(breaks = dca$y, labels = sprintf("%s (n=%d)", dca$cancer, dca$n)) +
   labs(title = "B  DCA (delta NB vs. treat-all,\ntau=0.20; n per cancer as labeled)",
        x = "Delta net benefit (NetITH model vs. treat-all)", y = NULL) +

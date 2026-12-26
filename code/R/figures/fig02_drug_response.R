@@ -38,7 +38,7 @@ surv[, sig_lab := factor(ifelse(sig, "p<0.05", "p\u22650.05"),
 
 meta <- fread(file.path(TCGA_D, "multicancer_meta_analysis.csv"))[1]
 pA <- ggplot(surv, aes(cox_hr, cancer)) +
-  geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50", linewidth = 0.3) +
+  geom_vline(xintercept = 1, linetype = "dashed", colour = "#89918A", linewidth = 0.3) +
   geom_errorbarh(aes(xmin = ci_lo, xmax = ci_hi, colour = sig_lab),
                  height = 0.25, linewidth = 0.5, show.legend = FALSE) +
   geom_point(aes(colour = sig_lab), size = 1.6) +
@@ -59,7 +59,7 @@ pA <- ggplot(surv, aes(cox_hr, cancer)) +
                           meta$fe_hr, meta$fe_p, meta$re_p, nrow(surv)),
        x = "Hazard Ratio, per-unit NetITH (continuous Cox, per cancer)", y = NULL) +
   theme_pub() +
-  theme(plot.subtitle = element_text(size = FONT_BASE, colour = "grey40",
+  theme(plot.subtitle = element_text(size = FONT_BASE, colour = "#6F7A73",
                                      hjust = 0, lineheight = 1.0,
                                      margin = margin(t = 0, b = -24, l = 43.1, unit = "pt")),
         legend.position = c(0.98, 0.98), legend.justification = c(1, 1),
@@ -83,9 +83,9 @@ dc[, display := fcase(
 ord <- dc[, .(m = median(rho, na.rm = TRUE)), by = display][order(m), display]
 dc[, display := factor(display, levels = ord)]
 pB <- ggplot(dc, aes(rho, display)) +
-  geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50", linewidth = 0.3) +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = "#89918A", linewidth = 0.3) +
   geom_boxplot(aes(fill = "Pathway"), width = 0.62, outlier.shape = NA,
-               alpha = 0.55, colour = "grey30", linewidth = 0.3,
+               alpha = 0.55, colour = "#4F5E57", linewidth = 0.3,
                show.legend = c(fill = TRUE, colour = FALSE)) +
   geom_jitter(aes(colour = fdr < 0.05), height = 0.12, width = 0,
               size = 0.95, alpha = 0.65) +
@@ -129,7 +129,7 @@ pC <- ggplot(rate, aes(tert, rate, fill = tert)) +
   geom_col(width = 0.6, alpha = 0.75) +
   geom_text(aes(label = sprintf("%.1f%%\n(n=%d)", rate, n)), vjust = -0.4, size = FONT_BASE/.pt) +
   scale_fill_manual(values = c(Low = COL_TCGA, Mid = COL_NS, High = COL_GDSC), guide = "none") +
-  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = "grey40",
+  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = "#6F7A73",
            label = sprintf("OR=%.2f [%.2f-%.2f]\np=%.2f", nj$or_per_sd, nj$ci[1], nj$ci[2], nj$p)) +
   coord_cartesian(ylim = c(0, max(rate$rate) * 1.60)) +
   labs(title = "C  GSE25066 neoadjuvant pCR",
@@ -179,7 +179,7 @@ pD <- ggplot(rate2, aes(tert, rate, fill = tert)) +
   geom_col(width = 0.6, alpha = 0.75) +
   geom_text(aes(label = sprintf("%.1f%%\n(n=%d)", rate, n)), vjust = -0.4, size = FONT_BASE/.pt) +
   scale_fill_manual(values = c(Low = COL_TCGA, Mid = COL_NS, High = COL_GDSC), guide = "none") +
-  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = "grey40",
+  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = "#6F7A73",
            label = sprintf("OR=%.2f per SD [%.2f-%.2f]\np=%.2f", or_d, or_d_lo, or_d_hi, p_d)) +
   coord_cartesian(ylim = c(0, max(rate2$rate) * 1.60)) +
   labs(title = "D  IMvigor210 anti-PD-L1 response",

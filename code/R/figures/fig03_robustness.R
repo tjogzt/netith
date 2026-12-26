@@ -45,7 +45,7 @@ stopifnot(nrow(subA) == 2L)
 subA[, metric_1 := factor(metric_1, levels = subA$metric_1)]
 pA <- ggplot(subA, aes(metric_1, spearman_r)) +
   geom_col(fill = COL_TCGA, alpha = 0.7, width = 0.6) +
-  geom_hline(yintercept = 0, colour = "grey50", linewidth = 0.3) +
+  geom_hline(yintercept = 0, colour = "#89918A", linewidth = 0.3) +
   geom_text(aes(label = sprintf("%.3f", spearman_r)), vjust = ifelse(subA$spearman_r >= 0, -0.6, 1.4),
             size = .base_fs / .pt) +
   coord_cartesian(ylim = c(-0.02, 0.03)) +
@@ -64,7 +64,7 @@ n_tested_b <- nrow(dep)
 n_fdr_b    <- dep[, sum(fdr < 0.05)]
 pB <- ggplot(dep, aes(cohens_d)) +
   geom_histogram(bins = 60, fill = COL_GDSC, alpha = .hist_alpha, colour = NA) +
-  geom_vline(xintercept = 0, colour = "grey50", linewidth = 0.3) +
+  geom_vline(xintercept = 0, colour = "#89918A", linewidth = 0.3) +
   labs(title = "B  CRISPR essentiality\n(DepMap 26Q1)",
        x = "differential dependency (cohens_d)", y = "genes") +
   theme_pub()
@@ -74,7 +74,7 @@ vp <- fread(file.path(DEP_D, "perturbation", "virtual_perturbation_genome_wide.c
 vp_max_abs <- vp[, max(abs(delta_netith))]
 pC <- ggplot(vp, aes(delta_netith)) +
   geom_histogram(bins = 80, fill = COL_NETITH, alpha = .hist_alpha, colour = NA) +
-  geom_vline(xintercept = 0, colour = "grey50", linewidth = 0.3) +
+  geom_vline(xintercept = 0, colour = "#89918A", linewidth = 0.3) +
   geom_vline(xintercept = c(-0.5, 0.5), colour = COL_REF, linetype = "dashed", linewidth = 0.4) +
   labs(title = "C  Expression-tertile stratification\n(17,201 genes; none |\u0394|>0.5)",
        x = "\u0394NetITH (expression-tertile stratification)", y = "genes") +
@@ -98,8 +98,8 @@ cv[, pt_size := ifelse(sel_d, 1.5, 0.45)]
 cv[, pt_alpha := ifelse(sel_d, 0.90, 0.28)]
 cv <- cv[order(sel_d)]   # draw non-significant cloud first, significant points last
 pD <- ggplot(cv, aes(d_expr, d_ceres, colour = grp)) +
-  geom_hline(yintercept = 0, colour = "grey60", linetype = "dashed", linewidth = 0.3) +
-  geom_vline(xintercept = 0, colour = "grey60", linetype = "dashed", linewidth = 0.3) +
+  geom_hline(yintercept = 0, colour = "#89918A", linetype = "dashed", linewidth = 0.3) +
+  geom_vline(xintercept = 0, colour = "#89918A", linetype = "dashed", linewidth = 0.3) +
   geom_point(size = cv$pt_size, alpha = cv$pt_alpha, shape = 16) +
   geom_text_repel(data = sel_tf, aes(label = gene), size = FONT_BASE/.pt,
                   fontface = "italic", colour = COL_NER,
@@ -107,7 +107,7 @@ pD <- ggplot(cv, aes(d_expr, d_ceres, colour = grp)) +
                   nudge_x = c(-0.15, -0.15, 0.0), nudge_y = c(0, 0, -0.10),
                   box.padding = 0.35, point.padding = 0.25,
                   min.segment.length = 0, segment.size = 0.2,
-                  segment.colour = "grey40", max.overlaps = Inf, seed = 49) +
+                  segment.colour = "#6F7A73", max.overlaps = Inf, seed = 49) +
   scale_colour_manual(values = setNames(c(COL_NER, COL_REF), levels(cv$grp)),
                       breaks = levels(cv$grp), name = NULL) +
   guides(colour = guide_legend(order = 1,
@@ -149,7 +149,7 @@ abl10[, col := fifelse(tf == "JUN", COL_NER, COL_NS)]
 pF <- ggplot(abl10, aes(tf, pct_change)) +
   geom_col(aes(fill = tf), alpha = .bar_alpha, width = 0.7) +
   scale_fill_manual(values = setNames(abl10$col, as.character(abl10$tf)), guide = "none") +
-  geom_hline(yintercept = 0, colour = "grey50", linewidth = 0.3) +
+  geom_hline(yintercept = 0, colour = "#89918A", linewidth = 0.3) +
   labs(title = "F  GRN ablation",
        x = NULL, y = "\u0394NetITH (%)") +
   theme_pub() +
