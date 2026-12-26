@@ -78,8 +78,8 @@ pC <- ggplot(data.frame(rho = rho_b), aes(rho)) +
   theme_pub()
 
 # keep A independent of B/C axis alignment so B and C each take half the width
-p <- wrap_elements(pA) / (pB | pC)
-save_fig(p, NAME, height_mm = 190)
+p <- (wrap_elements(pA) / (pB | pC)) + plot_layout(heights = c(1, 0.55))
+save_fig(p, NAME, height_mm = 150)
 save_panels(list(pA, pB, pC), NAME)
 
 cat(sprintf("  A: %d drugs, %d pathways; overall bootstrap median = %.1f%%\n",
