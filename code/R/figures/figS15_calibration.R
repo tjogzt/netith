@@ -47,14 +47,22 @@ pA <- ggplot(cal_d, aes(x, w)) +
   theme_pub()
 
 # ---- Panel B: decision curve analysis (delta net benefit vs treat-all) -------------
-dca[, col := ifelse(delta_vs_treatall_tau20 > 0, COL_GDSC, COL_NS)]
+dca[, sign := ifelse(delta_vs_treatall_tau20 >= 0, "positive", "negative")]
 dca[, y := seq_len(.N)]
+dca[, lab := fifelse(abs(delta_vs_treatall_tau20) < 5e-4, "0.000",
+                     sprintf("%+.3f", delta_vs_treatall_tau20))]
 pB <- ggplot(dca, aes(delta_vs_treatall_tau20, y)) +
-  geom_col(aes(fill = col), width = 0.7, alpha = 0.75) +
-  scale_fill_identity() +
-  geom_vline(xintercept = 0, colour = "#89918A", linewidth = 0.3) +
-  scale_y_continuous(breaks = dca$y, labels = sprintf("%s (n=%d)", dca$cancer, dca$n)) +
-  labs(title = "B  DCA (delta NB vs. treat-all,\ntau=0.20; n per cancer as labeled)",
+  geom_vline(xintercept = 0, linetype = "dashed", colour = "#6F7A73", linewidth = 0.35) +
+  geom_segment(aes(x = 0, xend = delta_vs_treatall_tau20, y = y, yend = y),
+               colour = "#6F7A73", linewidth = 0.55) +
+  geom_point(aes(colour = sign), size = 2.4) +
+  scale_colour_manual(values = c(positive = COL_GDSC, negative = COL_NS), guide = "none") +
+  geom_text(aes(x = delta_vs_treatall_tau20 + ifelse(delta_vs_treatall_tau20 >= 0, 0.012, -0.012),
+                label = lab, hjust = ifelse(delta_vs_treatall_tau20 >= 0, 0, 1)),
+            size = FONT_BASE/.pt) +
+  scale_x_continuous(expand = expansion(mult = c(0.55, 0.55))) +
+  scale_y_continuous(breaks = dca$y, labels = sprintf("%s (%d)", dca$cancer, dca$n)) +
+  labs(title = "B  DCA: delta net benefit\nvs treat-all (tau=0.20)",
        x = "Delta net benefit (NetITH model vs. treat-all)", y = NULL) +
   theme_pub()
 
