@@ -195,7 +195,7 @@ for j, i in enumerate(order):
 axB.text(0.02, 1.04, 'B', transform=axB.transAxes, fontsize=10, fontweight='bold', va='bottom')
 
 # (C) genome-wide calibration
-axC = fig.add_subplot(gs[1, 1:3])
+axC = fig.add_subplot(gs[1, 0:2])
 gm = (gene_of != 'non-targeting') & ~np.isnan(fe) & np.isfinite(neth)
 pos_mask = gm & (fe > 0)
 xc = np.log10(fe[pos_mask] + 1e-4)
