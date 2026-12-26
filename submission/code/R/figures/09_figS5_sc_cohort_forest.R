@@ -78,34 +78,37 @@ hr_cohorts$lab <- sprintf("HR=%.2f [%.2f, %.2f], %s", hr_cohorts$hr, hr_cohorts$
 d_cohorts$cohort <- factor(d_cohorts$cohort, levels = rev(d_cohorts$cohort))
 pA <- ggplot(d_cohorts, aes(x = d, y = cohort, colour = class)) +
   geom_vline(xintercept = 0, linetype = "dashed", colour = COL_REF, linewidth = 0.4) +
+  geom_vline(xintercept = 1.25, colour = "grey85", linewidth = 0.3) +
   geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.25, linewidth = 1.4) +
   geom_point(size = 2.4) +
-  geom_text(aes(x = 2.55, label = lab), hjust = 1, size = FONT_BASE/.pt, colour = "black",
+  geom_text(aes(x = 5.15, label = lab), hjust = 1, size = FONT_BASE/.pt, colour = "black",
             family = "Arial") +
   scale_colour_manual(values = CLASS_COL, name = "Cohort class") +
-  scale_x_continuous(limits = c(-1.6, 2.6), breaks = seq(-1.5, 1, 0.5)) +
+  scale_x_continuous(limits = c(-1.6, 5.2), breaks = seq(-1.5, 1, 0.5)) +
   labs(title = "A  Outcome contrast", x = "Cohen's d (95% CI)", y = NULL) +
   theme_pub() +
-  theme(legend.position = "none", axis.text.y = element_text(size = 8))
+  theme(legend.position = "none", axis.text.y = element_text(size = 8),
+        axis.title.x = element_text(hjust = 0))
 
 # ---- Panel B: OS hazard ratios (log2 axis) ------------------------------------
 hr_cohorts$cohort <- factor(hr_cohorts$cohort, levels = rev(hr_cohorts$cohort))
 pB <- ggplot(hr_cohorts, aes(x = hr, y = cohort, colour = class)) +
   geom_vline(xintercept = 1, linetype = "dashed", colour = COL_REF, linewidth = 0.4) +
+  geom_vline(xintercept = 6, colour = "grey85", linewidth = 0.3) +
   geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.25, linewidth = 1.4) +
   geom_point(size = 2.4) +
-  geom_text(aes(x = 9.5, label = lab), hjust = 1, size = FONT_BASE/.pt, colour = "black",
+  geom_text(aes(x = 54, label = lab), hjust = 1, size = FONT_BASE/.pt, colour = "black",
             family = "Arial") +
   scale_colour_manual(values = CLASS_COL, name = NULL) +
-  scale_x_log10(limits = c(0.5, 10), breaks = c(0.5, 1, 2, 4, 8)) +
+  scale_x_log10(limits = c(0.5, 56), breaks = c(0.5, 1, 2, 4, 8)) +
   labs(title = "B  Overall survival", x = "HR per SD (95% CI, log scale)", y = NULL) +
   theme_pub() +
-  theme_fig1_legend() +
-  theme(axis.text.y = element_text(size = 8))
+  theme(legend.position = "none", axis.text.y = element_text(size = 8),
+        axis.title.x = element_text(hjust = 0))
 
-# ---- assemble: side-by-side, full width --------------------------------------
-composite <- pA | pB
-save_fig(composite, NAME, height_mm = 62, width_mm = 174)
+# ---- assemble: stacked full-width panels so the text column sits outside data -
+composite <- pA / pB + plot_layout(heights = c(1.55, 1))
+save_fig(composite, NAME, height_mm = 108, width_mm = 174)
 save_panels(list(pA, pB), NAME)
 
 cat("=== FigS5 key numbers ===\n")
