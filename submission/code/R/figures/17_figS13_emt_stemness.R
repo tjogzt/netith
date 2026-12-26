@@ -210,33 +210,30 @@ pC <- ggplot(vol, aes(rho, neglogp, colour = grp)) +
   geom_vline(xintercept = 0, colour = "#89918A", linewidth = 0.3) +
   geom_point(data = vol[grp == "All genes"], alpha = 0.3, size = 0.4) +
   geom_point(data = vol[grp != "All genes"], alpha = 0.85, size = 1.6) +
-  geom_text_repel(data = corr_df[gene %in% dtp_expr][order(pval)][1:5][,
-                    .(rho, neglogp = -log10(pmax(pval, 1e-300)), gene)],
-                  aes(x = rho, y = neglogp, label = gene), inherit.aes = FALSE,
+  geom_text_repel(data = rbind(
+                    corr_df[gene %in% dtp_expr][order(pval)][1:5,
+                      .(rho, neglogp = -log10(pmax(pval, 1e-300)), gene,
+                        grp = sprintf("DTP-up (n=%d)", length(dtp_expr)))],
+                    corr_df[gene %in% dtp_down_expr][order(pval)][1:3,
+                      .(rho, neglogp = -log10(pmax(pval, 1e-300)), gene,
+                        grp = sprintf("DTP-down (n=%d)", length(dtp_down_expr)))]),
+                  aes(x = rho, y = neglogp, label = gene, colour = grp), inherit.aes = FALSE,
                   size = FONT_BASE/.pt, fontface = "italic", family = "Arial",
-                  colour = COL_NETITH, box.padding = 0.28, point.padding = 0.22,
+                  box.padding = 0.28, point.padding = 0.22,
                   min.segment.length = 0, segment.colour = "#6F7A73",
                   segment.size = 0.25, bg.colour = "white", bg.r = 0.10,
                   max.overlaps = Inf, seed = SEED) +
   scale_colour_manual(values = setNames(c(COL_NS, COL_EREG, COL_NER),
                                           c("All genes",
                                             sprintf("DTP-up (n=%d)", length(dtp_expr)),
-                                            sprintf("DTP-down (n=%d)", length(dtp_down_expr)))),
-                      labels = setNames(
-                        c(paste0("<span style='color:", COL_NS, "'>All genes</span>"),
-                          paste0("<span style='color:", COL_EREG, "'>DTP-up (n=", length(dtp_expr), ")</span>"),
-                          paste0("<span style='color:", COL_NER, "'>DTP-down (n=", length(dtp_down_expr), ")</span>")),
-                        c("All genes",
-                          sprintf("DTP-up (n=%d)", length(dtp_expr)),
-                          sprintf("DTP-down (n=%d)", length(dtp_down_expr))))) +
+                                            sprintf("DTP-down (n=%d)", length(dtp_down_expr))))) +
   labs(title = sprintf("C  DTP enrichment\nFisher p=%.3f, OR=%.2f",
                        res$dtp_fisher_p, res$dtp_odds_ratio),
        x = "Spearman \u03c1 (gene vs NetITH)", y = "-log10(p)") +
   theme_pub() + theme_fig1_legend() +
   theme(legend.direction = "horizontal", legend.box = "horizontal",
         legend.spacing.x = unit(0.12, "cm"), legend.spacing.y = unit(0, "pt"),
-        legend.key.spacing.x = unit(0.04, "cm"),
-        legend.text = ggtext::element_markdown())
+        legend.key.spacing.x = unit(0.04, "cm"))
 
 # ==============================================================================
 #  Panel D: biological anchoring summary bars (cached statistics)
