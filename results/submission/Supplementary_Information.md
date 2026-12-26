@@ -531,7 +531,7 @@ Per-dataset funnel of sample numbers from raw profiling to final analysis (GDSC,
 
 ![Supplementary Figure 14](figures/FigS14_treatment_stratified.png)
 
-**Supplementary Fig. 14: TCGA treatment-stratified survival.** (A) Adjusted NetITH HR by treatment stratum (All/Treated/Untreated; bars: 95% CIs). (B) Three-year survival by NetITH median × stratum. (C) Per-cancer treated vs. untreated HR. (D) NetITH distribution by stratum. (E) Treated-patient NetITH HR by cancer. (F) Summary interpretation. Treated HR=0.845 (p=0.081), untreated HR=1.002, interaction p=0.54; inconclusive.
+**Supplementary Fig. 14: TCGA treatment-stratified survival.** (A) Adjusted NetITH HR by treatment stratum (All/Treated/Untreated; bars: 95% CIs). (B) Three-year survival by NetITH median × stratum. (C) Per-cancer treated vs. untreated HR. (D) NetITH distribution by stratum. (E) Treated-patient NetITH HR by cancer. Treated HR=0.845 (p=0.081), untreated HR=1.002, interaction p=0.54; inconclusive.
 
 ![Supplementary Figure 15](figures/FigS15_calibration_dca_nomogram.png)
 
