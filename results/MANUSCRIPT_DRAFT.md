@@ -247,7 +247,7 @@ Abbreviations are defined at first use in each legend and in the Glossary (Exper
 (A) Genomic intratumoural heterogeneity (ITH) vs. NetITH: Spearman correlations (n=681 TCGA samples with matched tumour mutation burden (TMB) and mutation-shannon metrics; subset of the 9,104-sample TMB analysis); one bar per metric.
 (B) Differential dependency (DepMap 26Q1; 18,435 genes with sufficient Chronos variation; 605 matched cell lines): distribution of differential dependency; 109/18,435 FDR<0.05 (Mann-Whitney U, BH).
 (C) Expression stratification: ΔNetITH from tertile stratification of 17,201 genes (histogram); dashed lines mark |Δ|=0.5; max |Δ|=0.23.
-(D) CRISPR–expression convergence: 62 genes significant in both modalities with concordant direction (of 3,106 tested); three (*IRF2*, *PAX5*, *SPI1*) are CollecTRI TFs.
+(D) CRISPR–expression convergence: scatter of expression-stratification effect (x) versus CRISPR essentiality effect (y) for 3,106 genes; highlighted points mark the 62 genes significant in both modalities with concordant direction; three (*IRF2*, *PAX5*, *SPI1*) are CollecTRI TFs.
 (E) Predictive insufficiency: coefficient of determination (R²) of four-transcription-factor (4-TF) models in-sample (random forest (RF) 0.71) vs. nested cross-validation (CV) LASSO (0.04) and top-1,000-gene Lasso (0.34 in-sample, 0.21 CV).
 (F) Gene regulatory network (GRN) ablation: in silico TF removal; top 10 TFs by change in NetITH (ΔNetITH, %), *JUN* highlighted (+0.74%, p=5.9×10⁻⁴, Wilcoxon); *FOS*/*STAT1*/*SPI1* show −0.9% (all p<10⁻²³); all effects <1%.
 (G) Benchmark vs. 5 traditional ITH metrics (286 drugs): drugs with FDR<0.05; NetITH=276/286, expression MAD (benchmark definition)=272/286; both 100% directional.

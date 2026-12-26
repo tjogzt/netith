@@ -23,15 +23,15 @@ while (!file.exists(file.path(.d, "data", "collectri_network.csv")) && nchar(.d)
 PROJECT_ROOT <- .d
 CODE_DIR <- file.path(PROJECT_ROOT, "code", "R")
 source(file.path(CODE_DIR, "00_global_config.R"))
-suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork); library(jsonlite) })
+suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork); library(jsonlite); library(ggrepel) })
 
 NAME <- "Fig3_robustness_construct_validity"
 DEP_D <- file.path(RESULTS_DIR, "depmap")
 TCGA_D <- file.path(RESULTS_DIR, "tcga")
 
 # === Figure parameters (fixed block, do not scatter) =====================
-.base_fs  <- 8            # pt: all axis/legend text (theme_pub default)
-.title_fs <- 8            # pt: panel titles (theme_pub default)
+.base_fs  <- 8.5          # pt: all axis/legend text (theme_pub default)
+.title_fs <- 9            # pt: panel titles (theme_pub default)
 .annot9   <- 9 / .pt      # large in-panel annotation (~9 pt)
 .annot8   <- 8 / .pt      # secondary in-panel annotation (~8 pt)
 .hist_alpha <- 0.6
@@ -80,21 +80,37 @@ pC <- ggplot(vp, aes(delta_netith)) +
        x = "\u0394NetITH (expression-tertile stratification)", y = "genes") +
   theme_pub()
 
-# ---- Panel D: CRISPR-expression convergence (text panel) ------------------
+# ---- Panel D: CRISPR-expression convergence (scatter) ---------------------
 cv <- fread(file.path(DEP_D, "perturbation", "convergence.csv"))
-n_conc_d <- cv[(both_sig == TRUE) & (concordant == TRUE), .N]
+cv[, grp := fifelse(both_sig == TRUE & concordant == TRUE,
+                    sprintf("Concordant significant (n=%d)", sum(both_sig == TRUE & concordant == TRUE)),
+                    sprintf("Other tested (n=%s)", format(sum(!(both_sig == TRUE & concordant == TRUE)), big.mark = ",")))]
+cv[, grp := factor(grp, levels = c(sprintf("Concordant significant (n=%d)", sum(both_sig == TRUE & concordant == TRUE)),
+                                   sprintf("Other tested (n=%s)", format(sum(!(both_sig == TRUE & concordant == TRUE)), big.mark = ","))))]
+sel_d <- cv[both_sig == TRUE & concordant == TRUE]
+sel_tf <- sel_d[is_tf == TRUE]
+stopifnot(nrow(sel_d) == 62L, nrow(sel_tf) == 3L,
+          setequal(as.character(sel_tf$gene), c("IRF2", "PAX5", "SPI1")))
+n_conc_d <- nrow(sel_d)
 max_d_expr <- cv[, max(abs(dnetith_expr))]
-pD <- ggplot() +
-  annotate("text", x = 0.5, y = 0.62, hjust = 0.5, vjust = 0.5, size = .annot9,
-           label = sprintf("%s/%s concordant significant genes",
-                           n_conc_d, format(nrow(cv), big.mark = ","))) +
-  annotate("text", x = 0.5, y = 0.26, hjust = 0.5, vjust = 0.5, size = .annot8, colour = "grey45",
-           label = sprintf("max |d_expr| = %.2f\n(no gene changes NetITH >0.5)", max_d_expr)) +
-  labs(title = "D  CRISPR\u2013expression convergence") +
-  coord_cartesian(xlim = c(0, 1), ylim = c(0, 1)) +
-  theme_void() +
-  theme(plot.title = element_text(size = .title_fs, face = "bold", hjust = 0),
-        plot.margin = margin(2, 2, 2, 2, "mm"))
+pD <- ggplot(cv, aes(d_expr, d_ceres)) +
+  geom_hline(yintercept = 0, colour = "grey60", linetype = "dashed", linewidth = 0.3) +
+  geom_vline(xintercept = 0, colour = "grey60", linetype = "dashed", linewidth = 0.3) +
+  geom_point(data = cv[grp == levels(cv$grp)[2]],
+             aes(colour = grp), size = 0.45, alpha = 0.28, shape = 16) +
+  geom_point(data = cv[grp == levels(cv$grp)[1]],
+             aes(colour = grp), size = 1.5, alpha = 0.9, shape = 16) +
+  geom_text_repel(data = sel_tf, aes(label = gene), size = FONT_BASE/.pt,
+                  fontface = "bold", colour = COL_NER, box.padding = 0.25,
+                  point.padding = 0.15, min.segment.length = 0, segment.size = 0.2,
+                  max.overlaps = Inf, seed = 49) +
+  scale_colour_manual(values = setNames(c(COL_NER, COL_REF), levels(cv$grp)), name = NULL) +
+  guides(colour = guide_legend(order = 1,
+                               override.aes = list(size = c(1.5, 0.7), alpha = c(0.9, 0.35)))) +
+  labs(title = "D  CRISPR\u2013expression convergence",
+       x = "d (expression stratification)", y = "d (CRISPR essentiality)") +
+  theme_pub() +
+  theme_fig1_legend()
 
 # ---- Panel E: Predictive insufficiency (corrected R2 values) --------------
 # Python fig3() hardcoded [0.74, 0.04, 0.10]; results/NUMBER_TRUTH_TABLE.csv
