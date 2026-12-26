@@ -120,6 +120,7 @@ pD <- ggplot(cv, aes(d_expr, d_ceres)) +
 r2 <- data.table(
   model = c("4-TF in-sample", "4-TF nested-CV", "top-1k Lasso in-sample", "top-1k Lasso CV"),
   r2    = c(0.71, 0.041, 0.34, 0.21))
+r2[, model := factor(model, levels = model[order(-r2)])]  # descending top-to-bottom after coord_flip
 pE <- ggplot(r2, aes(model, r2)) +
   geom_col(width = 0.55, alpha = .bar_alpha, aes(fill = model)) +
   scale_fill_manual(values = c("4-TF in-sample" = COL_GDSC,
@@ -151,7 +152,7 @@ pF <- ggplot(abl10, aes(tf, pct_change)) +
 # ---- Panel G: Benchmark vs. 5 ITH metrics (286 drugs) ---------------------
 bm <- fread(file.path(DEP_D, "benchmark", "gdsc_ith_benchmark_summary.csv"))
 bm[, col := fifelse(grepl("NetITH", label), COL_NETITH, COL_NS)]
-bm[, label := factor(label, levels = rev(label))]          # NetITH on top
+bm[, label := factor(label, levels = label[order(n_fdr05)])]  # ascending levels -> largest on top
 pG <- ggplot(bm, aes(n_fdr05, label)) +
   geom_col(aes(fill = label), alpha = 0.7, width = 0.65) +
   scale_fill_manual(values = setNames(bm$col, as.character(bm$label)), guide = "none") +
