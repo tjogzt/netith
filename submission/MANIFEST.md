@@ -41,7 +41,7 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `code/R/figures/07_figS3_tf_subset.R` | 5292 | `185fe0cf75ebe5911c8a9dd39dc721be129ceffd222a9d36119fae56fbe7df9f` |
 | `code/R/figures/08_figS4_signed_vs_unsigned.R` | 7712 | `ed81ba8de9805bbef6696b263a84f96017f1f650c3d38901aeb5d343c09ed553` |
 | `code/R/figures/09_figS5_sc_cohort_forest.R` | 6478 | `1ed88b5379d0dc0112d54d7208de9a20a2286474e1dcc807f6f70f15afc6a0f9` |
-| `code/R/figures/10_figS6_descriptor_census.R` | 7684 | `bd86b1dc99ad724adc0f40e00fe2a405a0e909a1b7ac7a251e62d68f444341c2` |
+| `code/R/figures/10_figS6_descriptor_census.R` | 7772 | `77967f5dc0e54e515d3be00cc80efbda8f05f47792d8d305674e87ea2f9019e9` |
 | `code/R/figures/11_figS7_causal_graph.R` | 4673 | `c382e791b623f68ecfe4dfe27e3616d1f9b0e2935087580227325f820ed4a887` |
 | `code/R/figures/12_figS8_crispr_volcano.R` | 3233 | `bcfe6744c06d577a971a792ac0a6b2c15ef2d2740412d123e6168cefcff5d85f` |
 | `code/R/figures/13_figS9_proliferation_mediation.R` | 4471 | `5ffbb5703173acafbc08b11c153fe77d65e265404c9fbc9618b23f2954ce3567` |
@@ -98,8 +98,8 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/FigS4_signed_vs_unsigned.png` | 219579 | `2ef44911d074c61b1615306bcc94f4c4ef1511b397dc76bbcd37aba8f4078009` |
 | `figures/FigS5_sc_cohort_forest.pdf` | 34080 | `af44d661005c7c04929fcaefb3f838cd3847d7ce22e307e28e343f40bc2958b4` |
 | `figures/FigS5_sc_cohort_forest.png` | 155452 | `d24d4a1e5ce6c011811bbe0d8e70fc06c0f413e27e7d324242deaf8294767932` |
-| `figures/FigS6_descriptor_census.pdf` | 49080 | `2a106b2d27a2d66c3978051d37d9fde0a081a115626f895ecb50e5ba98938cd1` |
-| `figures/FigS6_descriptor_census.png` | 195103 | `c23a0ecf7ad167842244eb51dd7048ff95d5a055149fb7fd2a62ead67825e463` |
+| `figures/FigS6_descriptor_census.pdf` | 48595 | `2b88c1cc3c38f0ef32b190d38b3369082147a5d82a3431319d7320e9fa0feaca` |
+| `figures/FigS6_descriptor_census.png` | 179709 | `99439b4fe655967ada9597f567c4f3f1a8214835d67d3876c81592eb9eee690b` |
 | `figures/FigS7_causal_graph.pdf` | 38516 | `9ea2b54174d215cec4f1a00341e7a41cfc305e79f48b998c499d403b566758a4` |
 | `figures/FigS7_causal_graph.png` | 127981 | `8e9704deba74753cfe085eabe8214f540b68e94b486ddd831820209a8bf9f9c2` |
 | `figures/FigS8_crispr_volcano.pdf` | 362241 | `71787d5409e5221a4f5444ce7883dbd2e6fd46a5d70156ccc2a6fab463a2ba14` |
@@ -108,9 +108,9 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/FigS9_proliferation_mediation.png` | 215451 | `6414fd307ea10ae0e35aa7427d479d043ac9b84777bb35e886c312deeb0f2125` |
 | `manuscript/Author_Biosketches.md` | 9206 | `f565358db73386237ee9ad977a963a2cf9b156369fea4e42e4388a7e16a3e48b` |
 | `manuscript/Cover_Letter.pdf` | 69696 | `eebd16a49ab0dc1061cfb66c74e3688b8077fcb17273c869586a68b8c8bad963` |
-| `manuscript/MANUSCRIPT_DRAFT.pdf` | 462566 | `b28403b906b2b70303c4d168486c361ee303bdb030fe544ecc8340972e5692e7` |
+| `manuscript/MANUSCRIPT_DRAFT.pdf` | 462566 | `bf888fb1b8ded768a7549dee18bcec1a4a55b3d2a705c425f0dac02aad9517d0` |
 | `manuscript/REPORTING_SUMMARY.md` | 8532 | `e62bc9efcd328b706c9be929f833e70b5679045e373a82f89dc31e2639b375da` |
-| `manuscript/Supplementary_Information.pdf` | 3622335 | `8d4152f2d6c55c295a9fda62b249bdd50678f3728b7cc145dd49f045dfd28164` |
+| `manuscript/Supplementary_Information.pdf` | 3606875 | `f325783d1dcba110d3757d9adeed07cfd29815fa527a4dab6423927b1174ab6e` |
 | `manuscript/eTOC_blurb.md` | 724 | `56fb14da52703bfbf485c29613f6c4fcdfd4aaa5e86a04bcffa0f3c6dd9a79ee` |
 | `manuscript/graphical_abstract.pdf` | 49274 | `c8a0cd2a6b9c451d9080bfbc7d383b047dbac1cce9b375cdb3f59f9f0080060c` |
 | `manuscript/graphical_abstract.png` | 768351 | `a98ff9a9bf535db7b1b60c364002f66fdbcb0f2296d2a0ea3064c4e787d5632a` |
