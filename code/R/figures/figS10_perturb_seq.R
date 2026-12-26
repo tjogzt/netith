@@ -35,29 +35,51 @@ vp[, neg_log_p := -log10(pmax(fdr, 1e-50))]
 vp[, sig := fdr < bonf_vp]
 n_sig_vp <- sum(vp$sig)
 
-pA <- ggplot(vp, aes(cohens_d, neg_log_p)) +
-  geom_point(data = vp[sig == FALSE], colour = COL_NS, size = 0.3, alpha = 0.15, shape = 16) +
-  geom_point(data = vp[sig == TRUE], colour = COL_SIG, size = 1.2, alpha = 0.6, shape = 16) +
+vp[, sig_class := factor(ifelse(!sig, "n.s.",
+                                ifelse(cohens_d > 0, "Sig. d > 0", "Sig. d < 0")),
+                         levels = c("Sig. d > 0", "Sig. d < 0", "n.s."))]
+vp <- vp[order(sig)]
+
+pA <- ggplot(vp, aes(cohens_d, neg_log_p, colour = sig_class)) +
+  geom_point(aes(size = sig, alpha = sig), shape = 16) +
+  scale_size_manual(values = c(`FALSE` = 0.3, `TRUE` = 1.2), guide = "none") +
+  scale_alpha_manual(values = c(`FALSE` = 0.15, `TRUE` = 0.6), guide = "none") +
+  scale_colour_manual(values = c("Sig. d > 0" = COL_NER, "Sig. d < 0" = COL_SIG,
+                                 "n.s." = COL_NS), name = NULL) +
   geom_vline(xintercept = c(-0.5, 0.5), linetype = "dashed", colour = COL_NER, linewidth = 0.4) +
   geom_hline(yintercept = -log10(bonf_vp), linetype = "dashed", colour = "#89918A", linewidth = 0.3) +
   labs(title = "A  Virtual perturbation effect sizes",
        x = "Cohen's d", y = "-log\u2081\u2080(p)") +
-  theme_pub()
+  theme_pub() +
+  theme(legend.position = "top", legend.direction = "horizontal",
+        legend.key.width = unit(0.20, "cm"), legend.key.height = unit(0.15, "cm"),
+        legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(1, "pt"))
 
-# ---- Panel B: TF perturbation mediation (top mediator, text panel) -----------
+# ---- Panel B: TF perturbation mediation forest -------------------------------
 tf <- fread(file.path(DEP, "ext_d5_tf_perturb_mediation.csv"))
 stopifnot(all(c("tf", "prop_mediated", "ci95_low", "ci95_high") %in% names(tf)))
 top <- tf[which.max(prop_mediated)]
-b_label <- sprintf("%s\nstrongest of %d TFs (selection-unadjusted)\n%.1f%% mediated\n(indirect %.3f / total %.3f)\nbootstrap 95%% CI [%.2f, %.2f]\nfor the indirect effect, not the proportion",
-                   top$tf, nrow(tf), 100 * top$prop_mediated,
-                   top$indirect_ab, top$total_c, top$ci95_low, top$ci95_high)
-pB <- ggplot() +
-  xlim(0, 1) + ylim(0, 1) +
-  annotate("text", x = 0.5, y = 0.5, label = b_label, size = FONT_BASE / .pt,
-           fontface = "bold", colour = COL_NETITH, hjust = 0.5, vjust = 0.5) +
-  labs(title = "B  TF perturbation mediation") +
-  theme_void(base_size = FONT_BASE) +
-  theme(plot.title = element_text(size = FONT_TITLE, face = "bold"))
+tb <- head(tf[order(-prop_mediated)], 12)
+tb[, tf := factor(tf, levels = rev(tf))]
+tb[, direction := factor(ifelse(ci95_low > 0, "CI > 0",
+                                ifelse(ci95_high < 0, "CI < 0", "CI crosses 0")),
+                         levels = c("CI > 0", "CI < 0", "CI crosses 0"))]
+pB <- ggplot(tb, aes(indirect_ab, tf, colour = direction)) +
+  geom_vline(xintercept = 0, linewidth = 0.3, colour = "#4F5E57") +
+  geom_linerange(aes(xmin = ci95_low, xmax = ci95_high), linewidth = 0.35) +
+  geom_point(size = 1.7, shape = 16) +
+  geom_text(aes(x = ci95_high, label = sprintf("%.0f%%", 100 * prop_mediated)),
+            hjust = -0.18, size = FONT_BASE / .pt, colour = "#4F5E57",
+            show.legend = FALSE) +
+  scale_colour_manual(values = c("CI > 0" = COL_NER, "CI < 0" = COL_SIG,
+                                 "CI crosses 0" = COL_NS), name = NULL) +
+  scale_x_continuous(expand = expansion(mult = c(0.08, 0.32))) +
+  labs(title = "B  TF perturbation mediation",
+       x = "Indirect effect (a \u00d7 b), bootstrap 95% CI", y = NULL) +
+  theme_pub() +
+  theme(legend.position = "top", legend.direction = "horizontal",
+        legend.key.width = unit(0.20, "cm"), legend.key.height = unit(0.15, "cm"),
+        legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(1, "pt"))
 
 # ---- Panel C: perturbation-drug signature coherence ---------------------------
 pds <- fread(file.path(DEP, "ext_d5_perturb_drug_signature.csv"))
