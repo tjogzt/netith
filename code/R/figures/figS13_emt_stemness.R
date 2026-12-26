@@ -221,14 +221,22 @@ pC <- ggplot(vol, aes(rho, neglogp, colour = grp)) +
   scale_colour_manual(values = setNames(c(COL_NS, COL_EREG, COL_NER),
                                           c("All genes",
                                             sprintf("DTP-up (n=%d)", length(dtp_expr)),
-                                            sprintf("DTP-down (n=%d)", length(dtp_down_expr))))) +
+                                            sprintf("DTP-down (n=%d)", length(dtp_down_expr)))),
+                      labels = setNames(
+                        c(paste0("<span style='color:", COL_NS, "'>All genes</span>"),
+                          paste0("<span style='color:", COL_EREG, "'>DTP-up (n=", length(dtp_expr), ")</span>"),
+                          paste0("<span style='color:", COL_NER, "'>DTP-down (n=", length(dtp_down_expr), ")</span>")),
+                        c("All genes",
+                          sprintf("DTP-up (n=%d)", length(dtp_expr)),
+                          sprintf("DTP-down (n=%d)", length(dtp_down_expr))))) +
   labs(title = sprintf("C  DTP enrichment\nFisher p=%.3f, OR=%.2f",
                        res$dtp_fisher_p, res$dtp_odds_ratio),
        x = "Spearman \u03c1 (gene vs NetITH)", y = "-log10(p)") +
   theme_pub() + theme_fig1_legend() +
   theme(legend.direction = "horizontal", legend.box = "horizontal",
         legend.spacing.x = unit(0.12, "cm"), legend.spacing.y = unit(0, "pt"),
-        legend.key.spacing.x = unit(0.04, "cm"))
+        legend.key.spacing.x = unit(0.04, "cm"),
+        legend.text = ggtext::element_markdown())
 
 # ==============================================================================
 #  Panel D: biological anchoring summary bars (cached statistics)
