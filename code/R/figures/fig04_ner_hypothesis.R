@@ -48,11 +48,11 @@ pA <- ggplot() +
   annotate("segment", x = steps$x[-5] + 0.9, xend = steps$x[-1] - 0.9,
            y = 3.3, yend = 3.3, colour = "grey55", linewidth = 0.5,
            arrow = arrow(length = unit(1.5, "mm"), type = "closed")) +
-  annotate("text", x = 5.8, y = 2.13, hjust = 0.5, size = .annot7,
+  annotate("text", x = 5.8, y = 2.14, hjust = 0.5, size = .annot7,
            fontface = "italic", colour = "grey45",
            label = "All outputs are hypotheses for prospective experimental testing") +
   labs(title = "A  NER five-module workflow (hypothesis-generating)") +
-  coord_cartesian(xlim = c(0, 11.6), ylim = c(0.5, 4.6), clip = "off") +
+  coord_cartesian(xlim = c(0, 11.6), ylim = c(2.00, 4.26), clip = "off") +
   theme_void() +
   theme(plot.title = element_text(size = .title_fs, face = "bold", hjust = 0),
         plot.margin = margin(2, 2, 2, 2, "mm"))
@@ -84,8 +84,8 @@ pC <- ggplot(top20, aes(get(slope_col), drug)) +
 # ---- Assemble (3-panel; panel D, DrugComb concordance 6/5/1, moved to
 # Supplementary Table 6; see SI-M4 NER-5 and Fig. 4 legend) -----------------
 panels <- list(pA, pB, pC)
-composite <- pA + pB + pC + plot_layout(design = "AA\nBC", heights = c(1, 0.9))
-save_fig(composite, NAME, height_mm = 158.8)
+composite <- pA + pB + pC + plot_layout(design = "AA\nBC", heights = c(0.63, 1))
+save_fig(composite, NAME, height_mm = 132.0)
 save_panels(panels, NAME)
 
 # ---- Key numbers per panel (cross-checked against cached CSVs) ------------
