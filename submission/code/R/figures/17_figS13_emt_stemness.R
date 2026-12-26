@@ -49,6 +49,8 @@ DTP_UPREGULATED <- c('KDM5A','KDM5B','KDM6A','KDM6B','CDKN1A','CDKN1B','SOX2','S
   'IGF1R','IGFBP2','IGFBP3','WNT5A','FZD7','AXIN2','HDAC1','HDAC2','HDAC3','EZH2',
   'SUZ12','BCL2L1','MCL1','BIRC5','XIAP','NFKB1','NFKB2','RELA','RELB','GDF15',
   'TGFB1','TGFBR1','EPHA2','MET','AXL','EGFR','ATF4','DDIT3','XBP1','GPX4','SLC7A11','NFE2L2')
+DTP_DOWNREGULATED <- c('MKI67','PCNA','TOP2A','CCNB1','CCNA2','CDK1','CDK2','PLK1',
+  'AURKA','AURKB','MYC','E2F1','E2F2','E2F3','FOXM1','BRCA1','RAD51','TYMS','RRM2','DHFR')
 
 # ==============================================================================
 #  load GDSC expression (ENSG x cell lines) and NetITH
@@ -178,10 +180,16 @@ rm(rnk); gc()
 thr <- as.numeric(quantile(abs(corr_df$rho), 0.90))
 top10 <- corr_df[abs(rho) >= thr, gene]
 dtp_expr <- intersect(DTP_UPREGULATED, corr_df$gene)
+dtp_down_expr <- intersect(DTP_DOWNREGULATED, corr_df$gene)
 a_ <- sum(dtp_expr %in% top10); b_ <- length(dtp_expr) - a_
 c_ <- length(setdiff(top10, dtp_expr)); d_ <- nrow(corr_df) - a_ - b_ - c_
 ft <- fisher.test(matrix(c(a_, b_, c_, d_), nrow = 2), alternative = "greater")
+ad <- sum(dtp_down_expr %in% top10); bd <- length(dtp_down_expr) - ad
+cd <- length(setdiff(top10, dtp_down_expr)); dd <- nrow(corr_df) - ad - bd - cd
+ftd <- fisher.test(matrix(c(ad, bd, cd, dd), nrow = 2), alternative = "greater")
 cat(sprintf("  [C] DTP-up in expr: %d | overlap with top10%%|rho|: %d\n", length(dtp_expr), a_))
+cat(sprintf("  [C] DTP-down in expr: %d | overlap with top10%%|rho|: %d (Fisher p=%.4f, OR=%.2f)\n",
+            length(dtp_down_expr), ad, ftd$p.value, ftd$estimate))
 cat(sprintf("  [C] Fisher exact (one-sided greater): OR=%.3f, p=%.4f (cached: OR=%.3f, p=%.4f, overlap=%d/%d)\n",
             ft$estimate, ft$p.value, res$dtp_odds_ratio, res$dtp_fisher_p,
             res$dtp_overlap_n, res$dtp_total_up))
@@ -193,7 +201,8 @@ sample_n <- min(5000, nrow(corr_df))
 idx <- sample(nrow(corr_df), sample_n)
 vol <- rbind(
   corr_df[idx, .(rho, pval, grp = "All genes")],
-  corr_df[gene %in% dtp_expr, .(rho, pval, grp = sprintf("DTP-up (n=%d)", length(dtp_expr)))])
+  corr_df[gene %in% dtp_expr, .(rho, pval, grp = sprintf("DTP-up (n=%d)", length(dtp_expr)))],
+  corr_df[gene %in% dtp_down_expr, .(rho, pval, grp = sprintf("DTP-down (n=%d)", length(dtp_down_expr)))])
 vol[, neglogp := -log10(pmax(pval, 1e-300))]
 
 pC <- ggplot(vol, aes(rho, neglogp, colour = grp)) +
@@ -209,15 +218,17 @@ pC <- ggplot(vol, aes(rho, neglogp, colour = grp)) +
                   min.segment.length = 0, segment.colour = "#6F7A73",
                   segment.size = 0.25, bg.colour = "white", bg.r = 0.10,
                   max.overlaps = Inf, seed = SEED) +
-  scale_colour_manual(values = setNames(c(COL_NS, COL_EREG),
-                                          c("All genes", sprintf("DTP-up (n=%d)", length(dtp_expr))))) +
+  scale_colour_manual(values = setNames(c(COL_NS, COL_EREG, COL_NER),
+                                          c("All genes",
+                                            sprintf("DTP-up (n=%d)", length(dtp_expr)),
+                                            sprintf("DTP-down (n=%d)", length(dtp_down_expr))))) +
   labs(title = sprintf("C  DTP enrichment\nFisher p=%.3f, OR=%.2f",
                        res$dtp_fisher_p, res$dtp_odds_ratio),
        x = "Spearman \u03c1 (gene vs NetITH)", y = "-log10(p)") +
   theme_pub() + theme_fig1_legend() +
   theme(legend.direction = "horizontal", legend.box = "horizontal",
-        legend.spacing.x = unit(0.25, "cm"), legend.spacing.y = unit(0, "pt"),
-        legend.key.spacing.x = unit(0.08, "cm"))
+        legend.spacing.x = unit(0.12, "cm"), legend.spacing.y = unit(0, "pt"),
+        legend.key.spacing.x = unit(0.04, "cm"))
 
 # ==============================================================================
 #  Panel D: biological anchoring summary bars (cached statistics)
