@@ -21,19 +21,8 @@ suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(
 
 NAME <- "FigS1_spatial_transcriptomics"
 
-# ---- unicode superscript helper: 8.6e-19 -> "8.6x10^-19" -------------------
-sup_digits <- function(s) {
-  sup <- c("0" = "\u2070", "1" = "\u00b9", "2" = "\u00b2", "3" = "\u00b3",
-           "4" = "\u2074", "5" = "\u2075", "6" = "\u2076", "7" = "\u2077",
-           "8" = "\u2078", "9" = "\u2079", "-" = "\u207b", "+" = "\u207a")
-  chars <- strsplit(s, "")[[1]]
-  paste0(vapply(chars, function(ch) if (ch %in% names(sup)) sup[[ch]] else ch, character(1)),
-         collapse = "")
-}
-fmt_exp <- function(p, digits = 1) {
-  parts <- strsplit(formatC(p, format = "e", digits = digits), "e")[[1]]
-  paste0(parts[1], "\u00d710", sup_digits(parts[2]))
-}
+# ---- plain scientific notation (avoid unicode superscripts missing in Arial) --
+fmt_e <- function(p, digits = 1) formatC(p, format = "e", digits = digits)
 
 # ---- data ------------------------------------------------------------------
 rad <- fread(file.path(RESULTS_DIR, "depmap", "spatial_visium_radial_profile.csv"))
@@ -47,12 +36,13 @@ n_spots <- format(sum(rad$n_spots), big.mark = ",")
 pA <- ggplot(rad, aes(dist_mid, netith_mean)) +
   geom_line(colour = COL_NETITH, linewidth = 0.6) +
   geom_point(colour = COL_NETITH, size = 1.4) +
-  annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -0.35, size = FONT_BASE/.pt,
+  annotate("text", x = 0.5, y = 9.552, hjust = 0.5, vjust = 1, size = FONT_BASE/.pt,
            colour = COL_SIG,
-           label = sprintf("\u03c1=%+.3f\np=%s", stA["rho"], fmt_exp(stA["p"], 1))) +
+           label = sprintf("\u03c1=%+.3f\np=%s", stA["rho"], fmt_e(stA["p"], 1))) +
   labs(title = sprintf("A  BRCA Visium (1 section,\nn = %s spots)", n_spots),
        x = "distance from centroid (normalized)",
        y = "mean NetITH (spot-level)") +
+  coord_cartesian(ylim = c(9.435, 9.560)) +
   theme_pub()
 
 # ---- Panel B: Xenium tumor vs non-tumor -------------------------------------
@@ -67,7 +57,7 @@ bar_df <- data.frame(
   median = c(median(tu), median(nt)),
   sdev   = c(sd(tu), sd(nt)))
 ymin <- min(bar_df$median - bar_df$sdev) - 0.01
-ymax <- max(bar_df$median + bar_df$sdev) + 0.085
+ymax <- max(bar_df$median + bar_df$sdev) + 0.22
 pB <- ggplot(bar_df, aes(group, median, fill = group)) +
   geom_col(width = 0.5, alpha = 0.75) +
   geom_errorbar(aes(ymin = median - sdev, ymax = median + sdev),
@@ -77,7 +67,7 @@ pB <- ggplot(bar_df, aes(group, median, fill = group)) +
                               sprintf("non-tumor\n(n=%s)", format(length(nt), big.mark = ",")))) +
   coord_cartesian(ylim = c(ymin, ymax)) +
   annotate("text", x = 1.5, y = ymax - 0.004, size = FONT_BASE/.pt, colour = COL_SIG,
-           vjust = 1, label = sprintf("tumor > non-tumor\np=%s (Mann-Whitney)", fmt_exp(mw_p, 0))) +
+           vjust = 1, label = sprintf("tumor > non-tumor\np=%s (Mann-Whitney)", fmt_e(mw_p, 1))) +
   labs(title = "B  Xenium (1 IDC section;\n30,000-cell sample: 15k+15k)",
        x = NULL, y = "NetITH (per-cell)") +
   theme_pub()
