@@ -19,7 +19,7 @@ while (!file.exists(file.path(.d, "data", "collectri_network.csv")) && nchar(.d)
 PROJECT_ROOT <- .d
 CODE_DIR <- file.path(PROJECT_ROOT, "code", "R")
 source(file.path(CODE_DIR, "00_global_config.R"))
-suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork); library(igraph) })
+suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork); library(igraph); library(ggrepel) })
 
 NAME <- "FigS7_causal_graph"
 DEP <- file.path(RESULTS_DIR, "depmap")
@@ -40,16 +40,24 @@ g <- igraph::graph_from_data_frame(edges[, .(from, to, w, ap1)], directed = TRUE
 lo <- igraph::layout_with_fr(g, niter = 1000)
 nd <- data.frame(name = igraph::V(g)$name, x = lo[, 1], y = lo[, 2])
 edf <- igraph::as_data_frame(g, what = "edges")
+edf <- data.table::as.data.table(edf)
 edf$x <- nd$x[match(edf$from, nd$name)]
 edf$y <- nd$y[match(edf$from, nd$name)]
 edf$xend <- nd$x[match(edf$to, nd$name)]
 edf$yend <- nd$y[match(edf$to, nd$name)]
 edf <- edf[order(edf$w), ]                       # draw weak edges first
+# shorten each edge at both node ends so arrowheads sit outside the node disc
+span <- max(diff(range(nd$x)), diff(range(nd$y)))
+rad <- 0.035 * span
+edf[, `:=`(dx = xend - x, dy = yend - y)]
+edf[, len := sqrt(dx^2 + dy^2)]
+edf[, `:=`(xs = x + dx / len * rad, ys = y + dy / len * rad,
+           xe = xend - dx / len * rad, ye = yend - dy / len * rad)]
 
 pA <- ggplot() +
-  geom_curve(data = edf, aes(x, y, xend = xend, yend = yend, colour = ap1, linewidth = w),
-             curvature = 0.15, alpha = 0.55, lineend = "round",
-             arrow = arrow(type = "closed", length = unit(0.09, "inches"))) +
+  geom_curve(data = edf, aes(xs, ys, xend = xe, yend = ye, colour = ap1, linewidth = w),
+             curvature = 0.15, alpha = 0.80, lineend = "round",
+             arrow = arrow(type = "closed", length = unit(0.12, "inches"), angle = 25)) +
   # AP-1-family edges (JUN/FOS/ATF sources) in COL_NER, matching the JUN/AP-1
   # emphasis colour used in Fig3F; COL_TCGA/COL_GDSC are reserved for cohorts.
   scale_colour_manual(values = c(`TRUE` = COL_NER, `FALSE` = COL_REF),
@@ -58,21 +66,26 @@ pA <- ggplot() +
   scale_linewidth_continuous(range = c(0.3, 2.0), name = NULL,
                              labels = function(x) sprintf("|r| = %.2f", x),
                              guide = guide_legend(override.aes = list(colour = "grey40"))) +
-  geom_point(data = nd, aes(x, y), size = 7, shape = 21, fill = COL_NETITH,
+  geom_point(data = nd, aes(x, y), size = 8, shape = 21, fill = COL_NETITH,
              colour = COL_NETITH, alpha = 0.85) +
-  geom_text(data = nd, aes(x, y, label = name), size = FONT_BASE/.pt, fontface = "bold") +
-  coord_equal(xlim = range(nd$x) + c(-1, 1) * 0.5 * diff(range(nd$x)),
-              ylim = range(nd$y) + c(-1, 1) * 0.5 * diff(range(nd$y))) +
+  geom_text_repel(data = nd, aes(x, y, label = name), size = FONT_BASE/.pt,
+                  fontface = "bold", seed = SEED, box.padding = 0.35,
+                  point.padding = 0.45, min.segment.length = 0,
+                  segment.colour = "grey65", segment.size = 0.3,
+                  max.overlaps = Inf) +
+  coord_equal(xlim = range(nd$x) + c(-1, 1) * 0.25 * diff(range(nd$x)),
+              ylim = range(nd$y) + c(-1, 1) * 0.25 * diff(range(nd$y))) +
   labs(title = sprintf("PC skeleton + LiNGAM-style ordering: %d edges\n(%d/%d with AP-1-family source)",
                       nrow(edges), sum(edges$ap1), nrow(edges))) +
   theme_void(base_size = FONT_BASE) +
   theme_fig1_legend() +
-  theme(legend.box = "horizontal", legend.spacing.x = unit(0.5, "cm"),
+  theme(legend.position = "right", legend.direction = "vertical",
+        legend.box = "vertical", legend.spacing.y = unit(0.25, "cm"),
         legend.text = element_text(size = FONT_BASE),
         plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5),
         plot.margin = margin(2, 2, 2, 2, "mm"))
 
-save_fig(pA, NAME, height_mm = 110, width_mm = 174)
+save_fig(pA, NAME, height_mm = 140, width_mm = 174)
 save_panels(list(pA), NAME)
 
 cat(sprintf("  %d directed edges, %d nodes\n", nrow(edges), igraph::vcount(g)))
