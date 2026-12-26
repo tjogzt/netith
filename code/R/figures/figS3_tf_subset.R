@@ -26,40 +26,48 @@ stopifnot(nrow(df) == summ$n_subsets)          # 50 subsets
 stopifnot(summ$n_drugs == 286L)                # 286 drugs
 
 # ---- Panel A: association strength (per-subset median rho) -------------------
-pA <- ggplot(df, aes(x = "", y = median_rho)) +
-  geom_boxplot(fill = COL_NETITH, alpha = 0.35, width = 0.5, outlier.size = 0.7) +
-  geom_hline(yintercept = summ$full_median_rho, linetype = "dashed",
+# All 50 subsets shown as jittered points over the box; no bar/histogram binning.
+pA <- ggplot(df, aes(x = median_rho, y = "")) +
+  geom_boxplot(width = 0.28, fill = COL_NETITH, alpha = 0.18, outlier.shape = NA,
+               colour = COL_NETITH, linewidth = 0.3) +
+  geom_jitter(height = 0.13, width = 0, size = 0.7, stroke = 0, alpha = 0.55,
+              colour = COL_NETITH, seed = 49) +
+  geom_vline(xintercept = summ$full_median_rho, linetype = "dashed",
              colour = COL_GDSC, linewidth = 0.5) +
-  scale_y_continuous(limits = c(0, 0.35)) +
+  scale_x_continuous(limits = c(0, 0.32), breaks = c(0, 0.1, 0.2, 0.3)) +
   labs(title = "A  Association strength",
-       x = "50 random 50% TF subsets",
-       y = "median Spearman \u03c1 (286 drugs)") +
-  theme_pub()
+       x = "median Spearman \u03c1\n(286 drugs)", y = NULL) +
+  theme_pub() +
+  theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
 
 # ---- Panel B: directionality (count of drugs with rho > 0) -------------------
-pB <- ggplot(df, aes(n_pos)) +
-  geom_histogram(bins = 12, fill = COL_NETITH, alpha = 0.4,
-                 colour = "black", linewidth = 0.2) +
+pB <- ggplot(df, aes(x = n_pos, y = "")) +
+  geom_jitter(height = 0.13, width = 0, size = 0.7, stroke = 0, alpha = 0.55,
+              colour = COL_NETITH, seed = 49) +
   geom_vline(xintercept = summ$full_n_pos, linetype = "dashed",
              colour = COL_GDSC, linewidth = 0.5) +
+  scale_x_continuous(limits = c(150, 300), breaks = c(175, 200, 225, 250, 275)) +
   labs(title = "B  Directionality",
-       x = "drugs with \u03c1>0 (of 286)",
-       y = "subsets") +
-  theme_pub()
+       x = "drugs with \u03c1>0 (of 286)", y = NULL) +
+  theme_pub() +
+  theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
 
 # ---- Panel C: construct consistency (subset vs full-set NetITH) --------------
-pC <- ggplot(df, aes(rho_with_full)) +
-  geom_histogram(bins = 12, fill = COL_NETITH, alpha = 0.35,
-                 colour = "black", linewidth = 0.2) +
+pC <- ggplot(df, aes(x = rho_with_full, y = "")) +
+  geom_jitter(height = 0.13, width = 0, size = 0.7, stroke = 0, alpha = 0.55,
+              colour = COL_NETITH, seed = 49) +
+  geom_vline(xintercept = median(df$rho_with_full), linetype = "dotted",
+             colour = "grey45", linewidth = 0.5) +
+  scale_x_continuous(limits = c(0.34, 0.86), breaks = c(0.4, 0.5, 0.6, 0.7, 0.8)) +
   labs(title = "C  Construct consistency",
-       x = "Spearman \u03c1 (subset vs full-set NetITH)",
-       y = "subsets") +
-  theme_pub()
+       x = "Spearman \u03c1\n(subset vs full-set NetITH)", y = NULL) +
+  theme_pub() +
+  theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
 
-# ---- assemble: 1x3, double-column 180 mm (original 7.0866 x 2.0247) ---------
+# ---- assemble: one row, double-column 174 mm; compact height ----------------
 panels <- list(pA, pB, pC)
-composite <- pA / pB / pC
-HEIGHT_MM <- round(3 * (2.0247 / 7.0866 * 180), 1)     # 154.2 mm (vertical A/B/C)
+composite <- (pA | pB | pC) + plot_layout(widths = c(1, 1, 1))
+HEIGHT_MM <- 62
 save_fig(composite, NAME, height_mm = HEIGHT_MM, width_mm = 174)
 save_panels(panels, NAME)
 
