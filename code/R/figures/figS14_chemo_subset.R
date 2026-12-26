@@ -19,7 +19,7 @@ source(file.path(CODE_DIR, "00_global_config.R"))
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork); library(jsonlite); library(ggrepel) })
 
 NAME <- "FigS14_treatment_stratified"
-H_MM <- 160
+H_MM <- 136
 
 CHEMO_D <- file.path(RESULTS_DIR, "chemo_subset")
 pan <- fromJSON(file.path(CHEMO_D, "chemo_results.json"), simplifyVector = FALSE)
@@ -52,7 +52,7 @@ pA <- ggplot(fa, aes(hr, label)) +
   scale_colour_manual(values = setNames(fa$col, fa$label), guide = "none") +
   annotate("text", x = fa$hi + 0.02, y = fa$label,
            label = sprintf("HR=%.3f %s", fa$hr, fa$star), size = FONT_BASE/.pt, hjust = 0) +
-  coord_cartesian(xlim = c(0.55, 1.70)) +
+  coord_cartesian(xlim = c(0.55, 2.20)) +
   labs(title = "A  NetITH HR by\nTreatment Status", x = "Hazard Ratio (95% CI)", y = NULL) +
   theme_pub()
 
@@ -73,6 +73,8 @@ pB <- ggplot(g, aes(lbl, surv3)) +
   geom_col(aes(fill = lbl), width = 0.6) +
   scale_fill_manual(values = setNames(g$col, g$lbl), guide = "none") +
   geom_text(aes(label = sprintf("%.2f", surv3)), vjust = -0.4, size = FONT_BASE/.pt) +
+  scale_x_discrete(labels = c("Trt-Low" = "Trt\nLow", "Trt-High" = "Trt\nHigh",
+                              "Unt-Low" = "Unt\nLow", "Unt-High" = "Unt\nHigh")) +
   scale_y_continuous(limits = c(0, 1), labels = scales::percent_format(accuracy = 1)) +
   labs(title = "B  3-Year Survival by\nNetITH x Treatment",
        x = NULL, y = "3-Year Survival Rate") +
@@ -123,20 +125,24 @@ pE <- ggplot(trt, aes(log2(pmin(pmax(HR, 0.125), 8)), y)) +
 int_p <- as.numeric(pan$interaction_p)
 lines <- c(
   sprintf("All: HR = %.3f", pan$All$hr),
-  sprintf("Treated: HR = %.3f (p = %.3f)", pan$Treated$hr, pan$Treated$p),
+  sprintf("Treated: HR = %.3f", pan$Treated$hr),
+  sprintf("  (p = %.3f)", pan$Treated$p),
   sprintf("Untreated: HR = %.3f", pan$Untreated$hr),
   sprintf("Interaction p = %.2f", int_p),
   "",
-  "No significant treatment interaction;",
-  "the treated and untreated HRs are",
-  "not distinguishable. The analysis is",
-  "inconclusive.")
+  "No significant treatment",
+  "interaction; treated and",
+  "untreated HRs are not",
+  "distinguishable. The",
+  "analysis is inconclusive.")
 pF <- ggplot() + xlim(0, 1) + ylim(0, 1) +
-  annotate("text", x = 0.04, y = 0.96, hjust = 0, vjust = 1, size = FONT_BASE/.pt,
-           lineheight = 1.0, label = paste(lines, collapse = "\n")) +
+  annotate("text", x = 0.03, y = 0.97, hjust = 0, vjust = 1, size = FONT_BASE/.pt,
+           lineheight = 0.98, label = paste(lines, collapse = "\n")) +
   labs(title = "F  Summary interpretation") +
+  coord_cartesian(clip = "off") +
   theme_void() +
-  theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0))
+  theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0),
+        plot.margin = margin(0, 4, 4, 4))
 
 # ---- composite + save --------------------------------------------------------------
 p <- (pA | pB | pC) / (pD | pE | pF)
