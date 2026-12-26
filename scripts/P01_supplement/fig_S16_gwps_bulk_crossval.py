@@ -147,12 +147,12 @@ C_AP1 = '#A9832F'
 C_CTRL = '#89918A'
 C_GREY = '#EFE1A2'
 
-fig = plt.figure(figsize=(6.85, 4.35), facecolor='white')
-gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.05], width_ratios=[1.0, 1.10],
-                      hspace=0.55, wspace=0.45, left=0.15, right=0.985, top=0.94, bottom=0.11)
+fig = plt.figure(figsize=(6.85, 3.35), facecolor='white')
+gs = fig.add_gridspec(1, 3, width_ratios=[1.15, 0.95, 1.12],
+                      wspace=0.55, left=0.16, right=0.985, top=0.90, bottom=0.24)
 
 # (A) forest
-axA = fig.add_subplot(gs[0, :])
+axA = fig.add_subplot(gs[0, 0])
 f = forest.iloc[::-1].reset_index(drop=True)
 y = np.arange(len(f))
 for i, r in f.iterrows():
@@ -170,13 +170,13 @@ axA.set_yticks(y)
 axA.set_yticklabels([f'{r.target}  (n={r.n})' for _, r in f.iterrows()], fontsize=8.0)
 axA.tick_params(axis='x', labelsize=8.0)
 axA.set_xlabel("ΔNetITH vs non-targeting controls (bits)\n"
-               f"grey band: ±1 SD of 10,663 other-gene guides ({rest_sd:.3f} bits)",
+               f"grey band: ±1 SD of other-gene guides ({rest_sd:.3f})",
                fontsize=8.0, labelpad=2)
 axA.text(0.02, 1.04, 'A', transform=axA.transAxes, fontsize=10, fontweight='bold', va='bottom')
 axA.set_xlim(-0.9, 0.9)
 
 # (B) knockdown efficiency per guide
-axB = fig.add_subplot(gs[1, 0])
+axB = fig.add_subplot(gs[0, 1])
 ap1_rows = np.isin(gene_of, AP1)
 guide_lab = [r.split('_')[1] + '_' + r.split('_')[2] for r in rownames[ap1_rows]]
 kd = 100 * (1 - fe[ap1_rows])
@@ -193,7 +193,7 @@ for j, i in enumerate(order):
 axB.text(0.02, 1.04, 'B', transform=axB.transAxes, fontsize=10, fontweight='bold', va='bottom')
 
 # (C) genome-wide calibration
-axC = fig.add_subplot(gs[1, 1])
+axC = fig.add_subplot(gs[0, 2])
 gm = (gene_of != 'non-targeting') & ~np.isnan(fe) & np.isfinite(neth)
 xc = np.log10(fe[gm] + 1e-4)
 yc = neth[gm]
@@ -229,7 +229,7 @@ axC.text(0.97, 0.03,
          f'effective KD (fold<0.5)  r={r_kd:.3f}, p={p_kd:.2f}, n={int(m2.sum()):,}',
          transform=axC.transAxes, fontsize=8.0, va='bottom', ha='right',
          bbox=dict(boxstyle='round,pad=0.30', fc='white', ec='#89918A', lw=0.4, alpha=0.95))
-axC.set_xlabel('log10(fold expression vs control)', fontsize=8.5)
+axC.set_xlabel('log10(fold vs control)', fontsize=8.5)
 axC.set_ylabel('Bulk-level NetITH (bits)', fontsize=8.5)
 axC.text(0.02, 1.04, 'C', transform=axC.transAxes, fontsize=10, fontweight='bold', va='bottom')
 
