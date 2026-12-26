@@ -69,8 +69,10 @@ pA <- ggplot() +
   geom_point(data = nd, aes(x, y), size = 8, shape = 21, fill = COL_NETITH,
              colour = COL_NETITH, alpha = 0.85) +
   geom_text_repel(data = nd, aes(x, y, label = name), size = FONT_BASE/.pt,
-                  fontface = "bold", seed = SEED, box.padding = 0.35,
-                  point.padding = 0.45, min.segment.length = 0,
+                  fontface = "bold", seed = SEED, box.padding = 0.55,
+                  point.padding = 0.55, point.size = 5.5,
+                  force = 8, force_pull = 0,
+                  min.segment.length = 0,
                   segment.colour = "grey65", segment.size = 0.3,
                   max.overlaps = Inf) +
   coord_equal(xlim = range(nd$x) + c(-1, 1) * 0.25 * diff(range(nd$x)),
