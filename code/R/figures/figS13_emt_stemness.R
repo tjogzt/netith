@@ -19,7 +19,7 @@ while (!file.exists(file.path(.d, "data", "collectri_network.csv")) && nchar(.d)
 PROJECT_ROOT <- .d
 CODE_DIR <- file.path(PROJECT_ROOT, "code", "R")
 source(file.path(CODE_DIR, "00_global_config.R"))
-suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork) })
+suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork); library(ggrepel) })
 
 NAME <- "FigS13_emt_stemness_dtp"
 H_MM <- 4.4291 / 7.0866 * 180   # 112.5 mm (Python figsize 7.0866 x 4.4291 in)
@@ -96,6 +96,7 @@ emt_score <- colMeans(m[mes, , drop = FALSE]) - colMeans(m[epi, , drop = FALSE])
 emt_d <- data.table(cell_line = common_cells, emt = emt_score, NetITH = netith_vals)
 emt_d <- emt_d[is.finite(emt) & is.finite(NetITH)]
 st_emt <- spearman_test(emt_d$emt, emt_d$NetITH)
+r2_emt <- summary(lm(NetITH ~ emt, data = emt_d))$r.squared
 cat(sprintf("  [A] EMT (GDSC): rho=%.4f, p=%.2e, n=%d (cached: %.4f, %.2e, %d)\n",
             st_emt["rho"], st_emt["p"], st_emt["n"], res$emt_gdsc_rho, res$emt_gdsc_p, res$emt_gdsc_n))
 stopifnot(abs(st_emt["rho"] - res$emt_gdsc_rho) < 0.01, st_emt["n"] == res$emt_gdsc_n)
@@ -103,8 +104,8 @@ stopifnot(abs(st_emt["rho"] - res$emt_gdsc_rho) < 0.01, st_emt["n"] == res$emt_g
 pA <- ggplot(emt_d, aes(emt, NetITH)) +
   geom_point(colour = COL_SIG, alpha = 0.4, size = 1.2) +
   geom_smooth(method = "lm", se = FALSE, colour = COL_GDSC, linewidth = 0.5) +
-  annotate("text", x = quantile(emt_d$emt, 0.97), y = quantile(emt_d$NetITH, 0.02),
-           hjust = 1, size = FONT_BASE/.pt, colour = "#6F7A73",
+  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4,
+           size = FONT_BASE/.pt, colour = "#6F7A73",
            label = sprintf("n=%d", st_emt["n"])) +
   labs(title = sprintf("A  GDSC: EMT vs NetITH\nρ=%.2f, p=%s", st_emt["rho"],
           ifelse(st_emt["p"] < 0.001, sprintf("%.1e", st_emt["p"]), sprintf("%.2f", st_emt["p"]))),
@@ -141,6 +142,7 @@ md <- merge(stem[, .(sample_id, RNAss, EREG.EXPss)], tnet, by = "sample_id")
 md <- md[is.finite(RNAss) & is.finite(EREG.EXPss) & is.finite(netith_bulk)]
 st_m <- spearman_test(md$RNAss, md$netith_bulk)
 st_e <- spearman_test(md$EREG.EXPss, md$netith_bulk)
+r2_stem <- summary(lm(netith_bulk ~ RNAss, data = md))$r.squared
 cat(sprintf("  [B] mRNAsi: rho=%.4f, p=%.2e, n=%d (cached: %.4f, %.2e, %d)\n",
             st_m["rho"], st_m["p"], st_m["n"], res$mrnasi_rho, res$mrnasi_p, res$mrnasi_n))
 cat(sprintf("  [B] EREG  : rho=%.4f, p=%.2e, n=%d (cached: %.4f, %.2e)\n",
@@ -150,8 +152,8 @@ stopifnot(abs(st_m["rho"] - res$mrnasi_rho) < 0.01, st_m["n"] == res$mrnasi_n)
 pB <- ggplot(md, aes(RNAss, netith_bulk)) +
   geom_point(colour = COL_MRNASI, alpha = 0.3, size = 0.8) +
   geom_smooth(method = "lm", se = FALSE, colour = COL_GDSC, linewidth = 0.5) +
-  annotate("text", x = quantile(md$RNAss, 0.97), y = quantile(md$netith_bulk, 0.02),
-           hjust = 1, size = FONT_BASE/.pt, colour = "#6F7A73",
+  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4,
+           size = FONT_BASE/.pt, colour = "#6F7A73",
            label = sprintf("n=%d", st_m["n"])) +
   labs(title = sprintf("B  TCGA: Stemness vs NetITH\nρ=%.2f, p=%s", st_m["rho"],
           ifelse(st_m["p"] < 0.001, sprintf("%.1e", st_m["p"]), sprintf("%.2f", st_m["p"]))),
@@ -199,6 +201,14 @@ pC <- ggplot(vol, aes(rho, neglogp, colour = grp)) +
   geom_vline(xintercept = 0, colour = "#89918A", linewidth = 0.3) +
   geom_point(data = vol[grp == "All genes"], alpha = 0.3, size = 0.4) +
   geom_point(data = vol[grp != "All genes"], alpha = 0.85, size = 1.6) +
+  geom_text_repel(data = corr_df[gene %in% dtp_expr][order(pval)][1:5][,
+                    .(rho, neglogp = -log10(pmax(pval, 1e-300)), gene)],
+                  aes(x = rho, y = neglogp, label = gene), inherit.aes = FALSE,
+                  size = FONT_BASE/.pt, fontface = "italic", family = "Arial",
+                  colour = COL_NETITH, box.padding = 0.28, point.padding = 0.22,
+                  min.segment.length = 0, segment.colour = "#6F7A73",
+                  segment.size = 0.25, bg.colour = "white", bg.r = 0.10,
+                  max.overlaps = Inf, seed = SEED) +
   scale_colour_manual(values = setNames(c(COL_NS, COL_EREG),
                                           c("All genes", sprintf("DTP-up (n=%d)", length(dtp_expr))))) +
   labs(title = sprintf("C  DTP enrichment\nFisher p=%.3f, OR=%.2f",
@@ -237,14 +247,15 @@ pD <- ggplot(bar_d, aes(label, rho)) +
 # ==============================================================================
 #  composite + save
 # ==============================================================================
-p <- wrap_plots(list(pA, pB, pC, pD), design = "AB\nCD")
-save_fig(p, NAME, height_mm = H_MM)
+p <- wrap_plots(list(pA, pB, pC, pD), design = "AB\nCD") +
+  plot_layout(heights = c(1, 1), widths = c(1, 1))
+save_fig(p, NAME, height_mm = 135.0)
 save_panels(list(pA, pB, pC, pD), NAME)
 
 # ---- print key numbers ----------------------------------------------------------
 cat("\n=== EDFig7 key numbers ===\n")
-cat(sprintf("  EMT (GDSC):    rho=%.4f, p=%.2e, n=%d\n", st_emt["rho"], st_emt["p"], st_emt["n"]))
-cat(sprintf("  mRNAsi (TCGA): rho=%.4f, p=%.2e, n=%d\n", st_m["rho"], st_m["p"], st_m["n"]))
+cat(sprintf("  EMT (GDSC):    rho=%.4f, p=%.2e, n=%d, R2=%.4f\n", st_emt["rho"], st_emt["p"], st_emt["n"], r2_emt))
+cat(sprintf("  mRNAsi (TCGA): rho=%.4f, p=%.2e, n=%d, R2=%.4f\n", st_m["rho"], st_m["p"], st_m["n"], r2_stem))
 cat(sprintf("  EREG.EXPss:    rho=%.4f, p=%.2e, n=%d\n", st_e["rho"], st_e["p"], st_e["n"]))
 cat(sprintf("  DTP enrichment: Fisher p=%.4f, OR=%.2f, overlap=%d/%d\n",
             res$dtp_fisher_p, res$dtp_odds_ratio, res$dtp_overlap_n, res$dtp_total_up))
