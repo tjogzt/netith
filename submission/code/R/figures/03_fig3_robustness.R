@@ -49,10 +49,11 @@ pA <- ggplot(subA, aes(metric_1, spearman_r)) +
   geom_text(aes(label = sprintf("%.3f", spearman_r)), vjust = ifelse(subA$spearman_r >= 0, -0.6, 1.4),
             size = .base_fs / .pt) +
   coord_cartesian(ylim = c(-0.02, 0.03)) +
+  scale_x_discrete(labels = c(TMB = "TMB", MutationShannon = "Mutation\nShannon")) +
   labs(title = "A  Genomic ITH vs. NetITH (orthogonal)",
        x = NULL, y = "Spearman \u03c1 (n=681)") +
   theme_pub() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  theme(axis.text.x = element_text(angle = 0, hjust = 0.5))
 
 # ---- Panel B: CRISPR essentiality (DepMap 26Q1) ---------------------------
 # Python fallback file (crispr_dependency_netith.csv) has no effect column;
@@ -75,8 +76,7 @@ pC <- ggplot(vp, aes(delta_netith)) +
   geom_histogram(bins = 80, fill = COL_NETITH, alpha = .hist_alpha, colour = NA) +
   geom_vline(xintercept = 0, colour = "grey50", linewidth = 0.3) +
   geom_vline(xintercept = c(-0.5, 0.5), colour = COL_REF, linetype = "dashed", linewidth = 0.4) +
-  labs(title = sprintf("C  Expression-tertile stratification (%s genes)\n(none |\u0394|>0.5)",
-                       format(nrow(vp), big.mark = ",")),
+  labs(title = "C  Expression-tertile stratification\n(17,201 genes; none |\u0394|>0.5)",
        x = "\u0394NetITH (expression-tertile stratification)", y = "genes") +
   theme_pub()
 
@@ -146,7 +146,7 @@ pF <- ggplot(abl10, aes(tf, pct_change)) +
   labs(title = "F  GRN ablation",
        x = NULL, y = "\u0394NetITH (%)") +
   theme_pub() +
-  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
+  theme(axis.text.x = element_text(angle = 45, hjust = 0.9, vjust = 1))
 
 # ---- Panel G: Benchmark vs. 5 ITH metrics (286 drugs) ---------------------
 bm <- fread(file.path(DEP_D, "benchmark", "gdsc_ith_benchmark_summary.csv"))
@@ -157,7 +157,7 @@ pG <- ggplot(bm, aes(n_fdr05, label)) +
   scale_fill_manual(values = setNames(bm$col, as.character(bm$label)), guide = "none") +
   geom_text(aes(label = n_fdr05), hjust = -0.3, size = .base_fs / .pt) +
   coord_cartesian(xlim = c(0, max(bm$n_fdr05) * 1.15)) +
-  labs(title = "G  Benchmark vs. 5 ITH metrics (286 drugs)",
+  labs(title = "G  Benchmark vs. 5 ITH metrics\n(286 drugs)",
        x = "# drugs FDR<0.05 (of 286)", y = NULL) +
   theme_pub()
 
@@ -176,7 +176,7 @@ hd <- data.table(grp = factor(c("GDSC", "TCGA"), levels = c("GDSC", "TCGA")),
 hd[, lab := c(sprintf("GDSC\n(in-sample)", jun_gdsc),
               sprintf("TCGA\n(pan-cancer)", jfix$r2_jun_activity_pancancer))]
 hd[, rlab := c(sprintf("%.2f", r2[1]), sprintf("%.3f", r2[2]))]
-per[, x := 2.58]
+per[, x := 3.12]
 med_r2 <- jfix$median_per_cancer_r2_activity
 pG0 <- pG  # keep G name stable below
 pH <- ggplot() +
@@ -187,8 +187,9 @@ pH <- ggplot() +
   geom_text(data = hd, aes(x, r2, label = rlab),
             vjust = -0.5, size = .base_fs / .pt) +
   scale_fill_manual(values = c(GDSC = COL_GDSC, TCGA = COL_TCGA), guide = "none") +
-  scale_x_continuous(breaks = c(1, 2), labels = c(hd$lab[1], hd$lab[2])) +
-  coord_cartesian(xlim = c(0.45, 3.10), ylim = c(0, max(per$r2, hd$r2) * 1.22)) +
+  scale_x_continuous(breaks = c(1, 2, 3.12),
+                     labels = c(hd$lab[1], hd$lab[2], "TCGA\nper cancer\n(n=33)")) +
+  coord_cartesian(xlim = c(0.45, 3.55), ylim = c(0, max(per$r2, hd$r2) * 1.22)) +
   labs(title = sprintf("H  JUN edge-contribution R²\n(fixed network; n=%d per cancer)\ndashed: median %.3f",
                      nrow(per), med_r2),
        x = NULL, y = "JUN-only R² (NetITH)") +
