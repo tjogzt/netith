@@ -31,8 +31,9 @@ cr[, sig := p_crispr_netith < bonf]
 n_sig <- sum(cr$sig)
 
 cr[, grp := ifelse(sig, "Bonferroni-significant", "not significant")]
-cr[, dir := factor(ifelse(rho_crispr_netith > 0, "\u03c1 > 0", "\u03c1 < 0"),
-                   levels = c("\u03c1 > 0", "\u03c1 < 0"))]
+cr[, dir := factor(ifelse(!sig, "n.s.",
+                          ifelse(rho_crispr_netith > 0, "\u03c1 > 0", "\u03c1 < 0")),
+                   levels = c("\u03c1 > 0", "\u03c1 < 0", "n.s."))]
 lab <- cr[sig == TRUE][order(p_crispr_netith)][1:8]
 
 pA <- ggplot(cr, aes(rho_crispr_netith, neg_log_p, colour = dir)) +
@@ -46,17 +47,15 @@ pA <- ggplot(cr, aes(rho_crispr_netith, neg_log_p, colour = dir)) +
                   max.overlaps = Inf) +
   geom_hline(yintercept = -log10(bonf), linetype = "dashed", colour = "grey50", linewidth = 0.3) +
   geom_vline(xintercept = 0, colour = "grey50", linewidth = 0.3) +
-  scale_colour_manual(values = c("\u03c1 > 0" = "#C23531", "\u03c1 < 0" = "#3D6BA8"), name = NULL) +
+  scale_colour_manual(values = c("\u03c1 > 0" = "#C23531", "\u03c1 < 0" = "#3D6BA8",
+                                 "n.s." = COL_NS), name = NULL) +
   guides(colour = guide_legend(override.aes = list(size = 2, alpha = 1))) +
   scale_x_continuous(limits = c(-0.44, 0.39),
                      breaks = c(-0.3, -0.15, 0, 0.15, 0.3)) +
   scale_y_continuous(limits = c(0, 19.2), breaks = c(0, 5, 10, 15)) +
-  annotate("text", x = 0.38, y = -log10(bonf), hjust = 1, vjust = -1.5,
-           size = FONT_BASE/.pt, colour = "grey40",
-           label = sprintf("Bonferroni %.1e", bonf)) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt,
-           fontface = "bold", colour = "grey20",
-           label = sprintf("%d genes, Bonferroni", n_sig)) +
+           fontface = "bold", colour = "grey20", lineheight = 0.95,
+           label = sprintf("%d genes\nBonferroni %.1e", n_sig, bonf)) +
   labs(title = "CRISPR\u2013NetITH genome-wide (DepMap)",
        x = "\u03c1 (CRISPR CERES vs. NetITH)",
        y = "-log10(p)") +
