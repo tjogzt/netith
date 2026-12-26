@@ -48,11 +48,11 @@ pA <- ggplot() +
   annotate("segment", x = steps$x[-5] + 0.9, xend = steps$x[-1] - 0.9,
            y = 3.3, yend = 3.3, colour = "grey55", linewidth = 0.5,
            arrow = arrow(length = unit(1.5, "mm"), type = "closed")) +
-  annotate("text", x = 5.8, y = 2.23, hjust = 0.5, size = .annot7,
+  annotate("text", x = 5.8, y = 2.13, hjust = 0.5, size = .annot7,
            fontface = "italic", colour = "grey45",
            label = "All outputs are hypotheses for prospective experimental testing") +
   labs(title = "A  NER five-module workflow (hypothesis-generating)") +
-  coord_cartesian(xlim = c(0, 11.6), ylim = c(1.75, 4.52), clip = "off") +
+  coord_cartesian(xlim = c(0, 11.6), ylim = c(0.5, 4.6), clip = "off") +
   theme_void() +
   theme(plot.title = element_text(size = .title_fs, face = "bold", hjust = 0),
         plot.margin = margin(2, 2, 2, 2, "mm"))
@@ -64,7 +64,6 @@ n2 <- fread(file.path(DEP_D, "ner", "ner2_tf_perturbation_search.csv"))
 n2_range <- n2[, range(delta_netith_pred)]
 pB <- ggplot(n2, aes(delta_netith_pred)) +
   geom_histogram(bins = 50, fill = COL_NETITH, alpha = .hist_alpha, colour = NA) +
-  geom_vline(xintercept = 0, colour = "grey50", linewidth = 0.3) +
   labs(title = sprintf("B  NER-2: TF combination search\n(%s combinations)",
                        format(nrow(n2), big.mark = ",")),
        x = "predicted \u0394NetITH", y = "combinations") +
