@@ -148,19 +148,19 @@ C_CTRL = '#89918A'
 C_GREY = '#EFE1A2'
 
 fig = plt.figure(figsize=(6.85, 4.30), facecolor='white')
-gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.12],
-                      wspace=0.38, hspace=0.55, left=0.19, right=0.985, top=0.94, bottom=0.11)
+gs = fig.add_gridspec(2, 4, height_ratios=[1.0, 1.12],
+                      wspace=0.50, hspace=0.55, left=0.19, right=0.985, top=0.94, bottom=0.11)
 
 # (A) forest
-axA = fig.add_subplot(gs[0, 0])
+axA = fig.add_subplot(gs[0, 0:2])
 f = forest.iloc[::-1].reset_index(drop=True)
 y = np.arange(len(f))
 for i, r in f.iterrows():
     is_pool = r.target == 'AP-1 pooled'
     col = '#244E45' if is_pool else C_AP1
     axA.errorbar(r.d, y[i], xerr=[[r.d - r.lo], [r.hi - r.d]],
-                 fmt='o', ms=4.5 if is_pool else 3.5, color=col,
-                 elinewidth=1.4 if is_pool else 0.9, capsize=2.5,
+                 fmt='o', ms=5.2 if is_pool else 4.2, color=col,
+                 elinewidth=1.6 if is_pool else 1.1, capsize=2.5,
                  zorder=3, markeredgecolor='white', markeredgewidth=0.4)
 rest_guides = neth[(gene_of != 'non-targeting') & ~np.isin(gene_of, AP1)]
 rest_sd = np.std(rest_guides, ddof=1)
@@ -173,10 +173,10 @@ axA.set_xlabel("ΔNetITH vs non-targeting controls (bits)\n"
                f"grey band: ±1 SD of other-gene guides ({rest_sd:.3f})",
                fontsize=8.0, labelpad=2)
 axA.text(0.02, 1.04, 'A', transform=axA.transAxes, fontsize=10, fontweight='bold', va='bottom')
-axA.set_xlim(-0.9, 0.9)
+axA.set_xlim(-0.45, 0.45)
 
 # (B) knockdown efficiency per guide
-axB = fig.add_subplot(gs[0, 1])
+axB = fig.add_subplot(gs[0, 2:4])
 ap1_rows = np.isin(gene_of, AP1)
 guide_lab = [r.split('_')[1] + '_' + r.split('_')[2] for r in rownames[ap1_rows]]
 kd = 100 * (1 - fe[ap1_rows])
@@ -189,14 +189,14 @@ axB.tick_params(axis='x', labelsize=8.0)
 axB.set_xlabel('Knockdown efficiency (%)', fontsize=8.5)
 axB.set_xlim(-80, 120)
 for j, i in enumerate(order):
-    axB.text(kd[i] + 3, j, f'{kd[i]:.0f}%', va='center', fontsize=8.0)
+    ha = 'left' if kd[i] >= 0 else 'right'
+    dx = 3 if kd[i] >= 0 else -3
+    axB.text(kd[i] + dx, j, f'{kd[i]:.0f}%', va='center', ha=ha, fontsize=8.0)
 axB.text(0.02, 1.04, 'B', transform=axB.transAxes, fontsize=10, fontweight='bold', va='bottom')
 
 # (C) genome-wide calibration
-axC = fig.add_subplot(gs[1, :])
+axC = fig.add_subplot(gs[1, 1:3])
 gm = (gene_of != 'non-targeting') & ~np.isnan(fe) & np.isfinite(neth)
-zero_mask = gm & (fe == 0)
-n_zero = int(zero_mask.sum())
 pos_mask = gm & (fe > 0)
 xc = np.log10(fe[pos_mask] + 1e-4)
 yc = neth[pos_mask]
@@ -204,8 +204,6 @@ from matplotlib.colors import LinearSegmentedColormap
 CMAP_MOLV = LinearSegmentedColormap.from_list(
     'molv_jin', ['#F6F2E4', '#EFE1A2', '#B6C8B4', '#7B9D83', '#244E45'])
 
-axC.scatter(np.full(n_zero, -4.0), neth[zero_mask], s=5,
-            color=C_CTRL, alpha=0.16, linewidths=0, zorder=1)
 hb = axC.hexbin(xc, yc, gridsize=42, bins='log', cmap=CMAP_MOLV, mincnt=1)
 axC.grid(False)
 axB.grid(False)
@@ -228,7 +226,6 @@ r_all, p_all = spearmanr(fe[gm], neth[gm])
 m2 = gm & (fe < 0.5)
 r_kd, p_kd = spearmanr(fe[m2], neth[m2])
 axC.set_ylim(3.20, 4.75)
-axC.set_xlim(left=-4.6)
 axC.tick_params(axis='both', labelsize=8.0)
 axC.text(0.975, 0.035,
          f'all: r={r_all:.3f}, p={p_all:.2f}, n={int(gm.sum()):,}\n'
