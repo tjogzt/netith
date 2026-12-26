@@ -62,6 +62,7 @@ spec_df[, cell := factor(cell, levels = rep_lines, labels = paste0("NetITH p", c
 pA <- ggplot(spec_df, aes(idx, lambda, colour = construction, linetype = construction)) +
   geom_line(linewidth = 0.5) +
   facet_wrap(~cell, nrow = 1, scales = "free_x") +
+  scale_x_continuous(breaks = c(0, 100, 200)) +
   scale_colour_manual(values = c("signed" = COL_NETITH, "unsigned (|w|)" = COL_GDSC)) +
   scale_linetype_manual(values = c("signed" = "solid", "unsigned (|w|)" = "dashed")) +
   labs(title = "A  Normalised Laplacian eigenvalue spectra\n(representative GDSC cell lines)",
