@@ -41,33 +41,43 @@ pA <- ggplot(df, aes(x = median_rho, y = "")) +
   theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
 
 # ---- Panel B: directionality (count of drugs with rho > 0) -------------------
-pB <- ggplot(df, aes(x = n_pos, y = "")) +
-  geom_jitter(height = 0.13, width = 0, size = 0.7, stroke = 0, alpha = 0.55,
+pB <- ggplot(df, aes(x = n_pos, y = "", size = n_edges)) +
+  geom_jitter(height = 0.13, width = 0, stroke = 0, alpha = 0.55,
               colour = COL_NETITH, seed = 49) +
   geom_vline(xintercept = summ$full_n_pos, linetype = "dashed",
              colour = COL_GDSC, linewidth = 0.5) +
   scale_x_continuous(limits = c(150, 300), breaks = c(175, 200, 225, 250, 275)) +
+  scale_size_continuous(range = c(1.1, 3.4), breaks = c(200, 300, 400),
+                        name = "Retained edges") +
   labs(title = "B  Directionality",
        x = "drugs with \u03c1>0 (of 286)", y = NULL) +
   theme_pub() +
   theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
 
 # ---- Panel C: construct consistency (subset vs full-set NetITH) --------------
-pC <- ggplot(df, aes(x = rho_with_full, y = "")) +
-  geom_jitter(height = 0.13, width = 0, size = 0.7, stroke = 0, alpha = 0.55,
+pC <- ggplot(df, aes(x = rho_with_full, y = "", size = n_edges)) +
+  geom_jitter(height = 0.13, width = 0, stroke = 0, alpha = 0.55,
               colour = COL_NETITH, seed = 49) +
   geom_vline(xintercept = median(df$rho_with_full), linetype = "dotted",
              colour = "grey45", linewidth = 0.5) +
   scale_x_continuous(limits = c(0.34, 0.86), breaks = c(0.4, 0.5, 0.6, 0.7, 0.8)) +
+  scale_size_continuous(range = c(1.1, 3.4), breaks = c(200, 300, 400),
+                        name = "Retained edges") +
   labs(title = "C  Construct consistency",
        x = "Spearman \u03c1\n(subset vs full-set NetITH)", y = NULL) +
   theme_pub() +
   theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
 
-# ---- assemble: one row, double-column 174 mm; compact height ----------------
+# ---- assemble: one row, double-column 174 mm; shared size legend at bottom --
 panels <- list(pA, pB, pC)
-composite <- (pA | pB | pC) + plot_layout(widths = c(1, 1, 1))
-HEIGHT_MM <- 62
+composite <- (pA | pB | pC) +
+  plot_layout(widths = c(1, 1, 1), guides = "collect") &
+  theme(legend.position = "bottom",
+        legend.direction = "horizontal",
+        legend.title = element_text(size = FONT_BASE),
+        legend.text = element_text(size = FONT_BASE),
+        legend.margin = margin(0, 0, 0, 0))
+HEIGHT_MM <- 72
 save_fig(composite, NAME, height_mm = HEIGHT_MM, width_mm = 174)
 save_panels(panels, NAME)
 
