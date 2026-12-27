@@ -227,7 +227,7 @@ pC <- ggplot(vol, aes(rho, neglogp, colour = grp)) +
                                           c("All genes",
                                             sprintf("DTP-up (n=%d)", length(dtp_expr)),
                                             sprintf("DTP-down (n=%d)", length(dtp_down_expr))))) +
-  labs(title = sprintf("C  DTP enrichment\nFisher p=%.3f, OR=%.2f",
+  labs(title = sprintf("C  DTP-marker overlap\nFisher p=%.3f, OR=%.2f",
                        res$dtp_fisher_p, res$dtp_odds_ratio),
        x = "Spearman \u03c1 (gene vs NetITH)", y = "-log10(p)") +
   theme_pub() + theme_fig1_legend() +
