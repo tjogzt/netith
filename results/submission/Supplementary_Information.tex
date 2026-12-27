@@ -1086,7 +1086,7 @@ cell-lineage-identity component rather than tumour-intrinsic regulation
 feature-space dependent, so the models are reported under one common
 metric (five-fold CV; expression models share identical splits, seed 42;
 activity models are the archived five-fold comparison). Expression
-features: JUN alone, in-sample R²=0.037, out-of-fold 0.030; four-TF
+features: JUN alone, in-sample R²=0.037, out-of-fold 0.030; four-TF OLS
 panel (JUN, ATF4, FOS, STAT1), 0.052 and 0.039; all 224 focused genes,
 0.569 and 0.263; top-200 variable genes with LassoCV, 0.278 and 0.185;
 top-1,000 variable genes with LassoCV, 0.361 and 0.237 (gene ranking
@@ -1102,6 +1102,19 @@ mainly for activity and large expression panels. GDSC-trained
 coefficients applied to GSE25066: Spearman ρ=−0.057, p=0.32. Stable
 estimation requires ≥5,000 expressed genes with CollecTRI overlap
 (SI-N8).
+
+\textbf{4-TF random-forest and LASSO records.} Four-TF models used JUN,
+ATF4, FOS and STAT1 expression in GDSC (n=1,013). The 4-TF random-forest
+in-sample R² of 0.71 (500 trees, maximum depth 10) is an in-sample fit,
+not an out-of-fold estimate. The 4-TF nested-CV LASSO estimate (outer
+five-fold, inner alpha selection; out-of-fold R²=0.041) is a different
+model and validation protocol; these two values should not be
+interpreted as an in-sample versus out-of-sample pair for one model. The
+4-TF LASSO in-sample R² is 0.05. The 60-TF TF-activity random forest
+(in-sample R²=0.825; five-fold CV mean R²=0.470; 60 activity features)
+is a separate activity-feature model, not an alternative 4-TF estimate.
+The top-1,000-gene LASSO in-sample R² is 0.34 with three-fold CV mean
+R²=0.21 (n=1,013).
 
 \textbf{GRN ablation specifications.} Rows/columns of each TF zeroed in
 the Laplacian, NetITH recomputed per cell line, change tested with a

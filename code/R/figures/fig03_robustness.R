@@ -118,25 +118,26 @@ pD <- ggplot(cv, aes(d_expr, d_ceres, colour = grp)) +
   theme_pub() +
   theme_fig1_legend()
 
-# ---- Panel E: Predictive insufficiency (corrected R2 values) --------------
-# Python fig3() hardcoded [0.74, 0.04, 0.10]; results/NUMBER_TRUTH_TABLE.csv
-# marks 0.74 (4-TF in-sample) and 0.10 (top-1k Lasso) as corrected:
-#   4-TF RF in-sample = 0.71 (FOURTF_RF_IN), nested-CV OOF = 0.041
-#   (FOURTF_OOF, verified), top-1,000 Lasso in-sample = 0.34 (TOP1K_LASSO_IN).
+# ---- Panel E: Predictive insufficiency (LASSO, paired in-sample / CV) ------
+# 4-TF LASSO in-sample = 0.05 (FOURTF_LASSO_IN); nested-CV OOF = 0.041
+# (FOURTF_OOF); top-1k LASSO in-sample = 0.34, 3-fold CV mean = 0.21
+# (TOP1K_LASSO_IN; 4-TF RF in-sample 0.71 is SI-only).
 r2 <- data.table(
-  model = c("4-TF in-sample", "4-TF nested-CV", "top-1k Lasso in-sample", "top-1k Lasso CV"),
-  r2    = c(0.71, 0.041, 0.34, 0.21))
-r2[, model := factor(model, levels = model[order(-r2)])]  # descending top-to-bottom after coord_flip
+  model = c("4-TF Lasso, in-sample", "4-TF Lasso, nested-CV OOF",
+            "top-1k Lasso, in-sample", "top-1k Lasso, 3-fold CV"),
+  r2    = c(0.05, 0.041, 0.34, 0.21),
+  lab   = c("0.05", "0.041", "0.34", "0.21"))
+r2[, model := factor(model, levels = rev(model))]
 pE <- ggplot(r2, aes(model, r2)) +
   geom_col(width = 0.55, alpha = .bar_alpha, aes(fill = model)) +
-  scale_fill_manual(values = c("4-TF in-sample" = COL_GDSC,
-                               "4-TF nested-CV" = COL_ACCENT,
-                               "top-1k Lasso in-sample" = COL_NS,
-                               "top-1k Lasso CV" = COL_GREY), guide = "none") +
-  geom_text(aes(label = sprintf("%.2f", r2)), hjust = -0.2, size = .base_fs / .pt) +
+  scale_fill_manual(values = c("4-TF Lasso, in-sample" = COL_GDSC,
+                               "4-TF Lasso, nested-CV OOF" = COL_ACCENT,
+                               "top-1k Lasso, in-sample" = COL_NS,
+                               "top-1k Lasso, 3-fold CV" = COL_GREY), guide = "none") +
+  geom_text(aes(label = lab), hjust = -0.2, size = .base_fs / .pt) +
   coord_flip() +
-  scale_y_continuous(limits = c(0, 0.85), breaks = seq(0, 0.8, 0.2)) +
-  labs(title = "E  Predictive insufficiency",
+  scale_y_continuous(limits = c(0, 0.40), breaks = seq(0, 0.4, 0.1)) +
+  labs(title = "E  Predictive insufficiency (LASSO)",
        x = NULL, y = "R\u00b2 (predicting NetITH)") +
   theme_pub() +
   theme(axis.text.y = element_text(size = .base_fs, lineheight = 0.95))
@@ -241,8 +242,8 @@ cat(sprintf("[fig03] C: n=%d genes; max |dNetITH| = %.3f (none >0.5)\n",
             nrow(vp), vp_max_abs))
 cat(sprintf("[fig03] D: %d concordant significant of %d tested; max |d_expr| = %.2f\n",
             n_conc_d, nrow(cv), max_d_expr))
-cat(sprintf("[fig03] E: R2 = %.2f (4-TF RF in-sample), %.3f (4-TF nested-CV OOF), %.2f (top-1,000 Lasso in-sample)  [NUMBER_TRUTH_TABLE corrected values]\n",
-            r2$r2[1], r2$r2[2], r2$r2[3]))
+cat(sprintf("[fig03] E: R2 = %.2f (4-TF LASSO in-sample), %.3f (4-TF LASSO nested-CV OOF), %.2f (top-1,000 LASSO in-sample), %.2f (top-1,000 LASSO 3-fold CV)\n",
+            r2$r2[1], r2$r2[2], r2$r2[3], r2$r2[4]))
 cat(sprintf("[fig03] F: top10 TFs by pct_change: %s; JUN +%.2f%% (p=%.1e)\n",
             paste(abl10$tf, collapse = ","), abl10[tf == "JUN", pct_change],
             abl10[tf == "JUN", wilcoxon_p]))

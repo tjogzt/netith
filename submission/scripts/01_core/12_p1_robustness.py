@@ -114,7 +114,7 @@ for tr, te in kf.split(X):
     lcv.fit(X.iloc[tr], y.iloc[tr])
     oob[te] = lcv.predict(X.iloc[te])
 r2_oob = 1 - np.sum((y - oob) ** 2) / np.sum((y - y.mean()) ** 2)
-print(f"  Nested-CV R² (out-of-fold): {r2_oob:.3f} (vs. in-sample ~0.74)")
+print(f"  Nested-CV R² (out-of-fold): {r2_oob:.3f}")
 report["nested_cv"] = dict(r2_oob=round(float(r2_oob), 3), n=len(X))
 
 # GSE25066 external: GDSC-trained coefficients -> GSE25066 predicted NetITH

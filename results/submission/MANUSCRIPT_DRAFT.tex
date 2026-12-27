@@ -348,7 +348,7 @@ tumour-versus-normal sample-type sensitivity check (median difference
 \centering
 \includegraphics[width=0.85\textwidth]{figures/Fig3_robustness_construct_validity.pdf}
 
-{\small \textbf{Figure 3.} Robustness, construct validity, and cross-platform drivers. (A) Genomic intratumoural heterogeneity (ITH) vs. NetITH in GDSC: Spearman correlations (n=681 GDSC cell lines with matched tumour mutation burden (TMB) and mutation-Shannon metrics); one bar per metric. (B) Differential dependency (DepMap 26Q1; 18,435 genes with sufficient Chronos variation; 605 matched cell lines): distribution of differential dependency; 109/18,435 FDR<0.05 (Mann-Whitney U, BH). (C) Expression stratification: ΔNetITH from tertile stratification of 17,201 genes (histogram); dashed lines are reference bounds at |Δ|=0.5; max |Δ|=0.23. (D) CRISPR–expression convergence: scatter of expression-stratification effect (x) versus CRISPR essentiality effect (y) for 3,106 genes; highlighted points mark the 62 genes significant in both modalities with concordant direction; three (*IRF2*, *PAX5*, *SPI1*) are CollecTRI TFs. (E) Predictive insufficiency: coefficient of determination (R²) of four-transcription-factor (4-TF) models: RF in-sample 0.71 vs 4-TF nested-CV LASSO out-of-fold 0.04; top-1,000-gene Lasso 0.34 in-sample, 0.21 CV. (F) Gene regulatory network (GRN) ablation: in silico TF removal; top 10 TFs by absolute change in NetITH (ΔNetITH, \%), *JUN* highlighted (+0.74\%, p=5.9×10⁻⁴, Wilcoxon); *FOS*/*STAT1*/*SPI1* show −0.9\% (all p<10⁻²³); all effects <1\%. (G) Benchmark vs. 5 expression-level ITH metrics (286 drugs; Shannon entropy, MAD, variance, CV, probability entropy): drugs with FDR<0.05; NetITH=276/286, expression MAD (benchmark definition)=272/286; both 100\% directional. (H) *JUN* edge-contribution R² under the fixed 239-gene network (matched definition). GDSC in-sample R²=0.28 (n=1,013 cell lines; full-data linear fit); TCGA pan-cancer R²=0.126 (n=11,069 tumours; 235/239 focused genes expressed; 641 CollecTRI edges), with one point per cancer type across the 33 evaluable cancer types (dashed line: median 0.173). Both quantities are within-cohort refits under the same definition, not a cross-cohort transfer R² (per-cancer points are unweighted within-cancer linear refits; 0.126 is pooled pan-cancer and 0.173 is the median across 33 cancers); the earlier expression-level comparison (median 0.007 across 32 cancer types; ~40-fold) is definition-mismatched and is no longer shown (Results; SI-N15).}
+{\small \textbf{Figure 3.} Robustness, construct validity, and cross-platform drivers. (A) Genomic intratumoural heterogeneity (ITH) vs. NetITH in GDSC: Spearman correlations (n=681 GDSC cell lines with matched tumour mutation burden (TMB) and mutation-Shannon metrics); one bar per metric. (B) Differential dependency (DepMap 26Q1; 18,435 genes with sufficient Chronos variation; 605 matched cell lines): distribution of differential dependency; 109/18,435 FDR<0.05 (Mann-Whitney U, BH). (C) Expression stratification: ΔNetITH from tertile stratification of 17,201 genes (histogram); dashed lines are reference bounds at |Δ|=0.5; max |Δ|=0.23. (D) CRISPR–expression convergence: scatter of expression-stratification effect (x) versus CRISPR essentiality effect (y) for 3,106 genes; highlighted points mark the 62 genes significant in both modalities with concordant direction; three (*IRF2*, *PAX5*, *SPI1*) are CollecTRI TFs. (E) Predictive insufficiency (LASSO): R² of paired in-sample and cross-validated models in GDSC (n=1,013); 4-TF LASSO 0.05 in-sample and 0.041 nested-CV out-of-fold; top-1,000-gene LASSO 0.34 in-sample and 0.21 three-fold CV (bars shown in paired order; x axis 0–0.40). The 4-TF random-forest in-sample fit (0.71) is a separate estimator recorded in SI-N7. (F) Gene regulatory network (GRN) ablation: in silico TF removal; top 10 TFs by absolute change in NetITH (ΔNetITH, \%), *JUN* highlighted (+0.74\%, p=5.9×10⁻⁴, Wilcoxon); *FOS*/*STAT1*/*SPI1* show −0.9\% (all p<10⁻²³); all effects <1\%. (G) Benchmark vs. 5 expression-level ITH metrics (286 drugs; Shannon entropy, MAD, variance, CV, probability entropy): drugs with FDR<0.05; NetITH=276/286, expression MAD (benchmark definition)=272/286; both 100\% directional. (H) *JUN* edge-contribution R² under the fixed 239-gene network (matched definition). GDSC in-sample R²=0.28 (n=1,013 cell lines; full-data linear fit); TCGA pan-cancer R²=0.126 (n=11,069 tumours; 235/239 focused genes expressed; 641 CollecTRI edges), with one point per cancer type across the 33 evaluable cancer types (dashed line: median 0.173). Both quantities are within-cohort refits under the same definition, not a cross-cohort transfer R² (per-cancer points are unweighted within-cancer linear refits; 0.126 is pooled pan-cancer and 0.173 is the median across 33 cancers); the earlier expression-level comparison (median 0.007 across 32 cancer types; ~40-fold) is definition-mismatched and is no longer shown (Results; SI-N15).}
 \end{figure}
 
 
@@ -648,16 +648,16 @@ Supplementary Fig. 8), no gene changes NetITH by
 3c), and 62 of the 3,106 tested genes are concordant across both
 perturbation modalities, 11 of which are immune- or B-cell-lineage genes
 (Fig. 3d; specifications in SI-N7). - \textbf{Predictive insufficiency.}
-(Fig. 3e) On identical five-fold splits, expression-based models explain
-little out-of-fold variance (JUN alone R²=0.03; four-TF panel 0.04;
-top-1,000 genes 0.21 CV), whereas TF-activity models explain more (JUN
-activity 0.27; all-TF activity linear 0.52; SI-N7). No model reaches
-faithful reconstruction (r\textgreater0.95), and GDSC-trained
-coefficients do not transfer to GSE25066 (ρ=−0.06); ≥5,000 genes are
-required for stable estimation, so current clinical panels cannot
-support NetITH (SI-N8). This is a statement about faithful
-reconstruction and input coverage, not about the complete absence of
-predictive signal.
+(Fig. 3e) On GDSC (n=1,013), expression-based models explain little
+out-of-fold variance (JUN alone 0.03; four-TF OLS panel 0.039; 4-TF
+LASSO nested-CV OOF 0.041; top-1,000-gene LASSO 3-fold CV 0.21), whereas
+TF-activity models explain more (JUN activity 0.27; all-TF activity
+linear 0.52; SI-N7). No model reaches faithful reconstruction
+(r\textgreater0.95), and GDSC-trained coefficients do not transfer to
+GSE25066 (ρ=−0.06); ≥5,000 genes are required for stable estimation, so
+current clinical panels cannot support NetITH (SI-N8). This is a
+statement about faithful reconstruction and input coverage, not about
+the complete absence of predictive signal.
 
 \begin{itemize}
 \item
@@ -1375,19 +1375,19 @@ census across the pharmacogenomic datasets benchmarks specificity
 \textbf{Statistical analysis and machine-learning reporting.} All
 p-values are two-sided unless stated; Welch tests and Spearman
 correlations are used for group comparisons and monotone associations.
-Regression models (expression-based four-TF LASSO; top-1,000-gene Lasso)
-were trained with fixed hyperparameters and evaluated by nested
-cross-validation (outer 5-fold, inner α selection); out-of-fold R²=0.04
-is reported with in-sample values to show optimism, no independent test
-set was constructed, and these models are negative controls rather than
-deliverables; GSE25066 is the external system in which frozen GDSC
-coefficients fail to transfer (ρ=−0.06). Random seeds: 42 (Python
-pipeline), 49 (R re-implementation); DrugComb permutation seed 7. The
-Python and R implementations agree to Spearman ρ=0.999999 across 1,013
-cell lines. Construction-selection sensitivity was assessed by repeated
-split-sample selection over six z-clip/sign constructions (200 random
-50/50 cell-line splits, seed 49) with a label-permutation null run
-through the same procedure (SI-N28).
+Regression models (expression-based four-TF LASSO; top-1,000-gene LASSO)
+were evaluated by cross-validation (nested outer five-fold for 4-TF;
+three-fold CV mean for top-1,000-gene); out-of-fold R²=0.041 for 4-TF
+and 3-fold CV R²=0.21 for top-1,000 are reported with in-sample values
+to show optimism, no independent test set was constructed, and these
+models are negative controls rather than deliverables; GSE25066 is the
+external system in which frozen GDSC coefficients fail to transfer
+(ρ=−0.06). Random seeds: 42 (Python pipeline), 49 (R re-implementation);
+DrugComb permutation seed 7. The Python and R implementations agree to
+Spearman ρ=0.999999 across 1,013 cell lines. Construction-selection
+sensitivity was assessed by repeated split-sample selection over six
+z-clip/sign constructions (200 random 50/50 cell-line splits, seed 49)
+with a label-permutation null run through the same procedure (SI-N28).
 
 \textbf{Ethics.} All analyses used publicly available, de-identified
 data from their source consortia under their respective data-use
