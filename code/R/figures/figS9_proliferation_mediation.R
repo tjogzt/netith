@@ -27,9 +27,11 @@ cat("=== EDFig3: Proliferation mediation ===\n")
 med  <- fread(file.path(DEP, "ext_d3_proliferation_mediation.csv"))
 medb <- fread(file.path(RESULTS_DIR, "control", "mediation_bootstrap.csv"))
 dc   <- fread(file.path(GDSC, "gdsc_drug_netith_correlations.csv"))
+pr   <- fread(file.path(RESULTS_DIR, "control", "prolif_partial_fdr_recompute.csv"))
 stopifnot(all(c("drug", "sobel_p", "prop_mediated") %in% names(med)),
           all(c("drug", "prop_median", "ind_ci_excludes_0") %in% names(medb)),
-          all(c("drug", "rho", "pathway") %in% names(dc)))
+          all(c("drug", "rho", "pathway") %in% names(dc)),
+          all(c("drug", "rho_partial_prolif") %in% names(pr)))
 
 # ---- Panel A: mean mediated proportion by drug pathway -----------------------
 medb[, drug_upper := toupper(drug)]
@@ -59,34 +61,52 @@ pB <- ggplot(ms, aes(rank, 100 * prop_median)) +
   annotate("text", x = 0.02 * nrow(ms), y = Inf, hjust = 0, vjust = 1.4,
            size = FONT_BASE/.pt, colour = COL_NER, family = "Arial",
            label = sprintf("%d/286 CI excludes zero", sum(ms$ci0))) +
-  labs(title = "B  Per-drug indirect effects",
+  labs(title = "B  Per-drug mediated proportion",
        x = "Drug rank", y = "Bootstrap median mediated proportion (%)") +
   theme_pub()
 
-# ---- Panel C: NetITH-IC50 rho distribution -----------------------------------
-rho_b <- dc$rho[is.finite(dc$rho)]
-n_pos <- sum(rho_b > 0)
-mean_rho <- mean(rho_b)
+# ---- Panel C: raw vs proliferation-adjusted NetITH-IC50 rho ------------------
+# Use the proliferation partial correlation (same 286 drugs); do not mix with
+# the MAD partial-correlation file, which is a different adjustment.
+pr[, drug_upper := toupper(drug)]
+rho_adj <- merge(dc[, .(drug_upper, rho_raw = rho)],
+                 pr[, .(drug_upper, rho_adj = rho_partial_prolif)],
+                 by = "drug_upper")
+stopifnot(nrow(rho_adj) == 286L, sum(is.finite(rho_adj$rho_adj)) == 286L)
+rho_long <- rbind(
+  data.table(construction = "raw", rho = rho_adj$rho_raw),
+  data.table(construction = "proliferation-adjusted", rho = rho_adj$rho_adj)
+)
+mean_raw <- mean(rho_adj$rho_raw)
+mean_adj <- mean(rho_adj$rho_adj)
+n_pos_raw <- sum(rho_adj$rho_raw > 0)
+n_pos_adj <- sum(rho_adj$rho_adj > 0)
 
-pC <- ggplot(data.frame(rho = rho_b), aes(rho)) +
-  geom_histogram(bins = 40, fill = COL_NETITH, alpha = 0.6, colour = "white", linewidth = 0.2) +
-  geom_vline(xintercept = mean_rho, linetype = "dashed", colour = COL_NER, linewidth = 0.5) +
+pC <- ggplot(rho_long, aes(rho, fill = construction)) +
+  geom_histogram(position = "identity", bins = 40, alpha = 0.45,
+                 colour = "white", linewidth = 0.2) +
+  scale_fill_manual(values = c(raw = COL_NETITH, `proliferation-adjusted` = COL_NER),
+                    name = NULL) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt,
-           colour = COL_NER, family = "Arial",
-           label = sprintf("%d/%d positive\nmean \u03c1=%.3f", n_pos, length(rho_b), mean_rho)) +
-  labs(title = "C  NetITH\u2013IC\u2085\u2080 correlation",
-       x = "Spearman \u03c1 (NetITH vs. ln IC\u2085\u2080)", y = "Drug count") +
-  theme_pub()
+           colour = "black", family = "Arial",
+           label = sprintf("mean \u03c1: raw %.3f, adjusted %.3f\n%s: %d/286 vs %d/286",
+                           mean_raw, mean_adj, "positive", n_pos_raw, n_pos_adj)) +
+  labs(title = "C  NetITH\u2013IC50 correlation",
+       x = "Spearman \u03c1 (NetITH vs. ln IC50)", y = "Drug count") +
+  theme_pub() +
+  theme(legend.position = "top", legend.direction = "horizontal",
+        legend.key.size = unit(0.3, "cm"),
+        legend.text = element_text(size = FONT_BASE))
 
 # keep A independent of B/C axis alignment so B and C each take half the width
 p <- (wrap_elements(pA) / (pB | pC)) + plot_layout(heights = c(1, 0.55))
-save_fig(p, NAME, height_mm = 150)
+save_fig(p, NAME, height_mm = 190)
 save_panels(list(pA, pB, pC), NAME)
 
 cat(sprintf("  A: %d drugs, %d pathways; overall bootstrap median = %.1f%%\n",
             nrow(medb), nrow(cp), 100 * overall))
 cat(sprintf("  B: bootstrap CI excludes zero: %d / %d (%.1f%%)\n",
             sum(ms$ci0), nrow(ms), 100 * sum(ms$ci0) / nrow(ms)))
-cat(sprintf("  C: rho distribution: %d/%d positive, mean rho = %.3f\n",
-            n_pos, length(rho_b), mean_rho))
+cat(sprintf("  C: mean rho raw=%.3f, adjusted=%.3f; positive raw=%d, adjusted=%d\n",
+            mean_raw, mean_adj, n_pos_raw, n_pos_adj))
 cat(sprintf("  PDF: %s\n", file.path(FIG_DIR, paste0(NAME, ".pdf"))))

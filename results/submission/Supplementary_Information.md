@@ -515,7 +515,7 @@ Per-dataset stage counts from raw profiling to reported analysis sets (GDSC, TCG
 
 ![Supplementary Figure 9](figures/FigS9_proliferation_mediation.png)
 
-**Supplementary Fig. 9: Proliferation mediation (bootstrap).** (A) Mediated proportion by drug class: bootstrap median 14.8% (IQR 11.9–18.9%) across 286 GDSC drugs; a single-mediator, cross-sectional, observational estimate; indirect-effect percentile CI excludes zero for 274/286 drugs. (B) Per-drug bootstrap indirect-effect estimates. (C) NetITH–IC50 Spearman ρ before vs. after proliferation adjustment (286 drugs). Proliferation partially attenuates but does not explain the drug association.
+**Supplementary Fig. 9: Proliferation mediation (bootstrap).** (A) Mediated proportion by drug class (GDSC pathway annotation, including Other/Unclassified): bootstrap median 14.8% (IQR 11.9–18.9%) across 286 GDSC drugs (dashed line = overall bootstrap median); a single-mediator, cross-sectional, observational estimate; indirect-effect percentile CI excludes zero for 274/286 drugs. (B) Per-drug bootstrap median mediated proportion (%); green bars indicate indirect-effect percentile CI excludes zero (274/286) and grey bars indicate it includes zero (12/286). (C) NetITH–IC50 Spearman ρ before (raw) and after proliferation adjustment (partial correlation; 286 drugs): mean ρ 0.219 vs. 0.197; positive 286/286 vs. 285/286. Proliferation partially attenuates but does not explain the drug association.
 
 ![Supplementary Figure 10](figures/FigS10_perturb_seq.png)
 
