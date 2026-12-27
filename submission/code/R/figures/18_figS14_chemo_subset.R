@@ -54,7 +54,7 @@ pA <- ggplot(fa, aes(hr, label)) +
            label = sprintf("HR=%.3f %s", fa$hr, fa$star), size = FONT_BASE/.pt, hjust = 0) +
   coord_cartesian(xlim = c(0.55, 2.20)) +
   labs(title = "A  NetITH HR by\nTreatment Status", x = "Hazard Ratio (95% CI)", y = NULL) +
-  theme_pub() + theme(plot.title = element_text(lineheight = 1.3))
+  theme_pub() + theme(plot.title = element_text(lineheight = 1.3), aspect.ratio = 1)
 
 # ---- Panel B: 3-year survival by NetITH median split x treatment ---------------
 tc2 <- tc[!is.na(netith_bulk) & !is.na(OS.time) & !is.na(OS.event) & OS.time > 0]
@@ -86,7 +86,7 @@ pB <- ggplot(g, aes(lbl, surv3)) +
   labs(title = "B  KM 3-Year Survival by\nNetITH x Treatment",
        x = NULL, y = "3-Year Survival Probability") +
   theme_pub() + theme(plot.title = element_text(lineheight = 1.3),
-                      axis.text.x = element_text(lineheight = 1.25))
+                      axis.text.x = element_text(lineheight = 1.25), aspect.ratio = 1)
 
 # ---- Panel C: per-cancer treated vs untreated HR --------------------------------
 pv <- dcast(pc, cancer ~ group, value.var = "HR")
@@ -105,7 +105,7 @@ pC <- ggplot(pv, aes(Treated, Untreated)) +
   coord_cartesian(xlim = c(0.2, 2.0), ylim = c(0.2, 2.0)) +
   labs(title = "C  Per-Cancer: Treated vs\nUntreated HR",
        x = "HR Treated", y = "HR Untreated") +
-  theme_pub() + theme(plot.title = element_text(lineheight = 1.3))
+  theme_pub() + theme(plot.title = element_text(lineheight = 1.3), aspect.ratio = 1)
 
 # ---- Panel D: NetITH distribution by treatment ----------------------------------
 pD <- ggplot(tc2, aes(netith_bulk, fill = treated_label)) +
@@ -113,7 +113,7 @@ pD <- ggplot(tc2, aes(netith_bulk, fill = treated_label)) +
                  linewidth = 0.2) +
   scale_fill_manual(values = c("Treated" = COL_GDSC, "Untreated/Unknown" = COL_NETITH)) +
   labs(title = "D  NetITH Distribution\nby Treatment", x = "NetITH", y = "Density") +
-  theme_pub() + theme_fig1_legend() + theme(plot.title = element_text(lineheight = 1.3))
+  theme_pub() + theme_fig1_legend() + theme(plot.title = element_text(lineheight = 1.3), aspect.ratio = 1)
 
 # ---- Panel E: NetITH HR in treated patients (by cancer) --------------------------
 trt <- pc[group == "Treated"][order(-n)][1:min(20, .N)]
@@ -127,11 +127,11 @@ pE <- ggplot(trt, aes(log2(pmin(pmax(HR, 0.125), 8)), y)) +
   geom_vline(xintercept = 0, linewidth = 0.5) +
   scale_y_continuous(breaks = trt$y, labels = sprintf("%s (n=%d)", trt$cancer, trt$n)) +
   labs(title = "E  NetITH HR in\nTreated Patients", x = "log2(HR)", y = NULL) +
-  theme_pub() + theme(plot.title = element_text(lineheight = 1.3))
+  theme_pub() + theme(plot.title = element_text(lineheight = 1.3), aspect.ratio = 1)
 
 # ---- composite + save --------------------------------------------------------------
 # Five panels: A/B/C on top, D/E below at their original panel size; F removed.
-p <- (pA | pB | pC) / (pD | pE | plot_spacer()) + plot_layout(heights = c(1, 1.25))
+p <- (pA | pB | pC) / (pD | pE) + plot_layout(heights = c(1, 1))
 save_fig(p, NAME, height_mm = H_MM)
 save_panels(list(pA, pB, pC, pD, pE), NAME)
 
