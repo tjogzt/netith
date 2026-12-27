@@ -56,7 +56,7 @@ pA <- ggplot(vp, aes(cohens_d, neg_log_p, colour = sig_class)) +
   geom_vline(xintercept = c(-0.5, 0.5), linetype = "dashed", colour = COL_NER, linewidth = 0.4) +
   geom_hline(yintercept = -log10(bonf_vp), linetype = "dashed", colour = "#89918A", linewidth = 0.3) +
   labs(title = "A  Virtual perturbation effect sizes",
-       x = "Cohen's d", y = "-log\u2081\u2080(p)") +
+       x = "Cohen's d", y = "-log10(FDR)") +
   theme_pub() +
   theme(legend.position = "top", legend.direction = "horizontal",
         legend.key.width = unit(0.20, "cm"), legend.key.height = unit(0.15, "cm"),
@@ -123,7 +123,7 @@ pD <- ggplot(db, aes(status, n, fill = status)) +
                            label = sprintf("%d\n(%.1f%%)", n, 100 * n / n_comb)),
             vjust = -0.25, size = FONT_BASE/.pt, fontface = "bold",
             colour = COL_REF) +
-  labs(title = "D  Combinatorial TF interactions",
+  labs(title = "D  TF interaction screen (nominal p<0.05)",
        x = NULL, y = "TF pairs") +
   theme_pub() +
   scale_y_continuous(expand = expansion(mult = c(0, 0.18)))
