@@ -20,6 +20,7 @@ PROJECT_ROOT <- .d
 CODE_DIR <- file.path(PROJECT_ROOT, "code", "R")
 source(file.path(CODE_DIR, "00_global_config.R"))
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork) })
+set.seed(SEED)
 
 NAME <- "Fig2_drug_response_clinical"
 TCGA_D <- file.path(RESULTS_DIR, "tcga"); GDSC_D <- file.path(RESULTS_DIR, "gdsc")
@@ -53,7 +54,7 @@ pA <- ggplot(surv, aes(cox_hr, cancer)) +
            size = FONT_BASE/.pt, fontface = "bold", colour = COL_NER,
            label = sprintf("RE HR=%.3f, I\u00b2=%.1f%%", meta$re_hr, meta$I2)) +
   scale_x_log10(labels = scales::label_number(accuracy = 0.5)) +
-  coord_cartesian(xlim = c(0.1, 10), ylim = c(-1.8, nrow(surv) + 1.5)) +
+  coord_cartesian(xlim = c(0.05, 30), ylim = c(-1.8, nrow(surv) + 1.5)) +
   labs(title = "A  TCGA pan-cancer survival meta-analysis",
        subtitle = sprintf("FE HR=%.3f, p=%.3f\nRE p=%.3f; n=%d cancers",
                           meta$fe_hr, meta$fe_p, meta$re_p, nrow(surv)),
@@ -101,7 +102,7 @@ pB <- ggplot(dc, aes(rho, display)) +
          colour = guide_legend(order = 2, key_glyph = draw_key_point,
                                override.aes = list(size = 1.9, alpha = 1))) +
   labs(title = "B  GDSC pan-drug resistance",
-       x = "Spearman \u03c1 (NetITH vs. ln IC50)", y = NULL) +
+       x = "Spearman \u03c1 (NetITH vs. ln(IC50))", y = NULL) +
   theme_pub() +
   theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0,
                                   margin = margin(l = 32.5, unit = "pt")),
