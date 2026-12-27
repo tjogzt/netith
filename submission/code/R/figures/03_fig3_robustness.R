@@ -143,7 +143,7 @@ pE <- ggplot(r2, aes(model, r2)) +
 
 # ---- Panel F: GRN ablation (in silico TF removal), top 10 ----------------
 abl <- fread(file.path(DEP_D, "grn_ablation_results.csv"))
-abl10 <- abl[order(-pct_change)][1:10]
+abl10 <- abl[order(-abs(pct_change))][1:10]
 abl10[, tf := factor(tf, levels = abl10$tf)]
 abl10[, col := fifelse(tf == "JUN", COL_NER, COL_NS)]
 pF <- ggplot(abl10, aes(tf, pct_change)) +
@@ -213,7 +213,8 @@ pE_c <- pE + labs(y = " ")
 pG_c <- pG + labs(x = " ")
 panels <- list(pA, pB, pC, pD, pE, pF, pG, pH)
 composite <- (pA_c | pB) / (pC_c | pD) / (pE_c | pF) / (pG_c | pH) +
-  plot_layout(heights = c(1, 1, 1, 1.45))
+  plot_layout(heights = c(1, 1, 1, 1.45)) &
+  theme(plot.title.position = "plot")
 # Overlay A/C y-axis labels near their tick labels; patchwork otherwise aligns
 # left-column y titles to the wide row labels of Panels E/G.
 composite <- cowplot::ggdraw(composite) +
