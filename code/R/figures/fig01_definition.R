@@ -20,7 +20,7 @@ suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(
 NAME <- "Fig1_netith_definition_distribution"
 
 gdsc <- fread(file.path(RESULTS_DIR, "gdsc", "gdsc_netith_cell_lines.csv"))
-tcga <- fread(file.path(RESULTS_DIR, "tcga", "tcga_netith.csv")); tcga[, 1 := NULL]
+tcga <- fread(file.path(RESULTS_DIR, "tcga", "tcga_netith_fixed_network.csv"))
 null <- jsonlite::fromJSON(file.path(RESULTS_DIR, "control", "random_graph_null_summary.json"))
 
 # ---- Panel A: schematic (pure ggplot annotation) ----------------------------
@@ -71,7 +71,7 @@ pA <- ggplot() +
 
 # ---- Panel B: GDSC / TCGA distributions --------------------------------------
 g_vals <- gdsc$NetITH[!is.na(gdsc$NetITH)]
-t_vals <- tcga$netith_bulk[!is.na(tcga$netith_bulk)]
+t_vals <- tcga$netith_fixed[!is.na(tcga$netith_fixed)]
 pB <- ggplot() +
   geom_histogram(aes(g_vals, after_stat(density), fill = "GDSC"), bins = 60,
                  alpha = 0.45, colour = COL_GDSC, linewidth = 0.3) +
@@ -96,12 +96,13 @@ pB <- ggplot() +
         legend.margin = margin(0, 0, 0, 0), legend.spacing.y = unit(0, "cm"))
 
 # ---- Panel C: TCGA tumour vs normal -------------------------------------------
-samp <- as.character(tcga$sample)
+tcga_c <- unique(tcga, by = "sample")
+samp <- as.character(tcga_c$sample)
 # Primary tumours = sample-type code "01", solid-tissue normals = "11"
 # (TCGA barcode positions 14-15; other codes (02/03/05/06/07 metastases/other) excluded)
 is_tum <- endsWith(samp, "01")
 is_norm <- endsWith(samp, "11")
-tv <- tcga$netith_bulk[is_tum]; nv <- tcga$netith_bulk[is_norm]
+tv <- tcga_c$netith_fixed[is_tum]; nv <- tcga_c$netith_fixed[is_norm]
 mw_p <- suppressWarnings(wilcox.test(tv, nv)$p.value)
 pC <- ggplot() +
   geom_histogram(aes(tv, after_stat(density), fill = "tumour"), bins = 60,
