@@ -39,9 +39,9 @@ pA <- ggplot() +
            fill = COL_NER, alpha = 0.12, colour = COL_NER, linewidth = 1.0) +
   annotate("text", x = c(1.85, 5.85, 1.85, 5.85, 1.85, 5.85),
            y = c(5.10, 5.10, 3.00, 3.00, 0.90, 0.90),
-           label = c("TF\u2192Target\n(CollecTRI)", "Weighted graph\nA = w\u00b7|z|\u00b7|z\u2032|",
-                     "Laplacian\nL = D \u2212 A", "Eigendecomp.\n\u03bb_1 \u2026 \u03bb_n",
-                     "vN entropy\nH = \u2212\u03a3 \u03bb_i\u00b7log2 \u03bb_i", "NetITH"),
+           label = c("TF\u2192Target\n(CollecTRI)", "Weighted graph\nA = w\u00b7|z|\u00b7|z\u2032|\nA \u2190 A + A^T",
+                     "Laplacian\nL = D \u2212 A", "Eigendecomp.\n\u03bb1 \u2026 \u03bbn",
+                     "vN entropy\n\u03c1i = \u03bbi / Tr(L)\nH = \u2212\u03a3 \u03c1i\u00b7log2 \u03c1i", "NetITH"),
            size = FONT_BASE/.pt, fontface = "bold", colour = c(COL_NETITH, COL_NETITH,
                                                          COL_NETITH, COL_NETITH,
                                                          COL_NER, COL_NER)) +
@@ -66,7 +66,8 @@ pA <- ggplot() +
            arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = "#89918A", linewidth = 0.5) +
   labs(title = "A  NetITH computation") +
   theme_void(base_size = FONT_BASE) +
-  theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0))
+  theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0,
+                                  margin = margin(t = 0, b = 0.5)))
 
 # ---- Panel B: GDSC / TCGA distributions --------------------------------------
 g_vals <- gdsc$NetITH[!is.na(gdsc$NetITH)]
