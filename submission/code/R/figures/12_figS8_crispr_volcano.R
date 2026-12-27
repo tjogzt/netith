@@ -57,7 +57,7 @@ pA <- ggplot(cr, aes(rho_crispr_netith, neg_log_p, colour = dir)) +
            fontface = "bold", colour = "#244E45", lineheight = 0.95,
            label = sprintf("%d genes\nBonferroni %.1e", n_sig, bonf)) +
   labs(title = "CRISPR\u2013NetITH genome-wide (DepMap)",
-       x = "\u03c1 (CRISPR CERES vs. NetITH)",
+       x = "\u03c1 (CRISPR Chronos vs. NetITH)",
        y = "-log10(p)") +
   theme_pub() + theme_fig1_legend() +
   theme(legend.direction = "horizontal", legend.box = "horizontal",
