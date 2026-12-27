@@ -1,5 +1,5 @@
 # ============================================================================
-# fig04_ner_hypothesis.R — Figure 4: NER hypothesis generation. Panels A-D: (A) NER five-module workflow schematic, (B) NER-2 TF-combination perturbation search (6,175 combos), (C) NER-3 drug-sensitization ranking (top 20 of 286), (D) NER-5 DrugComb v1.4 concordance.
+# fig04_ner_hypothesis.R — Figure 4: NER hypothesis generation. Panels A-C: (A) NER five-module workflow schematic, (B) NER-2 TF-combination perturbation search (6,175 combos), (C) NER-3 drug-sensitization ranking (top 20 of 286). NER-5 DrugComb concordance is in Supplementary Table 6 and SI-N10, not plotted.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
 # Author  : NetITH Project Team
 # Created : 2026-09-06
@@ -78,7 +78,7 @@ top20[, drug := factor(drug, levels = rev(drug))]     # largest slope on top
 pC <- ggplot(top20, aes(get(slope_col), drug)) +
   geom_col(fill = COL_GDSC, alpha = .bar_alpha, width = 0.7) +
   labs(title = sprintf("C  NER-3: drug sensitization\n(top 20 of %d drugs)", nrow(n3)),
-       x = "Sensitization slope (ln IC50 per unit NetITH)", y = NULL) +
+       x = "IC50-NetITH slope\n(positive = higher IC50 at higher NetITH;\npredicted sensitization upon NetITH reduction)", y = NULL) +
   theme_pub()
 
 # ---- Assemble (3-panel; panel D, DrugComb concordance 6/5/1, moved to

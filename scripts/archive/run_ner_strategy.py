@@ -387,11 +387,11 @@ for drug in all_drugs:
         'slope_ic50_per_netith': slope,
         'r_squared': rval**2,
         'p_value': pval,
-        'ic50_drop_per_1netith': slope,  # how much IC50 changes per NetITH unit
+        'ic50_change_per_1netith': slope,  # ln(IC50) increase per unit NetITH (positive = higher IC50 at higher NetITH)
         'delta_ic50_q4_q1': delta_ic50,
         'mean_ic50_low_netith': ic50_low,
         'mean_ic50_high_netith': ic50_high,
-        'percent_ic50_increase': (delta_ic50 / ic50_low * 100) if ic50_low > 0 else 0,
+        'percent_ic50_increase': (delta_ic50 / abs(ic50_low) * 100.0) if abs(ic50_low) > 1e-9 else np.nan,
     })
 
 sens_df = pd.DataFrame(sens_results)

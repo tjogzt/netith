@@ -254,10 +254,10 @@ Abbreviations are defined at first use in each legend and in the Glossary (Exper
 (H) *JUN* edge-contribution R² under the fixed 239-gene network (matched definition). GDSC in-sample R²=0.28 (n=1,013 cell lines; full-data linear fit); TCGA pan-cancer R²=0.126 (n=11,069 tumours; 235/239 focused genes expressed; 641 CollecTRI edges), with one point per cancer type across the 33 evaluable cancer types (dashed line: median 0.173). Both quantities are within-cohort refits under the same definition, not a cross-cohort transfer R² (per-cancer points are unweighted within-cancer linear refits; 0.126 is pooled pan-cancer and 0.173 is the median across 33 cancers); the earlier expression-level comparison (median 0.007 across 32 cancer types; ~40-fold) is definition-mismatched and is no longer shown (Results; SI-N15).
 
 **Figure 4: NER as hypothesis generation.**
-(A) NER five-module workflow schematic (no data plotted): NER-1 (drug landscape) → NER-2 (TF search, 6,175 combinations) → NER-3 (sensitization ranking, 286 drugs) → NER-4 (pathway Entropy Reduction Index) → NER-5 (DrugComb corroboration, 11 matched pairs). All outputs are hypotheses requiring experimental validation.
-(B) NER-2: predicted change in NetITH (ΔNetITH) distribution across 6,175 TF combinations (LASSO observational coefficients; one point per combination).
-(C) NER-3: drug sensitization ranking (top 20 of 286 drugs by IC50-to-NetITH slope; one bar per drug).
-NER-5 (DrugComb v1.4 database concordance of the 11 matched predicted pairs: 6/11 permissive, 1/11 strict; degree-matched permutation p=0.75; 93% of 154 predictions novel to DrugComb) is reported in Supplementary Table 6 and SI-N10 rather than as a figure panel.
+(A) NER five-module workflow schematic (no data plotted): NER-1 (drug landscape) → NER-2 (TF search, 6,175 combinations) → NER-3 (IC50–NetITH slope ranking; predicted sensitization) → NER-4 (pathway Entropy Reduction Index) → NER-5 (DrugComb corroboration, 11 matched pairs). All outputs are hypotheses requiring experimental validation.
+(B) NER-2: predicted change in NetITH (ΔNetITH) distribution across 6,175 combinations of 20 preselected TFs (all 2- to 4-TF subsets of the 20 TFs with the most negative LASSO coefficients; all 6,175 predicted ΔNetITH values are negative; non-exhaustive). Each combination contributes one observation to the 50-bin histogram; LASSO coefficients are observational, not causal.
+(C) NER-3: IC50–NetITH slope ranking (top 20 of 286 drugs by slope; one bar per drug; x axis is the ln(IC50)–NetITH slope, positive = higher ln(IC50) at higher NetITH, predicting sensitization upon NetITH reduction). Top-20 drugs span n=191–909 cell lines per drug; 284/286 drugs had positive slopes.
+NER-5 was not plotted; DrugComb v1.4 concordance of the 11 matched predicted pairs (6/11 permissive, 1/11 strict; degree-matched permutation p=0.75; 93% of 154 predictions novel to DrugComb) is reported in Supplementary Table 6 and SI-N10.
 
 ---
 
