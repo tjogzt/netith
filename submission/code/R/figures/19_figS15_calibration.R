@@ -44,10 +44,12 @@ pA <- ggplot(cal_d, aes(x, w)) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.18))) +
   labs(title = "A  Cross-platform calibration\n(GDSC to TCGA)",
        x = NULL, y = "Wasserstein distance") +
-  theme_pub()
+  theme_pub() + theme(plot.title = element_text(lineheight = 1.3),
+                      axis.text.x = element_text(lineheight = 1.25))
 
 # ---- Panel B: decision curve analysis (delta net benefit vs treat-all) -------------
-dca[, sign := ifelse(delta_vs_treatall_tau20 >= 0, "positive", "negative")]
+dca[, sign := fifelse(abs(delta_vs_treatall_tau20) < 5e-4, "zero",
+                      ifelse(delta_vs_treatall_tau20 >= 0, "positive", "negative"))]
 dca[, y := seq_len(.N)]
 dca[, lab := fifelse(abs(delta_vs_treatall_tau20) < 5e-4, "0.000",
                      sprintf("%+.3f", delta_vs_treatall_tau20))]
@@ -56,7 +58,7 @@ pB <- ggplot(dca, aes(delta_vs_treatall_tau20, y)) +
   geom_segment(aes(x = 0, xend = delta_vs_treatall_tau20, y = y, yend = y),
                colour = "#6F7A73", linewidth = 0.55) +
   geom_point(aes(colour = sign), size = 2.4) +
-  scale_colour_manual(values = c(positive = COL_GDSC, negative = COL_NS), guide = "none") +
+  scale_colour_manual(values = c(positive = COL_GDSC, negative = COL_NS, zero = COL_NS), guide = "none") +
   geom_text(aes(x = delta_vs_treatall_tau20 + ifelse(delta_vs_treatall_tau20 >= 0, 0.012, -0.012),
                 label = lab, hjust = ifelse(delta_vs_treatall_tau20 >= 0, 0, 1)),
             size = FONT_BASE/.pt) +
@@ -65,7 +67,7 @@ pB <- ggplot(dca, aes(delta_vs_treatall_tau20, y)) +
                      expand = expansion(add = c(1.0, 0.5))) +
   labs(title = "B  DCA: delta net benefit\nvs treat-all (tau=0.20)",
        x = "Delta net benefit (NetITH model vs. treat-all)", y = NULL) +
-  theme_pub()
+  theme_pub() + theme(plot.title = element_text(lineheight = 1.3))
 
 # ---- Panel C: nomogram discrimination (C-index) --------------------------------------
 nmc <- melt(nm[, .(cancer, uv_concordance, mv_concordance)], id.vars = "cancer",
