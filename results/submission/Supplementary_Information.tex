@@ -795,7 +795,7 @@ expression-based NetITH (ρ=0.52), indicating that it captures partially
 independent signaling-layer heterogeneity (\textasciitilde27\% shared
 variance). However, Phospho-NetITH alone showed weaker drug-sensitivity
 correlations than expression NetITH (median ρ=0.158 vs.~0.232 across 286
-drugs), and combining the two layers improved prediction for only 1/286
+drugs), and combining the two layers improved prediction for only 6/286
 drugs. The signaling-layer extension therefore does not add
 pharmacologically actionable signal beyond the transcriptomic layer in
 the current implementation (Supplementary Fig. 11).
@@ -3151,18 +3151,18 @@ All panels: one point/bar per gene/drug/pair.
 extension).} (A) Phospho-NetITH vs.~expression NetITH (n=911 cell lines;
 Spearman ρ=0.52); points are cell lines and the ochre line is the
 ordinary least-squares fit with 95\% confidence band (fit equation
-y=0.47x+2.01, linear R²=0.23; a quadratic fit did not improve this,
-R²=0.23). (B) Top 12 drugs selected by the largest change in
-\textbar ρ\textbar{} between the phospho- and expression-layer
-correlations, displayed in descending order of phospho-layer
-\textbar ρ\textbar{} (best improvement: \emph{Sepantronium bromide},
-\textbar ρ\textbar{} 0.001→0.016, +1,474\%; negative \% indicates a
-smaller \textbar ρ\textbar{} than the expression layer); grey bars show
+y=0.47x+2.01, linear R²=0.23). (B) Top 6 drugs with positive relative
+improvement in \textbar ρ\textbar{} between the phospho- and
+expression-layer correlations (6/286 drugs; improvement relative to
+max(\textbar ρ\_expression\textbar, 0.001)), displayed in descending
+order of phospho-layer \textbar ρ\textbar{} (best improvement:
+\emph{Sepantronium bromide}, \textbar ρ\textbar{} 0.0009→0.0156,
++1,474\% relative, Δ\textbar ρ\textbar=+0.0147); grey bars show
 expression-layer \textbar ρ\textbar{} and ochre bars phospho-layer
 \textbar ρ\textbar. (C) Pathway-level phosphosite coverage (kinases per
 pathway), sorted by kinase count with the count shown at each bar end.
 Phospho-NetITH adds no pharmacologically actionable signal beyond the
-transcriptomic layer (1/286 drugs improved).
+transcriptomic layer (6/286 drugs improved).
 
 \begin{figure}
 \centering
@@ -3434,7 +3434,7 @@ within cohort \\
   \texttt{tables/Supplementary\_Table\_23\_ext\_d5\_combinatorial\_screen.csv}
 \item
   \textbf{Supplementary Table 24}: Phospho-NetITH drug prediction
-  comparison (286 drugs; ρ=0.52 with expression NetITH; 1/286 improved):
+  comparison (286 drugs; ρ=0.52 with expression NetITH; 6/286 improved):
   \texttt{tables/Supplementary\_Table\_24\_ext\_d6\_drug\_comparison.csv}
 \item
   \textbf{Supplementary Table 25}: Co-expression formulation sensitivity

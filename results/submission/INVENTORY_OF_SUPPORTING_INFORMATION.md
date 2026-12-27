@@ -69,7 +69,7 @@ This inventory lists every display item and supporting item in the submission pa
 | Supplementary Table 21 | IMvigor210 multivariable logistic regression (n=205 complete cases; NetITH OR=0.91 [0.63–1.32] per SD, p=0.62; TMB OR=1.11 [1.06–1.16] per mutation/MB, p<0.001) |
 | Supplementary Table 22 | Instrumental-variable analysis (2,738 drug–gene pairs; all F>10; IV/OLS ratio 1.49) |
 | Supplementary Table 23 | Combinatorial TF interaction screening (190 TF pairs; 11 significant, 5.8%) |
-| Supplementary Table 24 | Phospho-NetITH drug prediction comparison (286 drugs; ρ=0.52 with expression NetITH; 1/286 improved) |
+| Supplementary Table 24 | Phospho-NetITH drug prediction comparison (286 drugs; ρ=0.52 with expression NetITH; 6/286 improved) |
 | Supplementary Table 25 | Co-expression formulation sensitivity analysis (113 patients; ρ=0.343 with NetITH_E; outcome d=0.22, p=0.37) |
 | Supplementary Table 26 | Within-system chemotherapy validation (GSE25066, 306 patients with pCR; fixed-network OR=0.86 per SD [0.64–1.14], p=0.29; reduced-construction variant OR=1.27, p=0.13; DRFS HR=1.17 per SD [0.91–1.51], p=0.23) |
 | Supplementary Table 27 | NetITH construction variants. |
