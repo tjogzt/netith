@@ -70,6 +70,7 @@ pB <- ggplot(top6) +
                     name = NULL) +
   labs(title = "B  Top drugs: |\u03c1| change",
        x = "|Spearman \u03c1| with IC50", y = NULL) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.55))) +
   theme_pub() +
   theme_fig1_legend() +
   theme(legend.direction = "horizontal", legend.box = "horizontal",
