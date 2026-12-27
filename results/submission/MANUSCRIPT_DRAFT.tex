@@ -330,17 +330,17 @@ Operationally, a high NetITH indicates that the expression-weighted
 TF--target graph has a spread-out spectrum (regulatory influence
 distributed across many TF--target pairs) whereas a low value indicates
 concentration in a few dominant modes; the maximum attainable value for
-a 239-node network is log₂239≈7.9 bits. The GDSC range (5.05--6.73 bits)
-and the lower TCGA range (1.71--3.63 bits) reflect different
-reference-cohort expression moments rather than an absolute difference
-in network biology, so scores are comparable only after calibration. We
-label the variants NetITH\_bulk (this construction), NetITH\_coexpr
-(co-expression Laplacian for spatial data), NetITH\_cell (per-cell) and
-NetITH\_E (patient-level Shannon entropy of per-cell values);
-definitions are in SI-M4 and Supplementary Table 27. Fig. 1 summarizes
-the construction, cohort distributions, a tumour-versus-normal
-sample-type sensitivity check (which does not separate the classes; Fig.
-1c) and the null-model contrast.
+a 239-node network is log₂239≈7.9 bits. The GDSC (5.05--6.73 bits;
+median 5.70) and TCGA (4.70--6.53 bits; median 5.64) ranges largely
+overlap; because expression z-scores are cohort-specific, absolute
+values remain reference-cohort-normalized rather than absolute
+biological quantities. We label the variants NetITH\_bulk (this
+construction), NetITH\_coexpr (co-expression Laplacian for spatial
+data), NetITH\_cell (per-cell) and NetITH\_E (patient-level Shannon
+entropy of per-cell values); definitions are in SI-M4 and Supplementary
+Table 27. Fig. 1 summarizes the construction, cohort distributions, a
+tumour-versus-normal sample-type sensitivity check (median difference
+0.045 bits; p=1.5e-13; Fig. 1c) and the null-model contrast.
 
 
 
@@ -361,14 +361,13 @@ sample-type sensitivity check (which does not separate the classes; Fig.
 \end{figure}
 
 \textbf{Basic properties.} NetITH spans 5.05--6.73 (median 5.70) in GDSC
-(n=1,013) and 1.71--3.63 (median 2.96) in TCGA (n=11,069); the
-\textasciitilde1.9-fold scale difference motivates cross-platform
-calibration (below). It is nearly independent of genomic features
-(\textbar ρ\textbar≤0.11 for mutation burden, CNV entropy and
-methylation entropy; 0/170 COSMIC Cancer Gene Census genes at
-FDR\textless0.05) and is not a proxy for genomic instability;
-proliferation metagenes attenuate but do not abolish the drug
-association (SI-N3).
+(n=1,013) and 4.70--6.53 (median 5.64) in TCGA (n=11,069); both are
+reference-cohort-normalized and are not absolute biological quantities.
+It is nearly independent of genomic features (\textbar ρ\textbar≤0.11
+for mutation burden, CNV entropy and methylation entropy; 0/170 COSMIC
+Cancer Gene Census genes at FDR\textless0.05) and is not a proxy for
+genomic instability; proliferation metagenes attenuate but do not
+abolish the drug association (SI-N3).
 
 \subsubsection{Construct Controls}\label{construct-controls}
 
@@ -947,18 +946,18 @@ SI-N28), but the normalized construction itself gives a null
 association, and the lineage-driven component and selection over other
 analytic decisions remain. We note five limitations. First,
 cross-platform and cross-network comparability: NetITH scales differ
-\textasciitilde1.9-fold between GDSC and TCGA, and different network
-definitions (focused versus 800-TF; expression versus co-expression)
-capture related but distinct constructs; we report normalized entropy
-and construction-specific results, but no common scale exists; the
-quantile normalization used for the joint resource was adopted after
-observing the scale difference (post hoc) and harmonises distributions
-without establishing biological transferability; and the I²=0\%
-heterogeneity figure in the ridge-penalised survival models is a
-shrinkage artefact, not evidence of homogeneity (unpenalised I²=56.5\%;
-SI-N27) (SI-D2). Second, the increment over simple dispersion metrics is
-modest: drug associations are comparable in strength to expression MAD
-and incremental prediction beyond lineage and expression is small (mean
+across GDSC and TCGA cohorts, and different network definitions (focused
+versus 800-TF; expression versus co-expression) capture related but
+distinct constructs; we report normalized entropy and
+construction-specific results, but no common scale exists; the quantile
+normalization used for the joint resource was adopted after observing
+the scale difference (post hoc) and harmonises distributions without
+establishing biological transferability; and the I²=0\% heterogeneity
+figure in the ridge-penalised survival models is a shrinkage artefact,
+not evidence of homogeneity (unpenalised I²=56.5\%; SI-N27) (SI-D2).
+Second, the increment over simple dispersion metrics is modest: drug
+associations are comparable in strength to expression MAD and
+incremental prediction beyond lineage and expression is small (mean
 ΔR²=0.0019), though the network prior is testable against a curated
 topology and carries directional uniformity (286/286). Third,
 single-section spatial and small single-cell cohorts provide no
