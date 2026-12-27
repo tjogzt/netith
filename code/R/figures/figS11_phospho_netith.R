@@ -67,7 +67,7 @@ pB <- ggplot(top12) +
                                "Expression NetITH |\u03c1|" = COL_NS),
                     breaks = c("Phospho-NetITH |\u03c1|", "Expression NetITH |\u03c1|"),
                     name = NULL) +
-  labs(title = "B  Top drugs: |\u03c1| improvement with Phospho-NetITH",
+  labs(title = "B  Top drugs: |\u03c1| change",
        x = "|Spearman \u03c1| with IC50", y = NULL) +
   theme_pub() +
   theme_fig1_legend() +
@@ -90,8 +90,9 @@ pC <- ggplot(kp, aes(n_kinases, pathway)) +
        x = "Kinases per pathway (n)", y = NULL) +
   theme_pub()
 
-p <- pA / pB / pC
-save_fig(p, NAME, height_mm = 195.9)
+p <- pA | (pB / pC + plot_layout(heights = c(1, 1.05))) +
+  plot_layout(widths = c(1.25, 1))
+save_fig(p, NAME, height_mm = 165)
 save_panels(list(pA, pB, pC), NAME)
 
 cat(sprintf("  A: n = %d cell lines, Spearman rho = %.4f\n", n_ph, rho5))
