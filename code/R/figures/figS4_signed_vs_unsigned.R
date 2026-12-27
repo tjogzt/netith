@@ -70,10 +70,18 @@ pA <- ggplot(spec_df, aes(idx, lambda, colour = construction, linetype = constru
   theme_pub() + theme_fig1_legend() +
   theme(legend.direction = "horizontal", legend.box = "horizontal")
 
+sign_null <- jsonlite::fromJSON(file.path(RESULTS_DIR, "control", "signed_permutation_null.json"))
+head_to_head <- jsonlite::fromJSON(file.path(RESULTS_DIR, "control", "sr_head_to_head.json"))
+gain_vals <- c(sign_null = sign_null$null_median_rho_mean,
+               unsigned = head_to_head$unsigned_abs_w_median_rho,
+               signed = head_to_head$signed_median_rho)
+stopifnot(abs(gain_vals[["sign_null"]] - 0.00562477) < 1e-6,
+          abs(gain_vals[["unsigned"]] - 0.173873) < 1e-6,
+          abs(gain_vals[["signed"]] - 0.231714) < 1e-6)
 gain <- data.table(
   construction = factor(c("sign-null\n(signs randomised)", "unsigned (|w|)", "signed"),
                         levels = c("sign-null\n(signs randomised)", "unsigned (|w|)", "signed")),
-  median_rho = c(0.016, 0.174, 0.232))
+  median_rho = unname(gain_vals[c("sign_null", "unsigned", "signed")]))
 pB <- ggplot(gain, aes(construction, median_rho, fill = construction)) +
   geom_col(width = 0.6, alpha = 0.85) +
   geom_text(aes(label = sprintf("%.3f", median_rho)), vjust = -0.5, size = FONT_BASE/.pt) +
@@ -82,7 +90,7 @@ pB <- ggplot(gain, aes(construction, median_rho, fill = construction)) +
   coord_cartesian(ylim = c(0, 0.345)) +
   annotate("text", x = 0.55, y = 0.335, hjust = 0, vjust = 1, size = FONT_BASE/.pt,
            colour = COL_SIG,
-           label = "signed - unsigned = 0.058\n(~25% of association strength\nattributable to edge signs)") +
+           label = "signed - unsigned = 0.058\n(~25% of 0.232; nested contrast)") +
   labs(title = "B  Information-gain decomposition\n(286 GDSC drugs)",
        x = NULL, y = "median Spearman \u03c1 (NetITH vs ln(IC50))") +
   theme_pub()
@@ -91,6 +99,8 @@ nt_abs <- vapply(seq_len(ncol(z_all)), function(i) {
   z <- z_all[, i]; ev <- spectrum(z, abs(e$weight)); if (length(ev) == 0) return(0)
   rho <- pmin(pmax(ev, 1e-12), 1); -sum(rho * log2(rho))
 }, numeric(1))
+rho_signed_unsigned <- cor(nt_signed, nt_abs, method = "spearman")
+cat(sprintf("Spearman signed vs unsigned NetITH (n=%d) = %.4f\n", length(nt_signed), rho_signed_unsigned))
 dist_df <- rbind(
   data.table(construction = "signed", NetITH = nt_signed),
   data.table(construction = "unsigned (|w|)", NetITH = nt_abs))
