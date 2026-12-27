@@ -73,45 +73,52 @@ d_cohorts$lab <- sprintf("d=%.2f [%.2f, %.2f], %s", d_cohorts$d, d_cohorts$lo, d
 hr_cohorts$lab <- sprintf("HR=%.2f [%.2f, %.2f], %s", hr_cohorts$hr, hr_cohorts$lo, hr_cohorts$hi, hr_cohorts$plab)
 
 # ---- Panel A: Cohen's d ------------------------------------------------------
-# labels right-aligned at x=2.55 (panel limit 2.6): bars end <=0.87, labels
-# extend leftwards to ~1.6 -> no overlap; 8pt minimum font kept.
+# forest plot and annotation column are separate patchwork panels: no text in
+# data coordinates, so the x-axis can stop at the data range and the figure
+# can be narrower without leaving an empty gap.
 d_cohorts$cohort <- factor(d_cohorts$cohort, levels = rev(d_cohorts$cohort))
 pA <- ggplot(d_cohorts, aes(x = d, y = cohort, colour = class)) +
   geom_vline(xintercept = 0, linetype = "dashed", colour = COL_REF, linewidth = 0.4) +
-  geom_vline(xintercept = 1.25, colour = "#B6C8B4", linewidth = 0.3) +
   geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.25, linewidth = 1.4) +
   geom_point(size = 2.4) +
-  geom_text(aes(x = 5.15, label = lab), hjust = 1, size = FONT_BASE/.pt, colour = "black",
-            family = "Arial") +
   scale_colour_manual(values = CLASS_COL, name = "Cohort class") +
-  scale_x_continuous(limits = c(-1.6, 5.2), breaks = seq(-1.5, 1, 0.5)) +
+  scale_x_continuous(limits = c(-1.6, 1.25), breaks = seq(-1.5, 1, 0.5)) +
   labs(title = "A  Outcome contrast", x = "Cohen's d (95% CI)", y = NULL) +
   theme_pub() +
   theme(legend.position = "none", axis.text.y = element_text(size = 8),
         axis.title.x = element_text(hjust = 0))
+pA_text <- ggplot(d_cohorts, aes(x = 0, y = cohort, label = lab)) +
+  geom_text(hjust = 0, size = FONT_BASE/.pt, family = "Arial", colour = "black") +
+  scale_y_discrete(limits = levels(d_cohorts$cohort)) +
+  scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) +
+  theme_void() + theme(plot.margin = margin(0, 0, 0, 0))
+pA_all <- pA + pA_text + plot_layout(widths = c(1.6, 1))
 
 # ---- Panel B: OS hazard ratios (log2 axis) ------------------------------------
 hr_cohorts$cohort <- factor(hr_cohorts$cohort, levels = rev(hr_cohorts$cohort))
 pB <- ggplot(hr_cohorts, aes(x = hr, y = cohort, colour = class)) +
   geom_vline(xintercept = 1, linetype = "dashed", colour = COL_REF, linewidth = 0.4) +
-  geom_vline(xintercept = 6, colour = "#B6C8B4", linewidth = 0.3) +
   geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.25, linewidth = 1.4) +
   geom_point(size = 2.4) +
-  geom_text(aes(x = 54, label = lab), hjust = 1, size = FONT_BASE/.pt, colour = "black",
-            family = "Arial") +
   scale_colour_manual(values = CLASS_COL, name = NULL) +
-  scale_x_log10(limits = c(0.5, 56), breaks = c(0.5, 1, 2, 4, 8)) +
+  scale_x_log10(limits = c(0.5, 4.2), breaks = c(0.5, 1, 2, 4)) +
   labs(title = "B  Overall survival", x = "HR per SD (95% CI, log scale)", y = NULL) +
   theme_pub() +
   theme(legend.position = "none", axis.text.y = element_text(size = 8),
         axis.title.x = element_text(hjust = 0))
+pB_text <- ggplot(hr_cohorts, aes(x = 0, y = cohort, label = lab)) +
+  geom_text(hjust = 0, size = FONT_BASE/.pt, family = "Arial", colour = "black") +
+  scale_y_discrete(limits = levels(hr_cohorts$cohort)) +
+  scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) +
+  theme_void() + theme(plot.margin = margin(0, 0, 0, 0))
+pB_all <- pB + pB_text + plot_layout(widths = c(1.6, 1))
 
-# ---- assemble: stacked full-width panels so the text column sits outside data -
-composite <- pA / pB + plot_layout(heights = c(1.55, 1))
-save_fig(composite, NAME, height_mm = 108, width_mm = 174)
-save_panels(list(pA, pB), NAME)
+# ---- assemble: stacked panels, with annotations in a separate text column ----
+composite <- pA_all / pB_all + plot_layout(heights = c(1.55, 1))
+save_fig(composite, NAME, height_mm = 100, width_mm = 160)
+save_panels(list(pA_all, pB_all), NAME)
 
 cat("=== FigS5 key numbers ===\n")
 print(d_cohorts[, c("cohort", "d", "lo", "hi", "p")])
 print(hr_cohorts[, c("cohort", "hr", "lo", "hi", "p")])
-cat(sprintf("[figS5] composite 180 mm wide x 62 mm tall\n"))
+cat(sprintf("[figS5] composite 160 mm wide x 100 mm tall\n"))
