@@ -30,9 +30,9 @@ surv <- fread(file.path(TCGA_D, "tcga_survival_results_fixed.csv"))
 surv <- surv[is.finite(cox_hr) & cox_hr > 0 & n_events >= 10]
 setorder(surv, cox_hr)
 hrs <- surv$cox_hr
-se_logHR <- abs(log(pmax(hrs, 0.01))) / pmax(qnorm(1 - pmin(pmax(surv$cox_p, 1e-300), 0.5) / 2), 0.01)
-surv[, ci_lo := exp(log(hrs) - 1.96 * se_logHR)][, ci_hi := exp(log(hrs) + 1.96 * se_logHR)]
-surv[, sig := (hrs < 1 & ci_hi < 1) | (hrs > 1 & ci_lo > 1)]
+stopifnot(all(is.finite(surv$cox_se) & surv$cox_se > 0))
+surv[, ci_lo := exp(log(hrs) - 1.96 * cox_se)][, ci_hi := exp(log(hrs) + 1.96 * cox_se)]
+surv[, sig := cox_p < 0.05]
 surv[, cancer := factor(cancer_type, levels = rev(cancer_type))]
 surv[, sig_lab := factor(ifelse(sig, "p<0.05", "p\u22650.05"),
                          levels = c("p<0.05", "p\u22650.05"))]
@@ -56,7 +56,7 @@ pA <- ggplot(surv, aes(cox_hr, cancer)) +
   scale_x_log10(labels = scales::label_number(accuracy = 0.5)) +
   coord_cartesian(xlim = c(0.004, 500), ylim = c(-1.8, nrow(surv) + 1.5)) +
   labs(title = "A  TCGA pan-cancer survival meta-analysis",
-       subtitle = sprintf("FE HR=%.3f, p=%.3f\nRE p=%.3f; n=%d cancers",
+       subtitle = sprintf("Original 29-cancer per-unit spec (not primary)\nFE HR=%.3f, p=%.3f; RE p=%.3f\nn=%d cancers; primary per-SD: Table 1/SI-N27",
                           meta$fe_hr, meta$fe_p, meta$re_p, nrow(surv)),
        x = "Hazard Ratio, per-unit NetITH (continuous Cox, per cancer)", y = NULL) +
   theme_pub() +
