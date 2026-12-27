@@ -108,9 +108,9 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/FigS9_proliferation_mediation.png` | 227089 | `3b1a3a0fa27d1a82fad13cc693feb05a0d6dcd2288c3fc4c5b48f0b23456b15c` |
 | `manuscript/Author_Biosketches.md` | 9206 | `f565358db73386237ee9ad977a963a2cf9b156369fea4e42e4388a7e16a3e48b` |
 | `manuscript/Cover_Letter.pdf` | 69696 | `eebd16a49ab0dc1061cfb66c74e3688b8077fcb17273c869586a68b8c8bad963` |
-| `manuscript/MANUSCRIPT_DRAFT.pdf` | 472048 | `1cbf6079bd0f6c9e68635fb43c0eddf73b2d8186897975b148906381f232c579` |
+| `manuscript/MANUSCRIPT_DRAFT.pdf` | 472048 | `59318517b783e4abbc3873234ad27ddb645cfdd7ee74ee5de28452327e71463d` |
 | `manuscript/REPORTING_SUMMARY.md` | 8532 | `e62bc9efcd328b706c9be929f833e70b5679045e373a82f89dc31e2639b375da` |
-| `manuscript/Supplementary_Information.pdf` | 3879417 | `cb4f7de9aef73b61f5b269691ca0313ffb45a8d0de6096a75978ec5842dfb6ed` |
+| `manuscript/Supplementary_Information.pdf` | 3880058 | `868870c21d9fbeae9a08b1a9f6698efa19b37dee21c84ec99334b61d3a0f6973` |
 | `manuscript/eTOC_blurb.md` | 724 | `56fb14da52703bfbf485c29613f6c4fcdfd4aaa5e86a04bcffa0f3c6dd9a79ee` |
 | `manuscript/graphical_abstract.pdf` | 49274 | `c8a0cd2a6b9c451d9080bfbc7d383b047dbac1cce9b375cdb3f59f9f0080060c` |
 | `manuscript/graphical_abstract.png` | 768351 | `a98ff9a9bf535db7b1b60c364002f66fdbcb0f2296d2a0ea3064c4e787d5632a` |
