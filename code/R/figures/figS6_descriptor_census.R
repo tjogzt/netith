@@ -126,11 +126,11 @@ pC <- ggplot(null_df) +
                  colour = COL_NS, height = 0.2, linewidth = 1.2) +
   geom_point(aes(null_mean, descriptor), colour = COL_NS, size = 2.0) +
   geom_point(aes(real, descriptor, colour = descriptor), size = 2.6) +
-  geom_text(aes(x = 0.43, y = descriptor, label = paste0("n=", draws)),
-            hjust = 1, size = FONT_BASE/.pt, family = "Arial", colour = COL_GREY) +
+  geom_text(aes(x = 0.49, y = descriptor, label = paste0("n=", draws)),
+            hjust = 1, size = FONT_BASE/.pt, family = "Arial", colour = "black") +
   scale_colour_manual(values = COLS_DESC, guide = "none") +
   scale_y_discrete(labels = DESC[levels(null_df$descriptor)]) +
-  scale_x_continuous(limits = c(-0.45, 0.45), breaks = seq(-0.4, 0.4, 0.2)) +
+  scale_x_continuous(limits = c(-0.45, 0.50), breaks = seq(-0.4, 0.4, 0.2)) +
   labs(title = "C  Test 1: topology vs null",
        x = "median Spearman \u03c1 (ln(IC50))", y = NULL) +
   theme_pub() + title_left
