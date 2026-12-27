@@ -54,7 +54,7 @@ pA <- ggplot(cr, aes(rho_crispr_netith, neg_log_p, colour = dir)) +
                      breaks = c(-0.3, -0.15, 0, 0.15, 0.3)) +
   scale_y_continuous(limits = c(0, 19.2), breaks = c(0, 5, 10, 15)) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt,
-           fontface = "bold", colour = "#244E45", lineheight = 0.95,
+           fontface = "plain", colour = "#244E45", lineheight = 0.95,
            label = sprintf("%d genes\nBonferroni %.1e", n_sig, bonf)) +
   labs(title = "CRISPR\u2013NetITH genome-wide (DepMap)",
        x = "\u03c1 (CRISPR Chronos vs. NetITH)",
