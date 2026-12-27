@@ -219,14 +219,14 @@ least favourable subset 162/286 positive); median ρ=0.168, IQR
 recomputation gives a full-set median of 0.235; Supplementary Fig. 3A)),
 and subset NetITH correlated strongly with full-set NetITH (median
 Spearman ρ=0.69, range 0.37--0.83), while absolute NetITH values scaled
-with TF-set size (range 3.8--15.1 bits vs 5.1--6.7 bits for the full
-set). CollecTRI is literature-curated and may overrepresent well-studied
-TFs (e.g., AP-1 family); this curation bias is discussed in Limitations.
-SVD-based approximation with k=200 achieves \textless2.2\%
-reconstruction error, enabling scaling to \textgreater1,000 genes.
-Computation time is 0.058s per sample for an 800×800 matrix
-(scipy.linalg.eigvalsh). The primary construction uses fixed CollecTRI
-signs and no correlation threshold.
+with TF-set size (overall range across subsets 3.8--15.1 bits vs
+5.1--6.7 bits for the full set). CollecTRI is literature-curated and may
+overrepresent well-studied TFs (e.g., AP-1 family); this curation bias
+is discussed in Limitations. SVD-based approximation with k=200 achieves
+\textless2.2\% reconstruction error, enabling scaling to
+\textgreater1,000 genes. Computation time is 0.058s per sample for an
+800×800 matrix (scipy.linalg.eigvalsh). The primary construction uses
+fixed CollecTRI signs and no correlation threshold.
 
 \textbf{Focused-set provenance.} The focused set was produced by
 \texttt{scripts/archive/run\_collectri\_pipeline.py} on the multi-cancer
