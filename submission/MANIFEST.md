@@ -36,7 +36,7 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `code/R/figures/02_fig2_drug_response.R` | 12074 | `909ffccdb8a0d3d1338a2105c849d42bd223ebbe695ae9fecf814b2127ab89f8` |
 | `code/R/figures/03_fig3_robustness.R` | 15238 | `9ec83b377ed797804f7940d0d31fca2fb45e3ff79ce72d9a4d26b9b7fa9564c1` |
 | `code/R/figures/04_fig4_ner_hypothesis.R` | 5850 | `a399cc2e868307ad278c985e5918879a224820c44b02d54fcb4f82e07f26b538` |
-| `code/R/figures/05_figS1_spatial.R` | 5624 | `0013fe554b50f2a9fd37d7278d7dd3838658ae16e9f72fe3e70c0b6aa23dd00c` |
+| `code/R/figures/05_figS1_spatial.R` | 5662 | `fc0ce2dbeacbd1a1b4fe4e6bcb6becf62d56e6466237716b5d9bea69fc05e887` |
 | `code/R/figures/06_figS2_sample_flow.R` | 6916 | `e83afac656819a46e432c54c486c2e16505ba02e438f8af9a887b29f9b1b7087` |
 | `code/R/figures/07_figS3_tf_subset.R` | 5293 | `90dae520d515ded8240bc9c23076615b339a595521d7d5b043d13c587fa19153` |
 | `code/R/figures/08_figS4_signed_vs_unsigned.R` | 7712 | `ed81ba8de9805bbef6696b263a84f96017f1f650c3d38901aeb5d343c09ed553` |
@@ -88,8 +88,8 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/FigS15_calibration_dca_nomogram.png` | 128482 | `af9f0a548c5515802672d0b26f781cf232a395ad51ddecbff098de01958b6636` |
 | `figures/FigS16_gwps_bulk_crossval.pdf` | 46767 | `2188d8b2f9707618c0f7897b23ce10d2f3dd4be4aa7e6a11e1a1a5680be693a8` |
 | `figures/FigS16_gwps_bulk_crossval.png` | 253670 | `d3e3d24f08837e77a28f6d14a38125d96168539b5343f92c4100eb201fca779c` |
-| `figures/FigS1_spatial_transcriptomics.pdf` | 201238 | `20c7902bb97efe9947d018b57263bfcab82a1e8a1fad18b6b910f0ec4cdd7452` |
-| `figures/FigS1_spatial_transcriptomics.png` | 219382 | `0cab833a41fd17cb49f2542fa0c4403e6327630f82f1bb325cd17f32a0a87785` |
+| `figures/FigS1_spatial_transcriptomics.pdf` | 201253 | `407abffd7a230c921da4436989134a4f78539b14721d446b59ad3bdb1a430199` |
+| `figures/FigS1_spatial_transcriptomics.png` | 224909 | `f491a91adb67534115f560f2e88c305d2a20b26661842d13ad6ddedab0172031` |
 | `figures/FigS2_sample_flow.pdf` | 49559 | `34ec9bc502850688f61e1fdd1a141d0fdcf29dd722bff369f39e31cd1dcc86a7` |
 | `figures/FigS2_sample_flow.png` | 184295 | `087999a37e3b60179a433647f42df412e46bcd7a91fa3953b8b081c6a2399b37` |
 | `figures/FigS3_tf_subset_50pct.pdf` | 43579 | `057009f6d3ae34329c026492a9b50a71074846b86420614b548d73f5184752fb` |
@@ -108,9 +108,9 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/FigS9_proliferation_mediation.png` | 208177 | `ee6c76f579bcd4974b3c3bb3db795c8c26e5c567b1fbf619078adedf5e6958e8` |
 | `manuscript/Author_Biosketches.md` | 9206 | `f565358db73386237ee9ad977a963a2cf9b156369fea4e42e4388a7e16a3e48b` |
 | `manuscript/Cover_Letter.pdf` | 69696 | `eebd16a49ab0dc1061cfb66c74e3688b8077fcb17273c869586a68b8c8bad963` |
-| `manuscript/MANUSCRIPT_DRAFT.pdf` | 471109 | `64f10a7eb6a9d78ddb7bd756dd148aec09434f7458b7f37b98dc41c18907a6db` |
+| `manuscript/MANUSCRIPT_DRAFT.pdf` | 471399 | `9670e83a8013e7f7abd18f2134fae552a29be6bcf76de6d1f4bcc34f057fafe1` |
 | `manuscript/REPORTING_SUMMARY.md` | 8532 | `e62bc9efcd328b706c9be929f833e70b5679045e373a82f89dc31e2639b375da` |
-| `manuscript/Supplementary_Information.pdf` | 3899743 | `90d16e3fc1504205a83a633c3e54697c28d0a0d89823d2f4630ca69b414afc70` |
+| `manuscript/Supplementary_Information.pdf` | 3907905 | `4f07b719a39a34d17adbf7f68256effbe3b9fe6b13e1e63d5a6bf4b0e7a0acdc` |
 | `manuscript/eTOC_blurb.md` | 724 | `56fb14da52703bfbf485c29613f6c4fcdfd4aaa5e86a04bcffa0f3c6dd9a79ee` |
 | `manuscript/graphical_abstract.pdf` | 49274 | `c8a0cd2a6b9c451d9080bfbc7d383b047dbac1cce9b375cdb3f59f9f0080060c` |
 | `manuscript/graphical_abstract.png` | 768351 | `a98ff9a9bf535db7b1b60c364002f66fdbcb0f2296d2a0ea3064c4e787d5632a` |
@@ -185,7 +185,7 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `scripts/04_singlecell/05_gse131907_validation_v3.py` | 14990 | `0729e03d007be01c0f56aa639f2074f55a8e237cae0dc8f8ad59eaeaff481583` |
 | `scripts/04_singlecell/06_network_rewiring.py` | 14870 | `41975003b18fee0ef4e18e251e98fcc5b2fa4dacf47f134f2cec333e376267a0` |
 | `scripts/05_replications/01_scrnaseq_hardening.py` | 9747 | `4868cf895af2c70e5e807c2ab2b2d052e5b4a8d6c5362467b344f01ec3951bd7` |
-| `scripts/05_replications/02_spatial_autocorrelation.py` | 3664 | `e65dfc8afce1df8f852513a658cd8db51883c7d7b48dff994454a0e91ee8031c` |
+| `scripts/05_replications/02_spatial_autocorrelation.py` | 3883 | `099aff6c1b17819bd4850ff32806633ac89d98f906c3cd4fd966a1cc37caaf77` |
 | `scripts/05_replications/03_gse120575_replication.py` | 13842 | `6a47619f11da5b6942000366b12e2c8d7b0b1b5cf5b327e8b4567c9830ca4d3f` |
 | `scripts/05_replications/04_gse72056_replication.py` | 4350 | `7301ab2899a980e92934018cf8dee7120f37b1171336ae461ca60a7064c81884` |
 | `scripts/05_replications/05_gse123139_replication.py` | 14349 | `4e2f7f6ccacfe39d6f1620073c5fbae83d4c47ae22393a88e2a6ef313bfe8b01` |

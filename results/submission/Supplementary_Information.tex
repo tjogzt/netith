@@ -1366,20 +1366,27 @@ pooling k=50 spatial neighbors per spot to estimate local
 CollecTRI-based TF-target co-expression networks (8,942 edges, 806 TFs,
 300 targets). NetITH ranged from 9.152 to 9.551 (mean 9.473 ± 0.060).
 
-\textbf{Tumor margin exhibits higher functional heterogeneity than
-core.} The BRCA Visium data revealed a striking gradient: the
-epithelial-rich tumour core (leiden cluster 1, high KRT8/KRT19
-expression) exhibited the \emph{lowest} NetITH (9.389 ± 0.082), while
-peripheral clusters (5, 4, 7) showed significantly higher NetITH
-(cluster 5: 9.512 ± 0.015; cluster 4: 9.506 ± 0.015; cluster 7: 9.501 ±
-0.014). Core vs.~margin comparison confirmed this inversion (Δ=--0.058,
-Mann-Whitney p=1.30×10⁻⁴²). The radial association was nominally
-significant (Spearman ρ=+0.152, p=8.61×10⁻¹⁹), but NetITH is strongly
-spatially autocorrelated (Moran's I=0.975) and the association does not
-survive a spatial block-permutation correction over 100 blocks
-(empirical p=0.726;
-\texttt{results/depmap/spatial\_autocorrelation.json}), so the Visium
-gradient is descriptive at best (main text).
+\textbf{Tumor margin vs core: descriptive single-section contrast.} The
+BRCA Visium profile is non-monotonic across 15 equal-width radial bins
+(Table below), with the outermost bins resting on small numbers of spots
+(n=52, 19, 6). The epithelial-rich tumour core (leiden cluster 1, high
+KRT8/KRT19 expression) had the lowest NetITH (9.389 ± 0.082), while
+peripheral clusters 5, 4 and 7 had higher values (9.512 ± 0.015, 9.506 ±
+0.015 and 9.501 ± 0.014); this single-section contrast is descriptive.
+The per-spot radial correlation was nominally significant (Spearman
+ρ=+0.152, nominal p=8.61×10⁻¹⁹), and NetITH is strongly spatially
+autocorrelated (Moran's I=0.975). A valid spatial null (e.g.,
+block-label permutation or toroidal shift) has not been calculated; the
+previously reported within-block shuffle is not a gradient test and is
+withdrawn (see \texttt{results/depmap/spatial\_autocorrelation.md}). No
+spatially adjusted p is reported.
+
+\textbf{Radial bins (BRCA Visium; 15 equal-width bins,
+\texttt{pd.cut(bins=15)}; n\_spots per bin from
+\texttt{spatial\_visium\_radial\_profile.csv}):} 42, 104, 164, 203, 286,
+316, 365, 386, 505, 429, 281, 219, 52, 19, 6 (sum 3,377); the bin means
+are non-monotonic (range 9.460--9.513), with the outermost three bins at
+n=52, 19 and 6.
 
 \textbf{Immune microenvironmental associations.} NetITH showed the
 strongest negative correlation with B cell infiltration scores
@@ -1398,28 +1405,30 @@ framework to single-cell resolution Xenium data from a breast invasive
 ductal carcinoma (574,852 cells, 280-gene targeted panel). The focused
 panel retained 142 CollecTRI edges (22 breast-relevant TFs: ESR1, AR,
 FOXA1, GATA3, ZEB1, ZEB2, SNAI1, etc.; 69 targets). At single-cell
-resolution, tumour epithelial cells (KRT8⁺/EPCAM⁺) showed significantly
-higher NetITH than non-tumour cells (2.422 ± 0.198 vs.~2.364 ± 0.235,
-Mann-Whitney p=2.07×10⁻⁹⁵; analysed on a 30,000-cell random sample
-(15,000 tumour + 15,000 non-tumour) for computational tractability, from
-574,852 cells in the full section; 48,538 tumour epithelial cells in
-total). Critically, the tumour-cell NetITH gradient was
-\textbf{negative} (ρ=--0.091, p=7.20×10⁻²⁹) (decreasing from core to
-margin) in contrast to the Visium spot-level positive gradient. This
-resolution-dependent inversion reveals that Visium's spot-level signal
-is dominated by microenvironmental cells at the tumour-stroma interface,
-while tumour-intrinsic functional heterogeneity peaks at the core. The
-Xenium analysis thus disentangles tumour-intrinsic from
-microenvironmental contributions to spatial NetITH.
+resolution, tumour epithelial cells (KRT8⁺/EPCAM⁺) showed higher NetITH
+than other cells (medians 2.452 vs.~2.411; mean difference 0.058; SD
+0.198 vs.~0.235; Mann-Whitney p=2.1e-95; 30,000-cell random sample:
+15,000 tumour + 15,000 other cells; seed 42; from 574,852 cells in the
+full section; 48,538 tumour epithelial cells in total). The other-cell
+group was 4,865 stromal, 207 immune and 9,928 unclassified cells; tumour
+vs stromal-only median difference was 0.010 (Mann-Whitney p=3.7e-8),
+directionally preserved but attenuated. The tumour-cell radial
+correlation was negative (ρ=−0.091, p=7.20×10⁻²⁹; nominal), opposite to
+the Visium spot-level correlation. These are different single
+sections/platforms with different cell compositions, so the
+resolution-associated difference is descriptive and does not establish
+tumour-intrinsic versus microenvironmental causation.
 
 \textbf{Multi-cancer Visium extension.} We extended spatial NetITH to
-ovarian cancer (OV) Visium data (4,205 spots, 7,081 CollecTRI edges). OV
-showed NetITH of 7.071 ± 0.713, with no significant radial gradient
-(ρ=--0.017, p=0.28), indicating that the BRCA gradient pattern is
-cancer-type-specific. Colorectal (CRC) and lung adenocarcinoma (LUAD)
-Visium samples lacked sufficient CollecTRI gene overlap (0 and 3 edges,
-respectively) due to limited gene panel sizes (2,000 and 15,000 genes
-with marker-focused selection), defining a practical lower bound for the
+ovarian cancer (OV) Visium data (4,205 spots, 7,081 CollecTRI edges;
+NetITH range 4.09--7.70). As a second-cancer exploratory observation, OV
+showed near-zero nominal radial correlation (ρ=−0.017, p=0.28; no
+spatially adjusted test); its scale and edge count (7,081 vs.~8,942 in
+BRCA; NetITH 4.09--7.70 vs.~9.15--9.55) are not directly comparable to
+BRCA. Colorectal (CRC) and lung adenocarcinoma (LUAD) Visium samples
+lacked sufficient CollecTRI gene overlap (0 and 3 edges, respectively)
+due to limited gene panel sizes (2,000 and 15,000 genes with
+marker-focused selection), defining a practical lower bound for the
 method: ≥10,000 genes with standard genome-wide coverage.
 
 \subsubsection{SI-N13 · Nomogram details}\label{si-n13-nomogram-details}
@@ -2873,13 +2882,25 @@ requires ≥5,000 genes).
 sections; hypothesis-generating).}
 \pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 1}]{figures/FigS1_spatial_transcriptomics.png}}
 (A) BRCA Visium (one section, n=3,377 spots): mean spot-level NetITH by
-distance from centroid; Spearman ρ=+0.152, p=8.6×10⁻¹⁹ (two-sided).
-Spots are spatial units within one section (not independent biological
-replicates). (B) Xenium single-cell (one IDC section; 30,000-cell random
-sample: 15,000 tumour vs.~15,000 non-tumour cells): per-cell NetITH with
-medians (error bars: ± SD; n=15,000 per group); Mann-Whitney p=2×10⁻⁹⁵.
-(C) Ovarian Visium (one section, n=4,205 spots): ρ=−0.017, p=0.28; no
-radial gradient (negative control).
+distance from centroid across 15 equal-width radial bins (per-bin n in
+SI-N12); the profile is non-monotonic, with the outermost bins resting
+on small numbers of spots (n=52, 19, 6), and the y axis is truncated at
+9.435--9.560. Spearman ρ=+0.152 (nominal two-sided p=8.6×10⁻¹⁹; not a
+spatially adjusted test); Moran's I=0.975; spots are spatial units
+within one section, not independent biological replicates; descriptive
+and hypothesis-generating. (B) Xenium single-cell (one IDC section;
+30,000-cell random sample: 15,000 tumour vs.~15,000 other cells, where
+other = stromal 4,865 + immune 207 + unclassified 9,928): bar height =
+median per-cell NetITH; error bars = ± SD across cells; median
+difference 0.041 (tumour 2.452 vs.~2.411); Mann-Whitney p=2.1e-95;
+tumour vs stromal-only median difference 0.010 (p=3.7e-8), direction
+preserved but attenuated; one section and cells are not independent
+biological replicates; cells are not a cell-type-generalisation test.
+(C) Ovarian Visium (one section, n=4,205 spots): a second-cancer
+exploratory observation; Spearman ρ=−0.017 (nominal p=0.28; descriptive
+only, not a spatially adjusted test). Ovarian NetITH range 4.09--7.70
+and 7,081 CollecTRI edges differ from BRCA Visium (9.15--9.55; 8,942
+edges), so absolute values and slopes are not directly comparable.
 
 \textbf{Supplementary Figure 2: Sample-flow diagrams.}
 \pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 2}]{figures/FigS2_sample_flow.png}}

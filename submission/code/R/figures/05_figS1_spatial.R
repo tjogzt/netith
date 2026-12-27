@@ -1,5 +1,5 @@
 # ============================================================================
-# figS1_spatial.R — Supplementary Figure S1: spatial transcriptomics. Panels A-C: (A) BRCA Visium radial gradient, (B) Xenium tumor vs non-tumor NetITH, (C) ovarian Visium negative control.
+# figS1_spatial.R — Supplementary Figure S1: spatial transcriptomics. Panels A-C: (A) BRCA Visium radial profile, (B) Xenium tumor vs other cells, (C) ovarian Visium exploratory second cancer.
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
 # Author  : NetITH Project Team
 # Created : 2026-09-07
@@ -38,7 +38,7 @@ pA <- ggplot(rad, aes(dist_mid, netith_mean)) +
   geom_point(colour = COL_NETITH, size = 1.4) +
   annotate("text", x = 0.5, y = 9.552, hjust = 0.5, vjust = 1, size = FONT_BASE/.pt,
            colour = COL_SIG,
-           label = sprintf("\u03c1=%+.3f\np=%s", stA["rho"], fmt_e(stA["p"], 1))) +
+           label = sprintf("\u03c1=%+.3f\np=%s (nominal)", stA["rho"], fmt_e(stA["p"], 1))) +
   labs(title = sprintf("A  BRCA Visium (1 section,\nn = %s spots)", n_spots),
        x = "distance from centroid (normalized)",
        y = "mean NetITH (spot-level)") +
@@ -64,10 +64,10 @@ pB <- ggplot(bar_df, aes(group, median, fill = group)) +
                 width = 0.12, linewidth = 0.4) +
   scale_fill_manual(values = c(COL_GDSC, COL_NS), guide = "none") +
   scale_x_discrete(labels = c(sprintf("tumor\n(n=%s)", format(length(tu), big.mark = ",")),
-                              sprintf("non-tumor\n(n=%s)", format(length(nt), big.mark = ",")))) +
+                              sprintf("other\n(n=%s)", format(length(nt), big.mark = ",")))) +
   coord_cartesian(ylim = c(ymin, ymax)) +
   annotate("text", x = 1.5, y = ymax - 0.004, size = FONT_BASE/.pt, colour = COL_SIG,
-           vjust = 1, label = sprintf("tumor > non-tumor\np=%s (Mann-Whitney)", fmt_e(mw_p, 1))) +
+           vjust = 1, label = sprintf("tumor > other cells\np=%s (Mann-Whitney)", fmt_e(mw_p, 1))) +
   labs(title = "B  Xenium (1 IDC section;\n30,000-cell sample: 15k+15k)",
        x = NULL, y = "NetITH (per-cell)") +
   theme_pub()
@@ -78,8 +78,8 @@ pC <- ggplot(ov, aes(dist_norm, NetITH)) +
   geom_point(colour = COL_NETITH, alpha = 0.25, size = 0.5) +
   annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -0.35, size = FONT_BASE/.pt,
            colour = "#6F7A73",
-           label = sprintf("\u03c1=%.3f\np=%.2f (no gradient)", stC["rho"], stC["p"])) +
-  labs(title = "C  Ovarian Visium\n(1 section; negative control)",
+           label = sprintf("\u03c1=%.3f\np=%.2f (nominal; descriptive)", stC["rho"], stC["p"])) +
+  labs(title = "C  Ovarian Visium\n(1 section; exploratory)",
        x = "distance from centroid (normalized)",
        y = "NetITH (spot-level)") +
   theme_pub()
@@ -97,6 +97,6 @@ cat(sprintf("A BRCA Visium: %s spots; per-spot Spearman rho=%.3f, p=%.1e\n",
             n_spots, stA["rho"], stA["p"]))
 cat(sprintf("B Xenium: tumor n=%d median=%.4f | non-tumor n=%d median=%.4f | Mann-Whitney p=%.2e\n",
             length(tu), median(tu), length(nt), median(nt), mw_p))
-cat(sprintf("C OV Visium: n=%d spots; Spearman rho=%.3f, p=%.3f (no gradient)\n",
+cat(sprintf("C OV Visium: n=%d spots; Spearman rho=%.3f, p=%.3f (nominal; second-cancer exploratory)\n",
             nrow(ov), stC["rho"], stC["p"]))
 cat(sprintf("[figS1] composite %.0f mm wide x %.1f mm tall\n", 180, HEIGHT_MM))

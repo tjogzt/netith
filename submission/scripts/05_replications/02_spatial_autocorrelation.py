@@ -40,8 +40,11 @@ def morans_i(x, coords, k=8):
 def block_perm_rho(df, n_block=10, n_perm=999, seed=49):
     """Block permutation of the core-to-margin gradient (10x10 blocks, fixed seed).
 
-    Shuffles NetITH within spatial blocks (not globally) to give a space-aware
-    empirical p for the Spearman correlation of NetITH vs dist_norm.
+    NOTE (2026-12-27): this shuffles NetITH *within* spatial blocks, which
+    preserves block means and does not break the per-spot distance-NetITH
+    pairing. It is therefore NOT a valid null for the radial gradient; the
+    resulting empirical p values are retained for audit only and are marked
+    block_permutation_valid=false in spatial_autocorrelation.json.
     """
     rng = np.random.RandomState(seed)
     x = df["x"].values; y = df["y"].values

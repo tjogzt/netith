@@ -7,7 +7,9 @@
     "block_perm_empirical_p": 0.726,
     "block_perm_null_mean": 0.15254166028521324,
     "block_perm_null_sd": 0.001689109519754735,
-    "n_blocks": 100
+    "n_blocks": 100,
+    "block_permutation_valid": false,
+    "block_permutation_note": "Within-block shuffle (10x10 blocks) preserves block means and does not test the radial gradient; empirical p withdrawn."
   },
   "OV": {
     "n_spots": 4205,
@@ -17,6 +19,8 @@
     "block_perm_empirical_p": 0.001,
     "block_perm_null_mean": -0.01207628387353608,
     "block_perm_null_sd": 0.0007389858285890193,
-    "n_blocks": 64
+    "n_blocks": 64,
+    "block_permutation_valid": false,
+    "block_permutation_note": "Within-block shuffle (10x10 blocks) preserves block means and does not test the radial gradient; empirical p withdrawn."
   }
 }
