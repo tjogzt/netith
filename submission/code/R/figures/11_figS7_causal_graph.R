@@ -87,7 +87,8 @@ pA <- ggplot() +
         legend.box = "vertical", legend.spacing.y = unit(0.25, "cm"),
         legend.title = element_text(size = FONT_BASE),
         legend.text = element_text(size = FONT_BASE),
-        plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5),
+        plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0.5,
+                                  lineheight = 1.25),
         plot.margin = margin(2, 2, 2, 2, "mm"))
 
 save_fig(pA, NAME, height_mm = 140, width_mm = 174)

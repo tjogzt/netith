@@ -827,27 +827,27 @@ margin is the absolute-residual-correlation difference between the two
 orientations (a heuristic score, not a p-value) and is non-zero for
 every retained edge. Two limitations bound the interpretation: NetITH is
 a deterministic function of the expression matrix that also generates
-the TF variables, so edges incident to NetITH (seven here) are
-construction-dependent and cannot be read as identifiable causal
-effects, while the proliferation and drug-sensitivity nodes are derived
-summaries rather than exogenous measurements; and the variable set is
-pre-specified (AP-1/STAT-family TFs), not selected in a data-driven way,
-with mixed-tissue cell lines violating the SEM assumptions in principle.
-We therefore treat this analysis as exploratory directional evidence
-within a pre-specified variable set, not causal validation
-(Supplementary Fig. 7). \textbf{Sensitivity to the direction rule.}
-Running the full DirectLiNGAM algorithm (lingam 1.13.0; same nine
-variables, n=572 complete cases) retained 23 directed edges. It
-recovered all 15 undirected variable pairs of the simplified skeleton
-but reversed the orientation of 9 of the 15 edges (for example,
-simplified JUN→FOS versus DirectLiNGAM FOS→JUN, and simplified STAT3→JUN
-versus DirectLiNGAM JUN→STAT3), and added 8 further edges, most of them
-incident to NetITH or drug sensitivity; AP-1-family sources accounted
-for 10/23 edges. We therefore report the simplified skeleton as a
-stability-oriented summary of which variable pairs survive, and treat
-edge orientations as rule-dependent exploratory orderings; the
-sensitivity run does not support interpreting individual edge directions
-as causal effects
+the TF variables, so the three edges incident to NetITH (ATF3→NetITH,
+STAT3→NetITH, NetITH→DrugSensitivity) are construction-dependent and
+cannot be read as identifiable causal effects, while the proliferation
+and drug-sensitivity nodes are derived summaries rather than exogenous
+measurements; and the variable set is pre-specified (AP-1/STAT-family
+TFs), not selected in a data-driven way, with mixed-tissue cell lines
+violating the SEM assumptions in principle. We therefore treat this
+analysis as exploratory directional evidence within a pre-specified
+variable set, not causal validation (Supplementary Fig. 7).
+\textbf{Sensitivity to the direction rule.} Running the full
+DirectLiNGAM algorithm (lingam 1.13.0; same nine variables, n=572
+complete cases) retained 23 directed edges. It recovered all 15
+undirected variable pairs of the simplified skeleton but reversed the
+orientation of 9 of the 15 edges (for example, simplified JUN→FOS versus
+DirectLiNGAM FOS→JUN, and simplified STAT3→JUN versus DirectLiNGAM
+JUN→STAT3), and added 8 further edges, most of them incident to NetITH
+or drug sensitivity; AP-1-family sources accounted for 10/23 edges. We
+therefore report the simplified skeleton as a stability-oriented summary
+of which variable pairs survive, and treat edge orientations as
+rule-dependent exploratory orderings; the sensitivity run does not
+support interpreting individual edge directions as causal effects
 (\texttt{results/depmap/ext\_d1\_directlingam\_sensitivity.json}).
 Furthermore, instrumental variable (IV) analysis using CRISPR gene
 dependency (Chronos score) as instrument for 2,738 drug-gene pairs (all
@@ -3037,8 +3037,8 @@ S7--S16)}\label{supplementary-figure-legends-figs-s7s16}
 \end{figure}
 
 \textbf{Supplementary Fig. 7: Exploratory directionality analysis (PC
-skeleton with a LiNGAM-style ordering rule).} (A) Directed graph among
-nine variables in the 572 GDSC cell lines with complete data: six
+skeleton with a LiNGAM-style ordering rule).} Directed graph among nine
+variables in the 572 GDSC cell lines with complete data: six
 pre-specified AP-1/STAT-family TFs (\emph{JUN}, \emph{FOS}, \emph{JUNB},
 \emph{FOSL1}, \emph{ATF3}, STAT3), NetITH, a 14-gene proliferation
 metagene, and drug sensitivity (median ln(IC50) across the 50 most
@@ -3053,15 +3053,16 @@ an AP-1-family source (including \emph{JUN}→\emph{FOS},
 STAT3→\emph{JUN}). Edge colour distinguishes AP-1-family-source edges
 (ochre) from other edges (deep green), arrowheads show the inferred
 direction, and edge width is \textbar r\textbar; node size is node
-degree (number of incident retained edges, range 2--6). Edges incident
-to NetITH (seven) are construction-dependent because NetITH is a
-deterministic function of the same expression matrix, and the
-proliferation and drug-sensitivity nodes are derived summaries rather
-than exogenous measurements. The graph is therefore exploratory
-directional evidence within a pre-specified variable set, not causal
-validation (SI-N2). A full DirectLiNGAM sensitivity run on the same
-variables recovered all 15 skeleton pairs but reversed 9/15 orientations
-(SI-N2).
+degree (number of incident retained edges, range 2--6). The three edges
+incident to NetITH (ATF3→NetITH, STAT3→NetITH, NetITH→DrugSensitivity)
+are construction-dependent because NetITH is a deterministic function of
+the same expression matrix, and the proliferation and drug-sensitivity
+nodes are derived summaries rather than exogenous measurements. The
+graph is therefore exploratory directional evidence within a
+pre-specified variable set, not causal validation (SI-N2). A full
+DirectLiNGAM sensitivity run on the same variables retained 23 directed
+edges (8 additional), recovered all 15 skeleton pairs but reversed 9/15
+orientations, with 10/23 AP-1-family-source edges (SI-N2).
 
 \begin{figure}
 \centering
