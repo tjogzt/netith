@@ -112,7 +112,7 @@ pA <- ggplot(emt_d, aes(emt, NetITH)) +
   labs(title = sprintf("A  GDSC: EMT vs NetITH\nρ=%.2f, p=%s", st_emt["rho"],
           ifelse(st_emt["p"] < 0.001, sprintf("%.1e", st_emt["p"]), sprintf("%.2f", st_emt["p"]))),
        x = "EMT Score (76-gene)", y = "NetITH") +
-  theme_pub()
+  theme_pub() + theme(plot.title = element_text(lineheight = 1.3))
 
 # ==============================================================================
 #  Panel B: TCGA mRNAsi / EREG (Malta 2018) vs bulk NetITH
@@ -160,7 +160,7 @@ pB <- ggplot(md, aes(RNAss, netith_bulk)) +
   labs(title = sprintf("B  TCGA: Stemness vs NetITH\nρ=%.2f, p=%s", st_m["rho"],
           ifelse(st_m["p"] < 0.001, sprintf("%.1e", st_m["p"]), sprintf("%.2f", st_m["p"]))),
        x = "mRNAsi (Malta 2018)", y = "NetITH (bulk)") +
-  theme_pub()
+  theme_pub() + theme(plot.title = element_text(lineheight = 1.3))
 
 # ==============================================================================
 #  Panel C: DTP gene enrichment volcano (per-gene NetITH correlations, GDSC)
@@ -233,7 +233,8 @@ pC <- ggplot(vol, aes(rho, neglogp, colour = grp)) +
   theme_pub() + theme_fig1_legend() +
   theme(legend.direction = "horizontal", legend.box = "horizontal",
         legend.spacing.x = unit(0.12, "cm"), legend.spacing.y = unit(0, "pt"),
-        legend.key.spacing.x = unit(0.04, "cm"))
+        legend.key.spacing.x = unit(0.04, "cm"),
+        plot.title = element_text(lineheight = 1.3))
 
 # ==============================================================================
 #  Panel D: biological anchoring summary bars (cached statistics)
@@ -252,13 +253,15 @@ pD <- ggplot(bar_d, aes(label, rho)) +
                     labels = c("EMT (GDSC)", "mRNAsi (TCGA)", "EREG (TCGA)")) +
   geom_hline(yintercept = 0, linewidth = 0.3) +
   geom_text(aes(y = rho + ifelse(rho >= 0, 0.012, -0.010),
-                label = sprintf("r=%.3f (%s)", rho, sig)),
+                label = sprintf("\u03c1=%.3f (%s)", rho, sig)),
             size = FONT_BASE/.pt, fontface = "bold") +
   labs(title = "D  Anchoring summary\n(*** p<0.001; ** p<0.01; * p<0.05; ns p\u22650.05)", x = NULL, y = "Spearman \u03c1 with NetITH") +
   theme_pub() + theme_fig1_legend() +
   theme(legend.direction = "horizontal", legend.box = "horizontal",
         legend.spacing.x = unit(0.16, "cm"), legend.spacing.y = unit(0, "pt"),
-        legend.key.spacing.x = unit(0.02, "cm"), legend.key.width = unit(0.18, "cm"))
+        legend.key.spacing.x = unit(0.02, "cm"), legend.key.width = unit(0.18, "cm"),
+        plot.title = element_text(lineheight = 1.3),
+        axis.text.x = element_text(lineheight = 1.25))
 
 # ==============================================================================
 #  composite + save
