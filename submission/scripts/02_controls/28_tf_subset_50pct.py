@@ -17,7 +17,7 @@ Summary:
 Inputs (paths relative to repository root; DATA_ROOT = $NETITH_DATA_ROOT or <repo>/data):
     - data/gdsc/rna_expr.csv + ensg_symbol_map.csv + cell_annot.csv: GDSC expression & names
     - results/focused_genes_collectri.txt: focused gene list
-    - /tmp/collectri_net.pkl: pickled CollecTRI network (prepared upstream)
+    - data/collectri_network.csv: CollecTRI network (source, target, weight)
     - $DATA_ROOT/gdsc_download/GDSC2_IC50_all.csv: GDSC2 lnIC50 (cell line x drug)
 
 Outputs:
@@ -34,8 +34,8 @@ from scipy.linalg import eigvalsh
 from scipy.stats import spearmanr
 ROOT = Path(__file__).resolve().parent.parent.parent
 DATA_ROOT = Path(os.environ.get("NETITH_DATA_ROOT", str(ROOT / "data")))
-# Pickled CollecTRI network (source/target/weight; prepared upstream — see README).
-COLLECTRI_PKL = "/tmp/collectri_net.pkl"
+# CollecTRI network from the versioned repository input (source/target/weight).
+COLLECTRI_CSV = ROOT / "data" / "collectri_network.csv"
 
 SEED = 42
 B = 50
@@ -67,11 +67,10 @@ gmap = pd.read_csv(f"{DATA_DIR}/ensg_symbol_map.csv")
 id2sym = dict(zip(gmap.iloc[:, 0], gmap.iloc[:, 1]))
 expr_sym = expr_named.rename(index=id2sym)
 
-# Step 2: focused TF list from results/, CollecTRI network from pickle
+# Step 2: focused TF list from results/, CollecTRI network from the versioned CSV
 # 2. Focused genes + CollecTRI net
 focused = set(l.strip() for l in open(f"{ROOT}/results/focused_genes_collectri.txt") if l.strip())
-with open(COLLECTRI_PKL, 'rb') as f:
-    net = pickle.load(f)
+net = pd.read_csv(COLLECTRI_CSV)
 tfs = sorted({r['source'] for _, r in net.iterrows() if r['source'] in focused})
 print(f"Focused TFs: {len(tfs)}")
 

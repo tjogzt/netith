@@ -92,7 +92,7 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/FigS1_spatial_transcriptomics.png` | 224909 | `f491a91adb67534115f560f2e88c305d2a20b26661842d13ad6ddedab0172031` |
 | `figures/FigS2_sample_flow.pdf` | 45069 | `f0691acc8afccf0585ee176dd565dbf08268e90cc63708f032e61d37af07acc8` |
 | `figures/FigS2_sample_flow.png` | 202303 | `80c3759ba50e3cbb7bcc26a3bf406b000a573197d24ccdba989f4e9e730499f3` |
-| `figures/FigS3_tf_subset_50pct.pdf` | 43579 | `057009f6d3ae34329c026492a9b50a71074846b86420614b548d73f5184752fb` |
+| `figures/FigS3_tf_subset_50pct.pdf` | 43580 | `644d3761eb65b18742ef24e37b304f2d3c802e4f2815691d9d012e9ca9eaff1d` |
 | `figures/FigS3_tf_subset_50pct.png` | 94462 | `f27ed6e25679aa9d314b1ef706f86326d1f3dbc4b258948094ab59e1cee55137` |
 | `figures/FigS4_signed_vs_unsigned.pdf` | 55705 | `847a15f1100b4f138cd4358bcbd7b182b29982fba05c5365543797c627341acc` |
 | `figures/FigS4_signed_vs_unsigned.png` | 219962 | `899410168166d992e2208e210127fc0917daca9f3918ebaa098924d56e0d096c` |
@@ -108,9 +108,9 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/FigS9_proliferation_mediation.png` | 208177 | `ee6c76f579bcd4974b3c3bb3db795c8c26e5c567b1fbf619078adedf5e6958e8` |
 | `manuscript/Author_Biosketches.md` | 9206 | `f565358db73386237ee9ad977a963a2cf9b156369fea4e42e4388a7e16a3e48b` |
 | `manuscript/Cover_Letter.pdf` | 69696 | `eebd16a49ab0dc1061cfb66c74e3688b8077fcb17273c869586a68b8c8bad963` |
-| `manuscript/MANUSCRIPT_DRAFT.pdf` | 472048 | `720afe39b96c5ff530961fe2640b789df1d6e94b4198c0cd143fca7bc787eb9d` |
+| `manuscript/MANUSCRIPT_DRAFT.pdf` | 472046 | `4a9bd2f1c264412a47602e559332eb33d904d8cae39df50efef742767ab108e8` |
 | `manuscript/REPORTING_SUMMARY.md` | 8532 | `e62bc9efcd328b706c9be929f833e70b5679045e373a82f89dc31e2639b375da` |
-| `manuscript/Supplementary_Information.pdf` | 3926143 | `804b1a852d4c6bf4980c2f6b39c33d51923515dac135d96720056d5e667c11ed` |
+| `manuscript/Supplementary_Information.pdf` | 3926954 | `85455c43b39158d3e10cf3c64c6bbde8726a90563cc39faf471682215fd31085` |
 | `manuscript/eTOC_blurb.md` | 724 | `56fb14da52703bfbf485c29613f6c4fcdfd4aaa5e86a04bcffa0f3c6dd9a79ee` |
 | `manuscript/graphical_abstract.pdf` | 49274 | `c8a0cd2a6b9c451d9080bfbc7d383b047dbac1cce9b375cdb3f59f9f0080060c` |
 | `manuscript/graphical_abstract.png` | 768351 | `a98ff9a9bf535db7b1b60c364002f66fdbcb0f2296d2a0ea3064c4e787d5632a` |
@@ -160,7 +160,7 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `scripts/02_controls/25_prism_validation.py` | 5605 | `ca2c47fcded896ebc2b783a0824fc4f9d7e1cd1b59137eda6270e4180a266c39` |
 | `scripts/02_controls/26_reconstructability_common_cv.py` | 5298 | `9fad4652edf6b16af8bb5f817faf9154b35b5449b7e58cfabc283398ec936bac` |
 | `scripts/02_controls/27_tf_activity_baseline.py` | 16783 | `9a31006eef124edb18adc1a47983da1ae038b53ce07980e67a0381657242036d` |
-| `scripts/02_controls/28_tf_subset_50pct.py` | 8687 | `4a1f8c6642f2ade6bc20fcb5f87acff412270ec7f2dedffb262a68837cc6df03` |
+| `scripts/02_controls/28_tf_subset_50pct.py` | 8679 | `8ac15de8551de4091413313315eca63ee84bba6cff1dbea03f40005428c17aad` |
 | `scripts/02_controls/scent_external/01_analyze_scent_external.py` | 3046 | `8ae9ccdd6a00cf50396baf8956e628046912a32b81a2290ba7d4da3941e27601` |
 | `scripts/02_controls/scent_external/02_scent_external_pipeline.R` | 3694 | `6eecfca484e33862c7d70a6aa4df86a5675ddb584e7905f6bf215fd46bc2aa2f` |
 | `scripts/02_controls/scent_external/README.md` | 1317 | `9f675383f208e82c29685667ae88a981f7942f856937226aa4c09d146821e086` |

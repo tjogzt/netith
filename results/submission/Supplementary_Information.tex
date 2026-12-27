@@ -207,10 +207,14 @@ genes) was used for primary analysis. The full 800-TF set correlates
 weakly with this set (ρ=0.205), indicating that the two represent
 distinct constructions. To assess robustness to TF selection, we
 recomputed NetITH for 50 random 50\% TF subsets (32 of 64 focused TFs
-per subset; \texttt{results/control/tf\_subset\_50pct\_per\_subset.csv},
+per subset, \texttt{SEED=42}, B=50; network input
+\texttt{data/collectri\_network.csv}, SHA-256
+\texttt{f4706bde7185746f9263ff83ca2cc3a31078d2bb7580305cf53182fe08757f79};
+\texttt{results/control/tf\_subset\_50pct\_per\_subset.csv},
 \texttt{tf\_subset\_50pct\_summary.json}; Supplementary Figure 3):
-drug-sensitivity directionality was largely preserved (median 283/286
-drugs with ρ\textgreater0, range 162--286; median ρ=0.168, IQR
+drug-sensitivity directionality was high at the median (283/286 drugs
+with ρ\textgreater0) but heterogeneous in the tail (range 162--286;
+least favourable subset 162/286 positive); median ρ=0.168, IQR
 0.114--0.199, versus 0.232 in the primary analysis (the subset-pipeline
 recomputation gives a full-set median of 0.235; Supplementary Fig. 3A)),
 and subset NetITH correlated strongly with full-set NetITH (median
@@ -2929,18 +2933,23 @@ cells, 58 patients), not a patient-level analysis denominator.
 n=50 subsets).}
 \pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 3}]{figures/FigS3_tf_subset_50pct.png}}
 (A) Per-subset median Spearman ρ between NetITH and ln(IC50) across 286
-GDSC drugs (box with jittered points for the 50 subsets; dashed line:
-full-set median ρ=0.235 in the subset-recomputation pipeline (primary
-analysis 0.232)). Subset median ρ: 0.168 (IQR 0.114--0.199). (B)
-Per-subset count of drugs with ρ\textgreater0 (each point one subset;
-median 283/286, range 162--286; dashed line at 286). (C) Spearman
-correlation of subset NetITH with full-set NetITH per subset (each point
-one subset; median ρ=0.69, range 0.37--0.83; dotted line: median). In
-(B) and (C), point size indicates the number of CollecTRI edges retained
-in that subset (range 171--469). Subset construction: 32 of 64 focused
-TFs drawn at random per subset; only edges from selected TFs retained;
-per-cell-line NetITH recomputed with the identical pipeline (symmetrized
-Laplacian, eigvalsh). Source:
+GDSC drugs (box = median and IQR; whiskers = 1.5×IQR; outliers are not
+separately drawn because all 50 subsets are shown as jittered points;
+dashed line: full-set median ρ=0.235 in the subset-recomputation
+pipeline (primary analysis 0.232)). Subset median ρ: 0.168 (IQR
+0.114--0.199). (B) Per-subset count of drugs with ρ\textgreater0 (each
+point one subset; median 283/286, range 162--286; the range includes the
+least favourable subset with 162/286 positive; dashed line at 286). (C)
+Spearman correlation of subset NetITH with full-set NetITH per subset
+(each point one subset; median ρ=0.69, range 0.37--0.83; dotted line:
+median). In (B) and (C), point size indicates the number of CollecTRI
+edges retained in that subset (range 171--469). Subset construction: 32
+of 64 focused TFs drawn at random per subset (\texttt{SEED=42}, B=50);
+only edges from selected TFs retained; per-cell-line NetITH recomputed
+with the identical pipeline (symmetrized Laplacian, eigvalsh). Network
+input: \texttt{data/collectri\_network.csv} (SHA-256
+\texttt{f4706bde7185746f9263ff83ca2cc3a31078d2bb7580305cf53182fe08757f79};
+versioned in the repository). Source:
 \texttt{results/control/tf\_subset\_50pct\_per\_subset.csv}.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
