@@ -152,7 +152,7 @@ cat(sprintf("  [B] EREG  : rho=%.4f, p=%.2e, n=%d (cached: %.4f, %.2e)\n",
 stopifnot(abs(st_m["rho"] - res$mrnasi_rho) < 0.01, st_m["n"] == res$mrnasi_n)
 
 pB <- ggplot(md, aes(RNAss, netith_bulk)) +
-  geom_point(colour = COL_MRNASI, alpha = 0.3, size = 0.8) +
+  geom_point(colour = COL_SIG, alpha = 0.3, size = 0.8) +
   geom_smooth(method = "lm", se = FALSE, colour = COL_GDSC, linewidth = 0.5) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4,
            size = FONT_BASE/.pt, colour = "#6F7A73",
