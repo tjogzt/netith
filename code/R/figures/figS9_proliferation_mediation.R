@@ -91,6 +91,7 @@ pC <- ggplot(rho_long, aes(rho, fill = construction)) +
            colour = "black", family = "Arial",
            label = sprintf("mean \u03c1: raw %.3f, adjusted %.3f\n%s: %d/286 vs %d/286",
                            mean_raw, mean_adj, "positive", n_pos_raw, n_pos_adj)) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.30))) +
   labs(title = "C  NetITH\u2013IC50 correlation",
        x = "Spearman \u03c1 (NetITH vs. ln IC50)", y = "Drug count") +
   theme_pub() +

@@ -44,7 +44,7 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `code/R/figures/10_figS6_descriptor_census.R` | 8559 | `d2b0712801f87969da508c7558f81f61e3b140485fb53618b56cb0bdbc543b1f` |
 | `code/R/figures/11_figS7_causal_graph.R` | 5717 | `acd630b861d14d46f7af0a98f73d7b60729b9c65ea6bbec4626d979209c2fe71` |
 | `code/R/figures/12_figS8_crispr_volcano.R` | 4009 | `9fba1697525a5cb2e6d29db35e1eb4ece2f276084b551f4d9a8513457170067f` |
-| `code/R/figures/13_figS9_proliferation_mediation.R` | 5821 | `e475292fdbf1c8d06bad721a7d224d37d2a879622187ae28d8b442bde3ed393b` |
+| `code/R/figures/13_figS9_proliferation_mediation.R` | 5883 | `ce77dbf4ac43eda3cc3bce3b497148f7c4952495e021cbb7263ebd272e8b5eff` |
 | `code/R/figures/14_figS10_perturb_seq.R` | 7897 | `d39735270eddff896318336ab7214d9a2c2b4f2c56ba5162cc628ce366c450af` |
 | `code/R/figures/15_figS11_phospho_netith.R` | 5542 | `825a2cb73a34bbbf253c5e757d4a60d19ca0bb0a78b5d1534d0992e701bcc346` |
 | `code/R/figures/16_figS12_teschendorff.R` | 4040 | `f561249281cbedd84b83514c28ab8a519b4448c6e786c2f423f6dba8848db7c9` |
@@ -104,13 +104,13 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/FigS7_causal_graph.png` | 212475 | `64a3ad24ce3f3e009a77ea6331f1076f39f7f0d23d5f9f5ff41070babe0798eb` |
 | `figures/FigS8_crispr_volcano.pdf` | 302218 | `d0f843b40263be55a9a2b93a01ea7000756899c8925886013352ea4b407e0be1` |
 | `figures/FigS8_crispr_volcano.png` | 88722 | `36a10b43f98e3177ae8083995e26c8ec12dac4fa83d59c9b6fa40124184c1f1d` |
-| `figures/FigS9_proliferation_mediation.pdf` | 52634 | `a20c3f01841c06075dbe1f361d1d6b7a18c334229028a57e3dec35dd3dcdf194` |
-| `figures/FigS9_proliferation_mediation.png` | 227371 | `ecf7cabe4ef229d847dde5a37017a360859ecea1fa5322c778c220c92862d3ba` |
+| `figures/FigS9_proliferation_mediation.pdf` | 53311 | `75c50004a2b109a4553af85e15a3c5c82159d68302f67edb0998b2ca1a719250` |
+| `figures/FigS9_proliferation_mediation.png` | 227089 | `3b1a3a0fa27d1a82fad13cc693feb05a0d6dcd2288c3fc4c5b48f0b23456b15c` |
 | `manuscript/Author_Biosketches.md` | 9206 | `f565358db73386237ee9ad977a963a2cf9b156369fea4e42e4388a7e16a3e48b` |
 | `manuscript/Cover_Letter.pdf` | 69696 | `eebd16a49ab0dc1061cfb66c74e3688b8077fcb17273c869586a68b8c8bad963` |
-| `manuscript/MANUSCRIPT_DRAFT.pdf` | 472048 | `57e7707faceb811a27e396e9936f4108f9e26e16b56f3c98fb59d0d2e946cf8e` |
+| `manuscript/MANUSCRIPT_DRAFT.pdf` | 472048 | `c2eaf1d6185346d39011ffc9c0096db2c274519b59c96887fbe4f1317f1e7a74` |
 | `manuscript/REPORTING_SUMMARY.md` | 8532 | `e62bc9efcd328b706c9be929f833e70b5679045e373a82f89dc31e2639b375da` |
-| `manuscript/Supplementary_Information.pdf` | 3940064 | `d78af867462d15e3ba8f1cbdf277edf5a9320f1475b2a6c2d13bc3701c6abbf6` |
+| `manuscript/Supplementary_Information.pdf` | 3940348 | `b586a57143f1db54a8e5b79ed4ab63bd24834cab619a8b084912771f618b66f1` |
 | `manuscript/eTOC_blurb.md` | 724 | `56fb14da52703bfbf485c29613f6c4fcdfd4aaa5e86a04bcffa0f3c6dd9a79ee` |
 | `manuscript/graphical_abstract.pdf` | 49274 | `c8a0cd2a6b9c451d9080bfbc7d383b047dbac1cce9b375cdb3f59f9f0080060c` |
 | `manuscript/graphical_abstract.png` | 768351 | `a98ff9a9bf535db7b1b60c364002f66fdbcb0f2296d2a0ea3064c4e787d5632a` |
