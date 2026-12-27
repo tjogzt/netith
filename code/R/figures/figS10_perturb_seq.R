@@ -67,7 +67,8 @@ tf <- fread(file.path(DEP, "ext_d5_tf_perturb_mediation.csv"))
 stopifnot(all(c("tf", "prop_mediated", "ci95_low", "ci95_high") %in% names(tf)))
 top <- tf[which.max(prop_mediated)]
 tb <- head(tf[order(-prop_mediated)], 12)
-tb[, tf := factor(tf, levels = rev(tf))]
+tb <- tb[order(indirect_ab)]                 # lowest indirect effect at bottom
+tb[, tf := factor(tf, levels = tf)]
 tb[, direction := factor(ifelse(ci95_low > 0, "CI > 0",
                                 ifelse(ci95_high < 0, "CI < 0", "CI crosses 0")),
                          levels = c("CI > 0", "CI < 0", "CI crosses 0"))]
