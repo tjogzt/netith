@@ -3006,14 +3006,20 @@ Bonferroni over the five related constructions: p=0.086). Source:
 \textbf{Supplementary Figure 6: Four-test descriptor census (checklist
 calibration).} (A) Median Spearman ρ of each descriptor with GDSC
 ln(IC50) (filled) and AUC (open) across 286 compounds (NetITH included
-as reference). (B) Median ρ by per-drug ln(IC50) dynamic-range tertile.
-(C) Test 1: real versus 50 rewired/shuffled nulls (signaling entropy,
-differential network entropy; regulon-shuffle null for the TF-activity
-aggregate; NetITH's amplitude-matched null from Fig. S4D). (D) Test 4:
-GSE25066 neoadjuvant pCR odds ratios per SD (log scale). All descriptor
-values computed on the shared 800-gene correlation scaffold (SI-M3);
-NetITH uses the fixed 239-gene CollecTRI construction throughout. See
-SI-N20 and \texttt{results/control/census/}.
+as reference). (B) Median ρ by per-drug ln(IC50) dynamic-range tertile
+(per-drug IQR of LN\_IC50, rank-based equal thirds). (C) Test 1: real
+versus rewired/shuffled nulls; SR and DNE use 50 draws, TF-activity uses
+the stabilized 500-draw null (50-draw streams gave empirical p=0.333 and
+0.020; 500-draw empirical p=0.114); error bars are min--max of draws.
+Panel C shows SR, DNE and TF-activity only; NetITH's amplitude-matched
+null is shown separately in Fig. S4D. (D) Test 4: GSE25066 neoadjuvant
+pCR odds ratios per SD (log scale) for the six descriptors with
+available estimates; the TF-activity aggregate was not computed for
+GSE25066 and is not shown (NetITH OR is from the manuscript cached fixed
+239-gene network). All displayed descriptor values were computed on the
+shared 800-gene correlation scaffold (SI-M3); NetITH uses the fixed
+239-gene CollecTRI construction throughout. See SI-N20 and
+\texttt{results/control/census/}.
 
 \begin{figure}
 \centering

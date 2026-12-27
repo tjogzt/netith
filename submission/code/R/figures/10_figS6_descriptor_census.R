@@ -52,14 +52,22 @@ strata_long <- rbindlist(lapply(names(DESC), function(nm) {
 strata_long[, descriptor := factor(descriptor, levels = DESC_LEVELS)]
 strata_long[, stratum := factor(stratum, levels = c("low", "mid", "high"))]
 
-# Test-1 nulls
+# Test-1 nulls: SR/DNE use the 50-draw null; TF-activity uses the stabilized
+# 500-draw null (50-draw streams are unstable: p=.333/.020 vs 500-draw p=.114).
 null <- fromJSON(file.path(CEN, "null_sr_dne_activity.json"))
-null_df <- rbindlist(lapply(c("sr", "dne", "activity"), function(nm) {
-  data.table(descriptor = nm,
-             real = load_med(nm)$med_ic50,
-             null_mean = null[[nm]]$mean, null_sd = null[[nm]]$sd,
-             null_lo = null[[nm]]$range[1], null_hi = null[[nm]]$range[2])
-}))
+null500 <- fromJSON(file.path(CEN, "null_activity_500draws.json"))
+stopifnot(null500$null$n == 500)
+null_df <- rbindlist(list(
+  data.table(descriptor = "sr", real = load_med("sr")$med_ic50,
+             null_mean = null$sr$mean, null_sd = null$sr$sd,
+             null_lo = null$sr$range[1], null_hi = null$sr$range[2], draws = 50L),
+  data.table(descriptor = "dne", real = load_med("dne")$med_ic50,
+             null_mean = null$dne$mean, null_sd = null$dne$sd,
+             null_lo = null$dne$range[1], null_hi = null$dne$range[2], draws = 50L),
+  data.table(descriptor = "activity", real = null500$real_median_rho,
+             null_mean = null500$null$mean, null_sd = null500$null$sd,
+             null_lo = null500$null$range[1], null_hi = null500$null$range[2], draws = 500L)
+))
 null_df[, descriptor := factor(descriptor, levels = DESC_LEVELS)]
 
 # Test-4 transfer
@@ -89,7 +97,7 @@ pA <- ggplot(stats_long) +
   geom_point(aes(med, descriptor, colour = descriptor, shape = readout), size = 2.2) +
   scale_colour_manual(values = COLS_DESC, guide = "none") +
   scale_shape_manual(values = c("ln(IC50)" = 19, "AUC" = 1), name = NULL) +
-  scale_x_continuous(limits = c(-0.30, 0.45), breaks = seq(-0.3, 0.4, 0.1),
+  scale_x_continuous(limits = c(-0.30, 0.45), breaks = seq(-0.3, 0.3, 0.2),
                      labels = scales::label_number(accuracy = 0.01)) +
   scale_y_discrete(labels = DESC[levels(stats$descriptor)]) +
   labs(title = "A  Drug association (286 compounds)",
@@ -118,10 +126,12 @@ pC <- ggplot(null_df) +
                  colour = COL_NS, height = 0.2, linewidth = 1.2) +
   geom_point(aes(null_mean, descriptor), colour = COL_NS, size = 2.0) +
   geom_point(aes(real, descriptor, colour = descriptor), size = 2.6) +
+  geom_text(aes(x = 0.43, y = descriptor, label = paste0("n=", draws)),
+            hjust = 1, size = FONT_BASE/.pt, family = "Arial", colour = COL_GREY) +
   scale_colour_manual(values = COLS_DESC, guide = "none") +
   scale_y_discrete(labels = DESC[levels(null_df$descriptor)]) +
   scale_x_continuous(limits = c(-0.45, 0.45), breaks = seq(-0.4, 0.4, 0.2)) +
-  labs(title = "C  Test 1: topology vs null (50 draws)",
+  labs(title = "C  Test 1: topology vs null",
        x = "median Spearman \u03c1 (ln(IC50))", y = NULL) +
   theme_pub() + title_left
 
@@ -132,7 +142,7 @@ pD <- ggplot(tr_df[!is.na(or)]) +
   geom_point(aes(or, descriptor, colour = descriptor), size = 2.6) +
   scale_colour_manual(values = COLS_DESC, guide = "none") +
   scale_y_discrete(labels = DESC[levels(tr_df$descriptor)]) +
-  scale_x_log10(limits = c(0.5, 2.2), breaks = c(0.5, 0.75, 1, 1.5, 2)) +
+  scale_x_log10(limits = c(0.5, 2.6), breaks = c(0.5, 0.75, 1, 1.5, 2, 2.5)) +
   labs(title = "D  Test 4: GSE25066 neoadjuvant pCR",
        x = "odds ratio (95% CI, log scale)", y = NULL) +
   theme_pub() + title_left
