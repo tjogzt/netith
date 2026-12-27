@@ -479,7 +479,7 @@ Waddington's epigenetic landscape offers one interpretation: high-NetITH tumours
 
 **Supplementary Figure 2: Sample-flow diagrams.**
 ![Supplementary Figure 2](figures/FigS2_sample_flow.png)
-Per-dataset funnel of sample numbers from raw profiling to final analysis (GDSC, TCGA, GSE25066, IMvigor210, single-cell compendium); each stage labeled with the actual number of samples/cells retained and the filtering rationale (Experimental procedures, data sources).
+Per-dataset stage counts from raw profiling to reported analysis sets (GDSC, TCGA, GSE25066, IMvigor210, single-cell compendium); count labels give the number retained at each stage and do not replace the Methods definitions. TCGA: 10,535 TOIL tumour profiles; 11,069 NetITH samples = 9,706 primary tumours + 737 normal + 626 other (raw sample-type counts; includes 9 duplicate-aliquot records, with 9,702 primary tumours after duplicate collapse); survival analysis uses 10,350 tumour samples with OS; the fixed-network meta-analysis has 29 cancer types and 3,232 events (the primary per-SD 20-cancer sensitivity is in Table 1/SI-N27). GDSC: 1,013 lines with NetITH; 286 drugs; per-drug n=191–911 (median 840); 969 lines have any IC50. GSE25066: 306 of 508 profiled patients had pCR annotation. IMvigor210: 298 of 348 had response annotation; 205 complete cases enter the multivariable model (Table 21). Single-cell compendium: 113 patients, 24,943 post-QC cells (24,887 cells in the patient-level NetITH_E table); 31,777 reported cells including GSE131907 (6,834 cells, 58 patients), not a patient-level analysis denominator.
 
 \clearpage
 
