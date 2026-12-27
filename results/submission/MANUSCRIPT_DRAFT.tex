@@ -514,22 +514,21 @@ analysis.
 are orthogonal in tumours (ρ=0.026 in TCGA and ρ=−0.017 in GDSC, both
 trivial in magnitude (\textbar ρ\textbar≤0.03)). In per-cancer
 continuous Cox models, the NetITH meta-analysis showed RE HR=0.964
-{[}0.923--1.008{]} (p=0.109) with zero heterogeneity in the penalised
-fits (I²=0\%, a shrinkage artefact of the ridge penalty rather than true
-homogeneity, whereas the unpenalised per-SD analysis above gives
-I²=0.0\%), whereas TMB gave RE HR=1.059 {[}0.958--1.171{]} (p=0.263)
-with high heterogeneity (I²=70.2\%) and extreme per-cancer swings (KIRC
-HR=2.38; ACC HR=2.08; BLCA HR=0.71). The contrast separates a null
-pooled estimate for NetITH (RE HR=0.964 {[}0.923--1.008{]}, p=0.109)
-from a null pooled estimate with strong tissue-dependent heterogeneity
-for TMB. The penalised I²=0 for NetITH is a shrinkage artefact of the
-ridge penalty and should not be read as evidence of homogeneity; the
-unpenalised per-SD analysis gives I²=0.0\% (p=0.171), so the penalised
-estimate is reported as a sensitivity model, not as evidence of a
-consistent association. Neither metric was independently prognostic
-after adjustment for age, stage and sex in most cancer types (TMB
-retained independent prognostic value only in BLCA, SKCM and KIRC).
-These continuous models carry a ridge penalty (penalizer=0.1).
+{[}0.923--1.008{]} (p=0.109) with zero heterogeneity in both the
+penalised fits and the unpenalised per-SD analysis above (I²=0.0\%),
+whereas TMB gave RE HR=1.059 {[}0.958--1.171{]} (p=0.263) with high
+heterogeneity (I²=70.2\%) and extreme per-cancer swings (KIRC HR=2.38;
+ACC HR=2.08; BLCA HR=0.71). The contrast separates a null pooled
+estimate for NetITH (RE HR=0.964 {[}0.923--1.008{]}, p=0.109) from a
+null pooled estimate with strong tissue-dependent heterogeneity for TMB.
+The penalised I²=0 for NetITH should not be read alone as evidence of
+homogeneity; the unpenalised per-SD analysis also gives I²=0.0\%
+(p=0.171), so the penalised estimate is reported as a sensitivity model,
+not as evidence of a consistent association. Neither metric was
+independently prognostic after adjustment for age, stage and sex in most
+cancer types (TMB retained independent prognostic value only in BLCA,
+SKCM and KIRC). These continuous models carry a ridge penalty
+(penalizer=0.1).
 
 \textbf{Drug sensitivity (GDSC).} Higher NetITH was associated with
 higher ln(IC50) across all 286 compounds in the primary pipeline (median
@@ -949,8 +948,8 @@ construction-specific results, but no common scale exists; the quantile
 normalization used for the joint resource was adopted after observing
 the scale difference (post hoc) and harmonises distributions without
 establishing biological transferability; and the I²=0\% heterogeneity
-figure in the ridge-penalised survival models is a shrinkage artefact,
-not evidence of homogeneity (unpenalised I²=0.0\%; SI-N27) (SI-D2).
+figure in the ridge-penalised survival models should not be read alone
+as evidence of homogeneity (unpenalised I²=0.0\%; SI-N27) (SI-D2).
 Second, the increment over simple dispersion metrics is modest: drug
 associations are comparable in strength to expression MAD and
 incremental prediction beyond lineage and expression is small (mean
