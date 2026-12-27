@@ -26,7 +26,7 @@ NAME <- "Fig2_drug_response_clinical"
 TCGA_D <- file.path(RESULTS_DIR, "tcga"); GDSC_D <- file.path(RESULTS_DIR, "gdsc")
 
 # ---- Panel A: pan-cancer survival forest plot with RE diamond -----------------
-surv <- fread(file.path(TCGA_D, "tcga_survival_results.csv"))
+surv <- fread(file.path(TCGA_D, "tcga_survival_results_fixed.csv"))
 surv <- surv[is.finite(cox_hr) & cox_hr > 0 & n_events >= 10]
 setorder(surv, cox_hr)
 hrs <- surv$cox_hr
@@ -37,7 +37,7 @@ surv[, cancer := factor(cancer_type, levels = rev(cancer_type))]
 surv[, sig_lab := factor(ifelse(sig, "p<0.05", "p\u22650.05"),
                          levels = c("p<0.05", "p\u22650.05"))]
 
-meta <- fread(file.path(TCGA_D, "multicancer_meta_analysis.csv"))[1]
+meta <- fread(file.path(TCGA_D, "multicancer_meta_analysis_fixed.csv"))[1]
 pA <- ggplot(surv, aes(cox_hr, cancer)) +
   geom_vline(xintercept = 1, linetype = "dashed", colour = "#89918A", linewidth = 0.3) +
   geom_errorbarh(aes(xmin = ci_lo, xmax = ci_hi, colour = sig_lab),
@@ -54,7 +54,7 @@ pA <- ggplot(surv, aes(cox_hr, cancer)) +
            size = FONT_BASE/.pt, fontface = "bold", colour = COL_NER,
            label = sprintf("RE HR=%.3f, I\u00b2=%.1f%%", meta$re_hr, meta$I2)) +
   scale_x_log10(labels = scales::label_number(accuracy = 0.5)) +
-  coord_cartesian(xlim = c(0.05, 30), ylim = c(-1.8, nrow(surv) + 1.5)) +
+  coord_cartesian(xlim = c(0.004, 500), ylim = c(-1.8, nrow(surv) + 1.5)) +
   labs(title = "A  TCGA pan-cancer survival meta-analysis",
        subtitle = sprintf("FE HR=%.3f, p=%.3f\nRE p=%.3f; n=%d cancers",
                           meta$fe_hr, meta$fe_p, meta$re_p, nrow(surv)),

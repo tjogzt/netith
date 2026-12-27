@@ -58,7 +58,7 @@ ARCHIVE_SKIP_LABELS = [
     "TCGA median 2.96",
     "drugs 276 FDR",
     "coexpr 0.34",
-    "meta n 9,633",
+    "meta n 10,350",
     "Fig2B: 286 drugs",
     "Fig2C: GSE25066 306",
     "FigS12A: Visium 3,377",
@@ -67,8 +67,8 @@ ARCHIVE_SKIP_LABELS = [
     "GDSC BH-FDR recomputation",
     "ctrpv2_ln_ic50 0.194",
     "ctrpv2_aac 0.133",
-    "tcga_perSD HR 0.953",
-    "tcga_perSD I2 56.5",
+    "tcga_perSD HR 1.029",
+    "tcga_perSD I2 0.0",
     "netith_vs_doubling 0.045",
     "random_subnet median 0.131",
     "gdsc_auc_doubling 0.042",
@@ -142,7 +142,7 @@ def run_archive():
         ("TCGA median 2.96", "median 2.96", "2.96"),
         ("drugs 276 FDR", "276 FDR", "276"),
         ("coexpr 0.34", "ρ=0.34", "0.34"),
-        ("meta n 9,633", "9,633", "9633"),
+        ("meta n 10,350", "10,350", "10350"),
     ]
     for name, needle, val in pairs:
         check(name, needle in all_text or val in all_text, f"(needle: {needle})")
@@ -210,8 +210,8 @@ def run_archive():
     new_vals = [
         ("ctrpv2_ln_ic50 0.194", round(rp["ctrp"]["ln_ic50_raw"]["median_rho"], 3), 0.194),
         ("ctrpv2_aac 0.133", round(rp["ctrp"]["aac_raw_sign_flipped"]["median_rho"], 3), 0.133),
-        ("tcga_perSD HR 0.953", round(mt["primary_per_sd_REML_HK"]["hr"], 3), 0.953),
-        ("tcga_perSD I2 56.5", round(mt["primary_per_sd_REML_HK"]["I2"], 1), 56.5),
+        ("tcga_perSD HR 1.029", round(mt["primary_per_sd_REML_HK"]["hr"], 3), 1.029),
+        ("tcga_perSD I2 0.0", round(mt["primary_per_sd_REML_HK"]["I2"], 1), 0.0),
         ("netith_vs_doubling 0.045", round(dt["rho_netith_vs_doubling_time"], 3), 0.045),
         ("random_subnet median 0.131", round(rn["random_netith_median_rho"]["50%"], 3), 0.131),
         ("gdsc_auc_doubling 0.042", round(dt["auc"]["median_rho_raw"], 3), 0.042),

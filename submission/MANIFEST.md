@@ -33,7 +33,7 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `code/R/README.md` | 5157 | `4fb98d3918e509d1b70f4876174e99ee6d35ad8f30bf9ff36608c0e1d7395e3b` |
 | `code/R/environment_R.txt` | 223 | `dc3445b9e6db13770a7e6274e3d727be98d4045969e953bb799089301ea5b010` |
 | `code/R/figures/01_fig1_definition.R` | 9967 | `8444d62131c4f00321e62d1c13962ba2410393141a643ee98b8ba0990736a83b` |
-| `code/R/figures/02_fig2_drug_response.R` | 12060 | `2fefe8a3a08d04e9ae320cc208addce43e8b3902b8471437c32d8c1b6bbfa635` |
+| `code/R/figures/02_fig2_drug_response.R` | 12074 | `909ffccdb8a0d3d1338a2105c849d42bd223ebbe695ae9fecf814b2127ab89f8` |
 | `code/R/figures/03_fig3_robustness.R` | 15222 | `7a5fa7605df611b3fa05c12d58afb16464a638543c02499cf0dd9656d7ac30ef` |
 | `code/R/figures/04_fig4_ner_hypothesis.R` | 5744 | `2316c2bf6525191be0bf4ba50fe91c39ba214747c8f3f5ecf7d69940292014e1` |
 | `code/R/figures/05_figS1_spatial.R` | 5624 | `0013fe554b50f2a9fd37d7278d7dd3838658ae16e9f72fe3e70c0b6aa23dd00c` |
@@ -68,8 +68,8 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `environment.yml` | 401 | `2ebdd87d8ca4b24929f7ea8ec31e22bf0d369824943c240e6a6ca0ae9359c4c3` |
 | `figures/Fig1_netith_definition_distribution.pdf` | 59222 | `b8bbfd7976a00d99e0558f053ec59e446e1b9f68c812723afd4a8e7f9fad9dcd` |
 | `figures/Fig1_netith_definition_distribution.png` | 186347 | `4d958998b3161840aa46e630b0ec8bdb520c60dcc0be9a4804ecbfbf39e7cb94` |
-| `figures/Fig2_drug_response_clinical.pdf` | 67363 | `e110375745b3e57fc1a3075fcc06f02cb6c68b2b306502dc49dcad64ec18a8f0` |
-| `figures/Fig2_drug_response_clinical.png` | 390319 | `93beb336ff810d6450e85ff41b16383ad50a5a1d7522fae0a557456efb03c906` |
+| `figures/Fig2_drug_response_clinical.pdf` | 67454 | `57e275428523374955f1cddb73534b5ecf893378915484da041dd926ffeb506d` |
+| `figures/Fig2_drug_response_clinical.png` | 398529 | `08fa125d25533add750e45791162b211755cada39e79cb29c2695d4b854df24c` |
 | `figures/Fig3_robustness_construct_validity.pdf` | 166613 | `6631edde63842549582d2860e9d2b9f25fd1c5329dc12f6e54155bf41066c7d7` |
 | `figures/Fig3_robustness_construct_validity.png` | 404874 | `392658e65742a6d21876cbe817a4251c052b0dbfb9bfaa5e0a5df9a15a2eeda8` |
 | `figures/Fig4_ner_hypothesis_generation.pdf` | 60097 | `6659f2c25151cb32975a5a935b9612aa181cf985784cae0a71805a97a5c59d03` |
@@ -108,9 +108,9 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/FigS9_proliferation_mediation.png` | 208177 | `ee6c76f579bcd4974b3c3bb3db795c8c26e5c567b1fbf619078adedf5e6958e8` |
 | `manuscript/Author_Biosketches.md` | 9206 | `f565358db73386237ee9ad977a963a2cf9b156369fea4e42e4388a7e16a3e48b` |
 | `manuscript/Cover_Letter.pdf` | 69696 | `eebd16a49ab0dc1061cfb66c74e3688b8077fcb17273c869586a68b8c8bad963` |
-| `manuscript/MANUSCRIPT_DRAFT.pdf` | 469895 | `61964e0833c1f1eefdbd6fa0e2a5bfb90731066e84ef7daff6b86c3b6c56610c` |
+| `manuscript/MANUSCRIPT_DRAFT.pdf` | 469631 | `850f35e8a86d6b8be28fc21568a9aa29e1034114c5d622f9176acd6a0ab9b76d` |
 | `manuscript/REPORTING_SUMMARY.md` | 8532 | `e62bc9efcd328b706c9be929f833e70b5679045e373a82f89dc31e2639b375da` |
-| `manuscript/Supplementary_Information.pdf` | 3897017 | `dd77117bd844e369a2baed889894668fb51efa26fc3142b7ac78a15eae80c006` |
+| `manuscript/Supplementary_Information.pdf` | 3896744 | `8adf0ba8a66009bb011f2a28e7438036d79c8af2dd3e20590cf3252bbf3d95eb` |
 | `manuscript/eTOC_blurb.md` | 724 | `56fb14da52703bfbf485c29613f6c4fcdfd4aaa5e86a04bcffa0f3c6dd9a79ee` |
 | `manuscript/graphical_abstract.pdf` | 49274 | `c8a0cd2a6b9c451d9080bfbc7d383b047dbac1cce9b375cdb3f59f9f0080060c` |
 | `manuscript/graphical_abstract.png` | 768351 | `a98ff9a9bf535db7b1b60c364002f66fdbcb0f2296d2a0ea3064c4e787d5632a` |
@@ -209,7 +209,7 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `scripts/08_tests/08_signed_permutation_1000.py` | 5935 | `acee8f4d214d9a6525eab1e82fdf5e01b4b50458b9ff7d0186887f0a31e01381` |
 | `scripts/08_tests/09_sweep_apple_double.sh` | 1488 | `0e2415f8ab73151672a9b3ae080f5310824bb3b7924d0b77fb39529df1376085` |
 | `scripts/08_tests/10_test_index_invariance.py` | 2991 | `dd8fd9c19584dd90670b9528a73852a1c4d4a4b770446a9a93dbe9722e2ff668` |
-| `scripts/08_tests/11_verify_consistency.py` | 13739 | `44c383b99b84060fb93f66ec3fd2529ba60a5eb058123691cce3c94f3a73e351` |
+| `scripts/08_tests/11_verify_consistency.py` | 13740 | `ba7bb60a6da5b3cd6a66b9b475a6efcdaa396c9d4f8b49f7548a98c8dcc5bba2` |
 | `scripts/08_tests/12_verify_r_figures.py` | 1985 | `6ffed1750d2e30775f683034c0e08c50c1caf594ea30f631dd003d8302f443f2` |
 | `scripts/08_tests/tex/README.md` | 740 | `87f415d8fb917cdbaeaaae93ca3a26cbc351e86998e7073b0768de366145d927` |
 | `scripts/08_tests/tex/newunicodechar.sty` | 4131 | `ba2b7810e73cc8a670f4e89b6f952d025152228496ead8dc2a92bfd77e05aae4` |

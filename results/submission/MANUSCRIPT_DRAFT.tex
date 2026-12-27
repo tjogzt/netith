@@ -470,34 +470,30 @@ Response}\label{associations-with-survival-and-treatment-response}
 For question (ii), we examined whether NetITH is associated with drug
 response and clinical outcome, and whether the direction of association
 depends on the treatment context. \textbf{Multi-cancer survival
-meta-analysis (TCGA).} With NetITH scaled per SD within cancer type,
-unpenalised Cox models and REML random-effects pooling with the
-Hartung--Knapp adjustment (20 cancer types with ≥50 events; one tumour
-sample per patient; 7,822 patients, 2,742 events\textsuperscript{17}),
-the pooled estimate was HR=0.953 {[}0.896--1.013{]} (p=0.118;
-I²=56.5\%\textsuperscript{18}; prediction interval 0.77--1.18); 13/20
-cancer types were directionally protective and the proportional-hazards
-test failed in two (BLCA, BRCA) (SI-N27; Supplementary Table 31).
-Top-versus-bottom tertile coding of the same data gave HR=0.923
-{[}0.810--1.052{]} (p=0.215; I²=37.7\%). Under the original
-specification (continuous per-unit NetITH coding with a ≥10-event
-inclusion threshold, run on the earlier multi-sample survival panel), a
-random-effects meta-analysis (DerSimonian--Laird\textsuperscript{19};
-Fig. 2a) across 26 TCGA cancer types (9,633 samples, 3,073 events)
-estimated the hazard ratio at RE HR=0.827 {[}0.651--1.051{]} (p=0.121;
-I²=60.0\%) and FE HR=0.852 {[}0.742--0.978{]} (p=0.023); direction was
-protective in 14/26 cancers (significant in KIRC, LAML, LGG, LUSC, KIRP;
-risk in OV, BRCA, PAAD) and the estimate was stable under Hartung--Knapp
-correction (95\% CI 0.645--1.062) and leave-one-cancer-out analysis (HR
-0.79--0.89). Re-running the same specification on the deduplicated
-patient set admits 28 cancer types and gives a consistent estimate (RE
-HR=0.801 {[}0.628--1.021{]}, p=0.072, I²=52.4\%; SI-N27); the estimate
-was directionally protective but inconclusive in both panels.
-Between-cancer heterogeneity was not significant in the primary per-SD
-analysis (subgroup moderator test, k=20: F(4,15)=2.93, p=0.056;
-adenocarcinoma HR=1.04 {[}0.93--1.16{]}, squamous/head-and-neck 0.96
-{[}0.89--1.04{]}, brain 0.86 {[}0.41--1.79{]}, other 0.90
-{[}0.77--1.06{]}, hematologic 0.74 {[}0.60--0.91{]}; SI-N22;
+meta-analysis (TCGA).} With the fixed 239-gene signed construction and
+NetITH scaled per SD within cancer type, unpenalised Cox models and REML
+random-effects pooling with the Hartung--Knapp adjustment (20 cancer
+types with ≥50 events; one tumour sample per patient; 7,822 patients,
+2,742 events\textsuperscript{17}), the pooled estimate was HR=1.029
+{[}0.987--1.072{]} (p=0.171; I²=0.0\%\textsuperscript{18}; prediction
+interval 0.99--1.07); 7/20 cancer types were directionally protective
+and the proportional-hazards test failed in one (GBM) (SI-N27;
+Supplementary Table 31). Top-versus-bottom tertile coding of the same
+data gave HR=1.055 {[}0.960--1.159{]} (p=0.250; I²=0.0\%). Under the
+fixed per-unit original specification (continuous per-unit NetITH coding
+with a ≥10-event inclusion threshold), a random-effects meta-analysis
+(DerSimonian--Laird\textsuperscript{19}; Fig. 2a) across 29 TCGA cancer
+types (10,350 samples, 3,232 events) estimated the hazard ratio at RE
+HR=1.158 {[}0.917--1.462{]} (p=0.217; I²=26.0\%) and FE HR=1.149
+{[}0.950--1.391{]} (p=0.152); direction was protective in 12/29 cancers
+(significant in LAML and UCS) and the estimate was stable under
+Hartung--Knapp correction (95\% CI 0.895--1.499) and
+leave-one-cancer-out analysis (HR 1.12--1.21). Between-cancer
+heterogeneity was not significant in the primary per-SD analysis
+(subgroup moderator test, k=20: F(4,15)=1.68, p=0.207; adenocarcinoma
+HR=1.03 {[}0.95--1.13{]}, squamous/head-and-neck 1.03 {[}0.99--1.07{]},
+brain 1.01 {[}0.22--4.56{]}, other 1.06 {[}0.97--1.17{]}, hematologic
+0.81 {[}0.66--0.99{]}; SI-N22;
 \texttt{results/meta\_analysis/continuous/subgroup\_per\_sd.json}). A
 previous decomposition using tertile log-HRs from the archived 20-cancer
 dataset showed stronger lineage heterogeneity (Q=15.4, df=4, p=0.004;
@@ -511,7 +507,7 @@ analysis.
 \centering
 \includegraphics[width=1.00\textwidth]{figures/Fig2_drug_response_clinical.pdf}
 
-{\small \textbf{Figure 2.} Drug response and clinical associations. (A) TCGA pan-cancer survival meta-analysis: per-cancer Cox hazard ratios (HRs; continuous per-unit NetITH coding, original specification; n=9,633 samples, 3,073 events across 26 cancer types; one point per cancer type, ≥10 events per type). Bars: 95\% confidence intervals (CIs); dark points: p<0.05; grey points: p≥0.05 (two-sided Wald); diamond: pooled random-effects (RE) estimate; fixed-effects (FE) estimate given in the annotation. Panel A displays the per-unit, 26-cancer original specification; the primary per-SD specification (20 cancer types, ≥50 events, one tumour per patient) gives pooled RE HR=0.953 (Results; Table 1; SI-N27). (B) GDSC pan-drug resistance: drug-level Spearman ρ between NetITH and ln(IC50) for 286 drugs (one point per drug; per-drug correlations use all available matched cell lines, totalling 1,013 lines across the panel). Pathway-level boxplots (teal; median and interquartile range) show the 13 pathways with ≥10 drugs (including Unclassified, n=34, and Other, n=28); the remaining 11 minor pathways are pooled (Other/rare, n=60). Points are gold for FDR<0.05 and sage green for FDR≥0.05. 276/286 drugs FDR<0.05 (Benjamini–Hochberg; ≈19 effective independent tests, drug-class level; SI-N3). All drug-level correlations are positive (100\% directional consistency). (C) GSE25066 neoadjuvant chemotherapy (n=306 patients with pathological complete response (pCR) annotation from 508 profiled): pCR rate by NetITH tertile (Low/Mid/High; one bar per tertile, n per bar labelled). Text annotation: fixed-network logistic-regression odds ratio (OR; per SD) =0.86 [0.64–1.14], p=0.29 (two-sided Wald); an earlier top-300-gene/62-edge variant gave OR=1.27 (p=0.13), a construction change (see Results). Error bars not shown (tertile rates are proportions with labeled n). (D) IMvigor210 anti-PD-L1 (n=298 with response annotation): response rate (complete or partial response (CR/PR)) by NetITH tertile; annotation: univariable OR=0.87 per SD [0.66–1.16], p=0.36 (two-sided Wald). Bars show proportions with labelled n.}
+{\small \textbf{Figure 2.} Drug response and clinical associations. (A) TCGA pan-cancer survival meta-analysis: per-cancer Cox hazard ratios (HRs; continuous per-unit NetITH coding, original specification; n=10,350 samples, 3,232 events across 29 cancer types; one point per cancer type, ≥10 events per type). Bars: 95\% confidence intervals (CIs); dark points: p<0.05; grey points: p≥0.05 (two-sided Wald); diamond: pooled random-effects (RE) estimate; fixed-effects (FE) estimate given in the annotation. Panel A displays the fixed-network per-unit original specification (29 cancers); the primary per-SD specification (20 cancer types, ≥50 events, one tumour per patient) gives pooled RE HR=1.029 [0.987–1.072], p=0.171 (Results; Table 1; SI-N27). (B) GDSC pan-drug resistance: drug-level Spearman ρ between NetITH and ln(IC50) for 286 drugs (one point per drug; per-drug correlations use all available matched cell lines, totalling 1,013 lines across the panel). Pathway-level boxplots (teal; median and interquartile range) show the 13 pathways with ≥10 drugs (including Unclassified, n=34, and Other, n=28); the remaining 11 minor pathways are pooled (Other/rare, n=60). Points are gold for FDR<0.05 and sage green for FDR≥0.05. 276/286 drugs FDR<0.05 (Benjamini–Hochberg; ≈19 effective independent tests, drug-class level; SI-N3). All drug-level correlations are positive (100\% directional consistency). (C) GSE25066 neoadjuvant chemotherapy (n=306 patients with pathological complete response (pCR) annotation from 508 profiled): pCR rate by NetITH tertile (Low/Mid/High; one bar per tertile, n per bar labelled). Text annotation: fixed-network logistic-regression odds ratio (OR; per SD) =0.86 [0.64–1.14], p=0.29 (two-sided Wald); an earlier top-300-gene/62-edge variant gave OR=1.27 (p=0.13), a construction change (see Results). Error bars not shown (tertile rates are proportions with labeled n). (D) IMvigor210 anti-PD-L1 (n=298 with response annotation): response rate (complete or partial response (CR/PR)) by NetITH tertile; annotation: univariable OR=0.87 per SD [0.66–1.16], p=0.36 (two-sided Wald). Bars show proportions with labelled n.}
 \end{figure}
 
 \textbf{NetITH vs.~TMB.} TMB (MC3 non-silent, 9,104 samples) and NetITH
@@ -521,14 +517,14 @@ continuous Cox models, the NetITH meta-analysis showed RE HR=0.964
 {[}0.923--1.008{]} (p=0.109) with zero heterogeneity in the penalised
 fits (I²=0\%, a shrinkage artefact of the ridge penalty rather than true
 homogeneity, whereas the unpenalised per-SD analysis above gives
-I²=56.5\%), whereas TMB gave RE HR=1.059 {[}0.958--1.171{]} (p=0.263)
+I²=0.0\%), whereas TMB gave RE HR=1.059 {[}0.958--1.171{]} (p=0.263)
 with high heterogeneity (I²=70.2\%) and extreme per-cancer swings (KIRC
 HR=2.38; ACC HR=2.08; BLCA HR=0.71). The contrast separates a null
 pooled estimate for NetITH (RE HR=0.964 {[}0.923--1.008{]}, p=0.109)
 from a null pooled estimate with strong tissue-dependent heterogeneity
 for TMB. The penalised I²=0 for NetITH is a shrinkage artefact of the
 ridge penalty and should not be read as evidence of homogeneity; the
-unpenalised per-SD analysis gives I²=56.5\% (p=0.118), so the penalised
+unpenalised per-SD analysis gives I²=0.0\% (p=0.171), so the penalised
 estimate is reported as a sensitivity model, not as evidence of a
 consistent association. Neither metric was independently prognostic
 after adjustment for age, stage and sex in most cancer types (TMB
@@ -767,30 +763,30 @@ validation.
 \subsection{Discussion}\label{discussion}
 
 The association depends on lineage, readout, panel and construction, and
-no transferable biological context was identified here: NetITH trends
-protective for survival in some cancer types, is resistance-associated
-in cell lines, and is neutral in the neoadjuvant context and
-neutral-to-resistance-consistent in immunotherapy. The observations span
-platforms: under the fixed-network construction GSE25066 shows no
-association with pCR (OR=0.86 per SD, p=0.29; the previously reported
-opposite-direction trend reflected the construction change);
-descriptively, patient-level single-cell NetITH\_E (a Shannon entropy,
-not the von Neumann score) shows better outcome with higher values
-(d=0.62, p=0.017; exploratory; not robust to covariate adjustment, OR
-0.72, p=0.59). IMvigor210 showed a resistance-consistent OS trend
-(HR=1.14 per SD {[}1.01--1.28{]}, p=0.036) reported for transparency,
-not interpreted as treatment benefit or harm, with a non-significant
-response association (OR=0.87 per SD, p=0.36), and an independent PRISM
-screen showed no NetITH--sensitivity association (median ρ=0.002;
-0/1,482 compounds FDR\textless0.05; SI-N19); in CTRPv2 the association
-recurs but, as in GDSC, lies largely between lineages (SI-N25).
-Proliferation does not fully account for the drug association at the
-score level: an expression metagene mediates a minority of it (SI-D1),
-and measured doubling time is uncorrelated with NetITH (SI-N25),
-although the attenuation under the growth-rate-corrected GR\_AOC readout
-(CTRPv2, ρ=0.063) is consistent with the ln(IC50) readout itself
-carrying a proliferation component (SI-N19/N25). NetITH was uncorrelated
-with EMT (ρ=0.03, p=0.37, GDSC), weakly negatively with
+no transferable biological context was identified here: NetITH shows no
+consistent survival direction across cancer types (pooled null), is
+resistance-associated in cell lines, and is neutral in the neoadjuvant
+context and neutral-to-resistance-consistent in immunotherapy. The
+observations span platforms: under the fixed-network construction
+GSE25066 shows no association with pCR (OR=0.86 per SD, p=0.29; the
+previously reported opposite-direction trend reflected the construction
+change); descriptively, patient-level single-cell NetITH\_E (a Shannon
+entropy, not the von Neumann score) shows better outcome with higher
+values (d=0.62, p=0.017; exploratory; not robust to covariate
+adjustment, OR 0.72, p=0.59). IMvigor210 showed a resistance-consistent
+OS trend (HR=1.14 per SD {[}1.01--1.28{]}, p=0.036) reported for
+transparency, not interpreted as treatment benefit or harm, with a
+non-significant response association (OR=0.87 per SD, p=0.36), and an
+independent PRISM screen showed no NetITH--sensitivity association
+(median ρ=0.002; 0/1,482 compounds FDR\textless0.05; SI-N19); in CTRPv2
+the association recurs but, as in GDSC, lies largely between lineages
+(SI-N25). Proliferation does not fully account for the drug association
+at the score level: an expression metagene mediates a minority of it
+(SI-D1), and measured doubling time is uncorrelated with NetITH
+(SI-N25), although the attenuation under the growth-rate-corrected
+GR\_AOC readout (CTRPv2, ρ=0.063) is consistent with the ln(IC50)
+readout itself carrying a proliferation component (SI-N19/N25). NetITH
+was uncorrelated with EMT (ρ=0.03, p=0.37, GDSC), weakly negatively with
 stemness\textsuperscript{28} (ρ=−0.14, TCGA), and showed no enrichment
 for persister programs (Fisher p=0.96; Supplementary Fig. 13); it
 captures regulatory-graph spectral dispersion rather than a plasticity
@@ -799,7 +795,7 @@ pathway (SI-D1; Supplementary Table 15).
 Relative to existing heterogeneity metrics, NetITH occupies a distinct
 axis, orthogonal to genomic ITH and weakly correlated with Teschendorff
 signaling entropy (Construct Controls), and its pooled survival
-association is null (per-SD HR=0.953, p=0.118; I²=56.5\%). The curated
+association is null (per-SD HR=1.029, p=0.171; I²=0.0\%). The curated
 topology adds a statistical increment over degree-preserving rewiring
 (0.232 versus a null mean of 0.140), but the score does not exceed
 same-gene-set dispersion, either on the focused set (0.232 versus 0.274)
@@ -917,9 +913,9 @@ Cell lines (CTRPv2) & resistance for ln(IC50) and AAC, attenuated on
 growth-corrected GR\_AOC; largely lineage-driven & median ρ=0.194 and
 0.133; GR\_AOC 0.063; lineage-adjusted 0.061, 0.043 and 0.026 (≤1 drug
 FDR\textless0.05 each) \\
-Tumours, TCGA OS (treatment not uniformly recorded) & directionally
-protective (n.s.) & per-SD RE HR=0.953 {[}0.896--1.013{]}, p=0.118
-(primary, 20 types); earlier-spec RE HR=0.83, p=0.12 (26 types;
+Tumours, TCGA OS (treatment not uniformly recorded) & null; slightly
+risk-consistent (n.s.) & per-SD RE HR=1.029 {[}0.987--1.072{]}, p=0.171
+(primary, 20 types); fixed per-unit RE HR=1.16, p=0.22 (29 types;
 SI-N27) \\
 Tumours, neoadjuvant chemo (GSE25066, GSE20194) & none (fixed network) &
 OR=0.855, p=0.29 and OR=1.07, p=0.66; pooled 0.96 {[}0.77--1.18{]},
@@ -954,7 +950,7 @@ normalization used for the joint resource was adopted after observing
 the scale difference (post hoc) and harmonises distributions without
 establishing biological transferability; and the I²=0\% heterogeneity
 figure in the ridge-penalised survival models is a shrinkage artefact,
-not evidence of homogeneity (unpenalised I²=56.5\%; SI-N27) (SI-D2).
+not evidence of homogeneity (unpenalised I²=0.0\%; SI-N27) (SI-D2).
 Second, the increment over simple dispersion metrics is modest: drug
 associations are comparable in strength to expression MAD and
 incremental prediction beyond lineage and expression is small (mean
