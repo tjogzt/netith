@@ -43,19 +43,20 @@ pA <- ggplot(d, aes(NetITH, signaling_entropy)) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4,
            size = FONT_BASE/.pt, colour = "#6F7A73", label = sprintf("n=%d", nn)) +
   labs(title = sprintf("A  SR vs NetITH\nρ=%.3f, p=%.1e", rho, pv),
-       x = "NetITH (CollecTRI)", y = "Signaling Entropy (STRING PPI)") +
-  theme_pub()
+       x = "NetITH (CollecTRI)", y = "Signaling Entropy (correlation PPI)") +
+  theme_pub() +
+  theme(plot.title = element_text(lineheight = 1.3))
 
 # ---- Panel B: distribution comparison (density histograms) --------------------
 db <- rbind(
-  data.table(value = ni$NetITH, metric = "NetITH"),
-  data.table(value = sr$signaling_entropy, metric = "SR (STRING)"))
+  data.table(value = d$NetITH, metric = "NetITH"),
+  data.table(value = d$signaling_entropy, metric = "SR (correlation)"))
 db <- db[is.finite(value)]
 pB <- ggplot(db, aes(value, fill = metric, colour = metric)) +
   geom_histogram(aes(y = after_stat(density)), bins = 50, alpha = 0.5,
                  position = "identity", linewidth = 0.2) +
-  scale_fill_manual(values = c("NetITH" = COL_NETITH, "SR (STRING)" = COL_GDSC)) +
-  scale_colour_manual(values = c("NetITH" = COL_NETITH, "SR (STRING)" = COL_GDSC)) +
+  scale_fill_manual(values = c("NetITH" = COL_NETITH, "SR (correlation)" = COL_GDSC)) +
+  scale_colour_manual(values = c("NetITH" = COL_NETITH, "SR (correlation)" = COL_GDSC)) +
   guides(fill = guide_legend(override.aes = list(colour = NA, linewidth = 0.2)),
          colour = "none") +
   labs(title = "B  Distribution Comparison", x = "Entropy Value", y = "Density") +

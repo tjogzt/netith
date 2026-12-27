@@ -47,7 +47,7 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `code/R/figures/13_figS9_proliferation_mediation.R` | 5883 | `ce77dbf4ac43eda3cc3bce3b497148f7c4952495e021cbb7263ebd272e8b5eff` |
 | `code/R/figures/14_figS10_perturb_seq.R` | 7973 | `95369a5cbfd80f02cfbbc76200acfac9feb96bb71a1b2cb1a522994aafcbe8f8` |
 | `code/R/figures/15_figS11_phospho_netith.R` | 5618 | `49cdbdd3bd3262cbbcf65eb0ccd51b8f0b6855c7aa24d4f0470ea6742c55a153` |
-| `code/R/figures/16_figS12_teschendorff.R` | 4040 | `f561249281cbedd84b83514c28ab8a519b4448c6e786c2f423f6dba8848db7c9` |
+| `code/R/figures/16_figS12_teschendorff.R` | 4113 | `0a79887915241986e0bf5117942e0d9fc6884e984596ba610ce204d5b333b8c2` |
 | `code/R/figures/17_figS13_emt_stemness.R` | 16401 | `af874927857cd9dc0f1d4b0baac27820243bff233eb48de7662e16d82547ee88` |
 | `code/R/figures/18_figS14_chemo_subset.R` | 7481 | `0485685ed04124b4d6e4e71833a5634915bbd93efb8de4d921b5a9fb28201e62` |
 | `code/R/figures/19_figS15_calibration.R` | 5392 | `1204be5cf3650c8819e3acdd32425773b5dd1703828669b5b676a934f1f32c21` |
@@ -78,8 +78,8 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/FigS10_perturb_seq.png` | 310718 | `0ab6db7562e1410e9fe0bd7b2738f344ac72793458a4449afeda4953d81be78c` |
 | `figures/FigS11_phospho_netith.pdf` | 87535 | `dc231823ef0b77232de6eccad256024552f898c4660cc9354e362f3938569a82` |
 | `figures/FigS11_phospho_netith.png` | 246278 | `c2997d665b83bc54ab6e257d6c2191e20a5b6cf66f53cea95e7832129713960e` |
-| `figures/FigS12_teschendorff_benchmark.pdf` | 60998 | `33b05afda664ec2902acf0accef03be30a6af8bce9deb579dd844052a1f67d32` |
-| `figures/FigS12_teschendorff_benchmark.png` | 180810 | `a72f68e9b8a481fb3a6976481e4a0df666f8d3365e0c10730259e067215e1c9a` |
+| `figures/FigS12_teschendorff_benchmark.pdf` | 60660 | `340752244eb3ab81964729ce4ee2b6ca84a8a443ec2f171f2d88f066a9a6a07e` |
+| `figures/FigS12_teschendorff_benchmark.png` | 181725 | `890c91c7f513edbcd7c809facb1503bf18e21b3b8c986844cdc2317ad806d380` |
 | `figures/FigS13_emt_stemness_dtp.pdf` | 661425 | `51cd8f5073112bff01a7ef1f7558f96acd52739b9d2db6f38c1afd28813d4d09` |
 | `figures/FigS13_emt_stemness_dtp.png` | 721801 | `9cf437dbfef5f7c9d833182e3b532518c9a516fb388589a580798f7648392041` |
 | `figures/FigS14_treatment_stratified.pdf` | 42726 | `692003327dd29493652ecc03af6ff2e094a06b1c7e8b286128e716e7d5638888` |
@@ -108,9 +108,9 @@ Files: 241 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/FigS9_proliferation_mediation.png` | 227089 | `3b1a3a0fa27d1a82fad13cc693feb05a0d6dcd2288c3fc4c5b48f0b23456b15c` |
 | `manuscript/Author_Biosketches.md` | 9206 | `f565358db73386237ee9ad977a963a2cf9b156369fea4e42e4388a7e16a3e48b` |
 | `manuscript/Cover_Letter.pdf` | 69696 | `eebd16a49ab0dc1061cfb66c74e3688b8077fcb17273c869586a68b8c8bad963` |
-| `manuscript/MANUSCRIPT_DRAFT.pdf` | 472048 | `386364da8f7dc4b0ca388646b167afad4cc5ae32aec5771ba5b6a6d52ef5db76` |
+| `manuscript/MANUSCRIPT_DRAFT.pdf` | 472046 | `4e3620c03bb0704ba152aaa580bd21aa316be99d90b8975e0c70641e63754b09` |
 | `manuscript/REPORTING_SUMMARY.md` | 8532 | `e62bc9efcd328b706c9be929f833e70b5679045e373a82f89dc31e2639b375da` |
-| `manuscript/Supplementary_Information.pdf` | 3896330 | `525cb18095b3af99c92217a638b45a06a1ed559c5457e4e33b934e641b98dc93` |
+| `manuscript/Supplementary_Information.pdf` | 3896953 | `7fa9bf06468b9f2804267942b9a449d260b5073947a785865a1effc0b26d9457` |
 | `manuscript/eTOC_blurb.md` | 724 | `56fb14da52703bfbf485c29613f6c4fcdfd4aaa5e86a04bcffa0f3c6dd9a79ee` |
 | `manuscript/graphical_abstract.pdf` | 49274 | `c8a0cd2a6b9c451d9080bfbc7d383b047dbac1cce9b375cdb3f59f9f0080060c` |
 | `manuscript/graphical_abstract.png` | 768351 | `a98ff9a9bf535db7b1b60c364002f66fdbcb0f2296d2a0ea3064c4e787d5632a` |
