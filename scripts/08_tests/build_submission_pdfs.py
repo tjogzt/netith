@@ -98,7 +98,7 @@ def build_manuscript():
         cap = escape_tex(legends[n])
         flt = ("\n\n\\begin{figure}[htbp]\n\\centering\n"
                "\\includegraphics[width=%.2f\\textwidth]{figures/%s}\n\n"
-               "{\\small \\textbf{Figure %d.} %s}\n\\end{figure}\n\n"
+               "{\\small\\setlength{\\leftskip}{0pt}\\setlength{\\rightskip}{0pt}\\textbf{Figure %d.} %s\\par}\n\\end{figure}\n\n"
                % (w, FIG_FILES[n], n, cap))
         # insert AFTER the paragraph that first cites it
         tex = tex[:par_end + 2] + flt + tex[par_end + 2:]
