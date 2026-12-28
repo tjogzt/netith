@@ -618,28 +618,26 @@ For question (iii), we examined whether NetITH can be reconstructed from
 single genes or small panels, and whether its regulatory determinants
 transfer across platforms. NetITH behaved as a network-level property
 that was not reduced to any single molecular determinant under the
-feature sets and models tested; five lines of evidence support this
-limited reconstructability: - \textbf{Genomic independence.} (Fig. 3a)
-NetITH is uncorrelated with mutation burden (0/170 COSMIC Cancer Gene
-Census genes FDR\textless0.05), CNV entropy, and methylation entropy,
-and shows no single-gene CRISPR or expression dependency: 109/18,435
-genes differ between high- and low-NetITH lines (largest \emph{FERMT2}
-d=−0.64; Fig. 3b; per-gene NetITH--CRISPR correlation volcano in
-Supplementary Fig. 8), no gene changes NetITH by
-\textbar Δ\textbar\textgreater0.5 under expression stratification (Fig.
-3c), and 62 of the 3,106 tested genes are concordant across both
-perturbation modalities, 11 of which are immune- or B-cell-lineage genes
-(Fig. 3d; specifications in SI-N7). - \textbf{Predictive insufficiency.}
-(Fig. 3e) On GDSC (n=1,013), expression-based models explain little
-out-of-fold variance (JUN alone 0.03; four-TF OLS panel 0.039; 4-TF
-LASSO nested-CV OOF 0.041; top-1,000-gene LASSO 3-fold CV 0.21), whereas
-TF-activity models explain more (JUN activity 0.27; all-TF activity
-linear 0.52; SI-N7). No model reaches faithful reconstruction
-(r\textgreater0.95), and GDSC-trained coefficients do not transfer to
-GSE25066 (ρ=−0.06); ≥5,000 genes are required for stable estimation, so
-current clinical panels cannot support NetITH (SI-N8). This is a
-statement about faithful reconstruction and input coverage, not about
-the complete absence of predictive signal.
+feature sets and models tested. First, it was largely independent of
+genomic features: NetITH was uncorrelated with mutation burden (0/170
+COSMIC Cancer Gene Census genes FDR\textless0.05), CNV entropy, and
+methylation entropy, and showed no single-gene CRISPR or expression
+dependency (109/18,435 genes differed between high- and low-NetITH
+lines, with the largest effect for \emph{FERMT2} at d=−0.64; no gene
+changed NetITH by \textbar Δ\textbar\textgreater0.5 under expression
+stratification; and 62 of 3,106 tested genes were concordant across both
+perturbation modalities, 11 of which were immune- or B-cell-lineage
+genes; Fig. 3a--d; SI-N7). Second, expression-based models explained
+little out-of-fold variance on GDSC (n=1,013): JUN alone 0.03, the
+four-TF OLS panel 0.039, 4-TF LASSO nested-CV OOF 0.041, and
+top-1,000-gene LASSO 3-fold CV 0.21, whereas TF-activity models
+explained more (JUN activity 0.27; all-TF activity linear 0.52; SI-N7).
+No model reached faithful reconstruction (r\textgreater0.95),
+GDSC-trained coefficients did not transfer to GSE25066 (ρ=−0.06), and
+≥5,000 genes were required for stable estimation, so current clinical
+panels cannot support NetITH (SI-N8); this is a statement about faithful
+reconstruction and input coverage, not about the complete absence of
+predictive signal.
 
 
 
@@ -650,43 +648,35 @@ the complete absence of predictive signal.
 {\small\setlength{\leftskip}{0pt}\setlength{\rightskip}{0pt}\textbf{Figure 3.} Robustness, construct validity, and cross-platform drivers. (A) Genomic intratumoural heterogeneity (ITH) vs. NetITH in GDSC: Spearman correlations (n=681 GDSC cell lines with matched tumour mutation burden (TMB) and mutation-Shannon metrics); one bar per metric. (B) Differential dependency (DepMap 26Q1; 18,435 genes with sufficient Chronos variation; 605 matched cell lines): distribution of differential dependency; 109/18,435 FDR<0.05 (Mann-Whitney U, BH). (C) Expression stratification: ΔNetITH from tertile stratification of 17,201 genes (histogram); dashed lines are reference bounds at |Δ|=0.5; max |Δ|=0.23. (D) CRISPR–expression convergence: scatter of expression-stratification effect (x) versus CRISPR essentiality effect (y) for 3,106 genes; highlighted points mark the 62 genes significant in both modalities with concordant direction; three (*IRF2*, *PAX5*, *SPI1*) are CollecTRI TFs. (E) Predictive insufficiency (LASSO): R² of paired in-sample and cross-validated models in GDSC (n=1,013); 4-TF LASSO 0.05 in-sample and 0.041 nested-CV out-of-fold; top-1,000-gene LASSO 0.34 in-sample and 0.21 three-fold CV (bars shown in paired order; x axis 0–0.40). The 4-TF random-forest in-sample fit (0.71) is a separate estimator recorded in SI-N7. (F) Gene regulatory network (GRN) ablation: in silico TF removal; top 10 TFs by absolute change in NetITH (ΔNetITH, \%), *JUN* highlighted (+0.74\%, p=5.9×10⁻⁴, Wilcoxon); *FOS*/*STAT1*/*SPI1* show −0.9\% (all p<10⁻²³); all effects <1\%. (G) Benchmark vs. 5 expression-level ITH metrics (286 drugs; Shannon entropy, MAD, variance, CV, probability entropy): drugs with FDR<0.05; NetITH=276/286, expression MAD (benchmark definition)=272/286; both 100\% directional. (H) *JUN* edge-contribution R² under the fixed 239-gene network (matched definition). GDSC in-sample R²=0.28 (n=1,013 cell lines; full-data linear fit); TCGA pan-cancer R²=0.126 (n=11,069 tumours; 235/239 focused genes expressed; 641 CollecTRI edges), with one point per cancer type across the 33 evaluable cancer types (dashed line: median 0.173). Both quantities are within-cohort refits under the same definition, not a cross-cohort transfer R² (per-cancer points are unweighted within-cancer linear refits; 0.126 is pooled pan-cancer and 0.173 is the median across 33 cancers); the earlier expression-level comparison (median 0.007 across 32 cancer types; ~40-fold) is definition-mismatched and is no longer shown (Results; SI-N15).\par}
 \end{figure}
 
-\begin{itemize}
-\item
-  \textbf{Cell-line drivers do not transfer to tumours.} (Fig. 3h) In
-  GDSC the \emph{JUN}/AP-1 regulon\textsuperscript{26} dominates NetITH
-  (\emph{JUN}-only R²=0.28; Pearson r=−0.53; rising to 0.60 with all
-  focused TFs under LASSO and 0.82 under random forest) although
-  \emph{JUN} expression itself is uncorrelated with NetITH (ρ=0.037); it
-  is the network context of \emph{JUN} activity, not its abundance, that
-  matters; TF--TF clustering identifies three modules, with the
-  AP-1/Stress/immune-TF module contributing a median \textasciitilde50\%
-  of explained variance in TCGA (SI-N15). Recomputing the same
-  \emph{JUN} edge-contribution definition on the fixed 239-gene network
-  in TCGA (235/239 genes expressed; 641 edges; 11,069 tumours) gave
-  \emph{JUN}-only R²=0.126 pan-cancer (median 0.173 across 33 cancer
-  types); a \textasciitilde2-fold attenuation with conserved direction,
-  not the \textasciitilde40-fold collapse of the earlier
-  definition-mismatched comparison (whose 0.007 combined an
-  expression-level definition with a different construction). Transfer
-  to tumours therefore requires re-estimating the TF→entropy mapping
-  rather than re-using cell-line coefficients.
-\item
-  \textbf{Topology and benchmark standing.} (Fig. 3f) GRN ablation moves
-  NetITH by \textless1\% for any TF (\emph{JUN} +0.74\%;
-  \emph{FOS}/\emph{STAT1}/\emph{SPI1} ≈−0.9\%), opposing the
-  observational associations; the curated topology exceeds a
-  degree-preserving null (Construct Controls). (Fig. 3g) Against five
-  established ITH metrics, NetITH has the most FDR-significant drug
-  associations in that panel (276/286); the descriptor census's scalar
-  baselines match or exceed this raw count (census 800-gene MAD: 277 FDR
-  calls; benchmark MAD definition 272), so its differentiator is
-  directional uniformity and construct-level tests, not raw association
-  strength (SI-N20).
-\item
-  \textbf{No single TF carries the drug association.} In drug-level
-  mediation, no single TF explains more than 58\% of any drug's NetITH
-  association (median 0.18; Supplementary Fig. 10; SI-N9).
-\end{itemize}
+Third, cell-line drivers did not transfer to tumours. In GDSC, the
+\emph{JUN}/AP-1 regulon\textsuperscript{26} dominated NetITH
+(\emph{JUN}-only R²=0.28; Pearson r=−0.53; rising to 0.60 with all
+focused TFs under LASSO and 0.82 under random forest), although
+\emph{JUN} expression itself was uncorrelated with NetITH (ρ=0.037); it
+was the network context of \emph{JUN} activity, not its abundance, that
+mattered. TF--TF clustering identified three modules, with the
+AP-1/Stress/immune-TF module contributing a median \textasciitilde50\%
+of explained variance in TCGA (SI-N15). Recomputing the same \emph{JUN}
+edge-contribution definition on the fixed 239-gene network in TCGA
+(235/239 genes expressed; 641 edges; 11,069 tumours) gave
+\emph{JUN}-only R²=0.126 pan-cancer (median 0.173 across 33 cancer
+types), a \textasciitilde2-fold attenuation with conserved direction
+rather than the \textasciitilde40-fold collapse of the earlier
+definition-mismatched comparison (whose 0.007 combined an
+expression-level definition with a different construction). Transfer to
+tumours therefore requires re-estimating the TF→entropy mapping rather
+than re-using cell-line coefficients. Fourth, GRN ablation moved NetITH
+by \textless1\% for any TF (\emph{JUN} +0.74\%;
+\emph{FOS}/\emph{STAT1}/\emph{SPI1} ≈−0.9\%), opposing the observational
+associations, and the curated topology exceeded a degree-preserving
+null. Against five established ITH metrics, NetITH had the most
+FDR-significant drug associations in that panel (276/286), although the
+descriptor census's scalar baselines matched or exceeded this raw count
+(census 800-gene MAD: 277 FDR calls; benchmark MAD definition 272), so
+its differentiator was directional uniformity and construct-level tests
+rather than raw association strength (Fig. 3f,g; SI-N20). Finally, in
+drug-level mediation no single TF explained more than 58\% of any drug's
+NetITH association (median 0.18; Supplementary Fig. 10; SI-N9).
 
 \subsubsection{Hypothesis Generation for Entropy-Modulating
 Interventions}\label{hypothesis-generation-for-entropy-modulating-interventions}
@@ -1244,89 +1234,63 @@ pharmacogenomic arena (SI-N21).
 
 \textbf{Resource availability.}
 
-\begin{itemize}
-\item
-  \textbf{Lead contact.} Requests for further information should be
-  directed to and will be fulfilled by the lead contact, Tao Zhu
-  (zhutao@tjh.tjmu.edu.cn).
-\item
-  \textbf{Materials availability.} This study did not generate new
-  unique reagents; the processed data matrices are listed under Data and
-  code availability.
-\item
-  \textbf{Data and code availability.} All datasets are public and are
-  cited below with their accessions or identifiers (accessed
-  2026-12-28); dataset citations are complete and no entry is deferred
-  to the formatting stage.
+\textbf{Lead contact.} Requests for further information should be
+directed to and will be fulfilled by the lead contact, Tao Zhu
+(zhutao@tjh.tjmu.edu.cn).
 
-  \begin{itemize}
-  \tightlist
-  \item
-    GDSC2 pharmacogenomic screen (gene expression, IC50):
-    https://www.cancerrxgene.org (GDSC2 release; data downloaded
-    2026-07-27)\textsuperscript{31}
-  \item
-    TCGA pan-cancer RNA-seq, MC3 mutations (Synapse syn7824274), GISTIC2
-    copy number and Illumina 450K methylation: UCSC Xena / GDC
-    (EB++AdjustPANCAN matrix, 11,069 samples)\textsuperscript{32}
-  \item
-    DepMap 26Q1 CRISPR (Chronos) dependency: https://depmap.org (version
-    audit in SI-N17)\textsuperscript{33}
-  \item
-    GSE25066 (GEO), GSE20194 (GEO), GSE131907 (GEO), GSE120575 (GEO),
-    GSE72056 (GEO), GSE123139 (GEO), GSE115978
-    (GEO)\textsuperscript{34,35,36,37,38,39,40}
-  \item
-    IMvigor210 (NCT02108652; companion RNA-seq through the
-    IMvigor210CoreBiologies R package)\textsuperscript{41}
-  \item
-    DrugComb v1.4 (Zenodo DOI 10.5281/zenodo.11102665; local copy absent
-    in this working tree, acquired from Zenodo on
-    demand)\textsuperscript{42}
-  \item
-    CZ CELLxGENE Discover collection 61e422dd (dataset
-    134d34af)\textsuperscript{43}
-  \item
-    CollecTRI signed network (published collection\textsuperscript{11};
-    snapshot of 42,990 interactions archived in the code
-    repository)\textsuperscript{44}
-  \item
-    CTRPv2 (PharmacoGx PharmacoSet, accessed through
-    ORCESTRA/PharmacoDB)\textsuperscript{45}
-  \item
-    PRISM 19Q4 (DepMap)\textsuperscript{46}
-  \item
-    CCLE cell-line annotations
-    (https://data.broadinstitute.org/ccle/Cell\_lines\_annotations\_20181226.txt)
-  \item
-    10x Visium (BRCA, OV) and Xenium (breast IDC) public
-    sections\textsuperscript{47}
-  \end{itemize}
+\textbf{Materials availability.} This study did not generate new unique
+reagents; the processed data matrices are listed under Data and code
+availability.
 
-  Processed NetITH matrices (Supplementary Tables 1--2) and calibrated
-  values are provided as Supplementary Data and are archived in the
-  Zenodo v5.9 record (DOI 10.5281/zenodo.25721367; 2026-12-28), which
-  includes Supplementary Fig. 16 and all current figure scripts.
+\textbf{Data and code availability.} All datasets are public and are
+cited below with their accessions or identifiers (accessed 2026-12-28);
+dataset citations are complete and no entry is deferred to the
+formatting stage. The sources were the GDSC2 pharmacogenomic screen
+(gene expression and IC50; https://www.cancerrxgene.org; GDSC2 release,
+downloaded 2026-07-27)\textsuperscript{31}; TCGA pan-cancer RNA-seq, MC3
+mutations (Synapse syn7824274), GISTIC2 copy number and Illumina 450K
+methylation (UCSC Xena / GDC, EB++AdjustPANCAN matrix, 11,069
+samples)\textsuperscript{32}; DepMap 26Q1 CRISPR Chronos dependency
+(https://depmap.org; version audit in SI-N17)\textsuperscript{33};
+GSE25066, GSE20194, GSE131907, GSE120575, GSE72056, GSE123139 and
+GSE115978 (GEO)\textsuperscript{34,35,36,37,38,39,40}; IMvigor210
+(NCT02108652; companion RNA-seq through the IMvigor210CoreBiologies R
+package)\textsuperscript{41}; DrugComb v1.4 (Zenodo DOI
+10.5281/zenodo.11102665; local copy absent in this working tree and
+acquired from Zenodo on demand)\textsuperscript{42}; CZ CELLxGENE
+Discover collection 61e422dd (dataset 134d34af)\textsuperscript{43}; the
+CollecTRI signed network (published collection\textsuperscript{11}, with
+a snapshot of 42,990 interactions archived in the code
+repository)\textsuperscript{44}; CTRPv2 (PharmacoGx PharmacoSet,
+accessed through ORCESTRA/PharmacoDB)\textsuperscript{45}; PRISM 19Q4
+(DepMap)\textsuperscript{46}; CCLE cell-line annotations
+(https://data.broadinstitute.org/ccle/Cell\_lines\_annotations\_20181226.txt);
+and 10x Visium (BRCA, OV) and Xenium (breast IDC) public
+sections\textsuperscript{47}.
 
-  All custom analysis code (Python; complete pipeline runs in
-  \textasciitilde3 h on a standard workstation) is available at
-  https://github.com/tjogzt/netith, with a frozen v5.9 snapshot of code
-  and processed data archived at Zenodo (DOI 10.5281/zenodo.25721367;
-  2026-12-28), including Supplementary Fig. 16, and the environment
-  locked in \texttt{environment.yml}. A reviewer-accessible private
-  archive containing the tagged code, processed matrices and
-  expected-output checksums is provided to editors and reviewers, in
-  line with journal policy that code central to the conclusions be
-  available during review. Reproducibility from raw data to every figure
-  is documented in the repository README with per-figure commands and
-  source-data files. The readout-panel, random-sub-network, per-SD TCGA
-  meta-analysis, doubling-time-adjustment and growth-rate-metric
-  analyses are implemented in \texttt{code/R/19\_readout\_panels.R},
-  \texttt{20\_random\_subnetwork\_control.R},
-  \texttt{21\_tcga\_continuous\_meta.R},
-  \texttt{22\_doubling\_time\_adjustment.R} and
-  \texttt{23\_ctrp\_gr\_metrics.R}.
-\end{itemize}
+Processed NetITH matrices (Supplementary Tables 1--2) and calibrated
+values are provided as Supplementary Data and are archived in the Zenodo
+v5.9 record (DOI 10.5281/zenodo.25721367; 2026-12-28), which includes
+Supplementary Fig. 16 and all current figure scripts.
+
+All custom analysis code (Python; complete pipeline runs in
+\textasciitilde3 h on a standard workstation) is available at
+https://github.com/tjogzt/netith, with a frozen v5.9 snapshot of code
+and processed data archived at Zenodo (DOI 10.5281/zenodo.25721367;
+2026-12-28), including Supplementary Fig. 16, and the environment locked
+in \texttt{environment.yml}. A reviewer-accessible private archive
+containing the tagged code, processed matrices and expected-output
+checksums is provided to editors and reviewers, in line with journal
+policy that code central to the conclusions be available during review.
+Reproducibility from raw data to every figure is documented in the
+repository README with per-figure commands and source-data files. The
+readout-panel, random-sub-network, per-SD TCGA meta-analysis,
+doubling-time-adjustment and growth-rate-metric analyses are implemented
+in \texttt{code/R/19\_readout\_panels.R},
+\texttt{20\_random\_subnetwork\_control.R},
+\texttt{21\_tcga\_continuous\_meta.R},
+\texttt{22\_doubling\_time\_adjustment.R} and
+\texttt{23\_ctrp\_gr\_metrics.R}.
 
 \textbf{Summary.} Full computational protocols, software versions and
 per-analysis parameters are provided in SI-M4; the main text summarises
