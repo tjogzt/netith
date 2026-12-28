@@ -1,6 +1,6 @@
 # Inclusion and exclusion list
 
-Version: v5.9 (2026-12-28) · Supplementary Figures S1–S17 · 29 SI notes · 30 numbered SI tables · DOI placeholder pending release.
+Version: v5.9 (2026-12-28) · Supplementary Figures S1–S17 · 29 SI notes · 30 numbered SI tables · DOI 10.5281/zenodo.25721367.
 
 ## Included in `submission/`
 

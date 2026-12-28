@@ -4,9 +4,9 @@ Files: 245 (excluding this manifest). SHA-256 of each file at package build time
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
-| `CITATION.cff` | 749 | `5b2396a3b58fd6b270fa88a3d6d9bd44d6a209217e2a457fb21d95b1e9aac907` |
+| `CITATION.cff` | 726 | `6073fd576be4d06ebba420bf9c7dfd52ab86bbe897a16ee9a733e8569e8203b2` |
 | `LICENSE` | 1064 | `06f4da70afdebe7e658ab3951b0733a12fc1636e74aabb0899f5f2072070b333` |
-| `README.md` | 8172 | `5e7b88e5f48faa2fc5444ac802c00c64f49a49f837195b86130dbf87e3bd3579` |
+| `README.md` | 8163 | `306ce9cfc8c6a91020d31f08edb35704e7300ded0add37204c9ca0b3e33f8134` |
 | `code/R/00_global_config.R` | 8796 | `fb5dd40466b7c2c5abf92141c7d44d0a346cf149f2f0045c569df3176801930c` |
 | `code/R/01_data_import.R` | 4444 | `6b3f9b6d0bc396e778284957bc2c737ecff6bd45a340d886d1f06621413b90b0` |
 | `code/R/02_netith_core.R` | 5291 | `ddaca0b306e3603f371fe44881b36718d6d7de2b2356e80a6a8e163109dd7573` |
@@ -62,7 +62,7 @@ Files: 245 (excluding this manifest). SHA-256 of each file at package build time
 | `docs/CONFIGURATION_INVENTORY.md` | 10562 | `53bd39092581767b646beffde91c3e13f40a0340895e592f50a0dd4804481a14` |
 | `docs/DATASET_CLAIM_DEPENDENCY_2026-12-24.md` | 7258 | `00c9c76ad5550772d33f9c0b0fbf09163ea446bd6c981f1055197a1c786e3cac` |
 | `docs/FILE_RENAMING_MAP.md` | 12647 | `e453c6819f9f0b6e8e64add68018414d6715c7252ef5208d5c0a0aa6faa9ece7` |
-| `docs/INCLUSION_EXCLUSION.md` | 3967 | `a139b5a75481ab31edb44878c2b51502879e3dcf65d278e815ba03babe590d14` |
+| `docs/INCLUSION_EXCLUSION.md` | 3963 | `0b4e7775d2d904c1a318cf2a03606bb026887db00db3ff9c0874461f9b03ddc4` |
 | `docs/SYNTHETIC_PROCEDURES.md` | 1803 | `2a9d0ff4b7456d7831ccf1c23a6d4b4f28a7c428c672a0d4cf0e9d8e62086f00` |
 | `docs/VALIDATION_LOG.md` | 2096 | `1643cdc00759f1b0697e8e86085e4bebdf051a81bd96e51c44ec15a6ada732be` |
 | `docs/WORKFLOW.md` | 2884 | `258601d012f302c73d56adce06362c40af1055a13147494099da74c107151899` |
@@ -110,10 +110,10 @@ Files: 245 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/FigS9_proliferation_mediation.pdf` | 52793 | `8de31b44dc173371c961ea8bd24c79901a8828b859389acdcfbcf4e1e6e959de` |
 | `figures/FigS9_proliferation_mediation.png` | 227090 | `c8c142cbe5ccf6b916df2ca2b5f1c3de57af3088e41cd6b6a9fa862e8b5501a8` |
 | `manuscript/Author_Biosketches.md` | 9206 | `f565358db73386237ee9ad977a963a2cf9b156369fea4e42e4388a7e16a3e48b` |
-| `manuscript/Cover_Letter.pdf` | 32493 | `d332b9139d32c6289cb86f76e59835c43622b14f430aa2cfd27240f2baad55a4` |
-| `manuscript/MANUSCRIPT_DRAFT.pdf` | 475637 | `c8800a5d4d31fd409031e212c21ad5f639466dd29cd09ca0d39561aabe181960` |
+| `manuscript/Cover_Letter.pdf` | 32495 | `508107d6bbff3a362a74737655ba15969a950726f9e64055e597d5bc73a5224b` |
+| `manuscript/MANUSCRIPT_DRAFT.pdf` | 475619 | `637e4eff44e7929d5cd61383ecb1017ad232afafbc626f55658342d80638043d` |
 | `manuscript/REPORTING_SUMMARY.md` | 8532 | `e62bc9efcd328b706c9be929f833e70b5679045e373a82f89dc31e2639b375da` |
-| `manuscript/Supplementary_Information.pdf` | 4058879 | `c9caa32157439ef0bfae3a45ea3c21b9d67aea5e6bfc5e9ae82cdff7de868742` |
+| `manuscript/Supplementary_Information.pdf` | 4058879 | `ad176f762e15f96af7959a10c62e1870c87867dc4efbc78d1221bb5a79c8a1f6` |
 | `manuscript/eTOC_blurb.md` | 724 | `56fb14da52703bfbf485c29613f6c4fcdfd4aaa5e86a04bcffa0f3c6dd9a79ee` |
 | `manuscript/graphical_abstract.pdf` | 49274 | `c8a0cd2a6b9c451d9080bfbc7d383b047dbac1cce9b375cdb3f59f9f0080060c` |
 | `manuscript/graphical_abstract.png` | 768351 | `a98ff9a9bf535db7b1b60c364002f66fdbcb0f2296d2a0ea3064c4e787d5632a` |

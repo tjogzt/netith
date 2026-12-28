@@ -53,7 +53,7 @@ panel-dependent drug associations and a provisional four-test audit list
   figures, 73 panel files**; canonical PDFs contain **0 missing glyphs**; SHA-256 manifest has
   **175 entries** and matches the current files.
 - Data and code availability: all primary data public and listed with accessions; analysis code at
-  https://github.com/tjogzt/netith; archived at Zenodo, DOI 10.5281/zenodo.25533767; processed matrices and rendered tables in the submission
+  https://github.com/tjogzt/netith; archived at Zenodo, DOI 10.5281/zenodo.25721367; processed matrices and rendered tables in the submission
   package; large matrices and checksums described in `DATA_PACKAGE_MANIFEST.md`.
 
 ## Build environment
@@ -68,7 +68,7 @@ panel-dependent drug associations and a provisional four-test audit list
 
 ## Pre-submission actions still owned by the authors
 
-1. Zenodo v5.9 release pending; DOI and archive filename to be inserted after the release gate.
+1. Zenodo v5.9 draft created; DOI 10.5281/zenodo.25721367; release pending final tag/publication.
 2. Optional: check journal reference style at revision (initial submission is format-free).
 3. Confirm author order, corresponding author and funding text one last time in the submission
    system.

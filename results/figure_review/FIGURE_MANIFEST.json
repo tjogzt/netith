@@ -1,7 +1,7 @@
 {
   "atlas": "FigureReviewAtlas",
   "atlas_path": "results/figure_review/FigureReviewAtlas.pdf",
-  "atlas_sha256": "49d0fdc1f8887366f367fee5f508b114b31c672daa07b936f21891ad9f686b83",
+  "atlas_sha256": "5f53eef5db521098bc1324d0b30b2a2e60d31ae718fe28915942f8693675be82",
   "generated": "2026-12-28",
   "figure_count": 21,
   "palette_policy": "A: unified 青瓷-紫檀-藤黄-黛蓝 palette across all source figures and Atlas chrome",

@@ -6,7 +6,7 @@ NetITH is a clipped spectral-entropy descriptor of transcription-factor (TF) reg
 
 Authors: Qingqing Mo, Pingbo Chen, Cheng Xu, Ya Wang, Ting Hu, Qian Sun, Tao Zhu (corresponding: zhutao@tjh.tjmu.edu.cn, Tongji Hospital, Tongji Medical College, HUST).
 
-Repository: <https://github.com/tjogzt/netith> · Archive: DOI to be assigned (v5.9) · License: MIT.
+Repository: <https://github.com/tjogzt/netith> · Archive: DOI 10.5281/zenodo.25721367 (v5.9) · License: MIT.
 
 ## 1. Scope of this directory
 
@@ -91,4 +91,4 @@ A full pipeline rerun additionally needs the external datasets listed in `data/d
 
 ## 8. Citation and licence
 
-Cite the paper and the Zenodo archive (DOI placeholder for v5.9; to be assigned on release). Code is released under the MIT licence (`LICENSE`).
+Cite the paper and the Zenodo archive (DOI 10.5281/zenodo.25721367, v5.9). Code is released under the MIT licence (`LICENSE`).
