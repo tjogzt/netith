@@ -13,40 +13,40 @@ panel-dependent drug associations and a provisional four-test audit list
 
 | File | Format | Pages / size | Notes |
 |---|---|---|---|
-| `MANUSCRIPT_DRAFT.pdf` | PDF | 25 pages | Canonical built PDF, justified, 0 missing glyphs |
+| `MANUSCRIPT_DRAFT.pdf` | PDF | 28 pages | Canonical built PDF, justified, 0 missing glyphs |
 | `MANUSCRIPT_DRAFT.tex` | LaTeX source | — | Pandoc + xelatex pipeline |
 | `MANUSCRIPT_DRAFT.docx` | Word | 44 KB | Regenerated 2026-12-23 from the current markdown |
-| `Supplementary_Information.pdf` | PDF | 56 pages | 0 missing glyphs |
+| `Supplementary_Information.pdf` | PDF | 61 pages | 0 missing glyphs |
 | `Supplementary_Information.tex` | LaTeX source | — | Same pipeline |
 | `Supplementary_Information.docx` | Word | 2.9 MB | Regenerated 2026-12-23 with embedded figures |
-| `Cover_Letter.pdf` | PDF | 3 pages | Dated 2026-12-06 |
+| `Cover_Letter.pdf` | PDF | 3 pages | Dated 2026-12-28 |
 | `Cover_Letter.docx` | Word | Current | Regenerated 2026-12-23 |
 | `Author_Biosketches.docx` | Word | Current | Regenerated 2026-12-06 |
 | `graphical_abstract.png` / `.pdf` | Image | 4800 x 2700 px | Regenerated with current PRISM numbers |
-| `figures/` | Images | 300 dpi | 4 main figures + 15 supplementary figures + 73 panel files |
+| `figures/` | Images | 300 dpi | 4 main figures + 17 supplementary figures + panel files |
 | `tables/`, `source_data/` | CSV | — | Rendered tables and per-panel source data |
 | `SHA256_MANIFEST.txt` | Text | 175 entries | Checksums for the submission files |
 | `REPORTING_SUMMARY.md` | Markdown | — | Updated author order, funding, survival and replication numbers |
 | `eTOC_blurb.md` | Markdown | 73 words | eTOC blurb (≤80 words) |
-| `INVENTORY_OF_SUPPORTING_INFORMATION.md` | Markdown | — | Regenerated: 4 main figures, 3 main tables, 15 SI figures, 30 SI tables, 28 notes |
+| `INVENTORY_OF_SUPPORTING_INFORMATION.md` | Markdown | — | Current inventory: 4 main figures, 4 main tables, 17 SI figures, 30 numbered SI tables, 29 notes |
 | `SI_MAPPING_TABLE.md` | Markdown | — | Regenerated: all 36 SI items map to a main-text token |
 | `DATA_PACKAGE_MANIFEST.md` | Markdown | — | Includes addendum for the review-response analyses |
 
 ## Compliance and verification
 
 - Title: **145 characters including spaces** (limit 145).
-- Summary: **147 words** (limit 150).
-- Highlights: 4 bullets of 82 / 80 / 72 / 71 characters (limit 85 each).
-- Bigger picture: 215 words (limit 300).
+- Summary: **145 words** (limit 150).
+- Highlights: 4 bullets of 79 / 80 / 72 / 71 characters (limit 85 each).
+- Bigger picture: 160 words (limit 300).
 - eTOC blurb: 73 words (limit 80; `eTOC_blurb.md`).
 - Narrative main text (Introduction, Results, Discussion): **6,413 words** excluding Table 1–3
   (6,934 including tables); Patterns describes research articles as typically ~5,000–7,000 words
   with no strict limit. With Experimental procedures: 7,787 words (8,308 including tables).
-- Display items: 4 main figures and 3 main tables (Patterns sets no strict limit).
+- Display items: 4 main figures and 4 main tables (Patterns sets no strict limit).
 - References: 58/58 cited (30 main-text references numbered by first citation, superscript in text;
   39 supplemental references numbered [S1]–[S39] in the SI).
-- SI items: 28 notes (SI-N0 is a navigation note), 30 rendered/list tables (S1–S27 and S29–S31;
-  S28 unused), 15 supplementary figures.
+- SI items: 29 notes (SI-N0 is a navigation note), 30 numbered tables (S1–S27 and S29–S31;
+  S28 unused), 17 supplementary figures.
 - Author metadata: 7 authors, 7 ORCIDs, funding grants 82403759/82403616/82403469 and both
   affiliations consistent across manuscript, SI, cover letter and biosketches.
 - Machine checks: `verify_consistency.py` **32/32**; `verify_r_figures.py` **19/19 composite
@@ -68,7 +68,7 @@ panel-dependent drug associations and a provisional four-test audit list
 
 ## Pre-submission actions still owned by the authors
 
-1. Zenodo DOI inserted 2026-12-22: 10.5281/zenodo.25533767 (concept 10.5281/zenodo.25533766; archive netith-v5.8-2026-12-22.zip).
+1. Zenodo v5.9 release pending; DOI and archive filename to be inserted after the release gate.
 2. Optional: check journal reference style at revision (initial submission is format-free).
 3. Confirm author order, corresponding author and funding text one last time in the submission
    system.

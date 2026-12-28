@@ -13,15 +13,16 @@ This inventory lists every display item and supporting item in the submission pa
 | Figure 3 | Robustness, construct validity, and cross-platform drivers. |
 | Figure 4 | NER as hypothesis generation. |
 
-## Main tables (3)
+## Main tables (4)
 
 | Item | Title |
 |---|---|
 | Table 1 | Boundary matrix: where the NetITH association appears, by system and context. |
 | Table 2 | Four-test checklist: estimand, design, decision rule and status. |
 | Table 3 | Provenance of the main analyses. |
+| Table 4 | Construction decisions and their timing. |
 
-## Supplementary figures (S1–S15; 15 items)
+## Supplementary figures (S1–S17; 17 items)
 
 | Item | Title |
 |---|---|
@@ -41,6 +42,7 @@ This inventory lists every display item and supporting item in the submission pa
 | Supplementary Fig. 14 | TCGA treatment-stratified survival. |
 | Supplementary Fig. 15 | Cross-platform calibration and clinical-decision analyses. |
 | Supplementary Fig. 16 | Guide-pseudobulk cross-validation of direct AP-1 CRISPRi (official Replogle K562 bulk file). |
+| Supplementary Fig. 17 | TCGA pan-cancer survival under the original 29-cancer per-unit specification (sensitivity analysis). |
 
 ## Supplementary tables (30 rendered/list items; numbering S1–S31 with S28 unused)
 
@@ -54,7 +56,7 @@ This inventory lists every display item and supporting item in the submission pa
 | Supplementary Table 6 | DrugComb validation: 11 matched pairs; 6/11 permissive, 1/11 strict; degree-matched p=0.75; cell-line p=0.97 (detailed + summary) |
 | Supplementary Table 7 | GRN rewiring edge statistics (656 edges; per-edge and TF-level summaries) |
 | Supplementary Table 8 | Cross-cancer module conservation (32 cancers × 41 TFs; summary + coefficients) |
-| Supplementary Table 9 | Nomogram Cox results and C-indices (7 cancers; UV 0.51–0.58, MV 0.66–0.83; all MV NetITH p>0.19) |
+| Supplementary Table 9 | Nomogram Cox results and C-indices (7 cancers; UV 0.51–0.58, MV 0.66–0.83; all MV NetITH p=0.192–0.874) |
 | Supplementary Table 10 | COSMIC Cancer Gene Census associations (170 genes; FDR<0.05 in 0 genes) |
 | Supplementary Table 11 | Expression-stratification landscape (17,201 genes; max |Δ|=0.23) and perturbation effect sizes |
 | Supplementary Table 12 | CRISPR–expression convergence (3,106 candidate genes; 62 concordant-significant) and activity-vs-expression comparison |
@@ -63,8 +65,8 @@ This inventory lists every display item and supporting item in the submission pa
 | Supplementary Table 15 | EMT/stemness/DTP biological anchoring (EMT ρ=0.03, p=0.37; mRNAsi ρ=−0.14, p=2×10⁻⁴³; EREG ρ=−0.16; DTP Fisher p=0.96) |
 | Supplementary Table 16 | NER-2 TF perturbation search (6,175 combinations) |
 | Supplementary Table 17 | NER-3 drug sensitization ranking and NER-4 entropy reduction index (286 drugs) |
-| Supplementary Table 18 | Multi-cancer meta-analysis (26 cancers; RE HR=0.827 [0.651–1.051]) |
-| Supplementary Table 19 | Cross-platform calibration statistics (Wasserstein 2.79→0.002; KS p=1.0) |
+| Supplementary Table 18 | Fixed-network multi-cancer meta-analysis (29 cancers; RE HR=1.158 [0.917–1.462]) |
+| Supplementary Table 19 | Cross-platform calibration statistics (Wasserstein 2.79→0.002; KS p=1.0 after normalization) |
 | Supplementary Table 20 | DCA net benefit summary (7 cancers; τ=0.10–0.30) |
 | Supplementary Table 21 | IMvigor210 multivariable logistic regression (n=205 complete cases; NetITH OR=0.91 [0.63–1.32] per SD, p=0.62; TMB OR=1.11 [1.06–1.16] per mutation/MB, p<0.001) |
 | Supplementary Table 22 | Instrumental-variable analysis (2,738 drug–gene pairs; all F>10; IV/OLS ratio 1.49) |
@@ -84,7 +86,7 @@ This inventory lists every display item and supporting item in the submission pa
 - **SI-M3** · Signaling entropy benchmark computation
 - **SI-M4** · Detailed experimental procedures
 
-## Supplementary notes (28 notes; SI-N0 is a navigation note)
+## Supplementary notes (29 notes; SI-N0 is a navigation note)
 
 - **SI-N0** · Primary definition and pre-specified sensitivity menu
 - **SI-N1** · Phospho-NetITH signaling-layer extension (details)
@@ -115,6 +117,7 @@ This inventory lists every display item and supporting item in the submission pa
 - **SI-N26** · Random size-matched sub-network control
 - **SI-N27** · TCGA survival meta-analysis with per-SD coding and unpenalised models
 - **SI-N28** · Construction-selection split-sample analysis
+- **SI-N29** · Reporting-guideline comparison: TRIPOD, REMARK, PROBAST and the four-test audit list
 
 ## Supplementary discussion
 

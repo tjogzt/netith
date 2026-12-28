@@ -518,10 +518,10 @@ The fixed per-unit original specification, continuous per-unit coding
 with a ≥10-event threshold (29 cancer types, 10,350 samples, 3,232
 events), gives DerSimonian--Laird{[}S22{]} RE HR=1.158
 {[}0.917--1.462{]}, p=0.217; FE HR=1.149 {[}0.950--1.391{]}, p=0.152;
-I²=26.0\% (Fig. 2a). Egger's regression test{[}S23{]} for this
-specification gives egger\_p=0.734, and leave-one-cancer-out estimates
-fall between 1.12 and 1.21. The I²=0\% reported in the penalised
-continuous models reflects the ridge penalty, not evidence of
+I²=26.0\% (Supplementary Fig. 17). Egger's regression test{[}S23{]} for
+this specification gives egger\_p=0.734, and leave-one-cancer-out
+estimates fall between 1.12 and 1.21. The I²=0\% reported in the
+penalised continuous models reflects the ridge penalty, not evidence of
 homogeneity.
 
 \textbf{TMB computation.} Per-sample tumour mutation burden was computed
@@ -2661,7 +2661,68 @@ the five-candidate run. The drug association is therefore not explained
 by construction selection across these six variants, although it remains
 conditional on the construction family because the normalized
 construction itself yields a null association, and it is largely
-lineage-driven (main text; SI-N3). \#\# SI Discussion
+lineage-driven (main text; SI-N3). \#\#\# SI-N29 · Reporting-guideline
+comparison: TRIPOD, REMARK, PROBAST and the four-test audit list
+
+The four-test list is not proposed as a replacement for established
+reporting or risk-of-bias frameworks. TRIPOD addresses reporting of
+clinical prediction-model studies, REMARK addresses reporting of
+tumour-marker prognostic studies, and PROBAST addresses risk of bias and
+applicability of prediction-model studies. Their core items overlap with
+Tests 2--4 (pre-specified predictors, confounding,
+calibration/performance, external validation), but none provides an
+explicit computational null for a network prior. The incremental,
+network-specific content of the four-test list is Test 1: a
+degree-preserving rewired topology with permuted signed weights, plus
+the negative-control scalar baseline; the remaining tests are adapted
+from the existing prediction-model/validation logic rather than claimed
+as new.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Framework (focus)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What it already covers
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Relation to the four-test list
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+TRIPOD (reporting of prediction-model studies) & Pre-specification,
+participants, predictors, outcome, sample size, missing data, model
+development, performance, calibration, validation, limitations &
+Overlaps Tests 2--4 (baseline, confounding, external validation); does
+not require a topology+sign null or a degree-preserving rewired-network
+null \\
+REMARK (reporting of tumour-marker prognostic studies) & Hypothesis,
+specimen/assay details, cut-points, confounding, effect estimates,
+validation, limitations & Overlaps Test 3 and clinical transfer
+language; does not address a network-state descriptor or its graph
+null \\
+PROBAST (risk of bias/applicability of prediction-model studies) &
+Participants, predictors, outcome, analysis; bias/applicability
+signalling & Overlaps confounding and analysis-bias screening; does not
+specify a computational null for curated network topology/sign \\
+Four-test audit list (this work) & Reporting precondition; Test 1
+topology+sign null; Test 2 scalar dispersion baseline; Test 3
+purity/depth confounding; Test 4 external-system transfer &
+Network-specific addition is Test 1 (degree-preserving rewired null with
+shuffled signed weights) plus an explicit same-gene scalar negative
+control; Tests 2--4 are adapted from existing
+prediction-model/validation practice \\
+\end{longtable}
+
+This comparison is a positioning aid, not a validated mapping; the audit
+list was illustrated on NetITH and one pharmacogenomic arena and
+requires external calibration (SI-N21).
+
+\subsection{SI Discussion}\label{si-discussion}
 
 \subsubsection{SI-D1 · Waddington landscape and mechanistic discussion
 (extended)}\label{si-d1-waddington-landscape-and-mechanistic-discussion-extended}
@@ -2865,14 +2926,14 @@ requires ≥5,000 genes).
 \item
   Supplementary Methods (SI-M1--SI-M4)
 \item
-  Supplementary Notes (SI-N1--SI-N28; SI-N0 is a navigation note)
+  Supplementary Notes (SI-N1--SI-N29; SI-N0 is a navigation note)
 \item
   Supplementary Discussion (SI-D1--SI-D3)
 \item
-  Supplementary Figures S1--S16 (embedded)
+  Supplementary Figures S1--S17 (embedded)
 \item
-  Supplementary Tables S1--S31 (30 rendered tables; Table 28 is not
-  used)
+  Supplementary Tables S1--S31 (30 numbered tables; Table 28 is not
+  used, plus the SI-N29 comparison table)
 \item
   Code Map
 \end{enumerate}
@@ -3029,7 +3090,7 @@ shared 800-gene correlation scaffold (SI-M3); NetITH uses the fixed
 \end{figure}
 
 \subsection{Supplementary Figure Legends (Figs
-S7--S16)}\label{supplementary-figure-legends-figs-s7s16}
+S7--S17)}\label{supplementary-figure-legends-figs-s7s17}
 
 \begin{figure}
 \centering
@@ -3067,7 +3128,7 @@ orientations, with 10/23 AP-1-family-source edges (SI-N2).
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 8}]{figures/FigS8_crispr_volcano.png}}
+\pandocbounded{\includegraphics[keepaspectratio,width=0.80\textwidth,alt={Supplementary Figure 8}]{figures/FigS8_crispr_volcano.png}}
 \caption{Supplementary Figure 8}
 \end{figure}
 
@@ -3291,16 +3352,38 @@ in \texttt{k562\_gwps\_bulk\_netith\_crossval.csv} and
 \texttt{k562\_gwps\_bulk\_netith\_crossval\_summary.json} is Cohen's d
 (undefined for n=1), not the plotted Δbits.
 
+\clearpage
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 17}]{figures/FigS17_tcga_original_spec_forest.png}}
+\caption{Supplementary Figure 17}
+\end{figure}
+
+\textbf{Supplementary Fig. 17: TCGA pan-cancer survival under the
+original 29-cancer per-unit specification (sensitivity analysis).}
+Per-cancer Cox hazard ratios and 95\% CIs for continuous per-unit NetITH
+coding with the ≥10-event inclusion threshold (29 cancer types; 10,350
+samples; 3,232 events; one point per cancer type). Bars: 95\% CIs; dark
+points: p\textless0.05; grey points: p≥0.05 (two-sided Wald); diamond:
+DerSimonian--Laird random-effects estimate (RE HR=1.158
+{[}0.917--1.462{]}, p=0.217; I²=26.0\%); fixed-effects HR=1.149
+{[}0.950--1.391{]}, p=0.152. This is the original specification, not the
+primary per-SD analysis; the primary 20-cancer per-SD forest is Fig. 2A
+(RE HR=1.029 {[}0.987--1.072{]}, p=0.171). Source:
+\texttt{code/R/figures/figS17\_tcga\_original\_forest.R};
+\texttt{results/tcga/tcga\_survival\_results\_fixed.csv};
+\texttt{results/tcga/multicancer\_meta\_analysis\_fixed.csv}.
+
 \subsection{Supplementary Tables}\label{supplementary-tables}
 
 Large matrices (Supplementary Tables 1--2 and other multi-thousand-row
 tables) form the Supplementary Data package deposited with the final
-article (the Zenodo v5.8 record, DOI 10.5281/zenodo.25533767,
-2026-12-22, predates the current Supplementary Fig. 16 addition); each
-file's SHA-256 checksum is listed below and in
-\texttt{DATA\_PACKAGE\_MANIFEST.md} so that the SI-referenced file can
-be verified against the deposited copy. Small tables are rendered below
-where informative.
+article (the Zenodo v5.9 record (DOI to be assigned on release,
+2026-12-28), which includes Supplementary Fig. 16); each file's SHA-256
+checksum is listed below and in \texttt{DATA\_PACKAGE\_MANIFEST.md} so
+that the SI-referenced file can be verified against the deposited copy.
+Small tables are rendered below where informative.
 
 \textbf{Supplementary Table 27. NetITH construction variants.}
 

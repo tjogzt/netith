@@ -3,7 +3,7 @@
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
 # Author  : NetITH Project Team
 # Created : 2026-09-07
-# Inputs  : results/tcga/{tcga_survival_results,multicancer_meta_analysis}.csv,
+# Inputs  : results/meta_analysis/continuous/{per_cancer,summary}.json/csv,
 #           results/gdsc/gdsc_drug_netith_correlations.csv,
 #           results/neoadjuvant/gse25066_netith_pcr.csv,
 #           results/neoadjuvant/gse25066_fixed_network_netith.csv,
@@ -25,47 +25,45 @@ set.seed(SEED)
 NAME <- "Fig2_drug_response_clinical"
 TCGA_D <- file.path(RESULTS_DIR, "tcga"); GDSC_D <- file.path(RESULTS_DIR, "gdsc")
 
-# ---- Panel A: pan-cancer survival forest plot with RE diamond -----------------
-surv <- fread(file.path(TCGA_D, "tcga_survival_results_fixed.csv"))
-surv <- surv[is.finite(cox_hr) & cox_hr > 0 & n_events >= 10]
-setorder(surv, cox_hr)
-hrs <- surv$cox_hr
-stopifnot(all(is.finite(surv$cox_se) & surv$cox_se > 0))
-surv[, ci_lo := exp(log(hrs) - 1.96 * cox_se)][, ci_hi := exp(log(hrs) + 1.96 * cox_se)]
-surv[, sig := cox_p < 0.05]
-surv[, cancer := factor(cancer_type, levels = rev(cancer_type))]
-surv[, sig_lab := factor(ifelse(sig, "p<0.05", "p\u22650.05"),
-                         levels = c("p<0.05", "p\u22650.05"))]
-
-meta <- fread(file.path(TCGA_D, "multicancer_meta_analysis_fixed.csv"))[1]
-pA <- ggplot(surv, aes(cox_hr, cancer)) +
-  geom_vline(xintercept = 1, linetype = "dashed", colour = "#89918A", linewidth = 0.3) +
+# ---- Panel A: primary per-SD 20-cancer survival forest plot -------------------
+pc <- fread(file.path(TCGA_D, "..", "meta_analysis", "continuous", "per_cancer.csv"))
+pc[, hr := exp(loghr_per_sd)]
+pc[, ci_lo := exp(loghr_per_sd - 1.96 * se_per_sd)]
+pc[, ci_hi := exp(loghr_per_sd + 1.96 * se_per_sd)]
+pc <- pc[is.finite(hr) & is.finite(se_per_sd) & events >= 50]
+setorder(pc, hr)
+pc[, cancer := factor(cancer_type, levels = rev(cancer_type))]
+pc[, sig_lab := factor(ifelse(p_per_sd < 0.05, "p<0.05", "p\u22650.05"),
+                       levels = c("p<0.05", "p\u22650.05"))]
+meta <- jsonlite::fromJSON(file.path(TCGA_D, "..", "meta_analysis", "continuous", "summary.json"))$primary_per_sd_REML_HK
+pA <- ggplot(pc, aes(hr, cancer)) +
+  geom_vline(xintercept = 1, linetype = "dashed", colour = COL_NS, linewidth = 0.3) +
   geom_errorbarh(aes(xmin = ci_lo, xmax = ci_hi, colour = sig_lab),
                  height = 0.25, linewidth = 0.5, show.legend = FALSE) +
-  geom_point(aes(colour = sig_lab), size = 1.6) +
+  geom_point(aes(colour = sig_lab), size = 1.5) +
   scale_colour_manual(values = setNames(c(COL_SIG, COL_NS), c("p<0.05", "p\u22650.05")),
                       name = NULL) +
   guides(colour = guide_legend(ncol = 1)) +
-  annotate("point", x = meta$re_hr, y = 0.3, shape = 23, size = 2.6,
+  annotate("point", x = meta$hr, y = 0.35, shape = 23, size = 2.5,
            fill = COL_NER, colour = COL_NER) +
-  annotate("errorbarh", xmin = meta$re_ci_lower, xmax = meta$re_ci_upper, y = 0.3,
-           height = 0.2, colour = COL_NER, linewidth = 0.9) +
-  annotate("text", x = 10, y = -1.65, hjust = 1.05, vjust = 0,
+  annotate("errorbarh", xmin = meta$ci[1], xmax = meta$ci[2], y = 0.35,
+           height = 0.18, colour = COL_NER, linewidth = 0.8) +
+  annotate("text", x = 1.45, y = -0.85, hjust = 1, vjust = 0,
            size = FONT_BASE/.pt, fontface = "bold", colour = COL_NER,
-           label = sprintf("RE HR=%.3f, I\u00b2=%.1f%%", meta$re_hr, meta$I2)) +
-  scale_x_log10(labels = scales::label_number(accuracy = 0.5)) +
-  coord_cartesian(xlim = c(0.004, 500), ylim = c(-1.8, nrow(surv) + 1.5)) +
-  labs(title = "A  TCGA pan-cancer survival meta-analysis",
-       subtitle = sprintf("Original 29-cancer per-unit spec (not primary)\nFE HR=%.3f, p=%.3f; RE p=%.3f\nn=%d cancers; primary per-SD: Table 1/SI-N27",
-                          meta$fe_hr, meta$fe_p, meta$re_p, nrow(surv)),
-       x = "Hazard Ratio, per-unit NetITH (continuous Cox, per cancer)", y = NULL) +
+           label = sprintf("RE HR=%.3f [%.3f-%.3f], p=%.3f; I\u00b2=%.1f%%",
+                           meta$hr, meta$ci[1], meta$ci[2], meta$p, meta$I2)) +
+  scale_x_log10(labels = scales::label_number(accuracy = 0.1)) +
+  coord_cartesian(xlim = c(0.70, 1.45), ylim = c(-1.15, nrow(pc) + 1.0)) +
+  labs(title = "A  TCGA pan-cancer survival (primary per-SD)",
+       subtitle = sprintf("20 cancers; 7,822 patients; 2,742 events\nunpenalised Cox; one tumour per patient; 7/20 protective"),
+       x = "Hazard ratio per SD of NetITH", y = NULL) +
   theme_pub() +
-  theme(plot.subtitle = element_text(size = FONT_BASE, colour = "#6F7A73",
-                                     hjust = 0, lineheight = 1.0,
-                                     margin = margin(t = 0, b = -24, l = 43.1, unit = "pt")),
+  theme(plot.subtitle = element_text(size = FONT_BASE, colour = COL_REF,
+                                     hjust = 0, lineheight = 1.15,
+                                     margin = margin(t = 0, b = -18, l = 38, unit = "pt")),
         legend.position = c(0.98, 0.98), legend.justification = c(1, 1),
         legend.title = element_blank(), legend.direction = "vertical",
-        legend.key.size = unit(0.22, "cm"), legend.margin = margin(0, 0, 0, 0),
+        legend.key.size = unit(0.45, "cm"), legend.spacing.y = unit(0.15, "cm"), legend.margin = margin(0, 0, 0, 0),
         legend.background = element_blank())
 
 # ---- Panel B: GDSC pan-drug resistance (pathway boxplots + drug points) -------
@@ -84,9 +82,9 @@ dc[, display := fcase(
 ord <- dc[, .(m = median(rho, na.rm = TRUE)), by = display][order(m), display]
 dc[, display := factor(display, levels = ord)]
 pB <- ggplot(dc, aes(rho, display)) +
-  geom_vline(xintercept = 0, linetype = "dashed", colour = "#89918A", linewidth = 0.3) +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = COL_NS, linewidth = 0.3) +
   geom_boxplot(aes(fill = "Pathway"), width = 0.62, outlier.shape = NA,
-               alpha = 0.55, colour = "#4F5E57", linewidth = 0.3,
+               alpha = 0.55, colour = COL_DARK, linewidth = 0.3,
                show.legend = c(fill = TRUE, colour = FALSE)) +
   geom_jitter(aes(colour = fdr < 0.05), height = 0.12, width = 0,
               size = 0.95, alpha = 0.65) +
@@ -109,7 +107,7 @@ pB <- ggplot(dc, aes(rho, display)) +
         legend.position = "top", legend.title = element_blank(),
         legend.direction = "vertical", legend.box = "vertical",
         legend.box.just = "left", legend.key.width = unit(0.50, "cm"),
-        legend.spacing.y = unit(0.08, "cm"), legend.key.size = unit(0.22, "cm"),
+        legend.spacing.y = unit(0.15, "cm"), legend.key.size = unit(0.45, "cm"),
         legend.key = element_rect(fill = "transparent", colour = "transparent"),
         legend.margin = margin(0, 0, 0, 0))
 
@@ -130,7 +128,7 @@ pC <- ggplot(rate, aes(tert, rate, fill = tert)) +
   geom_col(width = 0.6, alpha = 0.75) +
   geom_text(aes(label = sprintf("%.1f%%\n(n=%d)", rate, n)), vjust = -0.4, size = FONT_BASE/.pt) +
   scale_fill_manual(values = c(Low = COL_TCGA, Mid = COL_NS, High = COL_GDSC), guide = "none") +
-  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = "#6F7A73",
+  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = COL_REF,
            label = sprintf("OR=%.2f [%.2f-%.2f]\np=%.2f", nj$or_per_sd, nj$ci[1], nj$ci[2], nj$p)) +
   coord_cartesian(ylim = c(0, max(rate$rate) * 1.60)) +
   labs(title = "C  GSE25066 neoadjuvant pCR",
@@ -180,7 +178,7 @@ pD <- ggplot(rate2, aes(tert, rate, fill = tert)) +
   geom_col(width = 0.6, alpha = 0.75) +
   geom_text(aes(label = sprintf("%.1f%%\n(n=%d)", rate, n)), vjust = -0.4, size = FONT_BASE/.pt) +
   scale_fill_manual(values = c(Low = COL_TCGA, Mid = COL_NS, High = COL_GDSC), guide = "none") +
-  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = "#6F7A73",
+  annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = COL_REF,
            label = sprintf("OR=%.2f per SD [%.2f-%.2f]\np=%.2f", or_d, or_d_lo, or_d_hi, p_d)) +
   coord_cartesian(ylim = c(0, max(rate2$rate) * 1.60)) +
   labs(title = "D  IMvigor210 anti-PD-L1 response",

@@ -54,9 +54,9 @@ dca[, y := seq_len(.N)]
 dca[, lab := fifelse(abs(delta_vs_treatall_tau20) < 5e-4, "0.000",
                      sprintf("%+.3f", delta_vs_treatall_tau20))]
 pB <- ggplot(dca, aes(delta_vs_treatall_tau20, y)) +
-  geom_vline(xintercept = 0, linetype = "dashed", colour = "#6F7A73", linewidth = 0.35) +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = COL_REF, linewidth = 0.35) +
   geom_segment(aes(x = 0, xend = delta_vs_treatall_tau20, y = y, yend = y),
-               colour = "#6F7A73", linewidth = 0.55) +
+               colour = COL_REF, linewidth = 0.55) +
   geom_point(aes(colour = sign), size = 2.4) +
   scale_colour_manual(values = c(positive = COL_GDSC, negative = COL_NS, zero = COL_NS), guide = "none") +
   geom_text(aes(x = delta_vs_treatall_tau20 + ifelse(delta_vs_treatall_tau20 >= 0, 0.012, -0.012),

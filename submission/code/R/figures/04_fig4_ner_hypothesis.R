@@ -46,10 +46,10 @@ pA <- ggplot() +
   annotate("text", x = steps$x, y = 2.95, label = steps$sub,
            size = .annot7, colour = COL_NER) +
   annotate("segment", x = steps$x[-5] + 0.9, xend = steps$x[-1] - 0.9,
-           y = 3.3, yend = 3.3, colour = "#6F7A73", linewidth = 0.5,
+           y = 3.3, yend = 3.3, colour = COL_REF, linewidth = 0.5,
            arrow = arrow(length = unit(1.5, "mm"), type = "closed")) +
   annotate("text", x = 5.8, y = 2.09, hjust = 0.5, size = .annot7,
-           fontface = "italic", colour = "#6F7A73",
+           fontface = "italic", colour = COL_REF,
            label = "All outputs are hypotheses for prospective experimental testing") +
   labs(title = "A  NER five-module workflow (hypothesis-generating)") +
   coord_cartesian(xlim = c(0, 11.6), ylim = c(1.84, 4.70), clip = "off") +

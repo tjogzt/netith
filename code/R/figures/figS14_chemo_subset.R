@@ -45,7 +45,7 @@ fa <- data.table(
 fa[, star := sig_star(p)]
 
 pA <- ggplot(fa, aes(hr, label)) +
-  geom_vline(xintercept = 1, linetype = "dashed", colour = "#89918A", linewidth = 0.3) +
+  geom_vline(xintercept = 1, linetype = "dashed", colour = COL_NS, linewidth = 0.3) +
   geom_errorbar(aes(xmin = lo, xmax = hi, y = label), width = 0.2, linewidth = 0.5,
                 orientation = "y") +
   geom_point(aes(colour = label), size = 2.2) +
@@ -95,9 +95,9 @@ pv[, col := ifelse(Treated < Untreated, COL_GDSC, COL_NETITH)]
 cat(sprintf("  [C] per-cancer pairs analysed: %d\n", nrow(pv)))
 
 pC <- ggplot(pv, aes(Treated, Untreated)) +
-  geom_abline(slope = 1, intercept = 0, linetype = "dashed", colour = "#89918A", linewidth = 0.3) +
-  geom_hline(yintercept = 1, linetype = "dotted", colour = "#89918A", linewidth = 0.3) +
-  geom_vline(xintercept = 1, linetype = "dotted", colour = "#89918A", linewidth = 0.3) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dashed", colour = COL_NS, linewidth = 0.3) +
+  geom_hline(yintercept = 1, linetype = "dotted", colour = COL_NS, linewidth = 0.3) +
+  geom_vline(xintercept = 1, linetype = "dotted", colour = COL_NS, linewidth = 0.3) +
   geom_point(colour = COL_NETITH, size = 1.8, alpha = 0.7) +
   geom_text_repel(aes(label = cancer), size = FONT_BASE/.pt, alpha = 0.85,
                   max.overlaps = Inf, min.segment.length = 0, segment.size = 0.2,

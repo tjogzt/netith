@@ -77,7 +77,7 @@ stC <- spearman_test(ov$dist_norm, ov$NetITH)            # rho=-0.017, p=0.28
 pC <- ggplot(ov, aes(dist_norm, NetITH)) +
   geom_point(colour = COL_NETITH, alpha = 0.25, size = 0.5) +
   annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -0.35, size = FONT_BASE/.pt,
-           colour = "#6F7A73",
+           colour = COL_REF,
            label = sprintf("\u03c1=%.3f\np=%.2f (nominal; descriptive)", stC["rho"], stC["p"])) +
   labs(title = "C  Ovarian Visium\n(1 section; exploratory)",
        x = "distance from centroid (normalized)",

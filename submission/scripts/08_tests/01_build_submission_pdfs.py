@@ -37,8 +37,9 @@ FIG_FILES = {1: "Fig1_netith_definition_distribution.pdf",
              4: "Fig4_ner_hypothesis_generation.pdf"}
 FIG_W = {1: 1.0, 2: 1.0, 3: 0.85, 4: 1.0}
 
-SI_W = {1: 1.0, 2: 1.0, 3: 0.55, 4: 0.25, 5: 0.55, 6: 1.0, 7: 0.55, 8: 0.55,
-        9: 1.0, 10: 0.95, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0}
+SI_W = {1: 1.0, 2: 1.0, 3: 0.55, 4: 0.25, 5: 0.55, 6: 1.0, 7: 0.55, 8: 0.80,
+        9: 1.0, 10: 0.95, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0,
+        16: 1.0, 17: 1.0}
 
 
 def run(cmd, **kw):
@@ -113,6 +114,8 @@ def build_manuscript():
 def build_si():
     pandoc(SI_MD, SUB / "Supplementary_Information.tex")
     tex = (SUB / "Supplementary_Information.tex").read_text()
+    # S8: tested at 0.80 textwidth; displayed width 132.7 mm, source 84.7 mm with 8.5 pt text -> 13.3 pt effective; 0.55 exception removed.
+    tex = tex.replace("\\includegraphics[keepaspectratio,alt={Supplementary Figure 8}]{figures/FigS8_crispr_volcano.png}", "\\includegraphics[keepaspectratio,width=0.80\\textwidth,alt={Supplementary Figure 8}]{figures/FigS8_crispr_volcano.png}")
     # fix widths for tall single-column figures (pandoc defaults to full textwidth)
     for n, w in SI_W.items():
         if w >= 1.0:

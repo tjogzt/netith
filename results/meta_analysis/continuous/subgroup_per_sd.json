@@ -1,0 +1,48 @@
+{
+  "design": "Primary per-SD unpenalised Cox estimates; one tumour per patient; >=50 events; REML/knha moderator test; fixed 239-gene signed construction.",
+  "k": 20,
+  "moderator_test": {
+    "QM": 1.677747,
+    "df1": 4,
+    "df2": 15,
+    "p": 0.207254
+  },
+  "residual_I2": 0.012229,
+  "subgroups": {
+    "Squamous/HeadNeck": {
+      "k": 5,
+      "hr": 1.025067,
+      "ci": [0.986405, 1.065244],
+      "p": 0.148309,
+      "I2": 0
+    },
+    "Adenocarcinoma": {
+      "k": 7,
+      "hr": 1.0348,
+      "ci": [0.94876, 1.128643],
+      "p": 0.372154,
+      "I2": 4.752528
+    },
+    "Brain": {
+      "k": 2,
+      "hr": 1.010938,
+      "ci": [0.224248, 4.557438],
+      "p": 0.941725,
+      "I2": 66.263436
+    },
+    "Other": {
+      "k": 5,
+      "hr": 1.064843,
+      "ci": [0.968569, 1.170687],
+      "p": 0.139473,
+      "I2": 0
+    },
+    "Hematologic": {
+      "k": 1,
+      "hr": 0.812379,
+      "ci": [0.664189, 0.993632],
+      "p": 0.043162,
+      "I2": 0
+    }
+  }
+}

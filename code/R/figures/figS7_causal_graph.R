@@ -5,9 +5,11 @@
 # Created : 2026-09-07
 # Inputs  : results/depmap/ext_d1_causal_discovery.csv
 # Outputs : results/figures/r/FigS7_causal_graph.{pdf,png}
+#           + results/depmap/figS7_causal_layout.csv (preferred node coordinates)
 #           + per-panel exports in results/figures/r/panels/
 # Usage   : Rscript code/R/figures/figS7_causal_graph.R
-# Note    : Node positions come from a Fruchterman-Reingold layout (seed 49); all numbers
+# Note    : Node positions are read from results/depmap/figS7_causal_layout.csv when present;
+#           otherwise a Fruchterman-Reingold layout (seed 49) is run and saved. All numbers
 #           (edge count, AP-1 count, weights) are read from cache. The directed graph is an
 #           exploratory ordering from a PC-style skeleton plus a LiNGAM-style residual-
 #           independence rule (see scripts/03_drugs_ner/ext_d1_causal_validation.py), not
@@ -35,11 +37,24 @@ edges[, w := abs(pearson_r)]
 edges[, ap1 := grepl("JUN|FOS|ATF", from)]      # AP-1-family source (same rule as manuscript)
 
 # ---- network layout (Fruchterman-Reingold; project seed) ---------------------
-set.seed(SEED)
 g <- igraph::graph_from_data_frame(edges[, .(from, to, w, ap1)], directed = TRUE)
-lo <- igraph::layout_with_fr(g, niter = 1000)
-nd <- data.frame(name = igraph::V(g)$name, x = lo[, 1], y = lo[, 2])
+layout_csv <- file.path(DEP, "figS7_causal_layout.csv")
+if (file.exists(layout_csv)) {
+  lay <- data.table::fread(layout_csv)
+  stopifnot(all(c("name", "x", "y") %in% names(lay)))
+  stopifnot(all(igraph::V(g)$name %in% lay$name))
+  nd <- data.frame(name = igraph::V(g)$name,
+                   x = lay$x[match(igraph::V(g)$name, lay$name)],
+                   y = lay$y[match(igraph::V(g)$name, lay$name)])
+  cat("[figS7] layout read from", layout_csv, "\n")
+} else {
+  set.seed(SEED)
+  lo <- igraph::layout_with_fr(g, niter = 1000)
+  nd <- data.frame(name = igraph::V(g)$name, x = lo[, 1], y = lo[, 2])
+  cat("[figS7] layout computed by FR; writing", layout_csv, "\n")
+}
 nd$degree <- as.integer(igraph::degree(g)[nd$name])
+if (!file.exists(layout_csv)) data.table::fwrite(nd[, c("name", "x", "y", "degree")], layout_csv)
 edf <- igraph::as_data_frame(g, what = "edges")
 edf <- data.table::as.data.table(edf)
 edf$x <- nd$x[match(edf$from, nd$name)]
@@ -66,7 +81,7 @@ pA <- ggplot() +
                       labels = c(`TRUE` = "AP-1 family edge", `FALSE` = "other edge")) +
   scale_linewidth_continuous(range = c(0.45, 2.2), name = NULL,
                              labels = function(x) sprintf("|r| = %.2f", x),
-                             guide = guide_legend(override.aes = list(colour = "#6F7A73"))) +
+                             guide = guide_legend(override.aes = list(colour = COL_REF))) +
   geom_point(data = nd, aes(x, y, size = degree), shape = 21, fill = COL_NETITH,
              colour = COL_NETITH, alpha = 0.85) +
   scale_size_continuous(range = c(4, 10), breaks = c(2, 4, 6), name = "Node degree") +
@@ -75,7 +90,7 @@ pA <- ggplot() +
                   point.padding = 0.55, point.size = 7.0,
                   force = 8, force_pull = 0,
                   min.segment.length = 0,
-                  segment.colour = "#89918A", segment.size = 0.3,
+                  segment.colour = COL_NS, segment.size = 0.3,
                   max.overlaps = Inf) +
   coord_equal(xlim = range(nd$x) + c(-1, 1) * 0.25 * diff(range(nd$x)),
               ylim = range(nd$y) + c(-1, 1) * 0.25 * diff(range(nd$y))) +

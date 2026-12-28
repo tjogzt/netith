@@ -47,14 +47,14 @@ pA <- ggplot(vp, aes(cohens_d, neg_log_p, colour = sig_class)) +
                   inherit.aes = FALSE, size = FONT_BASE / .pt, fontface = "italic",
                   family = "Arial", colour = COL_NETITH,
                   box.padding = 0.30, point.padding = 0.25, min.segment.length = 0,
-                  segment.colour = "#6F7A73", segment.size = 0.25,
+                  segment.colour = COL_REF, segment.size = 0.25,
                   bg.colour = "white", bg.r = 0.10, max.overlaps = Inf, seed = SEED) +
   scale_size_manual(values = c(`FALSE` = 0.3, `TRUE` = 1.2), guide = "none") +
   scale_alpha_manual(values = c(`FALSE` = 0.15, `TRUE` = 0.6), guide = "none") +
   scale_colour_manual(values = c("Sig. d > 0" = COL_NER, "Sig. d < 0" = COL_SIG,
                                  "n.s." = COL_NS), name = NULL) +
   geom_vline(xintercept = c(-0.5, 0.5), linetype = "dashed", colour = COL_NER, linewidth = 0.4) +
-  geom_hline(yintercept = -log10(bonf_vp), linetype = "dashed", colour = "#89918A", linewidth = 0.3) +
+  geom_hline(yintercept = -log10(bonf_vp), linetype = "dashed", colour = COL_NS, linewidth = 0.3) +
   labs(title = "A  Virtual perturbation effect sizes",
        x = "Cohen's d", y = "-log10(FDR)") +
   theme_pub() +
@@ -73,11 +73,11 @@ tb[, direction := factor(ifelse(ci95_low > 0, "CI > 0",
                                 ifelse(ci95_high < 0, "CI < 0", "CI crosses 0")),
                          levels = c("CI > 0", "CI < 0", "CI crosses 0"))]
 pB <- ggplot(tb, aes(indirect_ab, tf, colour = direction)) +
-  geom_vline(xintercept = 0, linewidth = 0.3, colour = "#4F5E57") +
+  geom_vline(xintercept = 0, linewidth = 0.3, colour = COL_DARK) +
   geom_linerange(aes(xmin = ci95_low, xmax = ci95_high), linewidth = 0.35) +
   geom_point(size = 1.7, shape = 16) +
   geom_text(aes(x = ci95_high, label = sprintf("%.0f%%", 100 * prop_mediated)),
-            hjust = -0.18, size = FONT_BASE / .pt, colour = "#4F5E57",
+            hjust = -0.18, size = FONT_BASE / .pt, colour = COL_DARK,
             show.legend = FALSE) +
   scale_colour_manual(values = c("CI > 0" = COL_NER, "CI < 0" = COL_SIG,
                                  "CI crosses 0" = COL_NS), name = NULL) +

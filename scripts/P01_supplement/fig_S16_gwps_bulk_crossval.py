@@ -144,9 +144,15 @@ plt.rcParams.update({'pdf.fonttype': 42, 'ps.fonttype': 42,
                      'font.family': 'Arial', 'font.size': 8.5, 'axes.linewidth': 0.5,
                      'xtick.direction': 'out', 'ytick.direction': 'out',
                      'axes.spines.top': False, 'axes.spines.right': False})
-C_AP1 = '#A9832F'
-C_CTRL = '#89918A'
-C_GREY = '#EFE1A2'
+# Palette constants mirroring code/R/00_global_config.R COL_* where available
+C_AP1 = '#A9832F'      # COL_NER
+C_CTRL = '#89918A'     # COL_NS
+C_GREY = '#EFE1A2'     # COL_GREY
+C_NETITH = '#244E45'   # COL_NETITH
+C_REF = '#6F7A73'      # COL_REF
+C_TCGA = '#7B9D83'     # COL_TCGA
+C_BAND = '#B6C8B4'     # one-off band colour (not in COL_*)
+C_PAPER = '#F6F2E4'    # one-off map floor (not in COL_*)
 
 fig = plt.figure(figsize=(6.85, 5.20), facecolor='white')
 gs = fig.add_gridspec(2, 4, height_ratios=[1.15, 1.0],
@@ -158,15 +164,15 @@ f = forest.iloc[::-1].reset_index(drop=True)
 y = np.arange(len(f))
 for i, r in f.iterrows():
     is_pool = r.target == 'AP-1 pooled'
-    col = '#244E45' if is_pool else C_AP1
+    col = C_NETITH if is_pool else C_AP1
     axA.errorbar(r.d, y[i], xerr=[[r.d - r.lo], [r.hi - r.d]],
                  fmt='o', ms=5.2 if is_pool else 4.2, color=col,
                  elinewidth=1.6 if is_pool else 1.1, capsize=2.5,
                  zorder=3, markeredgecolor='white', markeredgewidth=0.4)
 rest_guides = neth[(gene_of != 'non-targeting') & ~np.isin(gene_of, AP1)]
 rest_sd = np.std(rest_guides, ddof=1)
-axA.axvline(0, color='#6F7A73', lw=0.9)
-axA.axvspan(-rest_sd, rest_sd, color='#B6C8B4', alpha=0.35, zorder=0)
+axA.axvline(0, color=C_REF, lw=0.9)
+axA.axvspan(-rest_sd, rest_sd, color=C_BAND, alpha=0.35, zorder=0)
 axA.set_yticks(y)
 axA.set_yticklabels([f'{r.target}  (n={r.n})' for _, r in f.iterrows()], fontsize=8.5)
 axA.tick_params(axis='x', labelsize=8.5)
@@ -183,7 +189,7 @@ guide_lab = [r.split('_')[1] + '_' + r.split('_')[2] for r in rownames[ap1_rows]
 kd = 100 * (1 - fe[ap1_rows])
 order = np.argsort(kd)
 axB.barh(np.arange(len(kd)), kd[order], height=0.62, color=C_AP1, alpha=0.85)
-axB.axvline(0, color='#6F7A73', lw=0.9)
+axB.axvline(0, color=C_REF, lw=0.9)
 axB.set_yticks(np.arange(len(kd)))
 axB.set_yticklabels([guide_lab[i] for i in order], fontsize=8.5)
 axB.tick_params(axis='x', labelsize=8.5)
@@ -203,7 +209,7 @@ xc = np.log10(fe[pos_mask] + 1e-4)
 yc = neth[pos_mask]
 from matplotlib.colors import LinearSegmentedColormap
 CMAP_MOLV = LinearSegmentedColormap.from_list(
-    'molv_jin', ['#F6F2E4', '#EFE1A2', '#B6C8B4', '#7B9D83', '#244E45'])
+    'molv_jin', [C_PAPER, C_GREY, C_BAND, C_TCGA, C_NETITH])
 
 hb = axC.hexbin(xc, yc, gridsize=42, bins='log', cmap=CMAP_MOLV, mincnt=1)
 axC.grid(False)
@@ -233,7 +239,7 @@ axC.text(0.025, 0.035,
          f'fold<0.5: r={r_kd:.3f}, p={p_kd:.2f}, n={int(m2.sum()):,}',
          transform=axC.transAxes, fontsize=8.5, va='bottom', ha='left',
          linespacing=1.35,
-         bbox=dict(boxstyle='round,pad=0.25', fc='white', ec='#89918A', lw=0.4, alpha=0.95))
+         bbox=dict(boxstyle='round,pad=0.25', fc='white', ec=C_CTRL, lw=0.4, alpha=0.95))
 axC.set_xlabel('log10(fold_expr + 1e-4)', fontsize=8.5)
 axC.set_ylabel('Bulk-level NetITH (bits)', fontsize=8.5)
 axC.text(0.02, 1.04, 'C', transform=axC.transAxes, fontsize=10, fontweight='bold', va='bottom')

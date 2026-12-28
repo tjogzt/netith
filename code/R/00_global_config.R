@@ -59,6 +59,7 @@ COL_SIG    <- "#4F7264"   # signature / comparison methods - 深鼠尾草绿 (de
 COL_NER    <- "#A9832F"   # NER / AP-1 related - 赭金 (derived)
 COL_NS     <- "#89918A"   # non-significant / neutral - 灰绿
 COL_REF    <- "#6F7A73"   # reference line / secondary - 深灰绿 (derived)
+COL_DARK   <- "#4F5E57"   # dark neutral outline / zero-line / emphasis - 深灰绿 (derived)
 COL_GREY   <- "#EFE1A2"   # background points - 浅柠金
 COL_ACCENT <- "#8A7A43"   # semantic-free emphasis - 橄榄金 (derived)
 COL_BLACK  <- "#000000"

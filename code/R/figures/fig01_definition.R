@@ -47,23 +47,23 @@ pA <- ggplot() +
                                                          COL_NER, COL_NER)) +
   # row 1 left -> right
   annotate("segment", x = 3.55, xend = 4.15, y = 5.10, yend = 5.10,
-           arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = "#89918A", linewidth = 0.5) +
+           arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = COL_NS, linewidth = 0.5) +
   # wrap: row 1 right -> row 2 left
-  annotate("segment", x = 5.85, xend = 5.85, y = 4.375, yend = 4.05, colour = "#89918A", linewidth = 0.5) +
-  annotate("segment", x = 5.85, xend = 1.85, y = 4.05, yend = 4.05, colour = "#89918A", linewidth = 0.5) +
+  annotate("segment", x = 5.85, xend = 5.85, y = 4.375, yend = 4.05, colour = COL_NS, linewidth = 0.5) +
+  annotate("segment", x = 5.85, xend = 1.85, y = 4.05, yend = 4.05, colour = COL_NS, linewidth = 0.5) +
   annotate("segment", x = 1.85, xend = 1.85, y = 4.05, yend = 3.725,
-           arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = "#89918A", linewidth = 0.5) +
+           arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = COL_NS, linewidth = 0.5) +
   # row 2 left -> right
   annotate("segment", x = 3.55, xend = 4.15, y = 3.00, yend = 3.00,
-           arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = "#89918A", linewidth = 0.5) +
+           arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = COL_NS, linewidth = 0.5) +
   # wrap: row 2 right -> row 3 left
-  annotate("segment", x = 5.85, xend = 5.85, y = 2.275, yend = 1.95, colour = "#89918A", linewidth = 0.5) +
-  annotate("segment", x = 5.85, xend = 1.85, y = 1.95, yend = 1.95, colour = "#89918A", linewidth = 0.5) +
+  annotate("segment", x = 5.85, xend = 5.85, y = 2.275, yend = 1.95, colour = COL_NS, linewidth = 0.5) +
+  annotate("segment", x = 5.85, xend = 1.85, y = 1.95, yend = 1.95, colour = COL_NS, linewidth = 0.5) +
   annotate("segment", x = 1.85, xend = 1.85, y = 1.95, yend = 1.625,
-           arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = "#89918A", linewidth = 0.5) +
+           arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = COL_NS, linewidth = 0.5) +
   # row 3 left -> right
   annotate("segment", x = 3.55, xend = 4.15, y = 0.90, yend = 0.90,
-           arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = "#89918A", linewidth = 0.5) +
+           arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = COL_NS, linewidth = 0.5) +
   labs(title = "A  NetITH computation") +
   theme_void(base_size = FONT_BASE) +
   theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0,
@@ -117,7 +117,7 @@ pC <- ggplot() +
                                 format(length(nv), big.mark = ","), median(nv))),
     name = NULL) +
   annotate("text", x = -Inf, y = Inf, hjust = -0.08, vjust = 1.2, size = FONT_BASE/.pt,
-           colour = "#6F7A73",
+           colour = COL_REF,
            label = if (mw_p < 0.001) sprintf("Mann-Whitney p=%.1e", mw_p) else sprintf("Mann-Whitney p=%.2f", mw_p)) +
   labs(title = "C  TCGA primary tumour vs. normal",
        x = "NetITH", y = "Density") +

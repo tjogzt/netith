@@ -1,5 +1,7 @@
 # Inclusion and exclusion list
 
+Version: v5.9 (2026-12-28) · Supplementary Figures S1–S17 · 29 SI notes · 30 numbered SI tables · DOI placeholder pending release.
+
 ## Included in `submission/`
 
 | Item | Content | Reason |
@@ -12,7 +14,7 @@
 | `src/` | `network_entropy` (minus `simulate.py`), `benchmarking`, `grn_inference`, `visualization` | Importable library used by tests/scripts |
 | `tests/` | 32 unit tests | Package test suite |
 | `data/` | `collectri_network.csv`, `dataset_registry.json`, `README.md`, `processed/tcga_immune_genes_tpm.csv` | Small, essential public inputs |
-| `figures/` | 52 files: main Fig. 1–4 and Supplementary Fig. S1–S16, PDF + PNG | Formal code-generated figures |
+| `figures/` | 42 files: main Fig. 1–4 and Supplementary Fig. S1–S17, PDF + PNG | Formal code-generated figures |
 | `manuscript/` | Main PDF, SI PDF, cover letter PDF, graphical abstract, eTOC blurb, reporting summary, author biosketches | Must-upload outputs |
 | `results/` | `master_results.yaml`, `focused_genes_collectri.txt` | Small canonical result anchors referenced by scripts |
 | `docs/` | Workflow, configuration inventory, renaming map, comment audit, validation log, inclusion/exclusion | Process documentation |

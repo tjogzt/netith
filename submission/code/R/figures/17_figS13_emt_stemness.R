@@ -107,7 +107,7 @@ pA <- ggplot(emt_d, aes(emt, NetITH)) +
   geom_point(colour = COL_SIG, alpha = 0.4, size = 1.2) +
   geom_smooth(method = "lm", se = FALSE, colour = COL_GDSC, linewidth = 0.5) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4,
-           size = FONT_BASE/.pt, colour = "#6F7A73",
+           size = FONT_BASE/.pt, colour = COL_REF,
            label = sprintf("n=%d", st_emt["n"])) +
   labs(title = sprintf("A  GDSC: EMT vs NetITH\nρ=%.2f, p=%s", st_emt["rho"],
           ifelse(st_emt["p"] < 0.001, sprintf("%.1e", st_emt["p"]), sprintf("%.2f", st_emt["p"]))),
@@ -155,7 +155,7 @@ pB <- ggplot(md, aes(RNAss, netith_bulk)) +
   geom_point(colour = COL_SIG, alpha = 0.3, size = 0.8) +
   geom_smooth(method = "lm", se = FALSE, colour = COL_GDSC, linewidth = 0.5) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4,
-           size = FONT_BASE/.pt, colour = "#6F7A73",
+           size = FONT_BASE/.pt, colour = COL_REF,
            label = sprintf("n=%d", st_m["n"])) +
   labs(title = sprintf("B  TCGA: Stemness vs NetITH\nρ=%.2f, p=%s", st_m["rho"],
           ifelse(st_m["p"] < 0.001, sprintf("%.1e", st_m["p"]), sprintf("%.2f", st_m["p"]))),
@@ -206,8 +206,8 @@ vol <- rbind(
 vol[, neglogp := -log10(pmax(pval, 1e-300))]
 
 pC <- ggplot(vol, aes(rho, neglogp, colour = grp)) +
-  geom_hline(yintercept = -log10(0.05), linetype = "dashed", colour = "#89918A", linewidth = 0.3) +
-  geom_vline(xintercept = 0, colour = "#89918A", linewidth = 0.3) +
+  geom_hline(yintercept = -log10(0.05), linetype = "dashed", colour = COL_NS, linewidth = 0.3) +
+  geom_vline(xintercept = 0, colour = COL_NS, linewidth = 0.3) +
   geom_point(data = vol[grp == "All genes"], alpha = 0.3, size = 0.4) +
   geom_point(data = vol[grp != "All genes"], alpha = 0.85, size = 1.6) +
   geom_text_repel(data = rbind(
@@ -220,7 +220,7 @@ pC <- ggplot(vol, aes(rho, neglogp, colour = grp)) +
                   aes(x = rho, y = neglogp, label = gene, colour = grp), inherit.aes = FALSE,
                   size = FONT_BASE/.pt, fontface = "italic", family = "Arial",
                   box.padding = 0.28, point.padding = 0.22,
-                  min.segment.length = 0, segment.colour = "#6F7A73",
+                  min.segment.length = 0, segment.colour = COL_REF,
                   segment.size = 0.25, bg.colour = "white", bg.r = 0.10,
                   max.overlaps = Inf, seed = SEED) +
   scale_colour_manual(values = setNames(c(COL_NS, COL_EREG, COL_NER),

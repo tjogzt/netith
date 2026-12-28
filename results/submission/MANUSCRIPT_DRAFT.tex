@@ -169,10 +169,10 @@ all 286 drugs and reached significance for 276. This association was
 largely explained by tissue lineage, weakened under other response
 readouts, did not replicate consistently across panels, and did not
 outperform a simpler dispersion baseline. Clinical associations were
-similarly weak. The principal output of this work is an audit framework
-rather than a biomarker: a provisional four-test list (topology-and-sign
-null, scalar baseline, confounding control and external-system transfer)
-that can be applied to proposed network-state scores. For data-intensive
+similarly weak. The principal output of this work is a provisional
+four-test audit list rather than a biomarker: topology-and-sign null,
+scalar baseline, confounding control and external-system transfer,
+proposed for evaluating network-state scores. For data-intensive
 biology, a well-documented negative result that defines where a score
 performs and where it fails can be as informative as a positive finding.
 
@@ -181,8 +181,8 @@ performs and where it fails can be as informative as a positive finding.
 \begin{itemize}
 \tightlist
 \item
-  A transcription-factor network entropy associates with drug response
-  in two panels
+  Network entropy associations are largely between lineages and
+  readout-dependent
 \item
   The association is largely between lineages and weak or absent on
   other readouts
@@ -476,24 +476,24 @@ random-effects pooling with the Hartung--Knapp adjustment (20 cancer
 types with ≥50 events; one tumour sample per patient; 7,822 patients,
 2,742 events\textsuperscript{17}), the pooled estimate was HR=1.029
 {[}0.987--1.072{]} (p=0.171; I²=0.0\%\textsuperscript{18}; prediction
-interval 0.99--1.07); 7/20 cancer types were directionally protective
-and the proportional-hazards test failed in one (GBM) (SI-N27;
-Supplementary Table 31). Top-versus-bottom tertile coding of the same
-data gave HR=1.055 {[}0.960--1.159{]} (p=0.250; I²=0.0\%). Under the
-fixed per-unit original specification (continuous per-unit NetITH coding
-with a ≥10-event inclusion threshold), a random-effects meta-analysis
-(DerSimonian--Laird\textsuperscript{19}; Fig. 2a) across 29 TCGA cancer
-types (10,350 samples, 3,232 events) estimated the hazard ratio at RE
-HR=1.158 {[}0.917--1.462{]} (p=0.217; I²=26.0\%) and FE HR=1.149
-{[}0.950--1.391{]} (p=0.152); direction was protective in 12/29 cancers
-(significant in LAML and UCS) and the estimate was stable under
-Hartung--Knapp correction (95\% CI 0.895--1.499) and
-leave-one-cancer-out analysis (HR 1.12--1.21). Between-cancer
-heterogeneity was not significant in the primary per-SD analysis
-(subgroup moderator test, k=20: F(4,15)=1.68, p=0.207; adenocarcinoma
-HR=1.03 {[}0.95--1.13{]}, squamous/head-and-neck 1.03 {[}0.99--1.07{]},
-brain 1.01 {[}0.22--4.56{]}, other 1.06 {[}0.97--1.17{]}, hematologic
-0.81 {[}0.66--0.99{]}; SI-N22;
+interval 0.99--1.07; Fig. 2a); 7/20 cancer types were directionally
+protective and the proportional-hazards test failed in one (GBM)
+(SI-N27; Supplementary Table 31). Top-versus-bottom tertile coding of
+the same data gave HR=1.055 {[}0.960--1.159{]} (p=0.250; I²=0.0\%).
+Under the fixed per-unit original specification (continuous per-unit
+NetITH coding with a ≥10-event inclusion threshold), a random-effects
+meta-analysis (DerSimonian--Laird\textsuperscript{19}; Supplementary
+Fig. 17) across 29 TCGA cancer types (10,350 samples, 3,232 events)
+estimated the hazard ratio at RE HR=1.158 {[}0.917--1.462{]} (p=0.217;
+I²=26.0\%) and FE HR=1.149 {[}0.950--1.391{]} (p=0.152); direction was
+protective in 12/29 cancers (significant in LAML and UCS) and the
+estimate was stable under Hartung--Knapp correction (95\% CI
+0.895--1.499) and leave-one-cancer-out analysis (HR 1.12--1.21).
+Between-cancer heterogeneity was not significant in the primary per-SD
+analysis (subgroup moderator test, k=20: F(4,15)=1.68, p=0.207;
+adenocarcinoma HR=1.03 {[}0.95--1.13{]}, squamous/head-and-neck 1.03
+{[}0.99--1.07{]}, brain 1.01 {[}0.22--4.56{]}, other 1.06
+{[}0.97--1.17{]}, hematologic 0.81 {[}0.66--0.99{]}; SI-N22;
 \texttt{results/meta\_analysis/continuous/subgroup\_per\_sd.json}). A
 previous decomposition using tertile log-HRs from the archived 20-cancer
 dataset showed stronger lineage heterogeneity (Q=15.4, df=4, p=0.004;
@@ -507,15 +507,15 @@ analysis.
 \centering
 \includegraphics[width=1.00\textwidth]{figures/Fig2_drug_response_clinical.pdf}
 
-{\small \textbf{Figure 2.} Drug response and clinical associations. (A) TCGA pan-cancer survival meta-analysis: per-cancer Cox hazard ratios (HRs; continuous per-unit NetITH coding, original specification; n=10,350 samples, 3,232 events across 29 cancer types; one point per cancer type, ≥10 events per type). Bars: 95\% confidence intervals (CIs); dark points: p<0.05; grey points: p≥0.05 (two-sided Wald); diamond: pooled random-effects (RE) estimate; fixed-effects (FE) estimate given in the annotation. Panel A is the original 29-cancer per-unit specification, not the primary per-SD specification; the primary per-SD specification (20 cancer types, ≥50 events, one tumour per patient) gives pooled RE HR=1.029 [0.987–1.072], p=0.171 (Results; Table 1; SI-N27). (B) GDSC pan-drug resistance: drug-level Spearman ρ between NetITH and ln(IC50) for 286 drugs (one point per drug; per-drug correlations use all available matched cell lines, totalling 1,013 lines across the panel). Pathway-level boxplots (dark green, \#244E45; median and interquartile range) show the 13 pathways with ≥10 drugs (including Unclassified, n=34, and Other, n=28); the remaining 11 minor pathways are pooled (Other/rare, n=60). Points are gold for FDR<0.05 and sage green for FDR≥0.05. 276/286 drugs FDR<0.05 (Benjamini–Hochberg; ≈19 effective independent tests, drug-class level; SI-N3). All drug-level correlations are positive (100\% directional consistency). (C) GSE25066 neoadjuvant chemotherapy (n=306 patients with pathological complete response (pCR) annotation from 508 profiled): pCR rate by NetITH tertile (Low/Mid/High; one bar per tertile, n per bar labelled; tertile bars are descriptive proportions; the OR is from the continuous per-SD model). Text annotation: fixed-network logistic-regression odds ratio (OR; per SD) =0.86 [0.64–1.14], p=0.29 (two-sided Wald); an earlier top-300-gene/62-edge variant gave OR=1.27 (p=0.13), a construction change (see Results). Error bars not shown (tertile rates are proportions with labeled n). (D) IMvigor210 anti-PD-L1 (298 of 348 had response annotation): response rate (complete or partial response (CR/PR)) by NetITH tertile; annotation: univariable OR=0.87 per SD [0.66–1.16], p=0.36 (two-sided Wald). Bars show proportions with labelled n.}
+{\small \textbf{Figure 2.} Drug response and clinical associations. (A) TCGA pan-cancer survival meta-analysis, primary per-SD specification: per-cancer unpenalised Cox hazard ratios (HRs; continuous NetITH scaled per SD within cancer type; 20 cancer types with ≥50 events; 7,822 patients, 2,742 events; one tumour per patient). Bars: 95\% confidence intervals (CIs); dark points: p<0.05; grey points: p≥0.05 (two-sided Wald); diamond: pooled random-effects (RE) estimate (HR=1.029 [0.987–1.072], p=0.171; I²=0.0\%). The earlier 29-cancer per-unit specification is a sensitivity analysis shown in Supplementary Fig. 17 (RE HR=1.158 [0.917–1.462], p=0.217; FE HR=1.149 [0.950–1.391], p=0.152). (B) GDSC pan-drug resistance: drug-level Spearman ρ between NetITH and ln(IC50) for 286 drugs (one point per drug; per-drug correlations use all available matched cell lines, totalling 1,013 lines across the panel). Pathway-level boxplots (dark green, \#244E45; median and interquartile range) show the 13 pathways with ≥10 drugs (including Unclassified, n=34, and Other, n=28); the remaining 11 minor pathways are pooled (Other/rare, n=60). Points are gold for FDR<0.05 and sage green for FDR≥0.05. 276/286 drugs FDR<0.05 (Benjamini–Hochberg; ≈19 effective independent tests, drug-class level; SI-N3). All drug-level correlations are positive (100\% directional consistency). (C) GSE25066 neoadjuvant chemotherapy (n=306 patients with pathological complete response (pCR) annotation from 508 profiled): pCR rate by NetITH tertile (Low/Mid/High; one bar per tertile, n per bar labelled; tertile bars are descriptive proportions; the OR is from the continuous per-SD model). Text annotation: fixed-network logistic-regression odds ratio (OR; per SD) =0.86 [0.64–1.14], p=0.29 (two-sided Wald); an earlier top-300-gene/62-edge variant gave OR=1.27 (p=0.13), a construction change (see Results). Error bars not shown (tertile rates are proportions with labeled n). (D) IMvigor210 anti-PD-L1 (298 of 348 had response annotation): response rate (complete or partial response (CR/PR)) by NetITH tertile; annotation: univariable OR=0.87 per SD [0.66–1.16], p=0.36 (two-sided Wald). Bars show proportions with labelled n.}
 \end{figure}
 
 \textbf{NetITH vs.~TMB.} TMB (MC3 non-silent, 9,104 samples) and NetITH
 are orthogonal in tumours (ρ=0.026 in TCGA and ρ=−0.017 in GDSC, both
-trivial in magnitude (\textbar ρ\textbar≤0.03)). In per-cancer
-continuous Cox models, the NetITH meta-analysis showed RE HR=0.964
-{[}0.923--1.008{]} (p=0.109) with zero heterogeneity in both the
-penalised fits and the unpenalised per-SD analysis above (I²=0.0\%),
+trivial in magnitude (\textbar ρ\textbar≤0.03)). In a sensitivity
+penalised continuous Cox model, the NetITH meta-analysis showed RE
+HR=0.964 {[}0.923--1.008{]} (p=0.109) with zero heterogeneity in both
+the penalised fits and the unpenalised per-SD analysis above (I²=0.0\%),
 whereas TMB gave RE HR=1.059 {[}0.958--1.171{]} (p=0.263) with high
 heterogeneity (I²=70.2\%) and extreme per-cancer swings (KIRC HR=2.38;
 ACC HR=2.08; BLCA HR=0.71). The contrast separates a null pooled
@@ -731,13 +731,14 @@ directions mixed; SI-N11); at the edge level, 656 CollecTRI edges show
 no sign reversals and only 10 group-specific edges (mean
 Δ\textbar ρ\textbar=0.0105; SI-N11). Across a 7-cancer scRNA-seq
 compendium (24,943 cells, 113 patients), patient-level NetITH\_E (a
-Shannon entropy, not the von Neumann score) separates favourable from
-unfavourable outcome (p=0.017; d=0.62, bootstrap 95\% CI 0.37--0.87); a
-single-compendium, exploratory observation not reproduced externally and
-not robust to adjustment for per-patient cell count and cancer type
-(unadjusted OR 1.68 {[}1.06--2.66{]}, p=0.027; adjusted OR 0.72
-{[}0.21--2.43{]}, p=0.59; SI-N22); a Bonferroni correction across five
-related constructions gives p=0.086, so this is reported as an
+Shannon entropy, not the von Neumann score) shows a nominal,
+construction-specific separation between favourable and unfavourable
+outcome (p=0.017; d=0.62, bootstrap 95\% CI 0.37--0.87), not robust to
+adjustment; a single-compendium, exploratory observation not reproduced
+externally and not robust to adjustment for per-patient cell count and
+cancer type (unadjusted OR 1.68 {[}1.06--2.66{]}, p=0.027; adjusted OR
+0.72 {[}0.21--2.43{]}, p=0.59; SI-N22); a Bonferroni correction across
+five related constructions gives p=0.086, so this is reported as an
 effect-size observation. The signal is carried by the Shannon
 formulation alone: von-Neumann variants of the same distribution are
 null (d≤0.08, p≥0.72) and the co-expression variant is inconclusive
@@ -751,16 +752,18 @@ p=2.7×10⁻⁴⁷, descriptive; SI-N11).
 Spatially, on a BRCA Visium section (3,377 spots), spot-level NetITH
 peaks at the invasive margin but is dominated by interface
 microenvironmental cells (ρ=+0.152, nominal p=8.6×10⁻¹⁹; at Xenium
-single-cell resolution the gradient inverts, ρ=−0.091); it is strongly
-autocorrelated (Moran's I≈0.98), and the radial profile is non-monotonic
-with small outer bins (n=52, 19, 6), so it is descriptive at best
-(SI-N12). A valid spatial null has not been established; no spatially
-adjusted p is reported. The ovarian Visium section (4,205 spots; 7,081
-edges; NetITH range 4.09--7.70 versus 9.15--9.55 in BRCA) is a
-second-cancer exploratory observation, with a near-zero nominal radial
-correlation (ρ=−0.017, p=0.28). The CRC/LUAD coverage failure (0--3
-edges) delimits the assay's domain, and the gradient inversion remains a
-hypothesis for multi-section validation.
+single-cell resolution the gradient inverts, ρ=−0.091); spatial analyses
+use a different co-expression construction (806 TFs and 300 targets;
+W=AAᵀ), so these values are not on the 239-node fixed-network scale; it
+is strongly autocorrelated (Moran's I≈0.98), and the radial profile is
+non-monotonic with small outer bins (n=52, 19, 6), so it is descriptive
+at best (SI-N12). A valid spatial null has not been established; no
+spatially adjusted p is reported. The ovarian Visium section (4,205
+spots; 7,081 edges; NetITH range 4.09--7.70 versus 9.15--9.55 in BRCA)
+is a second-cancer exploratory observation, with a near-zero nominal
+radial correlation (ρ=−0.017, p=0.28). The CRC/LUAD coverage failure
+(0--3 edges) delimits the assay's domain, and the gradient inversion
+remains a hypothesis for multi-section validation.
 
 \subsection{Discussion}\label{discussion}
 
@@ -778,21 +781,22 @@ values (d=0.62, p=0.017; exploratory; not robust to covariate
 adjustment, OR 0.72, p=0.59). IMvigor210 showed a resistance-consistent
 OS trend (HR=1.14 per SD {[}1.01--1.28{]}, p=0.036) reported for
 transparency, not interpreted as treatment benefit or harm, with a
-non-significant response association (OR=0.87 per SD, p=0.36), and an
-independent PRISM screen showed no NetITH--sensitivity association
-(median ρ=0.002; 0/1,482 compounds FDR\textless0.05; SI-N19); in CTRPv2
-the association recurs but, as in GDSC, lies largely between lineages
-(SI-N25). Proliferation does not fully account for the drug association
-at the score level: an expression metagene mediates a minority of it
-(SI-D1), and measured doubling time is uncorrelated with NetITH
-(SI-N25), although the attenuation under the growth-rate-corrected
-GR\_AOC readout (CTRPv2, ρ=0.063) is consistent with the ln(IC50)
-readout itself carrying a proliferation component (SI-N19/N25). NetITH
-was uncorrelated with EMT (ρ=0.03, p=0.37, GDSC), weakly negatively with
-stemness\textsuperscript{28} (ρ=−0.14, TCGA), and showed no enrichment
-for persister programs (Fisher p=0.96; Supplementary Fig. 13); it
-captures regulatory-graph spectral dispersion rather than a plasticity
-pathway (SI-D1; Supplementary Table 15).
+non-significant response association (OR=0.87 per SD, p=0.36), and PRISM
+showed no NetITH--sensitivity association under either carried-over log2
+AUC (median ρ=0.002; 0/1,482 compounds FDR\textless0.05) or independent
+frozen-construction re-estimation (median ρ=0.007; 2/1,448; SI-N19); in
+CTRPv2 the association recurs but, as in GDSC, lies largely between
+lineages (SI-N25). Proliferation does not fully account for the drug
+association at the score level: an expression metagene mediates a
+minority of it (SI-D1), and measured doubling time is uncorrelated with
+NetITH (SI-N25), although the attenuation under the
+growth-rate-corrected GR\_AOC readout (CTRPv2, ρ=0.063) is consistent
+with the ln(IC50) readout itself carrying a proliferation component
+(SI-N19/N25). NetITH was uncorrelated with EMT (ρ=0.03, p=0.37, GDSC),
+weakly negatively with stemness\textsuperscript{28} (ρ=−0.14, TCGA), and
+showed no enrichment for persister programs (Fisher p=0.96;
+Supplementary Fig. 13); it captures regulatory-graph spectral dispersion
+rather than a plasticity pathway (SI-D1; Supplementary Table 15).
 
 Relative to existing heterogeneity metrics, NetITH occupies a distinct
 axis, orthogonal to genomic ITH and weakly correlated with Teschendorff
@@ -910,7 +914,9 @@ Evidence
 Cell lines (GDSC) & resistance (higher ln(IC50)); largely lineage-driven
 & 286/286 positive; 276 FDR\textless0.05; lineage-adjusted median
 partial ρ=0.052 (5/286 FDR\textless0.05); median AUC ρ=0.022 \\
-Cell lines (PRISM) & none & median ρ≈0; 0/1,482 FDR\textless0.05 \\
+Cell lines (PRISM) & none & carried-over GDSC NetITH, log2 AUC: median
+ρ=0.002, 0/1,482 FDR\textless0.05; independent frozen-construction
+re-estimation: median ρ=0.007, 2/1,448 FDR\textless0.05 \\
 Cell lines (CTRPv2) & resistance for ln(IC50) and AAC, attenuated on
 growth-corrected GR\_AOC; largely lineage-driven & median ρ=0.194 and
 0.133; GR\_AOC 0.063; lineage-adjusted 0.061, 0.043 and 0.026 (≤1 drug
@@ -1122,6 +1128,61 @@ Single-cell and spatial analyses & Exploratory, descriptive & SI-N11,
 SI-N12 \\
 \end{longtable}
 
+\textbf{Construction decision table.} Table 4 makes each construction
+choice explicit, separating the pre-specified gene set, prior and
+readout from the post hoc selection among the pre-specified z-clip and
+Laplacian candidates; it is the auditable basis for the statement that
+the primary construction was outcome-chosen.
+
+\textbf{Table 4. Construction decisions and their timing.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Decision
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Choice
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Timing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Consequence
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Focused gene set & 239 CollecTRI genes (64 TF-role, 175 target-role) &
+Pre-specified before any GDSC drug association; selected on the 2,000
+most variable genes of an 8,000-cell compendium & Fixed for GDSC and all
+external cohorts; not selected on drug response \\
+Network prior & CollecTRI signed snapshot (42,990 interactions) &
+Pre-specified & Archived with code; no tissue-specific rewiring \\
+Expression transform & Cohort z-score; primary clip ±3 & Clip menu
+(±2/±3/±4/unclipped) pre-specified; ±3 selected after inspecting drug
+association & Selection outcome-chosen; unclipped construction selected
+in 99\% of split-sample discovery halves \\
+Laplacian & Non-normalized D−A & Candidate pre-specified; selected after
+inspecting drug association & Selection outcome-chosen; normalized
+construction gives null association (median ρ=−0.124; 4/286 positive) \\
+Primary readout & GDSC ln(IC50) & Pre-specified primary readout; AUC in
+sensitivity menu & Readout-specific: AUC median ρ=0.022; PRISM null \\
+Discovery panel & GDSC2 (1,013 lines; 286 drugs) & Pre-specified
+discovery panel & CTRPv2 and PRISM used as readout/panel sensitivity,
+not independent pre-registered validation \\
+Split-sample selection & Best of six constructions on each discovery
+half, 200 splits & Post hoc & Selection-adjusted p=0.002; normalized
+construction never discovery-best \\
+Readout/panel sensitivity & CTRPv2 ln(IC50)/AAC; PRISM log2 AUC and
+frozen re-estimation & Post hoc & Association is lineage-, readout- and
+panel-dependent \\
+Single-cell, spatial, NER & Descriptive/exploratory extensions & Post
+hoc, exploratory & Not used to support the four-test audit list \\
+\end{longtable}
+
 \textbf{Illustration and calibration of the audit list.} On a
 six-descriptor census (signaling entropy, differential network entropy,
 TF-activity variance, expression Shannon entropy, MAD, CytoTRACE
@@ -1193,69 +1254,73 @@ pharmacogenomic arena (SI-N21).
   code availability.
 \item
   \textbf{Data and code availability.} All datasets are public and are
-  cited below with their accessions or identifiers, in the format
-  requested by the journal for data citations; the corresponding
-  {[}dataset{]} entries will be finalised in the reference list at the
-  formatting stage.
+  cited below with their accessions or identifiers (accessed
+  2026-12-28); dataset citations are complete and no entry is deferred
+  to the formatting stage.
 
   \begin{itemize}
   \tightlist
   \item
     GDSC2 pharmacogenomic screen (gene expression, IC50):
     https://www.cancerrxgene.org (GDSC2 release; data downloaded
-    2026-07-27)
+    2026-07-27)\textsuperscript{31}
   \item
     TCGA pan-cancer RNA-seq, MC3 mutations (Synapse syn7824274), GISTIC2
     copy number and Illumina 450K methylation: UCSC Xena / GDC
-    (EB++AdjustPANCAN matrix, 11,069 samples)
+    (EB++AdjustPANCAN matrix, 11,069 samples)\textsuperscript{32}
   \item
     DepMap 26Q1 CRISPR (Chronos) dependency: https://depmap.org (version
-    audit in SI-N17)
+    audit in SI-N17)\textsuperscript{33}
   \item
     GSE25066 (GEO), GSE20194 (GEO), GSE131907 (GEO), GSE120575 (GEO),
-    GSE72056 (GEO), GSE123139 (GEO), GSE115978 (GEO)
+    GSE72056 (GEO), GSE123139 (GEO), GSE115978
+    (GEO)\textsuperscript{34,35,36,37,38,39,40}
   \item
     IMvigor210 (NCT02108652; companion RNA-seq through the
-    IMvigor210CoreBiologies R package)
+    IMvigor210CoreBiologies R package)\textsuperscript{41}
   \item
-    DrugComb v1.4 (Zenodo DOI 10.5281/zenodo.11102665)
+    DrugComb v1.4 (Zenodo DOI 10.5281/zenodo.11102665; local copy absent
+    in this working tree, acquired from Zenodo on
+    demand)\textsuperscript{42}
   \item
-    CZ CELLxGENE Discover collection 61e422dd (dataset 134d34af)
+    CZ CELLxGENE Discover collection 61e422dd (dataset
+    134d34af)\textsuperscript{43}
   \item
     CollecTRI signed network (published collection\textsuperscript{11};
-    snapshot of 42,990 interactions archived in the code repository)
+    snapshot of 42,990 interactions archived in the code
+    repository)\textsuperscript{44}
   \item
     CTRPv2 (PharmacoGx PharmacoSet, accessed through
-    ORCESTRA/PharmacoDB)
+    ORCESTRA/PharmacoDB)\textsuperscript{45}
   \item
-    PRISM 19Q4 (DepMap)
+    PRISM 19Q4 (DepMap)\textsuperscript{46}
   \item
     CCLE cell-line annotations
     (https://data.broadinstitute.org/ccle/Cell\_lines\_annotations\_20181226.txt)
   \item
-    10x Visium (BRCA, OV) and Xenium (breast IDC) public sections
+    10x Visium (BRCA, OV) and Xenium (breast IDC) public
+    sections\textsuperscript{47}
   \end{itemize}
 
   Processed NetITH matrices (Supplementary Tables 1--2) and calibrated
   values are provided as Supplementary Data and are archived in the
-  Zenodo v5.8 record (DOI 10.5281/zenodo.25533767; 2026-12-22); that
-  frozen snapshot predates the current Supplementary Fig. 16 addition.
+  Zenodo v5.9 record (DOI to be assigned on release; 2026-12-28), which
+  includes Supplementary Fig. 16 and all current figure scripts.
 
   All custom analysis code (Python; complete pipeline runs in
   \textasciitilde3 h on a standard workstation) is available at
-  https://github.com/tjogzt/netith, with a frozen v5.8 snapshot of code
-  and processed data archived at Zenodo (DOI 10.5281/zenodo.25533767;
-  2026-12-22); the current submission includes Supplementary Fig. 16,
-  added after that snapshot, and the environment locked in
-  \texttt{environment.yml}. A reviewer-accessible private archive
-  containing the tagged code, processed matrices and expected-output
-  checksums is provided to editors and reviewers, in line with journal
-  policy that code central to the conclusions be available during
-  review. Reproducibility from raw data to every figure is documented in
-  the repository README with per-figure commands and source-data files.
-  The readout-panel, random-sub-network, per-SD TCGA meta-analysis,
-  doubling-time-adjustment and growth-rate-metric analyses are
-  implemented in \texttt{code/R/19\_readout\_panels.R},
+  https://github.com/tjogzt/netith, with a frozen v5.9 snapshot of code
+  and processed data archived at Zenodo (DOI to be assigned on release;
+  2026-12-28), including Supplementary Fig. 16, and the environment
+  locked in \texttt{environment.yml}. A reviewer-accessible private
+  archive containing the tagged code, processed matrices and
+  expected-output checksums is provided to editors and reviewers, in
+  line with journal policy that code central to the conclusions be
+  available during review. Reproducibility from raw data to every figure
+  is documented in the repository README with per-figure commands and
+  source-data files. The readout-panel, random-sub-network, per-SD TCGA
+  meta-analysis, doubling-time-adjustment and growth-rate-metric
+  analyses are implemented in \texttt{code/R/19\_readout\_panels.R},
   \texttt{20\_random\_subnetwork\_control.R},
   \texttt{21\_tcga\_continuous\_meta.R},
   \texttt{22\_doubling\_time\_adjustment.R} and
@@ -1437,7 +1502,7 @@ Q.S.).
 
 \subsection{Supplemental information}\label{supplemental-information}
 
-Supplemental information (28 notes, 30 rendered tables, 16 figures) can
+Supplemental information (29 notes, 30 numbered tables, 17 figures) can
 be found online alongside this article.
 
 \subsection{REFERENCES}\label{references}
@@ -1576,6 +1641,81 @@ be found online alongside this article.
   Gulati, G. S. et al.~(2020). Single-cell transcriptional diversity is
   a hallmark of developmental potential. \emph{Science} \textbf{367},
   405--411. https://doi.org/10.1126/science.aax0249
+\item
+  {[}dataset{]} Wellcome Sanger Institute. (2026). Genomics of Drug
+  Sensitivity in Cancer (GDSC2): drug response and gene expression.
+  https://www.cancerrxgene.org (accessed 2026-12-28).
+\item
+  {[}dataset{]} The Cancer Genome Atlas Research Network. (2026). TCGA
+  pan-cancer RNA-seq, MC3 mutations, GISTIC2 copy number and Illumina
+  450K methylation. UCSC Xena / GDC, https://xenabrowser.net/ (accessed
+  2026-12-28).
+\item
+  {[}dataset{]} Broad Institute. (2026). DepMap 26Q1: Chronos
+  gene-effect and cell-line metadata. https://depmap.org (accessed
+  2026-12-28).
+\item
+  {[}dataset{]} National Center for Biotechnology Information. (2026).
+  Gene Expression Omnibus accession GSE25066.
+  https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE25066 (accessed
+  2026-12-28).
+\item
+  {[}dataset{]} National Center for Biotechnology Information. (2026).
+  Gene Expression Omnibus accession GSE20194.
+  https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE20194 (accessed
+  2026-12-28).
+\item
+  {[}dataset{]} National Center for Biotechnology Information. (2026).
+  Gene Expression Omnibus accession GSE131907.
+  https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131907 (accessed
+  2026-12-28).
+\item
+  {[}dataset{]} National Center for Biotechnology Information. (2026).
+  Gene Expression Omnibus accession GSE120575.
+  https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE120575 (accessed
+  2026-12-28).
+\item
+  {[}dataset{]} National Center for Biotechnology Information. (2026).
+  Gene Expression Omnibus accession GSE72056.
+  https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE72056 (accessed
+  2026-12-28).
+\item
+  {[}dataset{]} National Center for Biotechnology Information. (2026).
+  Gene Expression Omnibus accession GSE123139.
+  https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE123139 (accessed
+  2026-12-28).
+\item
+  {[}dataset{]} National Center for Biotechnology Information. (2026).
+  Gene Expression Omnibus accession GSE115978.
+  https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE115978 (accessed
+  2026-12-28).
+\item
+  {[}dataset{]} IMvigor210CoreBiologies. (2026). IMvigor210 companion
+  RNA-seq (NCT02108652). R package (accessed 2026-12-28).
+\item
+  {[}dataset{]} DrugComb. (2026). DrugComb v1.4. Zenodo,
+  https://doi.org/10.5281/zenodo.11102665 (local copy absent in this
+  working tree; acquired from Zenodo on demand; accessed 2026-12-28).
+\item
+  {[}dataset{]} CZ CELLxGENE Discover. (2026). Collection 61e422dd,
+  dataset 134d34af. https://cellxgene.cziscience.com/ (accessed
+  2026-12-28).
+\item
+  {[}dataset{]} CollecTRI. (2026). CollecTRI signed
+  transcription-factor-target network, snapshot of 42,990 interactions
+  archived in data/collectri\_network.csv. Corresponds to the published
+  resource cited as ref. 11; this entry cites the archived dataset
+  snapshot (accessed 2026-12-28).
+\item
+  {[}dataset{]} ORCESTRA/PharmacoDB. (2026). CTRPv2 PharmacoGx
+  PharmacoSet. https://pharmacodb.ca/ (accessed 2026-12-28).
+\item
+  {[}dataset{]} DepMap. (2026). PRISM Repurposing 19Q4 secondary screen.
+  https://depmap.org/portal/prism/ (accessed 2026-12-28).
+\item
+  {[}dataset{]} 10x Genomics. (2026). Public Visium (BRCA, OV) and
+  Xenium (breast IDC) spatial sections.
+  https://www.10xgenomics.com/datasets (accessed 2026-12-28).
 \end{enumerate}
 
 \end{document}

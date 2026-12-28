@@ -59,7 +59,7 @@ pC <- ggplot(df, aes(x = rho_with_full, y = "", size = n_edges)) +
   geom_jitter(height = 0.13, width = 0, stroke = 0, alpha = 0.55,
               colour = COL_NETITH, seed = 49) +
   geom_vline(xintercept = median(df$rho_with_full), linetype = "dotted",
-             colour = "#6F7A73", linewidth = 0.5) +
+             colour = COL_REF, linewidth = 0.5) +
   scale_x_continuous(limits = c(0.34, 0.86), breaks = c(0.4, 0.5, 0.6, 0.7, 0.8)) +
   scale_size_continuous(range = c(1.1, 3.4), breaks = c(200, 300, 400),
                         name = "Retained edges") +

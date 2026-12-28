@@ -5,7 +5,7 @@ Project : NetITH — spectral-entropy descriptor of transcription-factor network
 Author  : NetITH Project Team
 Created : 2026-09-05
 Inputs  : results/depmap/spatial_visium_netith.csv (BRCA Visium spot-level NetITH),
-          results/depmap/spatial_visium_OV_netith.csv (ovarian negative control)
+          results/depmap/spatial_visium_OV_netith.csv (ovarian second-cancer exploratory section)
 Outputs : results/depmap/spatial_autocorrelation.json
 Pipeline: replication stage — see repository README
 """
@@ -85,7 +85,9 @@ for label, path in [("BRCA", os.path.join(ROOT, "results", "depmap", "spatial_vi
                   "block_perm_empirical_p": float(emp_p),
                   "block_perm_null_mean": float(nulls.mean()),
                   "block_perm_null_sd": float(nulls.std()),
-                  "n_blocks": int(len(np.unique(block)))}
+                  "n_blocks": int(len(np.unique(block))),
+                  "block_permutation_valid": False,
+                  "block_permutation_note": "Within-block shuffle (10x10 blocks) preserves block means and does not test the radial gradient; empirical p withdrawn."}
     print(f"[{label}] n={len(df)} rho={rho_nom:.3f} p_nom={p_nom:.2e} Moran I={mi:.3f} "
           f"block-perm emp_p={emp_p:.3f} (null {nulls.mean():.3f}+-{nulls.std():.3f})")
 

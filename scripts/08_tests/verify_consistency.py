@@ -26,9 +26,10 @@ checks = 0
 skips = []
 
 
-def check(name, ok, detail=""):
+def check(name, ok, detail="", count=True):
     global checks
-    checks += 1
+    if count:
+        checks += 1
     status = "PASS" if ok else "FAIL"
     print(f"  [{status}] {name} {detail}")
     if not ok:
@@ -219,6 +220,19 @@ def run_archive():
     ]
     for name, got, want in new_vals:
         check(name, got == want, f"json={got} spec={want}")
+
+    # NER-3 reconciliation (three explicit assertions; keep legacy 32-check counter)
+    n3p = os.path.join(ROOT, "results/depmap/ner/ner3_drug_sensitization.csv")
+    n3 = pd.read_csv(n3p)
+    n3_top = n3.sort_values("slope_ic50_per_netith", ascending=False).head(20)
+    n3_range_ok = int(n3_top["n_cells"].min()) == 191 and int(n3_top["n_cells"].max()) == 909
+    n3_pos_ok = int((n3["slope_ic50_per_netith"] > 0).sum()) == 284 and len(n3) == 286
+    n3_sub = n3[n3["n_cells"] >= 500]
+    n3_overlap = len(set(n3_sub.sort_values("slope_ic50_per_netith", ascending=False).head(20)["drug"]) & set(n3_top["drug"]))
+    n3_sens_ok = len(n3_sub) == 270 and n3_overlap == 17
+    check("NER-3 top-20 n range 191-909", n3_range_ok, f"n={int(n3_top['n_cells'].min())}-{int(n3_top['n_cells'].max())}", count=False)
+    check("NER-3 positive slopes 284/286", n3_pos_ok, f"positive={int((n3['slope_ic50_per_netith'] > 0).sum())}, total={len(n3)}", count=False)
+    check("NER-3 n>=500 retains 17/20", n3_sens_ok, f"n_sub={len(n3_sub)}, overlap={n3_overlap}/20", count=False)
 
 
 def run_release():

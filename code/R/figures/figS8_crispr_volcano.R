@@ -43,10 +43,10 @@ pA <- ggplot(cr, aes(rho_crispr_netith, neg_log_p, colour = dir)) +
                   inherit.aes = FALSE, size = FONT_BASE/.pt, fontface = "italic",
                   colour = "black", seed = SEED, box.padding = 0.35,
                   point.padding = 0.20, min.segment.length = 0,
-                  segment.colour = "#89918A", segment.size = 0.25,
+                  segment.colour = COL_NS, segment.size = 0.25,
                   max.overlaps = Inf) +
-  geom_hline(yintercept = -log10(bonf), linetype = "dashed", colour = "#89918A", linewidth = 0.3) +
-  geom_vline(xintercept = 0, colour = "#89918A", linewidth = 0.3) +
+  geom_hline(yintercept = -log10(bonf), linetype = "dashed", colour = COL_NS, linewidth = 0.3) +
+  geom_vline(xintercept = 0, colour = COL_NS, linewidth = 0.3) +
   scale_colour_manual(values = c("\u03c1 > 0" = COL_NER, "\u03c1 < 0" = COL_SIG,
                                  "n.s." = COL_NS), name = NULL) +
   guides(colour = guide_legend(override.aes = list(size = 2, alpha = 1))) +
@@ -54,7 +54,7 @@ pA <- ggplot(cr, aes(rho_crispr_netith, neg_log_p, colour = dir)) +
                      breaks = c(-0.3, -0.15, 0, 0.15, 0.3)) +
   scale_y_continuous(limits = c(0, 19.2), breaks = c(0, 5, 10, 15)) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt,
-           fontface = "plain", colour = "#244E45", lineheight = 0.95,
+           fontface = "plain", colour = COL_NETITH, lineheight = 0.95,
            label = sprintf("%d genes\nBonferroni %.1e", n_sig, bonf)) +
   labs(title = "CRISPR\u2013NetITH genome-wide (DepMap)",
        x = "\u03c1 (CRISPR Chronos vs. NetITH)",

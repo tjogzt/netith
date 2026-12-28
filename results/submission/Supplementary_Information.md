@@ -76,7 +76,7 @@ The fixed-network analyses differ from the definition only by which of the 239 f
 
 #### Multi-Cancer Meta-Analysis
 
-**TCGA survival analysis.** The primary specification scales NetITH per SD within cancer type and fits unpenalised Cox proportional-hazards models (lifelines 0.30.0) for each of the 20 TCGA cancer types with ≥50 events (one tumour sample per patient; 7,822 patients, 2,742 events[S20]) using the fixed 239-gene signed construction; random-effects meta-analysis uses REML with the Hartung–Knapp adjustment (RE HR=1.029, 95% CI 0.987–1.072, p=0.171; I²=0.0%[S21]; 7/20 cancers directionally protective; proportional-hazards test fails in GBM; SI-N27; Supplementary Table 31). The fixed per-unit original specification, continuous per-unit coding with a ≥10-event threshold (29 cancer types, 10,350 samples, 3,232 events), gives DerSimonian–Laird[S22] RE HR=1.158 [0.917–1.462], p=0.217; FE HR=1.149 [0.950–1.391], p=0.152; I²=26.0% (Fig. 2a). Egger's regression test[S23] for this specification gives egger_p=0.734, and leave-one-cancer-out estimates fall between 1.12 and 1.21. The I²=0% reported in the penalised continuous models reflects the ridge penalty, not evidence of homogeneity.
+**TCGA survival analysis.** The primary specification scales NetITH per SD within cancer type and fits unpenalised Cox proportional-hazards models (lifelines 0.30.0) for each of the 20 TCGA cancer types with ≥50 events (one tumour sample per patient; 7,822 patients, 2,742 events[S20]) using the fixed 239-gene signed construction; random-effects meta-analysis uses REML with the Hartung–Knapp adjustment (RE HR=1.029, 95% CI 0.987–1.072, p=0.171; I²=0.0%[S21]; 7/20 cancers directionally protective; proportional-hazards test fails in GBM; SI-N27; Supplementary Table 31). The fixed per-unit original specification, continuous per-unit coding with a ≥10-event threshold (29 cancer types, 10,350 samples, 3,232 events), gives DerSimonian–Laird[S22] RE HR=1.158 [0.917–1.462], p=0.217; FE HR=1.149 [0.950–1.391], p=0.152; I²=26.0% (Supplementary Fig. 17). Egger's regression test[S23] for this specification gives egger_p=0.734, and leave-one-cancer-out estimates fall between 1.12 and 1.21. The I²=0% reported in the penalised continuous models reflects the ridge penalty, not evidence of homogeneity.
 
 **TMB computation.** Per-sample tumour mutation burden was computed as the count of non-silent mutations from the TCGA MC3 v0.2.8 nonsilentGene matrix (9,104 samples × 40,543 genes; Synapse syn7824274). Values were log2(x+1)-transformed and Z-scored for Cox modeling. Head-to-head comparison used parallel univariate (NetITH alone, TMB alone), bivariate (NetITH+TMB), and multivariate (NetITH+TMB+age+AJCC stage+gender) Cox models per cancer type, followed by separate random-effects meta-analyses for each metric.
 
@@ -435,6 +435,19 @@ The GDSC rows are recomputed on a common 918-line name-matched set (ambiguous no
 Because the non-normalized Laplacian and the z-clip threshold were chosen after inspecting the drug association (main text, Definition), we quantified selection optimism and selection-aware inference with a repeated split-sample procedure (`scripts/02_controls/run_construction_selection_splits_full_menu.py`; `results/control/construction_selection_split_full_menu.json`, `construction_selection_splits_full_menu.csv`, `construction_selection_scores_full_menu.csv`; the earlier five-candidate run is retained as `construction_selection_split.json`). Six candidate constructions were recomputed on the 1,013 GDSC cell lines: signed expression-weighted Laplacians with z-clip ±2, ±3, ±4 or no clipping, the unsigned |w| construction with ±3, and the symmetric normalized Laplacian of SI-N18. In each of 200 random 50/50 splits (seed 49), the construction with the highest discovery-half median per-drug Spearman ρ was selected on one half and evaluated on the held-out half; a label-permutation null (100 permutations of the ln(IC50) labels × 5 splits = 500 null splits) was passed through the same select-on-discovery/evaluate-on-test procedure.
 
 Full-data medians reproduced the values in SI-N14: signed z-clip ±3 0.232 (286/286 positive), ±2 0.185 (285/286), ±4 0.247 (286/286), unclipped 0.259 (286/286), unsigned 0.174 (283/286), and normalized −0.124 (4/286; SI-N18). The selection procedure chose the unclipped signed construction in 99% of splits and the ±4 construction in 1%; no split selected the primary ±3 construction or the normalized construction as discovery-best. The normalized candidate's discovery-half median ρ averaged −0.121 (range −0.177 to −0.058), so its inclusion cannot change the selected construction. The selected construction's held-out median ρ averaged 0.258 (2.5th–97.5th percentile of split values 0.219–0.305), with 99.2% of drugs positive on average; the mean selection optimism (discovery median minus held-out median) was −0.004. The primary construction's own held-out median was 0.231. Under the label-permutation null the selected construction's held-out median ρ averaged −0.003 (95% range −0.066 to 0.059), giving a selection-adjusted p=0.002 (one-sided, 500 null splits), identical to the five-candidate run. The drug association is therefore not explained by construction selection across these six variants, although it remains conditional on the construction family because the normalized construction itself yields a null association, and it is largely lineage-driven (main text; SI-N3).
+### SI-N29 · Reporting-guideline comparison: TRIPOD, REMARK, PROBAST and the four-test audit list
+
+The four-test list is not proposed as a replacement for established reporting or risk-of-bias frameworks. TRIPOD addresses reporting of clinical prediction-model studies, REMARK addresses reporting of tumour-marker prognostic studies, and PROBAST addresses risk of bias and applicability of prediction-model studies. Their core items overlap with Tests 2–4 (pre-specified predictors, confounding, calibration/performance, external validation), but none provides an explicit computational null for a network prior. The incremental, network-specific content of the four-test list is Test 1: a degree-preserving rewired topology with permuted signed weights, plus the negative-control scalar baseline; the remaining tests are adapted from the existing prediction-model/validation logic rather than claimed as new.
+
+| Framework (focus) | What it already covers | Relation to the four-test list |
+|---|---|---|
+| TRIPOD (reporting of prediction-model studies) | Pre-specification, participants, predictors, outcome, sample size, missing data, model development, performance, calibration, validation, limitations | Overlaps Tests 2–4 (baseline, confounding, external validation); does not require a topology+sign null or a degree-preserving rewired-network null |
+| REMARK (reporting of tumour-marker prognostic studies) | Hypothesis, specimen/assay details, cut-points, confounding, effect estimates, validation, limitations | Overlaps Test 3 and clinical transfer language; does not address a network-state descriptor or its graph null |
+| PROBAST (risk of bias/applicability of prediction-model studies) | Participants, predictors, outcome, analysis; bias/applicability signalling | Overlaps confounding and analysis-bias screening; does not specify a computational null for curated network topology/sign |
+| Four-test audit list (this work) | Reporting precondition; Test 1 topology+sign null; Test 2 scalar dispersion baseline; Test 3 purity/depth confounding; Test 4 external-system transfer | Network-specific addition is Test 1 (degree-preserving rewired null with shuffled signed weights) plus an explicit same-gene scalar negative control; Tests 2–4 are adapted from existing prediction-model/validation practice |
+
+This comparison is a positioning aid, not a validated mapping; the audit list was illustrated on NetITH and one pharmacogenomic arena and requires external calibration (SI-N21).
+
 ## SI Discussion
 
 
@@ -459,10 +472,10 @@ Waddington's epigenetic landscape offers one interpretation: high-NetITH tumours
 
 1. Cover (this page)
 2. Supplementary Methods (SI-M1–SI-M4)
-3. Supplementary Notes (SI-N1–SI-N28; SI-N0 is a navigation note)
+3. Supplementary Notes (SI-N1–SI-N29; SI-N0 is a navigation note)
 4. Supplementary Discussion (SI-D1–SI-D3)
-5. Supplementary Figures S1–S16 (embedded)
-6. Supplementary Tables S1–S31 (30 rendered tables; Table 28 is not used)
+5. Supplementary Figures S1–S17 (embedded)
+6. Supplementary Tables S1–S31 (30 numbered tables; Table 28 is not used, plus the SI-N29 comparison table)
 7. Code Map
 
 
@@ -503,7 +516,7 @@ Per-dataset stage counts from raw profiling to reported analysis sets (GDSC, TCG
 
 ![Supplementary Figure 6](figures/FigS6_descriptor_census.png)
 
-## Supplementary Figure Legends (Figs S7–S16)
+## Supplementary Figure Legends (Figs S7–S17)
 
 ![Supplementary Figure 7](figures/FigS7_causal_graph.png)
 
@@ -548,10 +561,15 @@ Per-dataset stage counts from raw profiling to reported analysis sets (GDSC, TCG
 **Supplementary Fig. 16: Guide-pseudobulk cross-validation of direct AP-1 CRISPRi (official Replogle K562 bulk file).** (A) NetITH effect of AP-1-family guides versus the 585 non-targeting controls present in the official figshare bulk pseudobulk (`K562_gwps_normalized_bulk_01.h5ad`, figshare 20029387 file 35773217, retrieved via Zenodo mirror record 14237197 (`source_data.zip`)): control-centered ΔNetITH in bits; per-target error bars reflect control sampling only (1–2 guides per target, so guide-level sampling uncertainty is not included and single-guide rows must be read against the shaded band, which spans ±1 SD of the 10,663 other-gene guides). The three most extreme single guides point in opposite directions (*JUN* −0.23, *FOSL1* +0.23, *ATF3* +0.27 bits), and the pooled 10-guide AP-1 effect is +0.021 bits (bootstrap 95% CI −0.070 to +0.112; Mann–Whitney p=0.81); null, consistent with the single-cell analysis (d=+0.01, p=0.55). (B) On-target knockdown efficiency per guide from the official `fold_expr` column (100%×(1−fold)): *JUN* 77%, *JUNB* 89%, *ATF3* 94%, *FOSL1* 73%, *FOS-P1* 100%; *FOS-P2* and *FOSB-P2* show amplification (negative values), confirming the perturbation library is active and that the null in (A) is not a knockdown-failure artifact. (C) Genome-wide calibration: bulk-level NetITH (54/239 focused genes, 104 CollecTRI edges) versus knockdown efficiency across all 10,435 gene guides (hexbin; log10(fold_expr + 1e-4) x-axis); the 1,385 guides with fold_expr=0 (log-floor x=−4) are omitted from the plot; all correlations still use all 10,435 guides; Spearman r=−0.003 (p=0.80), and within the effective-knockdown subset (fold<0.5, n=8,783) r=0.001 (p=0.89); within this 54-gene subnet and metric, NetITH shows no detectable relation to knockdown efficiency, mirroring the essential-library screen. Source: `scripts/P01_supplement/fig_S16_gwps_bulk_crossval.py`; `results/P01_supplement/k562_gwps_bulk_netith_rawbits.csv` (raw Δbits, including the pooled row) and `k562_gwps_bulk_kd_calibration.json`. The `d` column in `k562_gwps_bulk_netith_crossval.csv` and `k562_gwps_bulk_netith_crossval_summary.json` is Cohen's d (undefined for n=1), not the plotted Δbits.
 
 
+\clearpage
+
+![Supplementary Figure 17](figures/FigS17_tcga_original_spec_forest.png)
+
+**Supplementary Fig. 17: TCGA pan-cancer survival under the original 29-cancer per-unit specification (sensitivity analysis).** Per-cancer Cox hazard ratios and 95% CIs for continuous per-unit NetITH coding with the ≥10-event inclusion threshold (29 cancer types; 10,350 samples; 3,232 events; one point per cancer type). Bars: 95% CIs; dark points: p<0.05; grey points: p≥0.05 (two-sided Wald); diamond: DerSimonian–Laird random-effects estimate (RE HR=1.158 [0.917–1.462], p=0.217; I²=26.0%); fixed-effects HR=1.149 [0.950–1.391], p=0.152. This is the original specification, not the primary per-SD analysis; the primary 20-cancer per-SD forest is Fig. 2A (RE HR=1.029 [0.987–1.072], p=0.171). Source: `code/R/figures/figS17_tcga_original_forest.R`; `results/tcga/tcga_survival_results_fixed.csv`; `results/tcga/multicancer_meta_analysis_fixed.csv`.
 
 ## Supplementary Tables
 
-Large matrices (Supplementary Tables 1–2 and other multi-thousand-row tables) form the Supplementary Data package deposited with the final article (the Zenodo v5.8 record, DOI 10.5281/zenodo.25533767, 2026-12-22, predates the current Supplementary Fig. 16 addition); each file's SHA-256 checksum is listed below and in `DATA_PACKAGE_MANIFEST.md` so that the SI-referenced file can be verified against the deposited copy. Small tables are rendered below where informative.
+Large matrices (Supplementary Tables 1–2 and other multi-thousand-row tables) form the Supplementary Data package deposited with the final article (the Zenodo v5.9 record (DOI to be assigned on release, 2026-12-28), which includes Supplementary Fig. 16); each file's SHA-256 checksum is listed below and in `DATA_PACKAGE_MANIFEST.md` so that the SI-referenced file can be verified against the deposited copy. Small tables are rendered below where informative.
 
 **Supplementary Table 27. NetITH construction variants.**
 
