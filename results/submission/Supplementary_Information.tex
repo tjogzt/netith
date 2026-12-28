@@ -2416,23 +2416,24 @@ ablation \textless1\%; Dixit 27-TF screen within 0.14 SD). Because the
 HF mirror stores only expression tokens, knockdown efficacy could not be
 read off the mirror; the official figshare bulk pseudobulk file
 (\texttt{K562\_gwps\_normalized\_bulk\_01.h5ad}, figshare 20029387 file
-35773217, retrieved via the Zenodo mirror record 14237197) now resolves
-this. Its guide-level \texttt{fold\_expr} confirms effective on-target
-knockdown: JUN 0.226 (77\% KD), JUNB 0.106 (89\%), ATF3 0.058 (94\%),
-FOSL1 0.267 (73\%), FOS-P1 0.0 (100\%). Recomputing NetITH on the 54/239
-focused genes measurable in that file's 8,248-gene vocabulary (104
-CollecTRI edges) at guide-pseudobulk resolution (11,258 guides,
-including 585 non-targeting controls present in the file) reproduces the
-null: the 10 AP-1-family guides differ from non-targeting controls by
-d=+0.15 pooled SD (bootstrap 95\% CI -0.46 to +0.78; Mann-Whitney
-p=0.81), with per-target differences within noise (largest ATF3, n=1,
-raw p=0.024, unadjusted for 8 tests). A genome-wide calibration across
-all 10,435 gene guides finds no association between knockdown efficiency
-and bulk-level NetITH (Spearman r=-0.003, p=0.80; effective-KD subset
-fold\textless0.5, n=8,783: r=0.001, p=0.89). Direct AP-1 CRISPRi, now
-with verified knockdown efficacy, therefore does not detectably change
-NetITH at either single-cell (d=+0.01, p=0.55) or guide-pseudobulk
-(d=+0.15, p=0.81) resolution (Supplementary Fig. 16). Outputs:
+35773217, retrieved via the Zenodo mirror record 14237197
+(\texttt{source\_data.zip})) now resolves this. Its guide-level
+\texttt{fold\_expr} confirms effective on-target knockdown: JUN 0.226
+(77\% KD), JUNB 0.106 (89\%), ATF3 0.058 (94\%), FOSL1 0.267 (73\%),
+FOS-P1 0.0 (100\%). Recomputing NetITH on the 54/239 focused genes
+measurable in that file's 8,248-gene vocabulary (104 CollecTRI edges) at
+guide-pseudobulk resolution (11,258 guides, including 585 non-targeting
+controls present in the file) reproduces the null: the 10 AP-1-family
+guides differ from non-targeting controls by d=+0.15 pooled SD
+(bootstrap 95\% CI -0.46 to +0.78; Mann-Whitney p=0.81), with per-target
+differences within noise (largest ATF3, n=1, raw p=0.024, unadjusted for
+8 tests). A genome-wide calibration across all 10,435 gene guides finds
+no association between knockdown efficiency and bulk-level NetITH
+(Spearman r=-0.003, p=0.80; effective-KD subset fold\textless0.5,
+n=8,783: r=0.001, p=0.89). Direct AP-1 CRISPRi, now with verified
+knockdown efficacy, therefore does not detectably change NetITH at
+either single-cell (d=+0.01, p=0.55) or guide-pseudobulk (d=+0.15,
+p=0.81) resolution (Supplementary Fig. 16). Outputs:
 \texttt{results/P01\_supplement/gwps\_ap1\_netith.csv},
 \texttt{gwps\_ap1\_summary.json}, \texttt{gwps\_netith\_cells.npz},
 \texttt{k562\_gwps\_bulk\_netith\_crossval.csv},
@@ -3257,32 +3258,38 @@ direct AP-1 CRISPRi (official Replogle K562 bulk file).} (A) NetITH
 effect of AP-1-family guides versus the 585 non-targeting controls
 present in the official figshare bulk pseudobulk
 (\texttt{K562\_gwps\_normalized\_bulk\_01.h5ad}, figshare 20029387 file
-35773217, retrieved via Zenodo record 14237197): control-centered
-ΔNetITH in bits; per-target error bars reflect control sampling only
-(1--2 guides per target, so guide-level sampling uncertainty is not
-included and single-guide rows must be read against the shaded band,
-which spans ±1 SD of the 10,663 other-gene guides). The three most
-extreme single guides point in opposite directions (\emph{JUN} −0.23,
-\emph{FOSL1} +0.23, \emph{ATF3} +0.27 bits), and the pooled 10-guide
-AP-1 effect is +0.021 bits (bootstrap 95\% CI −0.070 to +0.112;
-Mann--Whitney p=0.81); null, consistent with the single-cell analysis
-(d=+0.01, p=0.55). (B) On-target knockdown efficiency per guide from the
-official \texttt{fold\_expr} column (100\%×(1−fold)): \emph{JUN} 77\%,
+35773217, retrieved via Zenodo mirror record 14237197
+(\texttt{source\_data.zip})): control-centered ΔNetITH in bits;
+per-target error bars reflect control sampling only (1--2 guides per
+target, so guide-level sampling uncertainty is not included and
+single-guide rows must be read against the shaded band, which spans ±1
+SD of the 10,663 other-gene guides). The three most extreme single
+guides point in opposite directions (\emph{JUN} −0.23, \emph{FOSL1}
++0.23, \emph{ATF3} +0.27 bits), and the pooled 10-guide AP-1 effect is
++0.021 bits (bootstrap 95\% CI −0.070 to +0.112; Mann--Whitney p=0.81);
+null, consistent with the single-cell analysis (d=+0.01, p=0.55). (B)
+On-target knockdown efficiency per guide from the official
+\texttt{fold\_expr} column (100\%×(1−fold)): \emph{JUN} 77\%,
 \emph{JUNB} 89\%, \emph{ATF3} 94\%, \emph{FOSL1} 73\%, \emph{FOS-P1}
 100\%; \emph{FOS-P2} and \emph{FOSB-P2} show amplification (negative
 values), confirming the perturbation library is active and that the null
 in (A) is not a knockdown-failure artifact. (C) Genome-wide calibration:
 bulk-level NetITH (54/239 focused genes, 104 CollecTRI edges) versus
 knockdown efficiency across all 10,435 gene guides (hexbin;
-log10(fold+1e-04) x-axis); the 1,385 guides with fold\_expr=0 (log-floor
-x=−4) are omitted from the plot; all correlations still use all 10,435
-guides; Spearman r=−0.003 (p=0.80), and within the effective-knockdown
-subset (fold\textless0.5, n=8,783) r=0.001 (p=0.89); the subnet is
-insensitive to essentially any single-gene knockdown, mirroring the
-essential-library screen. Source:
+log10(fold\_expr + 1e-4) x-axis); the 1,385 guides with fold\_expr=0
+(log-floor x=−4) are omitted from the plot; all correlations still use
+all 10,435 guides; Spearman r=−0.003 (p=0.80), and within the
+effective-knockdown subset (fold\textless0.5, n=8,783) r=0.001 (p=0.89);
+within this 54-gene subnet and metric, NetITH shows no detectable
+relation to knockdown efficiency, mirroring the essential-library
+screen. Source:
 \texttt{scripts/P01\_supplement/fig\_S16\_gwps\_bulk\_crossval.py};
-\texttt{results/P01\_supplement/k562\_gwps\_bulk\_netith\_crossval.csv},
-\texttt{k562\_gwps\_bulk\_kd\_calibration.json}.
+\texttt{results/P01\_supplement/k562\_gwps\_bulk\_netith\_rawbits.csv}
+(raw Δbits, including the pooled row) and
+\texttt{k562\_gwps\_bulk\_kd\_calibration.json}. The \texttt{d} column
+in \texttt{k562\_gwps\_bulk\_netith\_crossval.csv} and
+\texttt{k562\_gwps\_bulk\_netith\_crossval\_summary.json} is Cohen's d
+(undefined for n=1), not the plotted Δbits.
 
 \subsection{Supplementary Tables}\label{supplementary-tables}
 
