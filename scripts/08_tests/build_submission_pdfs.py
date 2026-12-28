@@ -96,6 +96,7 @@ def build_manuscript():
             par_end = len(tex)
         w = FIG_W[n]
         cap = escape_tex(legends[n])
+        cap = re.sub(r"\*([^*]+)\*", r"\\textit{\1}", cap)
         flt = ("\n\n\\begin{figure}[htbp]\n\\centering\n"
                "\\includegraphics[width=%.2f\\textwidth]{figures/%s}\n\n"
                "{\\small\\setlength{\\leftskip}{0pt}\\setlength{\\rightskip}{0pt}\\textbf{Figure %d.} %s\\par}\n\\end{figure}\n\n"
