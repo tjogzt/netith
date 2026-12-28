@@ -137,6 +137,7 @@ rows.append(dict(target='AP-1 pooled', n=int(len(ap1_x)), d=d_pool, lo=lo_p, hi=
                  p=mw_p, kd=np.nan))
 forest = pd.DataFrame(rows)
 print(forest.to_string(index=False))
+forest.to_csv(RES / 'k562_gwps_bulk_netith_rawbits.csv', index=False)
 
 # ---------- figure ----------
 plt.rcParams.update({'pdf.fonttype': 42, 'ps.fonttype': 42,
@@ -147,8 +148,8 @@ C_AP1 = '#A9832F'
 C_CTRL = '#89918A'
 C_GREY = '#EFE1A2'
 
-fig = plt.figure(figsize=(6.85, 4.30), facecolor='white')
-gs = fig.add_gridspec(2, 4, height_ratios=[1.0, 1.12],
+fig = plt.figure(figsize=(6.85, 5.20), facecolor='white')
+gs = fig.add_gridspec(2, 4, height_ratios=[1.15, 1.0],
                       wspace=0.50, hspace=0.55, left=0.19, right=0.985, top=0.94, bottom=0.11)
 
 # (A) forest
@@ -167,11 +168,11 @@ rest_sd = np.std(rest_guides, ddof=1)
 axA.axvline(0, color='#6F7A73', lw=0.9)
 axA.axvspan(-rest_sd, rest_sd, color='#B6C8B4', alpha=0.35, zorder=0)
 axA.set_yticks(y)
-axA.set_yticklabels([f'{r.target}  (n={r.n})' for _, r in f.iterrows()], fontsize=8.0)
-axA.tick_params(axis='x', labelsize=8.0)
+axA.set_yticklabels([f'{r.target}  (n={r.n})' for _, r in f.iterrows()], fontsize=8.5)
+axA.tick_params(axis='x', labelsize=8.5)
 axA.set_xlabel("ΔNetITH vs non-targeting controls (bits)\n"
                f"grey band: ±1 SD of other-gene guides ({rest_sd:.3f})",
-               fontsize=8.0, labelpad=2)
+               fontsize=8.5, labelpad=2, linespacing=1.35)
 axA.text(0.02, 1.04, 'A', transform=axA.transAxes, fontsize=10, fontweight='bold', va='bottom')
 axA.set_xlim(-0.45, 0.45)
 
@@ -184,18 +185,18 @@ order = np.argsort(kd)
 axB.barh(np.arange(len(kd)), kd[order], height=0.62, color=C_AP1, alpha=0.85)
 axB.axvline(0, color='#6F7A73', lw=0.9)
 axB.set_yticks(np.arange(len(kd)))
-axB.set_yticklabels([guide_lab[i] for i in order], fontsize=8.0)
-axB.tick_params(axis='x', labelsize=8.0)
+axB.set_yticklabels([guide_lab[i] for i in order], fontsize=8.5)
+axB.tick_params(axis='x', labelsize=8.5)
 axB.set_xlabel('Knockdown efficiency (%)', fontsize=8.5)
 axB.set_xlim(-80, 120)
 for j, i in enumerate(order):
     ha = 'left' if kd[i] >= 0 else 'right'
     dx = 3 if kd[i] >= 0 else -3
-    axB.text(kd[i] + dx, j, f'{kd[i]:.0f}%', va='center', ha=ha, fontsize=8.0)
+    axB.text(kd[i] + dx, j, f'{kd[i]:.0f}%', va='center', ha=ha, fontsize=8.5)
 axB.text(0.02, 1.04, 'B', transform=axB.transAxes, fontsize=10, fontweight='bold', va='bottom')
 
 # (C) genome-wide calibration
-axC = fig.add_subplot(gs[1, 0:2])
+axC = fig.add_subplot(gs[1, 0:4])
 gm = (gene_of != 'non-targeting') & ~np.isnan(fe) & np.isfinite(neth)
 pos_mask = gm & (fe > 0)
 xc = np.log10(fe[pos_mask] + 1e-4)
@@ -216,24 +217,24 @@ for gene in AP1:
     if m.any():
         gx = float(np.mean(np.log10(fe[m] + 1e-4)))
         gy = float(np.mean(neth[m]))
-        label_texts.append(axC.text(gx, gy, gene, fontsize=8.0, color=C_AP1, zorder=8))
+        label_texts.append(axC.text(gx, gy, gene, fontsize=8.5, color=C_AP1, zorder=8))
 adjust_text(label_texts, ax=axC,
             only_move={'text': 'y', 'points': 'y'},
             arrowprops=dict(arrowstyle='-', color=C_AP1, lw=0.4),
-            expand=(1.15, 1.25), force_text=(0.15, 0.4), force_points=(0.0, 0.2),
+            expand=(1.25, 1.35), force_text=(0.35, 0.55), force_points=(0.05, 0.25),
             lim=200)
 r_all, p_all = spearmanr(fe[gm], neth[gm])
 m2 = gm & (fe < 0.5)
 r_kd, p_kd = spearmanr(fe[m2], neth[m2])
 axC.set_ylim(3.20, 4.75)
-axC.tick_params(axis='both', labelsize=8.0)
+axC.tick_params(axis='both', labelsize=8.5)
 axC.text(0.975, 0.035,
          f'all: r={r_all:.3f}, p={p_all:.2f}, n={int(gm.sum()):,}\n'
          f'fold<0.5: r={r_kd:.3f}, p={p_kd:.2f}, n={int(m2.sum()):,}',
-         transform=axC.transAxes, fontsize=8.0, va='bottom', ha='right',
-         linespacing=1.05,
+         transform=axC.transAxes, fontsize=8.5, va='bottom', ha='right',
+         linespacing=1.35,
          bbox=dict(boxstyle='round,pad=0.25', fc='white', ec='#89918A', lw=0.4, alpha=0.95))
-axC.set_xlabel('log10(fold vs control)', fontsize=8.5)
+axC.set_xlabel('log10(fold_expr + 1e-4)', fontsize=8.5)
 axC.set_ylabel('Bulk-level NetITH (bits)', fontsize=8.5)
 axC.text(0.02, 1.04, 'C', transform=axC.transAxes, fontsize=10, fontweight='bold', va='bottom')
 
