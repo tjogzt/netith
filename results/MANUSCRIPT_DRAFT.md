@@ -3,7 +3,7 @@
 
 ---
 
-**Authors**: Qingqing Mo¹,², Pingbo Chen¹,², Cheng Xu¹,², Ya Wang¹,², Ting Hu¹,², Qian Sun¹,², Tao Zhu¹,²,*
+**Authors**: Qingqing Mo¹,², Pingbo Chen¹,², Cheng Xu¹,², Ya Wang¹,², Ting Hu¹,², Qian Sun¹,², Tao Zhu¹,²,*,†
 
 **Correspondence**: Tao Zhu, zhutao@tjh.tjmu.edu.cn
 
@@ -15,19 +15,21 @@
 
 *Corresponding author.
 
+†Lead contact (zhutao@tjh.tjmu.edu.cn).
+
 
 ---
 
 ## The bigger picture
 
-Computational biology increasingly relies on summary scores intended to capture the state of a cell's regulatory network, but these scores are often proposed as biomarkers before their properties have been established. We examined one such score, the entropy of a transcription-factor (TF) network, across drug-response screens, tumour cohorts, single-cell data and spatial transcriptomics.
+Computational biology increasingly relies on summary scores intended to capture the state of a cell's regulatory network, but these scores are often proposed as biomarkers before their properties have been established. A score can appear predictive for reasons unrelated to the biology of interest: it may mainly track tissue of origin, depend on how a response is measured, or simply reflect overall expression dispersion. Separating a biological signal from these alternatives is essential if network-state scores are to support clinical or translational decisions.
 
-In a GDSC drug screen, higher scores correlated with drug resistance for all 286 drugs and reached significance for 276. This association was largely explained by tissue lineage, weakened under other response readouts, did not replicate consistently across panels, and did not outperform a simpler dispersion baseline. Clinical associations were similarly weak. The principal output of this work is a provisional four-test audit list rather than a biomarker: topology-and-sign null, scalar baseline, confounding control and external-system transfer, proposed for evaluating network-state scores. For data-intensive biology, a well-documented negative result that defines where a score performs and where it fails can be as informative as a positive finding.
+This study examines a representative score based on the entropy of a transcription-factor network across drug-response screens, tumour cohorts, single-cell data and spatial transcriptomics. Its main contribution is methodological: a provisional four-test audit list that asks whether a score exceeds a topology-and-sign null, adds value over a scalar baseline, survives confounding control, and transfers to an external system. The broader message is that clearly documented limits and negative results are useful scientific outputs, because they define where a class of scores can be trusted and where new measurements or models are needed.
 
 ## Highlights
 
-- Network entropy associations are largely between lineages and readout-dependent
-- The association is largely between lineages and weak or absent on other readouts
+- Network entropy associations are largely between tissue lineages
+- Drug associations are readout- and panel-dependent
 - No gain over expression dispersion; attenuated by growth-rate correction
 - A provisional four-test audit list is proposed for network-state scores
 
@@ -176,13 +178,19 @@ Cross-system comparisons do not establish within-person causal effects; the GDSC
 
 ## Experimental procedures
 
-**Resource availability.**
+### Resource Availability
 
-**Lead contact.** Requests for further information should be directed to and will be fulfilled by the lead contact, Tao Zhu (zhutao@tjh.tjmu.edu.cn).
+#### Lead Contact
 
-**Materials availability.** This study did not generate new unique reagents; the processed data matrices are listed under Data and code availability.
+Requests for further information should be directed to and will be fulfilled by the lead contact, Tao Zhu (zhutao@tjh.tjmu.edu.cn).
 
-**Data and code availability.** All datasets are public and are cited below with their accessions or identifiers (accessed 2026-12-28); dataset citations are complete and no entry is deferred to the formatting stage. The sources were the GDSC2 pharmacogenomic screen (gene expression and IC50; https://www.cancerrxgene.org; GDSC2 release, downloaded 2026-07-27)^31^; TCGA pan-cancer RNA-seq, MC3 mutations (Synapse syn7824274), GISTIC2 copy number and Illumina 450K methylation (UCSC Xena / GDC, EB++AdjustPANCAN matrix, 11,069 samples)^32^; DepMap 26Q1 CRISPR Chronos dependency (https://depmap.org; version audit in SI-N17)^33^; GSE25066, GSE20194, GSE131907, GSE120575, GSE72056, GSE123139 and GSE115978 (GEO)^34,35,36,37,38,39,40^; IMvigor210 (NCT02108652; companion RNA-seq through the IMvigor210CoreBiologies R package)^41^; DrugComb v1.4 (Zenodo DOI 10.5281/zenodo.11102665; local copy absent in this working tree and acquired from Zenodo on demand)^42^; CZ CELLxGENE Discover collection 61e422dd (dataset 134d34af)^43^; the CollecTRI signed network (published collection^11^, with a snapshot of 42,990 interactions archived in the code repository)^44^; CTRPv2 (PharmacoGx PharmacoSet, accessed through ORCESTRA/PharmacoDB)^45^; PRISM 19Q4 (DepMap)^46^; CCLE cell-line annotations (https://data.broadinstitute.org/ccle/Cell_lines_annotations_20181226.txt); and 10x Visium (BRCA, OV) and Xenium (breast IDC) public sections^47^.
+#### Materials Availability
+
+This study did not generate new unique reagents; the processed data matrices are listed under Data and code availability.
+
+#### Data and Code Availability
+
+All datasets are public and are cited below with their accessions or identifiers (accessed 2026-12-28); dataset citations are complete and no entry is deferred to the formatting stage. The sources were the GDSC2 pharmacogenomic screen (gene expression and IC50; https://www.cancerrxgene.org; GDSC2 release, downloaded 2026-07-27)^31^; TCGA pan-cancer RNA-seq, MC3 mutations (Synapse syn7824274), GISTIC2 copy number and Illumina 450K methylation (UCSC Xena / GDC, EB++AdjustPANCAN matrix, 11,069 samples)^32^; DepMap 26Q1 CRISPR Chronos dependency (https://depmap.org; version audit in SI-N17)^33^; GSE25066, GSE20194, GSE131907, GSE120575, GSE72056, GSE123139 and GSE115978 (GEO)^34,35,36,37,38,39,40^; IMvigor210 (NCT02108652; companion RNA-seq through the IMvigor210CoreBiologies R package)^41^; DrugComb v1.4 (Zenodo DOI 10.5281/zenodo.11102665; local copy absent in this working tree and acquired from Zenodo on demand)^42^; CZ CELLxGENE Discover collection 61e422dd (dataset 134d34af)^43^; the CollecTRI signed network (published collection^11^, with a snapshot of 42,990 interactions archived in the code repository)^44^; CTRPv2 (PharmacoGx PharmacoSet, accessed through ORCESTRA/PharmacoDB)^45^; PRISM 19Q4 (DepMap)^46^; CCLE cell-line annotations (https://data.broadinstitute.org/ccle/Cell_lines_annotations_20181226.txt); and 10x Visium (BRCA, OV) and Xenium (breast IDC) public sections^47^.
 
 Processed NetITH matrices (Supplementary Tables 1–2) and calibrated values are provided as Supplementary Data and are archived in the Zenodo v5.9 record (DOI 10.5281/zenodo.25721367; 2026-12-28), which includes Supplementary Fig. 16 and all current figure scripts.
 
@@ -204,25 +212,21 @@ All custom analysis code (Python; complete pipeline runs in ~3 h on a standard w
 
 **Ethics.** All analyses used publicly available, de-identified data from their source consortia under their respective data-use agreements; no new human or animal data were generated.
 
-### Author Contributions
+## Acknowledgments
+
+We thank the GDSC, TCGA, DepMap, DrugComb, GEO and CollecTRI teams for the public resources on which this study depends. This work was supported by the National Natural Science Foundation of China (grant numbers 82403759 to C.X., 82403616 to Y.W. and 82403469 to Q.S.).
+
+## Author Contributions
 
 T.Z. conceived and designed the study, interpreted the results, and supervised the work. Q.M. performed the core analyses, prepared the figures and drafted the manuscript. T.H. contributed to data curation, secondary analyses and figure preparation, and revised the manuscript. P.C., C.X., Y.W. and Q.S. contributed to data curation, validation and clinical interpretation. All authors reviewed and approved the final manuscript.
 
-### Acknowledgements
-
-We thank the GDSC, TCGA, DepMap, DrugComb, GEO and CollecTRI teams for the public resources on which this study depends. Generative AI (large language model) assistance was used for language editing, code drafting and internal consistency checking; all analyses, numerical results, interpretations and the final text were verified by the authors, who take full responsibility for the content.
-
-### Declaration of interests
+## Declaration of Interests
 
 The authors declare no competing interests.
 
-### Declaration of generative AI
+## Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
 
 During the preparation of this work, the authors used large-language-model-based tools for language review, code drafting and internal consistency checking. The authors reviewed and edited all content and take full responsibility for the content of the publication.
-
-### Funding
-
-This work was supported by the National Natural Science Foundation of China (grant numbers 82403759 to C.X., 82403616 to Y.W. and 82403469 to Q.S.).
 
 ---
 
@@ -262,7 +266,7 @@ NER-5 was not plotted; DrugComb v1.4 concordance of the 11 matched predicted pai
 
 ## Supplemental information
 
-Supplemental information (29 notes, 30 numbered tables, 17 figures) can be found online alongside this article.
+**Document S1. Supplementary Information.** 29 notes, 30 numbered supplementary tables, and 17 supplementary figures, including detailed SI Methods, supplementary results notes, figure legends, table legends and the code map.
 
 ## REFERENCES
 1. Nowell, P. C. (1976). The clonal evolution of tumor cell populations. *Science* **194**, 23–28. https://doi.org/10.1126/science.959840

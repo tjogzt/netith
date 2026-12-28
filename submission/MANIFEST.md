@@ -110,10 +110,10 @@ Files: 245 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/FigS9_proliferation_mediation.pdf` | 52793 | `8de31b44dc173371c961ea8bd24c79901a8828b859389acdcfbcf4e1e6e959de` |
 | `figures/FigS9_proliferation_mediation.png` | 227090 | `c8c142cbe5ccf6b916df2ca2b5f1c3de57af3088e41cd6b6a9fa862e8b5501a8` |
 | `manuscript/Author_Biosketches.md` | 9206 | `f565358db73386237ee9ad977a963a2cf9b156369fea4e42e4388a7e16a3e48b` |
-| `manuscript/Cover_Letter.pdf` | 32495 | `508107d6bbff3a362a74737655ba15969a950726f9e64055e597d5bc73a5224b` |
-| `manuscript/MANUSCRIPT_DRAFT.pdf` | 477937 | `e7d0f88bcd9a7913934bbb0cfd8aaf9b7a8d0a67275390b28a44f66cedc5da9e` |
+| `manuscript/Cover_Letter.pdf` | 32510 | `40875af4d9f259b3d6a1ac1ec73f7b2443764f87752aefb2d233045544af6eeb` |
+| `manuscript/MANUSCRIPT_DRAFT.pdf` | 478190 | `816c17023ce26e07940403dba48929684d088359d754a73d6ad5d95dc931cddf` |
 | `manuscript/REPORTING_SUMMARY.md` | 8532 | `e62bc9efcd328b706c9be929f833e70b5679045e373a82f89dc31e2639b375da` |
-| `manuscript/Supplementary_Information.pdf` | 4059117 | `d51bbce09f54944f87227267f1f26984c7ee54001b3a073713cf7eab9eb6460e` |
+| `manuscript/Supplementary_Information.pdf` | 4059117 | `285bfe1b9c8e599edb04b348a99ee5c9c7c7cc5326b1f6971f52d2f4c700757e` |
 | `manuscript/eTOC_blurb.md` | 724 | `56fb14da52703bfbf485c29613f6c4fcdfd4aaa5e86a04bcffa0f3c6dd9a79ee` |
 | `manuscript/graphical_abstract.pdf` | 49274 | `c8a0cd2a6b9c451d9080bfbc7d383b047dbac1cce9b375cdb3f59f9f0080060c` |
 | `manuscript/graphical_abstract.png` | 768351 | `a98ff9a9bf535db7b1b60c364002f66fdbcb0f2296d2a0ea3064c4e787d5632a` |
@@ -214,7 +214,7 @@ Files: 245 (excluding this manifest). SHA-256 of each file at package build time
 | `scripts/08_tests/10_test_index_invariance.py` | 2991 | `dd8fd9c19584dd90670b9528a73852a1c4d4a4b770446a9a93dbe9722e2ff668` |
 | `scripts/08_tests/11_verify_consistency.py` | 14837 | `3eccb62fab9db1b80f5eee0b88ae2f1fc86267338bef02a84b7c78d9f5358124` |
 | `scripts/08_tests/12_verify_r_figures.py` | 1985 | `6ffed1750d2e30775f683034c0e08c50c1caf594ea30f631dd003d8302f443f2` |
-| `scripts/08_tests/check_cover_consistency.py` | 3280 | `3c184d90c7f9af18770a7a1ef1f1d77c75ab3e40e2b6e62b5301995635302bcf` |
+| `scripts/08_tests/check_cover_consistency.py` | 3336 | `7527d182b7e1bf1f673413abc15d269f8f0ff2bc1bf5dc1b9506253f53eaa623` |
 | `scripts/08_tests/tex/README.md` | 740 | `87f415d8fb917cdbaeaaae93ca3a26cbc351e86998e7073b0768de366145d927` |
 | `scripts/08_tests/tex/newunicodechar.sty` | 4131 | `ba2b7810e73cc8a670f4e89b6f952d025152228496ead8dc2a92bfd77e05aae4` |
 | `scripts/P01_supplement/01_fig_S16_gwps_bulk_crossval.py` | 9991 | `9a66cc6fab4fe6f766d6fe7df539f55d70ddc2740e4ec9367a02a4431ffbbe15` |

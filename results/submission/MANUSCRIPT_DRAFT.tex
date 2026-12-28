@@ -134,7 +134,7 @@ list}\label{netith-transcription-factor-network-entropy-with-lineage--readout--a
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \textbf{Authors}: Qingqing Mo¹,², Pingbo Chen¹,², Cheng Xu¹,², Ya
-Wang¹,², Ting Hu¹,², Qian Sun¹,², Tao Zhu¹,²,*
+Wang¹,², Ting Hu¹,², Qian Sun¹,², Tao Zhu¹,²,*,†
 
 \textbf{Correspondence}: Tao Zhu, zhutao@tjh.tjmu.edu.cn
 
@@ -153,6 +153,8 @@ Huazhong University of Science and Technology, Wuhan, China
 
 *Corresponding author.
 
+†Lead contact (zhutao@tjh.tjmu.edu.cn).
+
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \subsection{The bigger picture}\label{the-bigger-picture}
@@ -160,32 +162,31 @@ Huazhong University of Science and Technology, Wuhan, China
 Computational biology increasingly relies on summary scores intended to
 capture the state of a cell's regulatory network, but these scores are
 often proposed as biomarkers before their properties have been
-established. We examined one such score, the entropy of a
-transcription-factor (TF) network, across drug-response screens, tumour
-cohorts, single-cell data and spatial transcriptomics.
+established. A score can appear predictive for reasons unrelated to the
+biology of interest: it may mainly track tissue of origin, depend on how
+a response is measured, or simply reflect overall expression dispersion.
+Separating a biological signal from these alternatives is essential if
+network-state scores are to support clinical or translational decisions.
 
-In a GDSC drug screen, higher scores correlated with drug resistance for
-all 286 drugs and reached significance for 276. This association was
-largely explained by tissue lineage, weakened under other response
-readouts, did not replicate consistently across panels, and did not
-outperform a simpler dispersion baseline. Clinical associations were
-similarly weak. The principal output of this work is a provisional
-four-test audit list rather than a biomarker: topology-and-sign null,
-scalar baseline, confounding control and external-system transfer,
-proposed for evaluating network-state scores. For data-intensive
-biology, a well-documented negative result that defines where a score
-performs and where it fails can be as informative as a positive finding.
+This study examines a representative score based on the entropy of a
+transcription-factor network across drug-response screens, tumour
+cohorts, single-cell data and spatial transcriptomics. Its main
+contribution is methodological: a provisional four-test audit list that
+asks whether a score exceeds a topology-and-sign null, adds value over a
+scalar baseline, survives confounding control, and transfers to an
+external system. The broader message is that clearly documented limits
+and negative results are useful scientific outputs, because they define
+where a class of scores can be trusted and where new measurements or
+models are needed.
 
 \subsection{Highlights}\label{highlights}
 
 \begin{itemize}
 \tightlist
 \item
-  Network entropy associations are largely between lineages and
-  readout-dependent
+  Network entropy associations are largely between tissue lineages
 \item
-  The association is largely between lineages and weak or absent on
-  other readouts
+  Drug associations are readout- and panel-dependent
 \item
   No gain over expression dispersion; attenuated by growth-rate
   correction
@@ -1232,24 +1233,28 @@ pharmacogenomic arena (SI-N21).
 
 \subsection{Experimental procedures}\label{experimental-procedures}
 
-\textbf{Resource availability.}
+\subsubsection{Resource Availability}\label{resource-availability}
 
-\textbf{Lead contact.} Requests for further information should be
-directed to and will be fulfilled by the lead contact, Tao Zhu
-(zhutao@tjh.tjmu.edu.cn).
+\paragraph{Lead Contact}\label{lead-contact}
 
-\textbf{Materials availability.} This study did not generate new unique
-reagents; the processed data matrices are listed under Data and code
-availability.
+Requests for further information should be directed to and will be
+fulfilled by the lead contact, Tao Zhu (zhutao@tjh.tjmu.edu.cn).
 
-\textbf{Data and code availability.} All datasets are public and are
-cited below with their accessions or identifiers (accessed 2026-12-28);
-dataset citations are complete and no entry is deferred to the
-formatting stage. The sources were the GDSC2 pharmacogenomic screen
-(gene expression and IC50; https://www.cancerrxgene.org; GDSC2 release,
-downloaded 2026-07-27)\textsuperscript{31}; TCGA pan-cancer RNA-seq, MC3
-mutations (Synapse syn7824274), GISTIC2 copy number and Illumina 450K
-methylation (UCSC Xena / GDC, EB++AdjustPANCAN matrix, 11,069
+\paragraph{Materials Availability}\label{materials-availability}
+
+This study did not generate new unique reagents; the processed data
+matrices are listed under Data and code availability.
+
+\paragraph{Data and Code Availability}\label{data-and-code-availability}
+
+All datasets are public and are cited below with their accessions or
+identifiers (accessed 2026-12-28); dataset citations are complete and no
+entry is deferred to the formatting stage. The sources were the GDSC2
+pharmacogenomic screen (gene expression and IC50;
+https://www.cancerrxgene.org; GDSC2 release, downloaded
+2026-07-27)\textsuperscript{31}; TCGA pan-cancer RNA-seq, MC3 mutations
+(Synapse syn7824274), GISTIC2 copy number and Illumina 450K methylation
+(UCSC Xena / GDC, EB++AdjustPANCAN matrix, 11,069
 samples)\textsuperscript{32}; DepMap 26Q1 CRISPR Chronos dependency
 (https://depmap.org; version audit in SI-N17)\textsuperscript{33};
 GSE25066, GSE20194, GSE131907, GSE120575, GSE72056, GSE123139 and
@@ -1426,7 +1431,14 @@ with a label-permutation null run through the same procedure (SI-N28).
 data from their source consortia under their respective data-use
 agreements; no new human or animal data were generated.
 
-\subsubsection{Author Contributions}\label{author-contributions}
+\subsection{Acknowledgments}\label{acknowledgments}
+
+We thank the GDSC, TCGA, DepMap, DrugComb, GEO and CollecTRI teams for
+the public resources on which this study depends. This work was
+supported by the National Natural Science Foundation of China (grant
+numbers 82403759 to C.X., 82403616 to Y.W. and 82403469 to Q.S.).
+
+\subsection{Author Contributions}\label{author-contributions}
 
 T.Z. conceived and designed the study, interpreted the results, and
 supervised the work. Q.M. performed the core analyses, prepared the
@@ -1436,39 +1448,27 @@ P.C., C.X., Y.W. and Q.S. contributed to data curation, validation and
 clinical interpretation. All authors reviewed and approved the final
 manuscript.
 
-\subsubsection{Acknowledgements}\label{acknowledgements}
-
-We thank the GDSC, TCGA, DepMap, DrugComb, GEO and CollecTRI teams for
-the public resources on which this study depends. Generative AI (large
-language model) assistance was used for language editing, code drafting
-and internal consistency checking; all analyses, numerical results,
-interpretations and the final text were verified by the authors, who
-take full responsibility for the content.
-
-\subsubsection{Declaration of interests}\label{declaration-of-interests}
+\subsection{Declaration of Interests}\label{declaration-of-interests}
 
 The authors declare no competing interests.
 
-\subsubsection{Declaration of generative
-AI}\label{declaration-of-generative-ai}
+\subsection{Declaration of generative AI and AI-assisted technologies in
+the manuscript preparation
+process}\label{declaration-of-generative-ai-and-ai-assisted-technologies-in-the-manuscript-preparation-process}
 
 During the preparation of this work, the authors used
 large-language-model-based tools for language review, code drafting and
 internal consistency checking. The authors reviewed and edited all
 content and take full responsibility for the content of the publication.
 
-\subsubsection{Funding}\label{funding}
-
-This work was supported by the National Natural Science Foundation of
-China (grant numbers 82403759 to C.X., 82403616 to Y.W. and 82403469 to
-Q.S.).
-
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \subsection{Supplemental information}\label{supplemental-information}
 
-Supplemental information (29 notes, 30 numbered tables, 17 figures) can
-be found online alongside this article.
+\textbf{Document S1. Supplementary Information.} 29 notes, 30 numbered
+supplementary tables, and 17 supplementary figures, including detailed
+SI Methods, supplementary results notes, figure legends, table legends
+and the code map.
 
 \subsection{REFERENCES}\label{references}
 

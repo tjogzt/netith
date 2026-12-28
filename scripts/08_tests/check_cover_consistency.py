@@ -46,7 +46,7 @@ for label, pattern in [
         mismatches.append(label)
 
 # counts
-ms_counts = re.search(r"Supplemental information \((\d+) notes, (\d+) numbered tables, (\d+) figures\)", MS)
+ms_counts = re.search(r"Document S1\. Supplementary Information\.\*\*\s*(\d+) notes, (\d+) numbered (?:supplementary )?tables, and (\d+) supplementary figures", MS)
 cv_counts = re.search(r"contains four main figures, four main tables, (\d+) supplementary figures, (\d+) numbered supplementary tables and (\d+) supplementary notes", norm(CV))
 checks["counts"] = {"manuscript": list(ms_counts.groups()) if ms_counts else None,
                     "cover": list(cv_counts.groups()) if cv_counts else None}
