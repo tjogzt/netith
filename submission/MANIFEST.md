@@ -111,9 +111,9 @@ Files: 245 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/FigS9_proliferation_mediation.png` | 227090 | `c8c142cbe5ccf6b916df2ca2b5f1c3de57af3088e41cd6b6a9fa862e8b5501a8` |
 | `manuscript/Author_Biosketches.md` | 9206 | `f565358db73386237ee9ad977a963a2cf9b156369fea4e42e4388a7e16a3e48b` |
 | `manuscript/Cover_Letter.pdf` | 32495 | `508107d6bbff3a362a74737655ba15969a950726f9e64055e597d5bc73a5224b` |
-| `manuscript/MANUSCRIPT_DRAFT.pdf` | 478189 | `7b211cc8f25a12d154eae202cc44c7831bb000893c878f9dd9c2cc4a2603abde` |
+| `manuscript/MANUSCRIPT_DRAFT.pdf` | 478093 | `978651cda17d394ad16c3085ebf1b69bb6568efc6d7f486d0cccba985959ceee` |
 | `manuscript/REPORTING_SUMMARY.md` | 8532 | `e62bc9efcd328b706c9be929f833e70b5679045e373a82f89dc31e2639b375da` |
-| `manuscript/Supplementary_Information.pdf` | 4058991 | `0065724b49cdb92413e6a6e21e05e07abb8cbdbb330db93de3948a25c9dc3aa5` |
+| `manuscript/Supplementary_Information.pdf` | 4058991 | `19ca7262ce1f457632b7b4e5f0a7e8bf27d06070b73f5a489d894da7be1e82f4` |
 | `manuscript/eTOC_blurb.md` | 724 | `56fb14da52703bfbf485c29613f6c4fcdfd4aaa5e86a04bcffa0f3c6dd9a79ee` |
 | `manuscript/graphical_abstract.pdf` | 49274 | `c8a0cd2a6b9c451d9080bfbc7d383b047dbac1cce9b375cdb3f59f9f0080060c` |
 | `manuscript/graphical_abstract.png` | 768351 | `a98ff9a9bf535db7b1b60c364002f66fdbcb0f2296d2a0ea3064c4e787d5632a` |
@@ -202,7 +202,7 @@ Files: 245 (excluding this manifest). SHA-256 of each file at package build time
 | `scripts/07_clinical/03_dca_analysis.py` | 23836 | `ea6351d1508012939f59d1beca6ed6079c58e5935d59096dcb5ce4abec3f87f8` |
 | `scripts/07_clinical/04_neoadjuvant_validation.py` | 10339 | `7793bbc82fadddae195437c79da2231b3e2ff15b2f1d65e04c3d295732a5111f` |
 | `scripts/07_clinical/05_nomogram.py` | 26303 | `e6089f809987849c474f33031729b280a9c666ff73ade8f7aca634b607fbf471` |
-| `scripts/08_tests/01_build_submission_pdfs.py` | 6641 | `c3d89d608ef813c413acabb8fb6444766afb3ad66fd0b4685c3b0a8b0ee6d55f` |
+| `scripts/08_tests/01_build_submission_pdfs.py` | 6660 | `dc381181bf73cb95f4b3f2de022526d6a9acd44191d3329b18b42a66c47f914c` |
 | `scripts/08_tests/02_compare_manuscript_numbers.py` | 3668 | `852939b383f3a4b788a5ba8e2577aaad0bd84745de1a6ee8b347060aedc4141e` |
 | `scripts/08_tests/03_compute_clip_mass.py` | 4003 | `153f942622e8486fdf113aa6dda617a8e27cc8c74fdc8af29f7e3c48e515f3a3` |
 | `scripts/08_tests/04_compute_clip_mass_drug.py` | 1938 | `6e94750dbb3058095cc081f5931c6a8868b1671de893bd0c8928a99af30b04c8` |

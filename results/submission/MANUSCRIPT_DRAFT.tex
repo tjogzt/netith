@@ -346,15 +346,6 @@ tumour-versus-normal sample-type sensitivity check (median difference
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.85\textwidth]{figures/Fig3_robustness_construct_validity.pdf}
-
-{\small\setlength{\leftskip}{0pt}\setlength{\rightskip}{0pt}\textbf{Figure 3.} Robustness, construct validity, and cross-platform drivers. (A) Genomic intratumoural heterogeneity (ITH) vs. NetITH in GDSC: Spearman correlations (n=681 GDSC cell lines with matched tumour mutation burden (TMB) and mutation-Shannon metrics); one bar per metric. (B) Differential dependency (DepMap 26Q1; 18,435 genes with sufficient Chronos variation; 605 matched cell lines): distribution of differential dependency; 109/18,435 FDR<0.05 (Mann-Whitney U, BH). (C) Expression stratification: ΔNetITH from tertile stratification of 17,201 genes (histogram); dashed lines are reference bounds at |Δ|=0.5; max |Δ|=0.23. (D) CRISPR–expression convergence: scatter of expression-stratification effect (x) versus CRISPR essentiality effect (y) for 3,106 genes; highlighted points mark the 62 genes significant in both modalities with concordant direction; three (*IRF2*, *PAX5*, *SPI1*) are CollecTRI TFs. (E) Predictive insufficiency (LASSO): R² of paired in-sample and cross-validated models in GDSC (n=1,013); 4-TF LASSO 0.05 in-sample and 0.041 nested-CV out-of-fold; top-1,000-gene LASSO 0.34 in-sample and 0.21 three-fold CV (bars shown in paired order; x axis 0–0.40). The 4-TF random-forest in-sample fit (0.71) is a separate estimator recorded in SI-N7. (F) Gene regulatory network (GRN) ablation: in silico TF removal; top 10 TFs by absolute change in NetITH (ΔNetITH, \%), *JUN* highlighted (+0.74\%, p=5.9×10⁻⁴, Wilcoxon); *FOS*/*STAT1*/*SPI1* show −0.9\% (all p<10⁻²³); all effects <1\%. (G) Benchmark vs. 5 expression-level ITH metrics (286 drugs; Shannon entropy, MAD, variance, CV, probability entropy): drugs with FDR<0.05; NetITH=276/286, expression MAD (benchmark definition)=272/286; both 100\% directional. (H) *JUN* edge-contribution R² under the fixed 239-gene network (matched definition). GDSC in-sample R²=0.28 (n=1,013 cell lines; full-data linear fit); TCGA pan-cancer R²=0.126 (n=11,069 tumours; 235/239 focused genes expressed; 641 CollecTRI edges), with one point per cancer type across the 33 evaluable cancer types (dashed line: median 0.173). Both quantities are within-cohort refits under the same definition, not a cross-cohort transfer R² (per-cancer points are unweighted within-cancer linear refits; 0.126 is pooled pan-cancer and 0.173 is the median across 33 cancers); the earlier expression-level comparison (median 0.007 across 32 cancer types; ~40-fold) is definition-mismatched and is no longer shown (Results; SI-N15).\par}
-\end{figure}
-
-
-
-\begin{figure}[htbp]
-\centering
 \includegraphics[width=1.00\textwidth]{figures/Fig1_netith_definition_distribution.pdf}
 
 {\small\setlength{\leftskip}{0pt}\setlength{\rightskip}{0pt}\textbf{Figure 1.} NetITH: definition, distributions, and construct controls. (A) Schematic of von Neumann entropy (clipped spectral entropy) computation from the CollecTRI (curated signed TF–target) weighted graph (bulk: edge weights w·|z|·|z′| with w = ±1; spatial: |ρ| co-expression). The adjacency is symmetrized (A + A transpose); Laplacian eigenvalues are clipped at zero, trace-normalized to ρi = λi/Tr(L), and clipped to [1e-12,1] before H = −Σ ρi·log2 ρi. Boxes and arrows illustrate the pipeline; no data plotted. (B) NetITH distributions: GDSC (n=1,013 cell lines) vs. TCGA (n=11,069 samples: 9,702 primary tumours [code 01], 737 solid-tissue normals [code 11], 630 other sample types, including 9 duplicate `.1` rows). Sixty-bin density histograms with medians labelled (GDSC 5.70; TCGA 5.64) and vertical dashed lines marking the two medians; NetITH is computed from expression z-scores standardized within each reference cohort (clipped to [−3,3]); plotted values are on the bit scale and are not calibrated absolute quantities across cohorts; n as indicated. (C) TCGA primary tumour (n=9,702; code 01) vs. TCGA solid-tissue normal (code 11; n=737) NetITH distributions (two-sided unpaired Mann-Whitney). Primary tumours and normals largely overlap (median 5.64 vs 5.60; p=1.5e-13); 712 of the 737 normals have a same-patient tumour in this table and 25 do not; this contrast tests sensitivity to sample type, not tumour-vs-normal biology, and the 0.045-bit median difference is small despite the large-n p-value. (D) Drug-association strength of the curated network vs. 1,000 degree-preserving rewired networks (median Spearman ρ across 286 GDSC drugs; real bar: single curated network; null bar: mean; error bar: SD across 1,000 rewires; one-sided empirical p=0.001; z=3.35).\par}
@@ -430,15 +421,6 @@ signaling-entropy rate on the CollecTRI scaffold reproduces the positive
 association. The sign and strength therefore depend on the network
 scaffold, and the positive association is scaffold-dependent rather than
 unique to the spectral-entropy construction (SI-N20H).
-
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=1.00\textwidth]{figures/Fig4_ner_hypothesis_generation.pdf}
-
-{\small\setlength{\leftskip}{0pt}\setlength{\rightskip}{0pt}\textbf{Figure 4.} NER as hypothesis generation. (A) NER five-module workflow schematic (no data plotted): NER-1 (drug landscape) → NER-2 (TF search, 6,175 combinations) → NER-3 (IC50–NetITH slope ranking; predicted sensitization) → NER-4 (pathway Entropy Reduction Index) → NER-5 (DrugComb corroboration, 11 matched pairs). All outputs are hypotheses requiring experimental validation. (B) NER-2: predicted change in NetITH (ΔNetITH) distribution across 6,175 combinations of 20 preselected TFs (all 2- to 4-TF subsets of the 20 TFs with the most negative LASSO coefficients; all 6,175 predicted ΔNetITH values are negative; non-exhaustive). Each combination contributes one observation to the 50-bin histogram; LASSO coefficients are observational, not causal. The empty interval between −0.92 and −0.61 corresponds to JUN-containing (n=1,159) versus JUN-absent (n=5,016) combinations; it reflects the discrete 2–4 TF subsets of the 20 preselected TFs, not an axis break. (C) NER-3: IC50–NetITH slope ranking (top 20 of 286 drugs by slope; one bar per drug; x axis is the ln(IC50)–NetITH slope, positive = higher ln(IC50) at higher NetITH, predicting sensitization upon NetITH reduction). Top-20 drugs span n=191–909 cell lines per drug; 284/286 drugs had positive slopes. NER-5 was not plotted; DrugComb v1.4 concordance of the 11 matched predicted pairs (6/11 permissive, 1/11 strict; degree-matched permutation p=0.75; 93\% of 154 predictions novel to DrugComb) is reported in Supplementary Table 6 and SI-N10. ---\par}
-\end{figure}
 
 \textbf{Construction-selection sensitivity.} Because the non-normalized
 form and the z-clip threshold were adopted after inspecting the drug
@@ -659,6 +641,15 @@ current clinical panels cannot support NetITH (SI-N8). This is a
 statement about faithful reconstruction and input coverage, not about
 the complete absence of predictive signal.
 
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/Fig3_robustness_construct_validity.pdf}
+
+{\small\setlength{\leftskip}{0pt}\setlength{\rightskip}{0pt}\textbf{Figure 3.} Robustness, construct validity, and cross-platform drivers. (A) Genomic intratumoural heterogeneity (ITH) vs. NetITH in GDSC: Spearman correlations (n=681 GDSC cell lines with matched tumour mutation burden (TMB) and mutation-Shannon metrics); one bar per metric. (B) Differential dependency (DepMap 26Q1; 18,435 genes with sufficient Chronos variation; 605 matched cell lines): distribution of differential dependency; 109/18,435 FDR<0.05 (Mann-Whitney U, BH). (C) Expression stratification: ΔNetITH from tertile stratification of 17,201 genes (histogram); dashed lines are reference bounds at |Δ|=0.5; max |Δ|=0.23. (D) CRISPR–expression convergence: scatter of expression-stratification effect (x) versus CRISPR essentiality effect (y) for 3,106 genes; highlighted points mark the 62 genes significant in both modalities with concordant direction; three (*IRF2*, *PAX5*, *SPI1*) are CollecTRI TFs. (E) Predictive insufficiency (LASSO): R² of paired in-sample and cross-validated models in GDSC (n=1,013); 4-TF LASSO 0.05 in-sample and 0.041 nested-CV out-of-fold; top-1,000-gene LASSO 0.34 in-sample and 0.21 three-fold CV (bars shown in paired order; x axis 0–0.40). The 4-TF random-forest in-sample fit (0.71) is a separate estimator recorded in SI-N7. (F) Gene regulatory network (GRN) ablation: in silico TF removal; top 10 TFs by absolute change in NetITH (ΔNetITH, \%), *JUN* highlighted (+0.74\%, p=5.9×10⁻⁴, Wilcoxon); *FOS*/*STAT1*/*SPI1* show −0.9\% (all p<10⁻²³); all effects <1\%. (G) Benchmark vs. 5 expression-level ITH metrics (286 drugs; Shannon entropy, MAD, variance, CV, probability entropy): drugs with FDR<0.05; NetITH=276/286, expression MAD (benchmark definition)=272/286; both 100\% directional. (H) *JUN* edge-contribution R² under the fixed 239-gene network (matched definition). GDSC in-sample R²=0.28 (n=1,013 cell lines; full-data linear fit); TCGA pan-cancer R²=0.126 (n=11,069 tumours; 235/239 focused genes expressed; 641 CollecTRI edges), with one point per cancer type across the 33 evaluable cancer types (dashed line: median 0.173). Both quantities are within-cohort refits under the same definition, not a cross-cohort transfer R² (per-cancer points are unweighted within-cancer linear refits; 0.126 is pooled pan-cancer and 0.173 is the median across 33 cancers); the earlier expression-level comparison (median 0.007 across 32 cancer types; ~40-fold) is definition-mismatched and is no longer shown (Results; SI-N15).\par}
+\end{figure}
+
 \begin{itemize}
 \item
   \textbf{Cell-line drivers do not transfer to tumours.} (Fig. 3h) In
@@ -709,6 +700,15 @@ degree-matched permutation p=0.75) showed no enrichment, and its modules
 reuse the same NetITH--ln(IC50) association rather than providing
 independent validation; all outputs remain hypotheses requiring
 experimental testing (Fig. 4; SI-M4).
+
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1.00\textwidth]{figures/Fig4_ner_hypothesis_generation.pdf}
+
+{\small\setlength{\leftskip}{0pt}\setlength{\rightskip}{0pt}\textbf{Figure 4.} NER as hypothesis generation. (A) NER five-module workflow schematic (no data plotted): NER-1 (drug landscape) → NER-2 (TF search, 6,175 combinations) → NER-3 (IC50–NetITH slope ranking; predicted sensitization) → NER-4 (pathway Entropy Reduction Index) → NER-5 (DrugComb corroboration, 11 matched pairs). All outputs are hypotheses requiring experimental validation. (B) NER-2: predicted change in NetITH (ΔNetITH) distribution across 6,175 combinations of 20 preselected TFs (all 2- to 4-TF subsets of the 20 TFs with the most negative LASSO coefficients; all 6,175 predicted ΔNetITH values are negative; non-exhaustive). Each combination contributes one observation to the 50-bin histogram; LASSO coefficients are observational, not causal. The empty interval between −0.92 and −0.61 corresponds to JUN-containing (n=1,159) versus JUN-absent (n=5,016) combinations; it reflects the discrete 2–4 TF subsets of the 20 preselected TFs, not an axis break. (C) NER-3: IC50–NetITH slope ranking (top 20 of 286 drugs by slope; one bar per drug; x axis is the ln(IC50)–NetITH slope, positive = higher ln(IC50) at higher NetITH, predicting sensitization upon NetITH reduction). Top-20 drugs span n=191–909 cell lines per drug; 284/286 drugs had positive slopes. NER-5 was not plotted; DrugComb v1.4 concordance of the 11 matched predicted pairs (6/11 permissive, 1/11 strict; degree-matched permutation p=0.75; 93\% of 154 predictions novel to DrugComb) is reported in Supplementary Table 6 and SI-N10. ---\par}
+\end{figure}
 
 Quantile normalization harmonizes the GDSC--TCGA scale difference
 (Wasserstein 2.79→0.002; KS p=1.0; Supplementary Fig. 15A) without

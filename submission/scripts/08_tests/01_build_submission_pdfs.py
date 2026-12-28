@@ -86,7 +86,7 @@ def build_manuscript():
     # 3) inject figure floats at first-citation positions
     added = set()
     for n in (1, 2, 3, 4):
-        m = re.search(r"Fig\.\s*%d[a-h]?\b" % n, tex)
+        m = re.search(r"(?<!Supplementary )Fig\.\s*%d[a-h]?\b" % n, tex)
         assert m, "first citation of Fig. %d not found in pandoc tex" % n
         pos = m.start()
         # place the float after the paragraph containing the citation:
