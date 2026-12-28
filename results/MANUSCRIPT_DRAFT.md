@@ -1,7 +1,6 @@
 # NetITH: transcription-factor network entropy with lineage-, readout- and panel-dependent drug associations and a provisional four-test audit list
 
 
----
 
 **Authors**: Qingqing Mo¹,², Pingbo Chen¹,², Cheng Xu¹,², Ya Wang¹,², Ting Hu¹,², Qian Sun¹,², Tao Zhu¹,²,*,†
 
@@ -18,7 +17,6 @@
 †Lead contact (zhutao@tjh.tjmu.edu.cn).
 
 
----
 
 ## The bigger picture
 
@@ -228,7 +226,6 @@ The authors declare no competing interests.
 
 During the preparation of this work, the authors used large-language-model-based tools for language review, code drafting and internal consistency checking. The authors reviewed and edited all content and take full responsibility for the content of the publication.
 
----
 
 ## Figure legends
 
@@ -262,7 +259,6 @@ Abbreviations are defined at first use in each legend and in the Glossary (Exper
 (C) NER-3: IC50–NetITH slope ranking (top 20 of 286 drugs by slope; one bar per drug; x axis is the ln(IC50)–NetITH slope, positive = higher ln(IC50) at higher NetITH, predicting sensitization upon NetITH reduction). Top-20 drugs span n=191–909 cell lines per drug; 284/286 drugs had positive slopes.
 NER-5 was not plotted; DrugComb v1.4 concordance of the 11 matched predicted pairs (6/11 permissive, 1/11 strict; degree-matched permutation p=0.75; 93% of 154 predictions novel to DrugComb) is reported in Supplementary Table 6 and SI-N10.
 
----
 
 ## Supplemental information
 

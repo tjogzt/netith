@@ -13,7 +13,7 @@ panel-dependent drug associations and a provisional four-test audit list
 
 | File | Format | Pages / size | Notes |
 |---|---|---|---|
-| `MANUSCRIPT_DRAFT.pdf` | PDF | 27 pages | Canonical built PDF, justified, 0 missing glyphs |
+| `MANUSCRIPT_DRAFT.pdf` | PDF | 26 pages | Canonical built PDF, justified, 0 missing glyphs |
 | `MANUSCRIPT_DRAFT.tex` | LaTeX source | — | Pandoc + xelatex pipeline |
 | `MANUSCRIPT_DRAFT.docx` | Word | 44 KB | Regenerated 2026-12-23 from the current markdown |
 | `Supplementary_Information.pdf` | PDF | 61 pages | 0 missing glyphs |
