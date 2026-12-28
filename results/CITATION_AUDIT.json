@@ -1,0 +1,593 @@
+{
+  "audit_skill": "citation-audit",
+  "verdict": "WARN",
+  "reason_code": "dataset_url_access_warnings",
+  "summary": "47/47 entries exist and are cited; 30/30 literature DOIs match Crossref; 2 dataset landing URLs returned HTTP 410/503; no wrong-context citations.",
+  "audited_input_hashes": {
+    "results/MANUSCRIPT_DRAFT.md": "sha256:208bcc2eb3c82d9ebcb0ac9df52ab903cd7aafbe4c408c3e20079295f5a12ccc"
+  },
+  "generated_at": "2026-12-29T00:00:00Z",
+  "reviewer_model": "Crossref/NCBI/Zenodo automated checks (no external LLM reviewer)",
+  "reviewer_reasoning": "n/a",
+  "details": {
+    "total_entries": 47,
+    "counts": {
+      "KEEP": 45,
+      "FIX": 2,
+      "REPLACE": 0,
+      "REMOVE": 0
+    },
+    "per_entry": [
+      {
+        "key": "ref01",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record. Reference title normalized to published US spelling.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref02",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref03",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref04",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref05",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref06",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref07",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref08",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref09",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref10",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref11",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref12",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record. Print year used; Crossref issue date is the online date.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref13",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref14",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref15",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record. Cited in main text after audit; also present in SI as S32/S15.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref16",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref17",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref18",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref19",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref20",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref21",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref22",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref23",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record. Print year used; Crossref issue date is the online date.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref24",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref25",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref26",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record. Reference title normalized to published US spelling.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref27",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record. Cited in main text after audit; also present in SI as S32/S15.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref28",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref29",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref30",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; title/year/journal/authors match canonical record.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref31",
+        "verdict": "FIX",
+        "axis_failures": [
+          "EXISTENCE",
+          "METADATA"
+        ],
+        "note": "GDSC landing page returned HTTP 410 on automated check; resource exists but URL has no resolvable public page at that address; replace/verify stable URL.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref32",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "Dataset entry: accession/identifier and accessed date present; existence checked.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref33",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "Dataset entry: accession/identifier and accessed date present; existence checked.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref34",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "Dataset entry: accession/identifier and accessed date present; existence checked.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref35",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "Dataset entry: accession/identifier and accessed date present; existence checked.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref36",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "Dataset entry: accession/identifier and accessed date present; existence checked.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref37",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "Dataset entry: accession/identifier and accessed date present; existence checked.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref38",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "Dataset entry: accession/identifier and accessed date present; existence checked.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref39",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "Dataset entry: accession/identifier and accessed date present; existence checked.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref40",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "Dataset entry: accession/identifier and accessed date present; existence checked.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref41",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "Dataset entry: accession/identifier and accessed date present; existence checked.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref42",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "Zenodo record 11102665 exists (v1.4); local copy absent noted in reference.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref43",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "Full dataset UUID 134d34af-cbcd-4837-9310-3d1f83ec6f18 added.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref44",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "Archived CollecTRI snapshot; explicitly cross-references ref. 11, not a duplicate citation.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref45",
+        "verdict": "FIX",
+        "axis_failures": [
+          "EXISTENCE",
+          "METADATA"
+        ],
+        "note": "PharmacoDB landing page returned HTTP 503 on automated check; resource exists; verify URL availability.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref46",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "Dataset entry: accession/identifier and accessed date present; existence checked.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref47",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "Landing page only; specific 10x dataset identifiers are not itemized.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      }
+    ]
+  }
+}

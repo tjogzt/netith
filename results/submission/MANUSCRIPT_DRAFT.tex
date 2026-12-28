@@ -344,7 +344,7 @@ tumour-versus-normal sample-type sensitivity check (median difference
 
 
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/Fig3_robustness_construct_validity.pdf}
 
@@ -353,7 +353,7 @@ tumour-versus-normal sample-type sensitivity check (median difference
 
 
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=1.00\textwidth]{figures/Fig1_netith_definition_distribution.pdf}
 
@@ -433,7 +433,7 @@ unique to the spectral-entropy construction (SI-N20H).
 
 
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=1.00\textwidth]{figures/Fig4_ner_hypothesis_generation.pdf}
 
@@ -478,7 +478,7 @@ types with ≥50 events; one tumour sample per patient; 7,822 patients,
 {[}0.987--1.072{]} (p=0.171; I²=0.0\%\textsuperscript{18}; prediction
 interval 0.99--1.07; Fig. 2a); 7/20 cancer types were directionally
 protective and the proportional-hazards test failed in one (GBM)
-(SI-N27; Supplementary Table 31). Top-versus-bottom tertile coding of
+(SI-N27; Supplementary Table 30). Top-versus-bottom tertile coding of
 the same data gave HR=1.055 {[}0.960--1.159{]} (p=0.250; I²=0.0\%).
 Under the fixed per-unit original specification (continuous per-unit
 NetITH coding with a ≥10-event inclusion threshold), a random-effects
@@ -503,9 +503,9 @@ analysis.
 
 
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=1.00\textwidth]{figures/Fig2_drug_response_clinical.pdf}
+\includegraphics[width=0.90\textwidth]{figures/Fig2_drug_response_clinical.pdf}
 
 {\small \textbf{Figure 2.} Drug response and clinical associations. (A) TCGA pan-cancer survival meta-analysis, primary per-SD specification: per-cancer unpenalised Cox hazard ratios (HRs; continuous NetITH scaled per SD within cancer type; 20 cancer types with ≥50 events; 7,822 patients, 2,742 events; one tumour per patient). Bars: 95\% confidence intervals (CIs); dark points: p<0.05; grey points: p≥0.05 (two-sided Wald); diamond: pooled random-effects (RE) estimate (HR=1.029 [0.987–1.072], p=0.171; I²=0.0\%). The earlier 29-cancer per-unit specification is a sensitivity analysis shown in Supplementary Fig. 17 (RE HR=1.158 [0.917–1.462], p=0.217; FE HR=1.149 [0.950–1.391], p=0.152). (B) GDSC pan-drug resistance: drug-level Spearman ρ between NetITH and ln(IC50) for 286 drugs (one point per drug; per-drug correlations use all available matched cell lines, totalling 1,013 lines across the panel). Pathway-level boxplots (dark green, \#244E45; median and interquartile range) show the 13 pathways with ≥10 drugs (including Unclassified, n=34, and Other, n=28); the remaining 11 minor pathways are pooled (Other/rare, n=60). Points are gold for FDR<0.05 and sage green for FDR≥0.05. 276/286 drugs FDR<0.05 (Benjamini–Hochberg; ≈19 effective independent tests, drug-class level; SI-N3). All drug-level correlations are positive (100\% directional consistency). (C) GSE25066 neoadjuvant chemotherapy (n=306 patients with pathological complete response (pCR) annotation from 508 profiled): pCR rate by NetITH tertile (Low/Mid/High; one bar per tertile, n per bar labelled; tertile bars are descriptive proportions; the OR is from the continuous per-SD model). Text annotation: fixed-network logistic-regression odds ratio (OR; per SD) =0.86 [0.64–1.14], p=0.29 (two-sided Wald); an earlier top-300-gene/62-edge variant gave OR=1.27 (p=0.13), a construction change (see Results). Error bars not shown (tertile rates are proportions with labeled n). (D) IMvigor210 anti-PD-L1 (298 of 348 had response annotation): response rate (complete or partial response (CR/PR)) by NetITH tertile; annotation: univariable OR=0.87 per SD [0.66–1.16], p=0.36 (two-sided Wald). Bars show proportions with labelled n.}
 \end{figure}
@@ -552,10 +552,10 @@ metrics are cancer-type dependent; Supplementary Fig. 15). The raw
 association is not uniform across readouts and panels. We carried the
 same GDSC-derived NetITH values to other response data by cell-line
 identity; readout-robustness checks, not tests of the network in an
-independent system (SI-N25; Supplementary Table 30). Within GDSC the AUC
+independent system (SI-N25; Supplementary Table 29). Within GDSC the AUC
 readout gives median ρ=0.022 (160/286 positive), with significant drugs
 in both directions; on the harmonised 918-line set of Supplementary
-Table 30 the corresponding values are 285/286 positive and median
+Table 29 the corresponding values are 285/286 positive and median
 ρ=0.231 for ln(IC50), and median ρ=0.019 for AUC. In the PRISM
 Repurposing 19Q4 secondary screen (1,448 compounds), an independent
 re-estimation that recomputes NetITH from CCLE expression under the
@@ -703,12 +703,12 @@ Interventions}\label{hypothesis-generation-for-entropy-modulating-interventions}
 As a secondary extension, a five-module workflow (NER; Fig. 4a; SI-N10)
 ranked TF and drug combinations from the same observational GDSC data.
 Its top predictions (Bortezomib+Tretinoin, d=1.69;
-\emph{JUN}+\emph{FOS}+\emph{STAT1}+\emph{ZBTB20}) and DrugComb
-concordance (6/11 permissive, 1/11 strict; degree-matched permutation
-p=0.75) showed no enrichment, and its modules reuse the same
-NetITH--ln(IC50) association rather than providing independent
-validation; all outputs remain hypotheses requiring experimental testing
-(Fig. 4; SI-M4).
+\emph{JUN}+\emph{FOS}+\emph{STAT1}+\emph{ZBTB20}) and
+DrugComb\textsuperscript{27} concordance (6/11 permissive, 1/11 strict;
+degree-matched permutation p=0.75) showed no enrichment, and its modules
+reuse the same NetITH--ln(IC50) association rather than providing
+independent validation; all outputs remain hypotheses requiring
+experimental testing (Fig. 4; SI-M4).
 
 Quantile normalization harmonizes the GDSC--TCGA scale difference
 (Wasserstein 2.79→0.002; KS p=1.0; Supplementary Fig. 15A) without
@@ -915,8 +915,9 @@ Cell lines (GDSC) & resistance (higher ln(IC50)); largely lineage-driven
 & 286/286 positive; 276 FDR\textless0.05; lineage-adjusted median
 partial ρ=0.052 (5/286 FDR\textless0.05); median AUC ρ=0.022 \\
 Cell lines (PRISM) & none & carried-over GDSC NetITH, log2 AUC: median
-ρ=0.002, 0/1,482 FDR\textless0.05; independent frozen-construction
-re-estimation: median ρ=0.007, 2/1,448 FDR\textless0.05 \\
+ρ=−0.017, 0/1,448 FDR\textless0.05 (earlier 1,482-compound matrix:
+ρ=0.002, 0/1,482); independent frozen-construction re-estimation: median
+ρ=0.007, 2/1,448 FDR\textless0.05 \\
 Cell lines (CTRPv2) & resistance for ln(IC50) and AAC, attenuated on
 growth-corrected GR\_AOC; largely lineage-driven & median ρ=0.194 and
 0.133; GR\_AOC 0.063; lineage-adjusted 0.061, 0.043 and 0.026 (≤1 drug
@@ -1425,17 +1426,17 @@ the closest feasible subgroup contrast. Neoadjuvant and immunotherapy
 analyses use logistic and Cox regression per SD; single-cell pseudotime,
 outcome and spatial analyses are labelled descriptive because cells
 within a sample are not independent. Natural-experiment regression
-(NER), mediation, LiNGAM-ordering and instrumental-variable analyses are
-described in full in SI-N2/SI-N10/SI-D1. Readout-panel analyses
-projected the frozen NetITH construction onto CTRPv2 (AAC and ln(IC50))
-and PRISM 19Q4 (log2 AUC) on the 918-cell-line name-harmonised
-intersection, with estimand differences from the primary pipeline
-disclosed in SI-N25 and Supplementary Table 30
-(\texttt{code/R/19\_readout\_panels.R}); the growth-rate-adjusted area
-over the curve (GR\_AOC) was computed for the 360 CTRP-matched cell
-lines with measured doubling times (72 h exposure, ≥4 dose points;
-\texttt{code/R/23\_ctrp\_gr\_metrics.R}), doubling-time adjustment used
-CCLE Doubling.Time.Calculated.hrs as a covariate
+(NER), mediation\textsuperscript{15}, LiNGAM-ordering and
+instrumental-variable analyses are described in full in
+SI-N2/SI-N10/SI-D1. Readout-panel analyses projected the frozen NetITH
+construction onto CTRPv2 (AAC and ln(IC50)) and PRISM 19Q4 (log2 AUC) on
+the 918-cell-line name-harmonised intersection, with estimand
+differences from the primary pipeline disclosed in SI-N25 and
+Supplementary Table 29 (\texttt{code/R/19\_readout\_panels.R}); the
+growth-rate-adjusted area over the curve (GR\_AOC) was computed for the
+360 CTRP-matched cell lines with measured doubling times (72 h exposure,
+≥4 dose points; \texttt{code/R/23\_ctrp\_gr\_metrics.R}), doubling-time
+adjustment used CCLE Doubling.Time.Calculated.hrs as a covariate
 (\texttt{code/R/22\_doubling\_time\_adjustment.R}), and a six-descriptor
 census across the pharmacogenomic datasets benchmarks specificity
 (SI-N20).
@@ -1511,136 +1512,136 @@ be found online alongside this article.
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  Nowell, P. C. (1976). The clonal evolution of tumour cell populations.
+  Nowell, P. C. (1976). The clonal evolution of tumor cell populations.
   \emph{Science} \textbf{194}, 23--28.
-  https://doi.org/10.1126/science.959840
+  \url{https://doi.org/10.1126/science.959840}
 \item
   Black, J. R. M., and McGranahan, N. (2021). Genetic and non-genetic
   clonal diversity in cancer evolution. \emph{Nat. Rev.~Cancer}
-  \textbf{21}, 379--392. https://doi.org/10.1038/s41568-021-00336-2
+  \textbf{21}, 379--392. \url{https://doi.org/10.1038/s41568-021-00336-2}
 \item
   West, J., Bianconi, G., Severini, S., and Teschendorff, A. E. (2012).
   Differential network entropy reveals cancer system hallmarks.
-  \emph{Sci. Rep.} \textbf{2}, 802. https://doi.org/10.1038/srep00802
+  \emph{Sci. Rep.} \textbf{2}, 802. \url{https://doi.org/10.1038/srep00802}
 \item
   Banerji, C. R. S. et al.~(2015). Intra-tumour signalling entropy
   determines clinical outcome in breast and lung cancer. \emph{PLoS
   Comput. Biol.} \textbf{11}, e1004115.
-  https://doi.org/10.1371/journal.pcbi.1004115
+  \url{https://doi.org/10.1371/journal.pcbi.1004115}
 \item
   Banerji, C. R. S. et al.~(2013). Cellular network entropy as the
   energy potential in Waddington's differentiation landscape. \emph{Sci.
-  Rep.} \textbf{3}, 3039. https://doi.org/10.1038/srep03039
+  Rep.} \textbf{3}, 3039. \url{https://doi.org/10.1038/srep03039}
 \item
   Teschendorff, A. E., and Severini, S. (2010). Increased entropy of
   signal transduction in the cancer metastasis phenotype. \emph{BMC
-  Syst. Biol.} \textbf{4}, 104. https://doi.org/10.1186/1752-0509-4-104
+  Syst. Biol.} \textbf{4}, 104. \url{https://doi.org/10.1186/1752-0509-4-104}
 \item
   Teschendorff, A. E., and Enver, T. (2017). Single-cell entropy for
   accurate estimation of differentiation potency from a cell's
   transcriptome. \emph{Nat. Commun.} \textbf{8}, 15599.
-  https://doi.org/10.1038/ncomms15599
+  \url{https://doi.org/10.1038/ncomms15599}
 \item
   Kamimoto, K. et al.~(2023). Dissecting cell identity via network
   inference and in silico gene perturbation. \emph{Nature} \textbf{614},
-  742--751. https://doi.org/10.1038/s41586-022-05688-9
+  742--751. \url{https://doi.org/10.1038/s41586-022-05688-9}
 \item
   Wang, L. et al.~(2023). Dictys: dynamic gene regulatory network
   dissects developmental continuum with single-cell multiomics.
   \emph{Nat. Methods} \textbf{20}, 1368--1378.
-  https://doi.org/10.1038/s41592-023-01971-3
+  \url{https://doi.org/10.1038/s41592-023-01971-3}
 \item
   Badia-i-Mompel, P. et al.~(2022). decoupleR: ensemble of computational
   methods to infer biological activities from omics data.
   \emph{Bioinform. Adv.} \textbf{2}, vbac016.
-  https://doi.org/10.1093/bioadv/vbac016
+  \url{https://doi.org/10.1093/bioadv/vbac016}
 \item
   Müller-Dott, S. et al.~(2023). Expanding the coverage of regulons from
   high-confidence prior knowledge for accurate estimation of
   transcription factor activities. \emph{Nucleic Acids Res.}
-  \textbf{51}, 10934--10949. https://doi.org/10.1093/nar/gkad841
+  \textbf{51}, 10934--10949. \url{https://doi.org/10.1093/nar/gkad841}
 \item
   Minello, G., Rossi, L., and Torsello, A. (2019). On the von Neumann
   entropy of graphs. \emph{J. Complex Netw.} \textbf{7}, 491--514.
-  https://doi.org/10.1093/comnet/cny028
+  \url{https://doi.org/10.1093/comnet/cny028}
 \item
   Braunstein, S. L., Ghosh, S., and Severini, S. (2006). The Laplacian
   of a graph as a density matrix: a basic combinatorial approach to the
   Laplacian. \emph{Ann. Comb.} \textbf{10}, 291--317.
-  https://doi.org/10.1007/s00026-006-0289-3
+  \url{https://doi.org/10.1007/s00026-006-0289-3}
 \item
   De Domenico, M., and Biamonte, J. (2016). Spectral entropies as
   information-theoretic tools for complex network comparison.
   \emph{Phys. Rev.~X} \textbf{6}, 041062.
-  https://doi.org/10.1103/physrevx.6.041062
+  \url{https://doi.org/10.1103/physrevx.6.041062}
 \item
   Sobel, M. E. (1982). Asymptotic confidence intervals for indirect
   effects in structural equation models. \emph{Sociol. Methodol.}
-  \textbf{13}, 290--312. https://doi.org/10.2307/270723
+  \textbf{13}, 290--312. \url{https://doi.org/10.2307/270723}
 \item
   Aran, D., Sirota, M., and Butte, A. J. (2015). Systematic pan-cancer
   analysis of tumour purity. \emph{Nat. Commun.} \textbf{6}, 8971.
-  https://doi.org/10.1038/ncomms9971
+  \url{https://doi.org/10.1038/ncomms9971}
 \item
   Liu, J. et al.~(2018). An integrated TCGA pan-cancer clinical data
   resource to drive high-quality survival outcome analytics. \emph{Cell}
-  \textbf{173}, 400--416. https://doi.org/10.1016/j.cell.2018.02.052
+  \textbf{173}, 400--416. \url{https://doi.org/10.1016/j.cell.2018.02.052}
 \item
   Higgins, J. P. T., and Thompson, S. G. (2002). Quantifying
   heterogeneity in a meta-analysis. \emph{Stat. Med.} \textbf{21},
-  1539--1558. https://doi.org/10.1002/sim.1186
+  1539--1558. \url{https://doi.org/10.1002/sim.1186}
 \item
   DerSimonian, R., and Laird, N. (1986). Meta-analysis in clinical
   trials. \emph{Control. Clin. Trials} \textbf{7}, 177--188.
-  https://doi.org/10.1016/0197-2456(86)90046-2
+  \url{https://doi.org/10.1016/0197-2456(86)90046-2}
 \item
   Hafner, M., Niepel, M., Chung, M., and Sorger, P. K. (2016). Growth
   rate inhibition metrics correct for confounders in measuring
   sensitivity to cancer drugs. \emph{Nat. Methods} \textbf{13},
-  521--527. https://doi.org/10.1038/nmeth.3853
+  521--527. \url{https://doi.org/10.1038/nmeth.3853}
 \item
   Nyholt, D. R. (2004). A simple correction for multiple testing for
   single-nucleotide polymorphisms in linkage disequilibrium with each
   other. \emph{Am. J. Hum. Genet.} \textbf{74}, 765--769.
-  https://doi.org/10.1086/383251
+  \url{https://doi.org/10.1086/383251}
 \item
   Cheverud, J. M. (2001). A simple correction for multiple comparisons
   in interval mapping genome scans. \emph{Heredity} \textbf{87}, 52--58.
-  https://doi.org/10.1046/j.1365-2540.2001.00901.x
+  \url{https://doi.org/10.1046/j.1365-2540.2001.00901.x}
 \item
   Rees, M. G. et al.~(2016). Correlating chemical sensitivity and basal
   gene expression reveals mechanism of action. \emph{Nat. Chem. Biol.}
-  \textbf{12}, 109--116. https://doi.org/10.1038/nchembio.1986
+  \textbf{12}, 109--116. \url{https://doi.org/10.1038/nchembio.1986}
 \item
   Haibe-Kains, B. et al.~(2013). Inconsistency in large pharmacogenomic
   studies. \emph{Nature} \textbf{504}, 389--393.
-  https://doi.org/10.1038/nature12831
+  \url{https://doi.org/10.1038/nature12831}
 \item
   Hatzis, C. et al.~(2011). A genomic predictor of response and survival
   following taxane-anthracycline chemotherapy for invasive breast
   cancer. \emph{JAMA} \textbf{305}, 1873--1881.
-  https://doi.org/10.1001/jama.2011.593
+  \url{https://doi.org/10.1001/jama.2011.593}
 \item
   Eferl, R., and Wagner, E. F. (2003). AP-1: a double-edged sword in
-  tumourigenesis. \emph{Nat. Rev.~Cancer} \textbf{3}, 859--868.
-  https://doi.org/10.1038/nrc1209
+  tumorigenesis. \emph{Nat. Rev.~Cancer} \textbf{3}, 859--868.
+  \url{https://doi.org/10.1038/nrc1209}
 \item
   Zagidullin, B. et al.~(2019). DrugComb: an integrative cancer drug
   combination data portal. \emph{Nucleic Acids Res.} \textbf{47},
-  W43--W51. https://doi.org/10.1093/nar/gkz337
+  W43--W51. \url{https://doi.org/10.1093/nar/gkz337}
 \item
   Malta, T. M. et al.~(2018). Machine learning identifies stemness
   features associated with oncogenic dedifferentiation. \emph{Cell}
-  \textbf{173}, 338--354. https://doi.org/10.1016/j.cell.2018.03.034
+  \textbf{173}, 338--354. \url{https://doi.org/10.1016/j.cell.2018.03.034}
 \item
   Corsello, S. M. et al.~(2020). Discovering the anticancer potential of
   non-oncology drugs by systematic viability profiling. \emph{Nat.
   Cancer} \textbf{1}, 235--248.
-  https://doi.org/10.1038/s43018-019-0018-6
+  \url{https://doi.org/10.1038/s43018-019-0018-6}
 \item
   Gulati, G. S. et al.~(2020). Single-cell transcriptional diversity is
   a hallmark of developmental potential. \emph{Science} \textbf{367},
-  405--411. https://doi.org/10.1126/science.aax0249
+  405--411. \url{https://doi.org/10.1126/science.aax0249}
 \item
   {[}dataset{]} Wellcome Sanger Institute. (2026). Genomics of Drug
   Sensitivity in Cancer (GDSC2): drug response and gene expression.
@@ -1694,12 +1695,12 @@ be found online alongside this article.
   RNA-seq (NCT02108652). R package (accessed 2026-12-28).
 \item
   {[}dataset{]} DrugComb. (2026). DrugComb v1.4. Zenodo,
-  https://doi.org/10.5281/zenodo.11102665 (local copy absent in this
+  \url{https://doi.org/10.5281/zenodo.11102665} (local copy absent in this
   working tree; acquired from Zenodo on demand; accessed 2026-12-28).
 \item
   {[}dataset{]} CZ CELLxGENE Discover. (2026). Collection 61e422dd,
-  dataset 134d34af. https://cellxgene.cziscience.com/ (accessed
-  2026-12-28).
+  dataset 134d34af-cbcd-4837-9310-3d1f83ec6f18.
+  https://cellxgene.cziscience.com/ (accessed 2026-12-28).
 \item
   {[}dataset{]} CollecTRI. (2026). CollecTRI signed
   transcription-factor-target network, snapshot of 42,990 interactions

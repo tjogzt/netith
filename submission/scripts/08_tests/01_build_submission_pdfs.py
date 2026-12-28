@@ -35,7 +35,7 @@ FIG_FILES = {1: "Fig1_netith_definition_distribution.pdf",
              2: "Fig2_drug_response_clinical.pdf",
              3: "Fig3_robustness_construct_validity.pdf",
              4: "Fig4_ner_hypothesis_generation.pdf"}
-FIG_W = {1: 1.0, 2: 1.0, 3: 0.85, 4: 1.0}
+FIG_W = {1: 1.0, 2: 0.90, 3: 0.85, 4: 1.0}
 
 SI_W = {1: 1.0, 2: 1.0, 3: 0.55, 4: 0.25, 5: 0.55, 6: 1.0, 7: 0.55, 8: 0.80,
         9: 1.0, 10: 0.95, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0,
@@ -96,7 +96,7 @@ def build_manuscript():
             par_end = len(tex)
         w = FIG_W[n]
         cap = escape_tex(legends[n])
-        flt = ("\n\n\\begin{figure}[H]\n\\centering\n"
+        flt = ("\n\n\\begin{figure}[htbp]\n\\centering\n"
                "\\includegraphics[width=%.2f\\textwidth]{figures/%s}\n\n"
                "{\\small \\textbf{Figure %d.} %s}\n\\end{figure}\n\n"
                % (w, FIG_FILES[n], n, cap))
@@ -104,6 +104,8 @@ def build_manuscript():
         tex = tex[:par_end + 2] + flt + tex[par_end + 2:]
         added.add(n)
     print("manuscript figures injected:", sorted(added))
+    # make DOI URLs breakable so reference lines do not overrun the right margin
+    tex = re.sub(r"(?<!\\url\{)(https://doi\.org/[^\s}]+)", r"\\url{\1}", tex)
 
     (SUB / "MANUSCRIPT_DRAFT.tex").write_text(tex)
     for _ in range(2):

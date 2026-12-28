@@ -513,7 +513,7 @@ events{[}S20{]}) using the fixed 239-gene signed construction;
 random-effects meta-analysis uses REML with the Hartung--Knapp
 adjustment (RE HR=1.029, 95\% CI 0.987--1.072, p=0.171;
 I²=0.0\%{[}S21{]}; 7/20 cancers directionally protective;
-proportional-hazards test fails in GBM; SI-N27; Supplementary Table 31).
+proportional-hazards test fails in GBM; SI-N27; Supplementary Table 30).
 The fixed per-unit original specification, continuous per-unit coding
 with a ≥10-event threshold (29 cancer types, 10,350 samples, 3,232
 events), gives DerSimonian--Laird{[}S22{]} RE HR=1.158
@@ -1618,7 +1618,7 @@ depth; the curated TF--target topology contributes a substantial
 amplitude-independent component (median ρ=0.158 after amplitude
 equalization), while the amplitude channel contributes the remainder and
 is individually the stronger raw predictor. A consolidated comparison of
-all construct baselines is provided in Supplementary Table 29.
+all construct baselines is provided in Supplementary Table 28.
 
 \subsubsection{SI-N15 · TF module structure and variance decomposition
 (supports main-text
@@ -2598,7 +2598,7 @@ and unpenalised
 models}\label{si-n27-tcga-survival-meta-analysis-with-per-sd-coding-and-unpenalised-models}
 
 \texttt{code/R/21\_tcga\_continuous\_meta.R};
-\texttt{results/meta\_analysis/continuous/}; Supplementary Table 31.
+\texttt{results/meta\_analysis/continuous/}; Supplementary Table 30.
 With NetITH scaled per SD within cancer type under the fixed 239-gene
 signed construction, unpenalised Cox models and REML random-effects
 pooling with the Hartung--Knapp adjustment (20 cancer types with ≥50
@@ -2932,8 +2932,8 @@ requires ≥5,000 genes).
 \item
   Supplementary Figures S1--S17 (embedded)
 \item
-  Supplementary Tables S1--S31 (30 numbered tables; Table 28 is not
-  used, plus the SI-N29 comparison table)
+  Supplementary Tables S1--S30 (30 numbered tables; all 30 numbered
+  tables are listed)
 \item
   Code Map
 \end{enumerate}
@@ -3428,8 +3428,8 @@ graph Laplacian (spot) & same platform, same gene panel \\
 NetITH\_cell & per-cell expression & focused genes &
 \textbar z\textbar·\textbar z′\textbar{} (per-cell) & yes (symmetrized)
 & yes after A+Aᵀ & graph Laplacian (cell) & within dataset \\
-NetITH\_E & per-patient NetITH\_cell distribution & ( & ) & ( & ) &
-Shannon entropy (patient) & within dataset \\
+NetITH\_E & per-patient NetITH\_cell distribution & --- & --- & --- &
+--- & Shannon entropy (patient) & within dataset \\
 Phospho-NetITH & per-sample phosphosite & phosphosite network & as
 NetITH\_bulk & yes (symmetrized) & yes & graph Laplacian (sample) &
 within cohort \\
@@ -3553,19 +3553,22 @@ within cohort \\
   p=0.13; DRFS HR=1.17 per SD {[}0.91--1.51{]}, p=0.23):
   \texttt{tables/Supplementary\_Table\_26\_gse25066\_netith\_pcr.csv}
 \item
-  \textbf{Supplementary Table 29}: Construct-baseline comparison
+  \textbf{Supplementary Table 27}: NetITH construction variants
+  (rendered above): inline table
+\item
+  \textbf{Supplementary Table 28}: Construct-baseline comparison
   (degree-preserving and sign-permutation nulls, unsigned weights,
   focused-gene MAD, TF-activity variance, signaling entropy; median drug
   Spearman rho and directional consistency):
-  \texttt{tables/Supplementary\_Table\_29\_construct\_baselines.csv}
+  \texttt{tables/Supplementary\_Table\_28\_construct\_baselines.csv}
 \item
-  \textbf{Supplementary Table 30}: Readout/panel robustness of the drug
+  \textbf{Supplementary Table 29}: Readout/panel robustness of the drug
   association (GDSC, CTRPv2, PRISM; raw and lineage-adjusted):
-  \texttt{tables/Supplementary\_Table\_30\_readout\_panels.csv}
+  \texttt{tables/Supplementary\_Table\_29\_readout\_panels.csv}
 \item
-  \textbf{Supplementary Table 31}: TCGA per-SD survival meta-analysis
+  \textbf{Supplementary Table 30}: TCGA per-SD survival meta-analysis
   per-cancer estimates (20 cancer types):
-  \texttt{tables/Supplementary\_Table\_31\_tcga\_per\_sd\_meta.csv}
+  \texttt{tables/Supplementary\_Table\_30\_tcga\_per\_sd\_meta.csv}
 \end{itemize}
 
 \subsection{Code Map}\label{code-map}
