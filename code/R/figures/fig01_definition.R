@@ -148,7 +148,7 @@ pD <- local({
   ggplot(d, aes(x, y, fill = x)) +
     geom_col(width = 0.55, alpha = 0.8) +
     geom_errorbar(aes(ymin = y - sd, ymax = y + sd), width = 0.15, linewidth = 0.3) +
-    scale_fill_manual(values = c("CollecTRI\nnetwork" = COL_NER, "1,000 rewired\nnetworks" = "#B6C8B4"),
+    scale_fill_manual(values = c("CollecTRI\nnetwork" = COL_NETITH, "1,000 rewired\nnetworks" = "#B6C8B4"),
                       guide = "none") +
     labs(title = "D  Drug-association strength vs.\ndegree-preserving null",
          x = NULL, y = "median Spearman \u03c1 (286 drugs)") +

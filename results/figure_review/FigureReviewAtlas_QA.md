@@ -34,6 +34,7 @@ Record this as an audit-instrument false positive; no visual change needed. If a
 - All Atlas chrome text uses Arial regular/bold; source artwork fonts are embedded inside source PDFs and are also Arial across all 21 figures.
 - `FIGURE_MANIFEST.json` reconciled: 21/21 entries, page numbers 2–22, placed widths 17.392–17.399 cm, all status `included`.
 - Figure S16 map uses `effective-KD r=0.001, p=0.89`, matching SI and `k562_gwps_bulk_kd_calibration.json`.
+- 2026-12-29 Figure 1 final: Panel D CollecTRI bar moved to deep green so ochre is reserved for final NetITH output; caption formula notation aligned with Panel A (`A + Aᵀ`, `ρᵢ`, `log₂`).
 - 2026-12-29 Figure 1A restyle: true italic/sub/superscript math (ggtext), lighter 0.65 pt boxes/fill, rounded/darkened connectors, gold reserved for final NetITH box; source/repository and Atlas regenerated.
 - 2026-12-29 refresh: old main Fig. 4 (NER) removed from main-figure order; added as Supplementary Fig. 18; main set now 3 figures; SI set S1–S18; cover/contents/manifest updated to 21 figures (3 main + 18 SI).
 - Figure 3 legend updated for the lineage-adjusted DepMap null (0/18,435 FDR<0.05 after cancer-type fixed effects; unadjusted 109/18,435 retained with wording).

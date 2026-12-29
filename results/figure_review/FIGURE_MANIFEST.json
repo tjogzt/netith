@@ -1,7 +1,7 @@
 {
   "atlas": "FigureReviewAtlas",
   "atlas_path": "results/figure_review/FigureReviewAtlas.pdf",
-  "atlas_sha256": "e3135af26258aa58cc8c6bb47cf4e5097f1b9e506a508e9826d3d8a9cef2daea",
+  "atlas_sha256": "f4dfd15171ebf577edd16b372a05b726c69f35556e56c3d39aa41af81fbe1e30",
   "generated": "2026-12-29",
   "figure_count": 21,
   "palette_policy": "A: unified 青瓷-紫檀-藤黄-黛蓝 palette across all source figures and Atlas chrome",
@@ -13,7 +13,7 @@
       "class": "DATA",
       "page_no": 2,
       "source_path": "results/submission/figures/Fig1_netith_definition_distribution.pdf",
-      "source_sha256": "ae88a1a9a8a37a4e1b1d49aff4e588eb4499b09cf0d6f9533578729b66c8a55b",
+      "source_sha256": "64959c2f6a383f5b8a800dc26a09dac4017e176588e92974ab9c062468c2d584",
       "source_width_cm": 17.392,
       "source_height_cm": 13.194,
       "placed_width_cm": 17.392,
