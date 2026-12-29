@@ -97,18 +97,22 @@ cv[, sel_d := both_sig == TRUE & concordant == TRUE]
 cv[, pt_size := ifelse(sel_d, 1.5, 0.45)]
 cv[, pt_alpha := ifelse(sel_d, 0.90, 0.28)]
 cv <- cv[order(sel_d)]   # draw non-significant cloud first, significant points last
+labD <- data.table(gene = sel_tf$gene, px = sel_tf$d_expr, py = sel_tf$d_ceres,
+                   lx = -1.25, ly = c(-0.45, 0.36, 1.12))
+labD[, `:=`(dx = px - lx, dy = py - ly)]
+labD[, t := pmin(0.22 / abs(dx), 0.32 / abs(dy))]
+labD[, `:=`(xs = lx + t * dx, ys = ly + t * dy)]
 pD <- ggplot(cv, aes(d_expr, d_ceres, colour = grp)) +
   geom_hline(yintercept = 0, colour = COL_NS, linetype = "dashed", linewidth = 0.3) +
   geom_vline(xintercept = 0, colour = COL_NS, linetype = "dashed", linewidth = 0.3) +
   geom_point(size = cv$pt_size, alpha = cv$pt_alpha, shape = 16) +
-  geom_label_repel(data = sel_tf, aes(label = gene), size = FONT_BASE/.pt,
-                  fontface = "italic", colour = COL_NER,
-                  fill = "white", label.size = 0, linewidth = 0,
-                  label.padding = unit(0.08, "lines"),
-                  nudge_x = c(-0.15, -0.15, 0.0), nudge_y = c(0.18, 0.18, -0.10),
-                  box.padding = 0.35, point.padding = 0.25,
-                  min.segment.length = Inf, segment.size = 0.2,
-                  segment.colour = COL_REF, max.overlaps = Inf, seed = 49) +
+  geom_segment(data = labD, aes(x = px, y = py, xend = xs, yend = ys),
+               inherit.aes = FALSE, colour = COL_REF, linewidth = 0.25, lineend = "round") +
+  geom_label(data = labD, aes(x = lx, y = ly, label = gene), inherit.aes = FALSE,
+             size = FONT_BASE/.pt, fontface = "italic", colour = COL_NER,
+             fill = "white", label.size = 0, linewidth = 0,
+             label.padding = unit(0.08, "lines")) +
+  coord_cartesian(xlim = c(-1.55, 1.15), ylim = c(-1.75, 1.85)) +
   scale_colour_manual(values = setNames(c(COL_NER, COL_REF), levels(cv$grp)),
                       breaks = levels(cv$grp), name = NULL) +
   guides(colour = guide_legend(order = 1,
