@@ -15,7 +15,7 @@
 | `MANUSCRIPT_DRAFT.pdf` | PDF | 28 pages | Canonical built PDF, justified, 0 missing glyphs |
 | `MANUSCRIPT_DRAFT.tex` | LaTeX source | — | Pandoc + xelatex pipeline |
 | `MANUSCRIPT_DRAFT.docx` | Word | 44 KB | Regenerated 2026-12-23 from the current markdown |
-| `Supplementary_Information.pdf` | PDF | 61 pages | 0 missing glyphs |
+| `Supplementary_Information.pdf` | PDF | 62 pages | 0 missing glyphs |
 | `Supplementary_Information.tex` | LaTeX source | — | Same pipeline |
 | `Supplementary_Information.docx` | Word | 2.9 MB | Regenerated 2026-12-23 with embedded figures |
 | `Cover_Letter.pdf` | PDF | 3 pages | Dated 2026-12-28 |

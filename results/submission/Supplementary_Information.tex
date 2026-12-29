@@ -621,7 +621,11 @@ and bottom tertiles (Cohen's d, Welch's t-test, BH FDR).
 \textbf{Differential-dependency analysis}: DepMap 26Q1 Chronos
 gene-effect scores for 18,435 genes with sufficient variation
 (std\textgreater0.05) were compared between high- and low-NetITH cell
-lines (median split; Mann-Whitney U, BH FDR).
+lines (median split; Mann-Whitney U, BH FDR). The lineage-adjusted model
+regressed each gene's Chronos effect on continuous NetITH with 27
+OncotreeLineage fixed effects (OLS; BH FDR over 18,435 genes), with a
+sensitivity excluding Lymphoid and Myeloid lines (n=533); outputs in
+\texttt{results/control/depmap\_lineage\_adjusted.csv}.
 
 \textbf{Convergence analysis}: Genes significant (FDR\textless0.05) in
 both perturbation modalities with concordant direction were identified
@@ -909,11 +913,20 @@ type and correlated (partial Spearman; df = n − k − 1; BH FDR across the
 ρ=0.232 (276/286 FDR\textless0.05) fell to a median partial ρ=0.052 (IQR
 0.030--0.080) with 267/286 positive and only 5/286 FDR\textless0.05;
 lineage identity therefore accounts for much of the association, and the
-adjusted association is weak. (iii) Incremental prediction: adding
-NetITH to a baseline of lineage + expression MAD + expression PC1 +
-proliferation metagene improved ln(IC50) prediction by mean ΔR²=0.0019
-(median 0.0011; range 0--0.0158; positive for 286/286 compounds;
-Wilcoxon p=1.2×10⁻⁴⁸ against zero;
+adjusted association is weak. \textbf{Cell-line joint bootstrap (new in
+this revision).} Resampling the 1,013 GDSC cell lines with replacement
+(B=2,000; fixed seed 42; one shared index per replicate across all 286
+drugs; recomputing raw and within-cancer-type rank-residualised partial
+ρ per drug before taking the across-drug median) gave 95\% percentile
+CIs of 0.185--0.270 for median raw ρ and 0.013--0.094 for median partial
+ρ (bootstrap point 0.230/0.051, matching the lineage-adjusted table's
+raw median 0.230;
+\texttt{scripts/04\_validation/run\_cellline\_bootstrap\_ci.py};
+\texttt{results/control/bootstrap\_gdsc\_ci\_summary.json}). (iii)
+Incremental prediction: adding NetITH to a baseline of lineage +
+expression MAD + expression PC1 + proliferation metagene improved
+ln(IC50) prediction by mean ΔR²=0.0019 (median 0.0011; range 0--0.0158;
+positive for 286/286 compounds; Wilcoxon p=1.2×10⁻⁴⁸ against zero;
 \texttt{results/control/delta\_r2\_full\_286.csv}); directionally
 consistent but quantitatively small; NetITH is a descriptive
 regulatory-diversity measure, not a strong IC50 predictor. (iv) Drug
@@ -1074,12 +1087,21 @@ adjustment.
 
 \textbf{Differential dependency (CRISPR).} DepMap 26Q1 Chronos scores,
 18,435 genes with sufficient variation from the 18,530-gene library; 605
-cell lines matched to GDSC. High- vs low-NetITH median split;
-Mann-Whitney U with BH FDR; 109 genes FDR\textless0.05. Largest effects:
-FERMT2 (d=−0.64) and PTK2 (d=−0.54). No strongly essential gene (Chronos
-\textless{} −0.5 in ≥80\% of lines) is selectively required at stringent
-thresholds (Supplementary Fig. 8). Full table:
-\texttt{tables/Supplementary\_Table\_04\_crispr\_dependency\_netith.csv}.
+cell lines matched to GDSC. In the unadjusted high- vs low-NetITH median
+split (Mann-Whitney U with BH FDR), 109 genes reached FDR\textless0.05
+(largest effects: FERMT2 d=−0.64, PTK2 d=−0.54). However, after adding
+OncotreeLineage fixed effects (27 lineages; OLS of Chronos effect on
+NetITH, BH FDR over the same 18,435 genes), \textbf{0/18,435 genes
+retained FDR\textless0.05} (minimum FDR 0.125; top GREB1L, β=0.026 per
+SD, p=6.8×10⁻⁶). Excluding 72 hematopoietic lines (Lymphoid and Myeloid;
+n=533) also gave 0/18,435 FDR\textless0.05. The unadjusted 109-gene
+CRISPR differential-dependency signal is therefore lineage-confounded
+and is not used as evidence of lineage-independent single-gene structure
+(\texttt{scripts/04\_validation/run\_depmap\_lineage\_adjusted.py};
+\texttt{results/control/depmap\_lineage\_adjusted.csv};
+\texttt{depmap\_lineage\_adjusted\_excl\_hematopoietic.csv}). No
+strongly essential gene (Chronos \textless{} −0.5 in ≥80\% of lines) is
+selectively required at stringent thresholds (Supplementary Fig. 8).
 
 \textbf{Expression-stratification landscape.} For each of 17,201 genes,
 expression tertiles define three NetITH values; Δ is the tertile-1→3
@@ -1096,9 +1118,11 @@ modalities). The set is dominated by immune-lineage genes: five B-cell
 lineage markers (PAX5, CD19, CD79B, POU2AF1, BCL2), the
 pan-haematopoietic adapter NCKAP1L, and further immune genes (IKZF1,
 IRF8, SYK, SPI1, CORO1A); three (IRF2, PAX5, SPI1) are CollecTRI-listed
-transcription factors. The immune enrichment is consistent with a minor
-cell-lineage-identity component rather than tumour-intrinsic regulation
-(see purity controls, SI-N14).
+transcription factors. The immune enrichment is consistent with a
+cell-lineage-identity component rather than tumour-intrinsic regulation;
+after lineage fixed effects the CRISPR differential-dependency signal
+was entirely removed (0/18,435 FDR\textless0.05; SI-N7; see purity
+controls, SI-N14).
 
 \textbf{Predictive-insufficiency specifications.} Reconstructability is
 feature-space dependent, so the models are reported under one common
@@ -1173,10 +1197,10 @@ minority of the NetITH--drug association (median per-TF mediated
 proportion 0.18; range −5.9 to 0.58); the strongest mediators were EGR2,
 NR1I3, CREB3L1, TEAD2, and SRF, with PAX5 ranked 19th of the 60 TFs
 ranked across all drug-level analyses. Notably, no single TF explains
-more than 58\% of any drug's association, echoing the multi-TF,
-network-level architecture established by the irreducibility analysis
-above. The weak individual mediation reinforces that no single TF's
-perturbation can substantially modulate NetITH; the network must be
+more than 58\% of any drug's association, consistent with the modest
+single-gene reconstruction and the multi-TF, network-level architecture
+described above. The weak individual mediation reinforces that no single
+TF's perturbation can substantially modulate NetITH; the network must be
 targeted combinatorially (Supplementary Fig. 10B,D).
 
 \textbf{Perturbation-drug signature coherence.} Do perturbation effects
@@ -1759,12 +1783,13 @@ companion files with 26Q1-scale dimensions: 1,673 expression profiles,
 1,929 CNV profiles), and (ii) recomputing the differential-dependency
 analysis with the exact pipeline logic (median NetITH split;
 Mann-Whitney U; BH FDR; std\textgreater0.05 filter) on this matrix. The
-recomputation gives the manuscript numbers: 605 GDSC cell lines matched
-to DepMap, 18,435 genes with sufficient variation tested, 109 genes
-FDR\textless0.05 (0.6\%), largest effects FERMT2 (d=−0.64) and PTK2
-(d=−0.54); superseding an earlier erroneous draft value (14
-FDR\textless0.05, NCKAP1L d=−1.56) that had no corresponding analysis
-artifact. The recomputation is run by the canonical pipeline
+recomputation gives the unadjusted manuscript numbers: 605 GDSC cell
+lines matched to DepMap, 18,435 genes with sufficient variation tested,
+109 genes FDR\textless0.05 (0.6\%), largest effects FERMT2 (d=−0.64) and
+PTK2 (d=−0.54); after cancer-type fixed effects, 0/18,435 genes retain
+FDR\textless0.05 (SI-N7); superseding an earlier erroneous draft value
+(14 FDR\textless0.05, NCKAP1L d=−1.56) that had no corresponding
+analysis artifact. The recomputation is run by the canonical pipeline
 \texttt{scripts/03\_drugs\_ner/run\_depmap\_crispr.py} (which aligns the
 NetITH median split on the 605 matched lines before testing;
 \texttt{results/depmap/depmap\_differential\_dependency.csv};
@@ -3462,8 +3487,9 @@ within cohort \\
   \texttt{tables/Supplementary\_Table\_03\_netith\_drug\_thresholds.csv}
 \item
   \textbf{Supplementary Table 4}: CRISPR differential dependency (DepMap
-  26Q1): 18,435 genes tested, 109 FDR\textless0.05 (Supplementary Data
-  CSV):
+  26Q1): 18,435 genes tested; unadjusted median-split 109
+  FDR\textless0.05 (lineage-adjusted 0/18,435; SI-N7) (Supplementary
+  Data CSV):
   \texttt{tables/Supplementary\_Table\_04\_crispr\_dependency\_netith.csv}
 \item
   \textbf{Supplementary Table 5}: Drug-combination predictions (154

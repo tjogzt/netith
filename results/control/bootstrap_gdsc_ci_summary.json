@@ -1,0 +1,18 @@
+{
+  "B": 2000,
+  "seed": 42,
+  "n_cell_lines": 1013,
+  "n_drugs": 286,
+  "median_rho_point": 0.2300658986724335,
+  "median_partial_point": 0.051466326690580586,
+  "median_rho_ci95": [
+    0.18457149305827805,
+    0.2704954765895775
+  ],
+  "median_partial_ci95": [
+    0.012806840846779284,
+    0.09352133189320216
+  ],
+  "n_drugs_per_replicate_min": 286,
+  "n_drugs_per_replicate_median": 286.0
+}

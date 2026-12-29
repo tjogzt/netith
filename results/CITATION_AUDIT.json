@@ -4,7 +4,7 @@
   "reason_code": "dataset_url_access_warnings",
   "summary": "57/57 entries exist and are cited; 40/40 literature DOIs match Crossref; 2 dataset landing URLs returned HTTP 410/503; no wrong-context citations.",
   "audited_input_hashes": {
-    "results/MANUSCRIPT_DRAFT.md": "sha256:a771eb9d7d3c507e39e19536ab99a903deece86049edb247f2adb9a1c194e7e0"
+    "results/MANUSCRIPT_DRAFT.md": "sha256:422b91db361fe452c374b7ff3bd0b12c582a2e54491d29aacd1ce0d8f9153f8a"
   },
   "generated_at": "2026-12-29T00:00:00Z",
   "reviewer_model": "Crossref/NCBI/Zenodo automated checks (no external LLM reviewer)",

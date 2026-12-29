@@ -275,12 +275,12 @@ external-system transfer), which we illustrate on NetITH. It is a
 characterization aid, not a validated reporting standard; its
 calibration is an eleven-member control panel in one pharmacogenomic
 arena. Three questions were pre-specified: (i) is NetITH a reproducible
-graph-spectral quantity, and is it irreducible to single-gene or small
-expression panels? (ii) do its drug-response and clinical associations
-depend on lineage, readout, panel and construction? and (iii) do its
-regulatory determinants transfer across systems? The Results are
-organized accordingly; NER-based hypothesis generation and spatial
-transcriptomics are secondary extensions and are presented as
+graph-spectral quantity, and is it reconstructable from single-gene or
+small expression panels? (ii) do its drug-response and clinical
+associations depend on lineage, readout, panel and construction? and
+(iii) do its regulatory determinants transfer across systems? The
+Results are organized accordingly; NER-based hypothesis generation and
+spatial transcriptomics are secondary extensions and are presented as
 exploratory.
 
 \subsection{Results}\label{results}
@@ -520,14 +520,15 @@ SKCM and KIRC). These continuous models carry a ridge penalty
 
 \textbf{Drug sensitivity (GDSC).} Higher NetITH was associated with
 higher ln(IC50) across all 286 compounds in the primary pipeline (median
-ρ=0.232; 276 FDR\textless0.05; Fig. 2b), the largest single-drug effect
-sizes being for DNA-replication (temozolomide, d=0.85 under the NER-1
-effect-size definition, defined in the hypothesis-generation section
-below; SI-N10), mitotic and chromatin-modifying agents. Direction was
-lineage-dependent (median ρ positive in 13 of the 25 lineages with ≥15
-lines; range −0.26 to +0.26). After within-lineage rank-residualization
-(cancer type; 286/286 raw, 267/286 adjusted positive), the association
-weakened substantially: median partial ρ=0.052 (IQR 0.030--0.080), with
+ρ=0.232, 95\% CI 0.185--0.270; 276 FDR\textless0.05; Fig. 2b), the
+largest single-drug effect sizes being for DNA-replication
+(temozolomide, d=0.85 under the NER-1 effect-size definition, defined in
+the hypothesis-generation section below; SI-N10), mitotic and
+chromatin-modifying agents. Direction was lineage-dependent (median ρ
+positive in 13 of the 25 lineages with ≥15 lines; range −0.26 to +0.26).
+After within-lineage rank-residualization (cancer type; 286/286 raw,
+267/286 adjusted positive), the association weakened substantially:
+median partial ρ=0.052 (IQR 0.030--0.080; 95\% CI 0.013--0.094), with
 only 5/286 drugs retaining FDR\textless0.05 (raw: 276/286), so lineage
 identity accounts for much of the association and residual
 within-lineage confounding cannot be excluded\textsuperscript{20}
@@ -622,29 +623,33 @@ Transfer}\label{limited-reconstructability-and-inconsistent-transfer}
 
 For question (iii), we examined whether NetITH can be reconstructed from
 single genes or small panels, and whether its regulatory determinants
-transfer across platforms. NetITH behaved as a network-level property
-that was not reduced to any single molecular determinant under the
-feature sets and models tested. First, it was largely independent of
-genomic features: NetITH was uncorrelated with mutation burden (0/170
-COSMIC Cancer Gene Census genes FDR\textless0.05), CNV entropy, and
-methylation entropy, and showed no single-gene CRISPR or expression
-dependency (109/18,435 genes differed between high- and low-NetITH
-lines, with the largest effect for \emph{FERMT2} at d=−0.64; no gene
-changed NetITH by \textbar Δ\textbar\textgreater0.5 under expression
-stratification; and 62 of 3,106 tested genes were concordant across both
-perturbation modalities, 11 of which were immune- or B-cell-lineage
-genes; Fig. 3a--d; SI-N7). Second, expression-based models explained
-little out-of-fold variance on GDSC (n=1,013): JUN alone 0.03, the
-four-TF OLS panel 0.039, 4-TF LASSO nested-CV OOF 0.041, and
-top-1,000-gene LASSO 3-fold CV 0.21, whereas JUN edge-contribution
-models explained more (JUN edge-contribution R²=0.27; all-TF
-edge-contribution linear R²=0.52; SI-N7; these are within-construction
-components, not independent predictors). No model reached faithful
-reconstruction (r\textgreater0.95), GDSC-trained coefficients did not
-transfer to GSE25066 (ρ=−0.06), and ≥5,000 genes were required for
-stable estimation, so current clinical panels cannot support NetITH
-(SI-N8); this is a statement about faithful reconstruction and input
-coverage, not about the complete absence of predictive signal.
+transfer across platforms. NetITH was not faithfully reconstructed from
+single genes or small expression panels under the feature sets and
+models tested. First, it was largely independent of genomic features:
+NetITH was uncorrelated with mutation burden (0/170 COSMIC Cancer Gene
+Census genes FDR\textless0.05), CNV entropy, and methylation entropy,
+and showed no single-gene CRISPR or expression dependency. In the
+unadjusted median split, 109/18,435 genes differed between high- and
+low-NetITH lines (largest \emph{FERMT2}, d=−0.64), but with cancer-type
+fixed effects 0/18,435 genes retained FDR\textless0.05 (minimum FDR
+0.125; top \emph{GREB1L}), and the same null held after excluding 72
+hematopoietic lines; the unadjusted CRISPR signal was therefore
+lineage-confounded (Fig. 3a--d; SI-N7). No gene changed NetITH by
+\textbar Δ\textbar\textgreater0.5 under expression stratification; 62 of
+3,106 tested genes were concordant across both perturbation modalities,
+11 of which were immune- or B-cell-lineage genes. Second,
+expression-based models explained little out-of-fold variance on GDSC
+(n=1,013): JUN alone 0.03, the four-TF OLS panel 0.039, 4-TF LASSO
+nested-CV OOF 0.041, and top-1,000-gene LASSO 3-fold CV 0.21, whereas
+JUN edge-contribution models explained more (JUN edge-contribution
+R²=0.27; all-TF edge-contribution linear R²=0.52; SI-N7; these are
+within-construction components, not independent predictors). No model
+reached faithful reconstruction (r\textgreater0.95), GDSC-trained
+coefficients did not transfer to GSE25066 (ρ=−0.06), and ≥5,000 genes
+were required for stable estimation, so current clinical panels cannot
+support NetITH (SI-N8); this is a statement about faithful
+reconstruction and input coverage, not about the complete absence of
+predictive signal.
 
 
 
@@ -652,7 +657,7 @@ coverage, not about the complete absence of predictive signal.
 \centering
 \includegraphics[width=0.85\textwidth]{figures/Fig3_robustness_construct_validity.pdf}
 
-{\small\setlength{\leftskip}{0pt}\setlength{\rightskip}{0pt}\textbf{Figure 3.} Robustness, construct validity, and cross-platform drivers. (A) Genomic intratumoural heterogeneity (ITH) vs. NetITH in GDSC: Spearman correlations (n=681 GDSC cell lines with matched tumour mutation burden (TMB) and mutation-Shannon metrics); one bar per metric. (B) Differential dependency (DepMap 26Q1; 18,435 genes with sufficient Chronos variation; 605 matched cell lines): distribution of differential dependency; 109/18,435 FDR<0.05 (Mann-Whitney U, BH). (C) Expression stratification: ΔNetITH from tertile stratification of 17,201 genes (histogram); dashed lines are reference bounds at |Δ|=0.5; max |Δ|=0.23. (D) CRISPR–expression convergence: scatter of expression-stratification effect (x) versus CRISPR essentiality effect (y) for 3,106 genes; highlighted points mark the 62 genes significant in both modalities with concordant direction; three (\textit{IRF2}, \textit{PAX5}, \textit{SPI1}) are CollecTRI TFs. (E) Predictive insufficiency (LASSO): R² of paired in-sample and cross-validated models in GDSC (n=1,013); 4-TF LASSO 0.05 in-sample and 0.041 nested-CV out-of-fold; top-1,000-gene LASSO 0.34 in-sample and 0.21 three-fold CV (bars shown in paired order; x axis 0–0.40). The 4-TF random-forest in-sample fit (0.71) is a separate estimator recorded in SI-N7. (F) Gene regulatory network (GRN) ablation: in silico TF removal; top 10 TFs by absolute change in NetITH (ΔNetITH, \%), \textit{JUN} highlighted (+0.74\%, p=5.9×10⁻⁴, Wilcoxon); \textit{FOS}/\textit{STAT1}/\textit{SPI1} show −0.9\% (all p<10⁻²³); all effects <1\%. (G) Benchmark vs. 5 expression-level ITH metrics (286 drugs; Shannon entropy, MAD, variance, CV, probability entropy): drugs with FDR<0.05; NetITH=276/286, expression MAD (benchmark definition)=272/286; both 100\% directional. (H) \textit{JUN} edge-contribution R² under the fixed 239-gene network (matched definition). GDSC in-sample R²=0.28 (n=1,013 cell lines; full-data linear fit); TCGA pan-cancer R²=0.126 (n=11,069 tumours; 235/239 focused genes expressed; 641 CollecTRI edges), with one point per cancer type across the 33 evaluable cancer types (dashed line: median 0.173). Both quantities are within-cohort refits under the same definition, not a cross-cohort transfer R² (per-cancer points are unweighted within-cancer linear refits; 0.126 is pooled pan-cancer and 0.173 is the median across 33 cancers); the earlier expression-level comparison (median 0.007 across 32 cancer types; ~40-fold) is definition-mismatched and is no longer shown (Results; SI-N15).\par}
+{\small\setlength{\leftskip}{0pt}\setlength{\rightskip}{0pt}\textbf{Figure 3.} Robustness, construct validity, and cross-platform drivers. (A) Genomic intratumoural heterogeneity (ITH) vs. NetITH in GDSC: Spearman correlations (n=681 GDSC cell lines with matched tumour mutation burden (TMB) and mutation-Shannon metrics); one bar per metric. (B) Differential dependency (DepMap 26Q1; 18,435 genes with sufficient Chronos variation; 605 matched cell lines): distribution of the unadjusted median-split differential dependency; 109/18,435 FDR<0.05 (Mann-Whitney U, BH). With cancer-type fixed effects, 0/18,435 genes retained FDR<0.05 (SI-N7). (C) Expression stratification: ΔNetITH from tertile stratification of 17,201 genes (histogram); dashed lines are reference bounds at |Δ|=0.5; max |Δ|=0.23. (D) CRISPR–expression convergence: scatter of expression-stratification effect (x) versus CRISPR essentiality effect (y) for 3,106 genes; highlighted points mark the 62 genes significant in both modalities with concordant direction; three (\textit{IRF2}, \textit{PAX5}, \textit{SPI1}) are CollecTRI TFs. (E) Predictive insufficiency (LASSO): R² of paired in-sample and cross-validated models in GDSC (n=1,013); 4-TF LASSO 0.05 in-sample and 0.041 nested-CV out-of-fold; top-1,000-gene LASSO 0.34 in-sample and 0.21 three-fold CV (bars shown in paired order; x axis 0–0.40). The 4-TF random-forest in-sample fit (0.71) is a separate estimator recorded in SI-N7. (F) Gene regulatory network (GRN) ablation: in silico TF removal; top 10 TFs by absolute change in NetITH (ΔNetITH, \%), \textit{JUN} highlighted (+0.74\%, p=5.9×10⁻⁴, Wilcoxon); \textit{FOS}/\textit{STAT1}/\textit{SPI1} show −0.9\% (all p<10⁻²³); all effects <1\%. (G) Benchmark vs. 5 expression-level ITH metrics (286 drugs; Shannon entropy, MAD, variance, CV, probability entropy): drugs with FDR<0.05; NetITH=276/286, expression MAD (benchmark definition)=272/286; both 100\% directional. (H) \textit{JUN} edge-contribution R² under the fixed 239-gene network (matched definition). GDSC in-sample R²=0.28 (n=1,013 cell lines; full-data linear fit); TCGA pan-cancer R²=0.126 (n=11,069 tumours; 235/239 focused genes expressed; 641 CollecTRI edges), with one point per cancer type across the 33 evaluable cancer types (dashed line: median 0.173). Both quantities are within-cohort refits under the same definition, not a cross-cohort transfer R² (per-cancer points are unweighted within-cancer linear refits; 0.126 is pooled pan-cancer and 0.173 is the median across 33 cancers); the earlier expression-level comparison (median 0.007 across 32 cancer types; ~40-fold) is definition-mismatched and is no longer shown (Results; SI-N15).\par}
 \end{figure}
 
 Third, cell-line drivers did not transfer to tumours. In GDSC, the
@@ -983,9 +988,13 @@ the association is sensitive to the gene set: the focused set was fixed
 on single-cell data before the GDSC analysis (Experimental procedures),
 yet across 500 random size-matched CollecTRI sub-networks the median
 drug ρ ranged from −0.055 to 0.311 (median 0.131), with the focused set
-at the 96th percentile (empirical p=0.042; SI-N26). Sixth, confidence
-intervals for across-drug medians are not reported; because drugs are
-strongly inter-correlated (≈19 effective tests), the FDR count is a
+at the 96th percentile (empirical p=0.042; SI-N26). Sixth, 95\%
+confidence intervals for the two primary across-drug medians are
+reported from a cell-line joint bootstrap (B=2,000; median ρ=0.232, 95\%
+CI 0.185--0.270; median partial ρ=0.052, 95\% CI 0.013--0.094; SI-N3).
+The mean ΔR² estimate (0.0019) is descriptive and its cell-line
+bootstrap CI is not reported. Because drugs are strongly
+inter-correlated (≈19 effective tests), the FDR count is a
 drug-class-level statement, not 276 independent discoveries. Further
 limitations are in SI-D2.
 
