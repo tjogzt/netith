@@ -693,24 +693,15 @@ TF explained more than 58\% of any drug's NetITH association (median
 \subsubsection{Hypothesis Generation for Entropy-Modulating
 Interventions}\label{hypothesis-generation-for-entropy-modulating-interventions}
 
-As a secondary extension, a five-module workflow (NER; Fig. 4a; SI-N10)
-ranked TF and drug combinations from the same observational GDSC data.
-Its top predictions (Bortezomib+Tretinoin, d=1.69;
-\emph{JUN}+\emph{FOS}+\emph{STAT1}+\emph{ZBTB20}) and
+As a secondary extension, a five-module workflow (NER; Supplementary
+Fig. 18A; SI-N10) ranked TF and drug combinations from the same
+observational GDSC data. Its top predictions (Bortezomib+Tretinoin,
+d=1.69; \emph{JUN}+\emph{FOS}+\emph{STAT1}+\emph{ZBTB20}) and
 DrugComb\textsuperscript{27} concordance (6/11 permissive, 1/11 strict;
 degree-matched permutation p=0.75) showed no enrichment, and its modules
 reuse the same NetITH--ln(IC50) association rather than providing
 independent validation; all outputs remain hypotheses requiring
-experimental testing (Fig. 4; SI-M4).
-
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=1.00\textwidth]{figures/Fig4_ner_hypothesis_generation.pdf}
-
-{\small\setlength{\leftskip}{0pt}\setlength{\rightskip}{0pt}\textbf{Figure 4.} NER as hypothesis generation. (A) NER five-module workflow schematic (no data plotted): NER-1 (drug landscape) → NER-2 (TF search, 6,175 combinations) → NER-3 (IC50–NetITH slope ranking; predicted sensitization) → NER-4 (pathway Entropy Reduction Index) → NER-5 (DrugComb corroboration, 11 matched pairs). All outputs are hypotheses requiring experimental validation. (B) NER-2: predicted change in NetITH (ΔNetITH) distribution across 6,175 combinations of 20 preselected TFs (all 2- to 4-TF subsets of the 20 TFs with the most negative LASSO coefficients; all 6,175 predicted ΔNetITH values are negative; non-exhaustive). Each combination contributes one observation to the 50-bin histogram; LASSO coefficients are observational, not causal. The empty interval between −0.92 and −0.61 corresponds to JUN-containing (n=1,159) versus JUN-absent (n=5,016) combinations; it reflects the discrete 2–4 TF subsets of the 20 preselected TFs, not an axis break. (C) NER-3: IC50–NetITH slope ranking (top 20 of 286 drugs by slope; one bar per drug; x axis is the ln(IC50)–NetITH slope, positive = higher ln(IC50) at higher NetITH, predicting sensitization upon NetITH reduction). Top-20 drugs span n=191–909 cell lines per drug; 284/286 drugs had positive slopes. NER-5 was not plotted; DrugComb v1.4 concordance of the 11 matched predicted pairs (6/11 permissive, 1/11 strict; degree-matched permutation p=0.75; 93\% of 154 predictions novel to DrugComb) is reported in Supplementary Table 6 and SI-N10.\par}
-\end{figure}
+experimental testing (Supplementary Fig. 18; SI-M4).
 
 Quantile normalization harmonizes the GDSC--TCGA scale difference
 (Wasserstein 2.79→0.002; KS p=1.0; Supplementary Fig. 15A) without
@@ -1117,98 +1108,11 @@ OR=0.96 {[}0.77--1.18{]}, p=0.67 (carried-over response panels are
 sensitivity analyses, not Test-4 results) \\
 \end{longtable}
 
-\textbf{Analysis provenance.} Table 3 separates the pre-specified
-sensitivity menu from the outcome-chosen primary construction and from
-analyses added during review; only the menu was fixed before the drug
-association was inspected (SI-N0; SI-N28).
-
-\textbf{Table 3. Provenance of the main analyses.}
-
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Analysis
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Timing
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Where reported
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Sensitivity menu (normalized Laplacian; AUC readout; activation-only
-edges; z-clip ±2/±4/none; 50\% TF subsets and 800-TF; co-expression) &
-Pre-specified before the drug association was inspected & SI-N0; SI-N14,
-SI-N16, SI-N18; SI-M1, SI-M2 \\
-Primary construction (239-gene focused set; non-normalized Laplacian;
-z-clip ±3; GDSC ln(IC50)) & Adopted after inspecting the drug
-association (outcome-chosen) & Definition; SI-N28 \\
-Split-sample construction-selection analysis & Post hoc & SI-N28 \\
-PRISM re-estimation; SCENT comparison; expanded audit-list pilot
-calibration & Post hoc & SI-N19--N21 \\
-Single-cell and spatial analyses & Exploratory, descriptive & SI-N11,
-SI-N12 \\
-\end{longtable}
-
-\textbf{Construction decision table.} Table 4 makes each construction
-choice explicit, separating the pre-specified gene set, prior and
-readout from the post hoc selection among the pre-specified z-clip and
-Laplacian candidates; it is the auditable basis for the statement that
-the primary construction was outcome-chosen.
-
-\textbf{Table 4. Construction decisions and their timing.}
-
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Decision
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Choice
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Timing
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Consequence
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Focused gene set & 239 CollecTRI genes (64 TF-role, 175 target-role) &
-Pre-specified before any GDSC drug association; selected on the 2,000
-most variable genes of an 8,000-cell compendium & Fixed for GDSC and all
-external cohorts; not selected on drug response \\
-Network prior & CollecTRI signed snapshot (42,990 interactions) &
-Pre-specified & Archived with code; no tissue-specific rewiring \\
-Expression transform & Cohort z-score; primary clip ±3 & Clip menu
-(±2/±3/±4/unclipped) pre-specified; ±3 selected after inspecting drug
-association & Selection outcome-chosen; unclipped construction selected
-in 99\% of split-sample discovery halves \\
-Laplacian & Non-normalized D−A & Candidate pre-specified; selected after
-inspecting drug association & Selection outcome-chosen; normalized
-construction gives null association (median ρ=−0.124; 4/286 positive) \\
-Primary readout & GDSC ln(IC50) & Pre-specified primary readout; AUC in
-sensitivity menu & Readout-specific: AUC median ρ=0.022; PRISM null \\
-Discovery panel & GDSC2 (1,013 lines; 286 drugs) & Pre-specified
-discovery panel & CTRPv2 and PRISM used as readout/panel sensitivity,
-not independent pre-registered validation \\
-Split-sample selection & Best of six constructions on each discovery
-half, 200 splits & Post hoc & Selection-adjusted p=0.002; normalized
-construction never discovery-best \\
-Readout/panel sensitivity & CTRPv2 ln(IC50)/AAC; PRISM log2 AUC and
-frozen re-estimation & Post hoc & Association is lineage-, readout- and
-panel-dependent \\
-Single-cell, spatial, NER & Descriptive/exploratory extensions & Post
-hoc, exploratory & Not used to support the proposed four-item audit
-checklist \\
-\end{longtable}
+\textbf{Analysis provenance and construction decisions.} The
+pre-specified sensitivity menu, the outcome-chosen primary construction,
+analyses added during review, and the construction-decision timing are
+consolidated in Supplementary Table 32 (SI-N0; SI-N28). Only the
+sensitivity menu was fixed before the drug association was inspected.
 
 \textbf{Illustration and calibration of the proposed checklist.} On a
 six-descriptor census (signaling entropy, differential network entropy,
@@ -1399,19 +1303,19 @@ throughout. The 239-gene focused set was fixed before GDSC analyses and
 held fixed for all external cohorts. The full GDSC primary construction
 (non-normalized Laplacian, z-clip ±3 and ln(IC50) readout) was adopted
 after inspecting the GDSC drug association and is therefore
-outcome-chosen (Results; Table 3; SI-N28); alternative constructions are
-reported as sensitivity analyses. External cohorts used the fixed
-239-gene set and their pre-specified transfer procedures. The focused
-set was fixed before any GDSC analysis, on the multi-cancer single-cell
-compendium: the 2,000 most variable genes of an 8,000-cell stratified
-subsample were intersected with CollecTRI, and every gene taking part in
-a curated edge with both endpoints among those genes was retained (239
-genes; SI-M1). It was therefore not selected on drug response, but it
-was selected on the compendium later used for the patient-level
-NetITH\_E comparison; that association is therefore not independent of
-gene selection and is reported as exploratory. Re-running the documented
-rule on the same input data reproduces the set exactly: 239 identical
-genes, 415 non-default CollecTRI edges
+outcome-chosen (Results; Supplementary Table 32; SI-N28); alternative
+constructions are reported as sensitivity analyses. External cohorts
+used the fixed 239-gene set and their pre-specified transfer procedures.
+The focused set was fixed before any GDSC analysis, on the multi-cancer
+single-cell compendium: the 2,000 most variable genes of an 8,000-cell
+stratified subsample were intersected with CollecTRI, and every gene
+taking part in a curated edge with both endpoints among those genes was
+retained (239 genes; SI-M1). It was therefore not selected on drug
+response, but it was selected on the compendium later used for the
+patient-level NetITH\_E comparison; that association is therefore not
+independent of gene selection and is reported as exploratory. Re-running
+the documented rule on the same input data reproduces the set exactly:
+239 identical genes, 415 non-default CollecTRI edges
 (\texttt{results/focused\_set\_check/}; SI-M1).
 
 \textbf{Controls.} Degree-preserving rewired nulls (directed
@@ -1506,8 +1410,8 @@ content and take full responsibility for the content of the publication.
 
 \subsection{Supplemental information}\label{supplemental-information}
 
-\textbf{Document S1. Supplementary Information.} 29 notes, 30 numbered
-supplementary tables, and 17 supplementary figures, including detailed
+\textbf{Document S1. Supplementary Information.} 29 notes, 32 numbered
+supplementary tables, and 18 supplementary figures, including detailed
 SI Methods, supplementary results notes, figure legends, table legends
 and the code map.
 

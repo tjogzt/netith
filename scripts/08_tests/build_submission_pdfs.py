@@ -33,13 +33,12 @@ _os.environ["TEXINPUTS"] = str(ROOT / "scripts" / "08_tests" / "tex") + ":" + _o
 
 FIG_FILES = {1: "Fig1_netith_definition_distribution.pdf",
              2: "Fig2_drug_response_clinical.pdf",
-             3: "Fig3_robustness_construct_validity.pdf",
-             4: "Fig4_ner_hypothesis_generation.pdf"}
-FIG_W = {1: 1.0, 2: 0.90, 3: 0.85, 4: 1.0}
+             3: "Fig3_robustness_construct_validity.pdf"}
+FIG_W = {1: 1.0, 2: 0.90, 3: 0.85}
 
 SI_W = {1: 1.0, 2: 1.0, 3: 0.55, 4: 0.25, 5: 0.55, 6: 1.0, 7: 0.55, 8: 0.80,
         9: 1.0, 10: 0.95, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0,
-        16: 1.0, 17: 1.0}
+        16: 1.0, 17: 1.0, 18: 1.0}
 
 
 def run(cmd, **kw):
@@ -85,7 +84,7 @@ def build_manuscript():
 
     # 3) inject figure floats at first-citation positions
     added = set()
-    for n in (1, 2, 3, 4):
+    for n in sorted(FIG_FILES):
         m = re.search(r"(?<!Supplementary )Fig\.\s*%d[a-h]?\b" % n, tex)
         assert m, "first citation of Fig. %d not found in pandoc tex" % n
         pos = m.start()

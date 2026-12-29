@@ -47,12 +47,12 @@ for label, pattern in [
 
 # counts
 ms_counts = re.search(r"Document S1\. Supplementary Information\.\*\*\s*(\d+) notes, (\d+) numbered (?:supplementary )?tables, and (\d+) supplementary figures", MS)
-cv_counts = re.search(r"contains four main figures, four main tables, (\d+) supplementary figures, (\d+) numbered supplementary tables and (\d+) supplementary notes", norm(CV))
+cv_counts = re.search(r"contains three main figures, two main tables, (\d+) supplementary figures, (\d+) numbered supplementary tables and (\d+) supplementary notes", norm(CV))
 checks["counts"] = {"manuscript": list(ms_counts.groups()) if ms_counts else None,
                     "cover": list(cv_counts.groups()) if cv_counts else None}
 if not ms_counts or not cv_counts or (ms_counts.group(1), ms_counts.group(2), ms_counts.group(3)) != (cv_counts.group(3), cv_counts.group(2), cv_counts.group(1)):
     mismatches.append("supplementary counts")
-if "4 main figures" not in norm(MS) and "four main figures" not in norm(CV):
+if "3 main figures" not in norm(MS) and "three main figures" not in norm(CV):
     mismatches.append("main figure count")
 
 # summary word count

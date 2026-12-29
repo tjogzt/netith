@@ -4,25 +4,22 @@
 
 This inventory lists every display item and supporting item in the submission package with current titles and locations. Regenerated from the current manuscript and Supplementary Information on 2026-12-23.
 
-## Main figures (4)
+## Main figures (3)
 
 | Item | Title |
 |---|---|
 | Figure 1 | NetITH: definition, distributions, and construct controls. |
 | Figure 2 | Drug response and clinical associations. |
 | Figure 3 | Robustness, construct validity, and cross-platform drivers. |
-| Figure 4 | NER as hypothesis generation. |
 
-## Main tables (4)
+## Main tables (2)
 
 | Item | Title |
 |---|---|
 | Table 1 | Boundary matrix: where the NetITH association appears, by system and context. |
 | Table 2 | Four-test checklist: estimand, design, decision rule and status. |
-| Table 3 | Provenance of the main analyses. |
-| Table 4 | Construction decisions and their timing. |
 
-## Supplementary figures (S1–S17; 17 items)
+## Supplementary figures (S1–S18; 18 items)
 
 | Item | Title |
 |---|---|
@@ -43,6 +40,7 @@ This inventory lists every display item and supporting item in the submission pa
 | Supplementary Fig. 15 | Cross-platform calibration and clinical-decision analyses. |
 | Supplementary Fig. 16 | Guide-pseudobulk cross-validation of direct AP-1 CRISPRi (official Replogle K562 bulk file). |
 | Supplementary Fig. 17 | TCGA pan-cancer survival under the original 29-cancer per-unit specification (sensitivity analysis). |
+| Supplementary Fig. 18 | NER as hypothesis generation (moved from main Fig. 4). |
 
 ## Supplementary tables (30 rendered/list items; numbering S1–S31 with S28 unused)
 

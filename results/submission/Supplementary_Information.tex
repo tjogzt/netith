@@ -574,10 +574,11 @@ d) were computed between top/bottom quartile cell lines. For 154
 predicted drug combinations, concordant dual-resistance
 vs.~dual-sensitivity stratification was used.
 
-\textbf{NER-2} (Fig. 4b): LASSO coefficients from a 60-TF model of
-NetITH on the per-cell-line CollecTRI TF-activity matrix (61 non-zero
-coefficients; α selected by five-fold CV; in-sample R²=0.600, five-fold
-CV R²=0.525; \texttt{scripts/03\_drugs\_ner/run\_tf\_combinatorial.py};
+\textbf{NER-2} (Supplementary Fig. 18B): LASSO coefficients from a 60-TF
+model of NetITH on the per-cell-line CollecTRI TF-activity matrix (61
+non-zero coefficients; α selected by five-fold CV; in-sample R²=0.600,
+five-fold CV R²=0.525;
+\texttt{scripts/03\_drugs\_ner/run\_tf\_combinatorial.py};
 \texttt{results/depmap/tf\_lasso\_coefficients.csv}) capture
 observational associations between TF activity and NetITH, not causal
 effects (the GRN ablation analysis reveals that causal TF-NetITH
@@ -2969,7 +2970,7 @@ requires ≥5,000 genes).
 \item
   Supplementary Figures S1--S17 (embedded)
 \item
-  Supplementary Tables S1--S31 (31 numbered tables; all 31 numbered
+  Supplementary Tables S1--S32 (32 numbered tables; all 32 numbered
   tables are listed)
 \item
   Code Map
@@ -3412,6 +3413,30 @@ primary per-SD analysis; the primary 20-cancer per-SD forest is Fig. 2A
 \texttt{results/tcga/tcga\_survival\_results\_fixed.csv};
 \texttt{results/tcga/multicancer\_meta\_analysis\_fixed.csv}.
 
+\pandocbounded{\includegraphics[keepaspectratio,alt={Supplementary Figure 18}]{figures/FigS18_ner_hypothesis_generation.png}}
+\textbf{Supplementary Fig. 18: NER as hypothesis generation.} (A) NER
+five-module workflow schematic (no data plotted): NER-1 (drug landscape)
+→ NER-2 (TF search, 6,175 combinations) → NER-3 (IC50--NetITH slope
+ranking; predicted sensitization) → NER-4 (pathway Entropy Reduction
+Index) → NER-5 (DrugComb corroboration, 11 matched pairs). All outputs
+are hypotheses requiring experimental validation. (B) NER-2: predicted
+change in NetITH (ΔNetITH) distribution across 6,175 combinations of 20
+preselected TFs (all 2- to 4-TF subsets of the 20 TFs with the most
+negative LASSO coefficients; all 6,175 predicted ΔNetITH values are
+negative; non-exhaustive). Each combination contributes one observation
+to the 50-bin histogram; LASSO coefficients are observational, not
+causal. The empty interval between −0.92 and −0.61 corresponds to
+JUN-containing (n=1,159) versus JUN-absent (n=5,016) combinations; it
+reflects the discrete 2--4 TF subsets of the 20 preselected TFs, not an
+axis break. (C) NER-3: IC50--NetITH slope ranking (top 20 of 286 drugs
+by slope; one bar per drug; x axis is the ln(IC50)--NetITH slope,
+positive = higher ln(IC50) at higher NetITH, predicting sensitization
+upon NetITH reduction). Top-20 drugs span n=191--909 cell lines per
+drug; 284/286 drugs had positive slopes. NER-5 was not plotted; DrugComb
+v1.4 concordance of the 11 matched predicted pairs (6/11 permissive,
+1/11 strict; degree-matched permutation p=0.75; 93\% of 154 predictions
+novel to DrugComb) is reported in Supplementary Table 6 and SI-N10.
+
 \subsection{Supplementary Tables}\label{supplementary-tables}
 
 Large matrices (Supplementary Tables 1--2 and other multi-thousand-row
@@ -3612,6 +3637,11 @@ within cohort \\
   meta-analysis specifications (k, n, events, coding, estimator,
   HR/CI/p, I², timing):
   \texttt{tables/Supplementary\_Table\_31\_tcga\_meta\_archived.csv}
+\item
+  \textbf{Supplementary Table 32}: Merged provenance and
+  construction-decision table (analysis provenance + construction
+  decisions and their timing):
+  \texttt{tables/Supplementary\_Table\_32\_provenance\_merged.csv}
 \end{itemize}
 
 \subsection{Code Map}\label{code-map}

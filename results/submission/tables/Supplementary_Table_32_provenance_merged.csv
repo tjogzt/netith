@@ -1,0 +1,15 @@
+section,item,timing,detail,where_reported
+Analysis provenance,Sensitivity menu (normalized Laplacian; AUC readout; activation-only edges; z-clip ±2/±4/none; 50% TF subsets and 800-TF; co-expression),Pre-specified before the drug association was inspected,Only this menu was fixed before inspection,"SI-N0; SI-N14, SI-N16, SI-N18; SI-M1, SI-M2"
+Analysis provenance,Primary construction (239-gene focused set; non-normalized Laplacian; z-clip ±3; GDSC ln(IC50)),Adopted after inspecting the drug association (outcome-chosen),Disclosed as outcome-chosen,Definition; SI-N28
+Analysis provenance,Split-sample construction-selection analysis,Post hoc,,SI-N28
+Analysis provenance,PRISM re-estimation; SCENT comparison; expanded audit-list pilot calibration,Post hoc,,SI-N19–N21
+Analysis provenance,Single-cell and spatial analyses,"Exploratory, descriptive",,"SI-N11, SI-N12"
+Construction decision,Focused gene set,"Pre-specified before any GDSC drug association; selected on the 2,000 most variable genes of an 8,000-cell compendium","239 CollecTRI genes (64 TF-role, 175 target-role); fixed for GDSC and all external cohorts; not selected on drug response",Supplemental Methods
+Construction decision,Network prior,Pre-specified,"CollecTRI signed snapshot (42,990 interactions); archived with code; no tissue-specific rewiring",Supplemental Methods
+Construction decision,Expression transform,Clip menu (±2/±3/±4/unclipped) pre-specified; ±3 selected after inspecting drug association,Cohort z-score; selection outcome-chosen; unclipped construction selected in 99% of split-sample discovery halves,SI-N18; SI-N28
+Construction decision,Laplacian,Candidate pre-specified; selected after inspecting drug association,Non-normalized D−A; selection outcome-chosen; normalized construction gives null association (median ρ=−0.124; 4/286 positive),SI-N18
+Construction decision,Primary readout,Pre-specified primary readout; AUC in sensitivity menu,GDSC ln(IC50); readout-specific: AUC median ρ=0.022; PRISM null,SI-N25
+Construction decision,Discovery panel,Pre-specified discovery panel,"GDSC2 (1,013 lines; 286 drugs); CTRPv2 and PRISM used as readout/panel sensitivity, not independent pre-registered validation",SI-N25
+Construction decision,Split-sample selection,Post hoc,"Best of six constructions on each discovery half, 200 splits; selection-adjusted p=0.002; normalized construction never discovery-best",SI-N28
+Construction decision,Readout/panel sensitivity,Post hoc,"CTRPv2 ln(IC50)/AAC; PRISM log2 AUC and frozen re-estimation; association is lineage-, readout- and panel-dependent",SI-N25
+Construction decision,"Single-cell, spatial, NER","Post hoc, exploratory",Descriptive/exploratory extensions; not used to support the proposed four-item audit checklist,"SI-N11, SI-N12"

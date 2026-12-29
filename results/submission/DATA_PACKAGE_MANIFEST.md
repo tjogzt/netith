@@ -6,17 +6,17 @@
 
 ---
 
-## 1. Main Figures (4; reorganized 2026-08-16 per review)
+## 1. Main Figures (3; NER moved to Supplementary Fig. 18)
 
 | Figure | Content | Source PDF |
 |--------|---------|------------|
 | Fig 1 | NetITH definition and GDSC/TCGA distributions | `results/submission/figures/Fig1_netith_definition_distribution.pdf` |
 | Fig 2 | Drug response and clinical associations (RE labeled) | `results/submission/figures/Fig2_drug_response_clinical.pdf` |
 | Fig 3 | Robustness, construct validity, cross-platform drivers | `results/submission/figures/Fig3_robustness_construct_validity.pdf` |
-| Fig 4 | NER as hypothesis generation | `results/submission/figures/Fig4_ner_hypothesis_generation.pdf` |
 | Supplementary Fig 1 | Spatial transcriptomics (single sections, hypothesis-generating) | `results/submission/figures/FigS1_spatial_transcriptomics.pdf` |
 | Supplementary Fig. 15 | Calibration / DCA / nomogram (moved from main) | `results/submission/figures/FigS15_calibration_dca_nomogram.pdf` |
 | Supplementary Fig. 16 | Guide-pseudobulk cross-validation of AP-1 CRISPRi (official K562 bulk file) | `results/submission/figures/FigS16_gwps_bulk_crossval.pdf` |
+| Supplementary Fig. 18 | NER as hypothesis generation (moved from main Fig. 4) | `results/submission/figures/FigS18_ner_hypothesis_generation.pdf` |
 
 Regeneration: `python3 scripts/07_figures/generate_manuscript_figures_v2.py` (fail-fast, real data).
 
@@ -39,7 +39,7 @@ Regeneration: `python3 scripts/07_figures/generate_manuscript_figures_v2.py` (fa
 | Supplementary Fig. 13 | EMT / stemness / DTP biological anchoring | `results/submission/figures/FigS13_emt_stemness_dtp.pdf` |
 | Supplementary Fig. 14 | TCGA treatment-stratified survival (within-system validation) | `results/submission/figures/FigS14_treatment_stratified.pdf` |
 
-## 3. Supplementary Tables (S1–S31; S27 is a narrative inline table, S28–S31 are data files) — File Mapping
+## 3. Supplementary Tables (S1–S32; S27 is a narrative inline table, S28–S32 are data files) — File Mapping
 
 | Table | Description (per manuscript) | Primary source file(s) |
 |-------|------------------------------|------------------------|
@@ -74,6 +74,7 @@ Regeneration: `python3 scripts/07_figures/generate_manuscript_figures_v2.py` (fa
 | S29 | Readout/panel robustness of the drug association (GDSC, CTRPv2, PRISM; raw and lineage-adjusted) | `results/submission/tables/Supplementary_Table_29_readout_panels.csv` |
 | S30 | TCGA per-SD survival meta-analysis per-cancer estimates | `results/submission/tables/Supplementary_Table_30_tcga_per_sd_meta.csv` |
 | S31 | Consolidated TCGA survival meta-analysis specifications | `results/submission/tables/Supplementary_Table_31_tcga_meta_archived.csv` |
+| S32 | Merged provenance and construction-decision table | `results/submission/tables/Supplementary_Table_32_provenance_merged.csv` |
 | (former Supp. Fig. 15) | Neoadjuvant GSE25066 panels consolidated into main Fig. 2C; script `code/R/figures/fig02_drug_response.R` |
 
 **New this revision**: treatment-stratified analysis files — `results/submission/source_data/chemo_subset__chemo_results.json` (JSON format needed by `scripts/07_figures/generate_manuscript_figures_v2.py`); `results/chemo_subset/tcga_treatment_classified.csv` and `results/chemo_subset/chemo_per_cancer_results.csv` remain in `results/chemo_subset/`.
@@ -112,8 +113,8 @@ These three files + the 24 table files above constitute the minimum reproducible
 
 | Directory | Content | Count |
 |-----------|---------|-------|
-| `results/submission/figures/` | Main Fig1–4 + Supplementary Fig. 7–10 + Supplementary Fig1–3, vector PDF + 300-dpi PNG each | 34 files |
-| `results/submission/tables/` | Supplementary Tables S1–S31 data files, prefixed `Supplementary_Table_NN_` | 48 files |
+| `results/submission/figures/` | Main Fig1–3 + Supplementary Fig. 1–18, vector PDF + 300-dpi PNG each | 42 files |
+| `results/submission/tables/` | Supplementary Tables S1–S32 data files, prefixed `Supplementary_Table_NN_` | 49 files |
 | `results/submission/source_data/` | Figure source data (all CSV/JSON inputs of `scripts/07_figures/generate_manuscript_figures_v2.py`, flattened with `__` path separators) — satisfies Nature Portfolio figure source-data policy | 31 files |
 | `results/MANUSCRIPT_DRAFT.md`; `results/submission/MANUSCRIPT_DRAFT.docx`, `.tex`, `.pdf` | Main manuscript (v5.7) | 4 files |
 | `results/submission/Supplementary_Information.md`, `.tex`, `.pdf` | Supplementary Information | 3 files |

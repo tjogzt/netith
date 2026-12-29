@@ -96,7 +96,7 @@ For each of 7 TCGA cancer types with nomogram models, DCA was performed followin
 
 **NER-1**: For 286 GDSC drugs, NetITH-vs-IC50 effect sizes (Cohen's d) were computed between top/bottom quartile cell lines. For 154 predicted drug combinations, concordant dual-resistance vs. dual-sensitivity stratification was used.
 
-**NER-2** (Fig. 4b): LASSO coefficients from a 60-TF model of NetITH on the per-cell-line CollecTRI TF-activity matrix (61 non-zero coefficients; α selected by five-fold CV; in-sample R²=0.600, five-fold CV R²=0.525; `scripts/03_drugs_ner/run_tf_combinatorial.py`; `results/depmap/tf_lasso_coefficients.csv`) capture observational associations between TF activity and NetITH, not causal effects (the GRN ablation analysis reveals that causal TF-NetITH relationships can differ from observational correlations). ΔNetITH was predicted for all 6,175 combinations of the 20 TFs with the most negative LASSO coefficients, as Σ βᵢ × ΔTFᵢ, where ΔTFᵢ is ±1 SD of that TF's GDSC expression (sign chosen to reduce NetITH); 6,175 = C(20,2) + C(20,3) + C(20,4). The top predicted combination was JUN+FOS+STAT1+ZBTB20 (ΔNetITH ≈ −1.45 bits in observational space). These predictions are hypotheses for experimental testing, not validated therapeutic targets.
+**NER-2** (Supplementary Fig. 18B): LASSO coefficients from a 60-TF model of NetITH on the per-cell-line CollecTRI TF-activity matrix (61 non-zero coefficients; α selected by five-fold CV; in-sample R²=0.600, five-fold CV R²=0.525; `scripts/03_drugs_ner/run_tf_combinatorial.py`; `results/depmap/tf_lasso_coefficients.csv`) capture observational associations between TF activity and NetITH, not causal effects (the GRN ablation analysis reveals that causal TF-NetITH relationships can differ from observational correlations). ΔNetITH was predicted for all 6,175 combinations of the 20 TFs with the most negative LASSO coefficients, as Σ βᵢ × ΔTFᵢ, where ΔTFᵢ is ±1 SD of that TF's GDSC expression (sign chosen to reduce NetITH); 6,175 = C(20,2) + C(20,3) + C(20,4). The top predicted combination was JUN+FOS+STAT1+ZBTB20 (ΔNetITH ≈ −1.45 bits in observational space). These predictions are hypotheses for experimental testing, not validated therapeutic targets.
 
 **NER-3**: For each drug, ln(IC50) was regressed on NetITH across common GDSC cell lines (n per drug in `n_cells`); the slope is the IC50–NetITH slope (positive = higher ln(IC50) at higher NetITH, i.e., resistance direction). A larger positive slope therefore predicts greater sensitization upon NetITH reduction. `ic50_change_per_1netith` is numerically the same slope (ln(IC50) change per unit NetITH); `percent_ic50_increase` is `100 × (mean_high − mean_low) / |mean_low|` (NA when |mean_low| < 1e-9), so negative baseline means are no longer silently set to 0. The top-20 ranking is descriptive; 284/286 slopes are positive, and a prespecified n≥500 sensitivity (270 drugs) retains 17/20 of the top 20, removes Tozasertib, Elesclomol and CHIR-99021, and ranks Gemcitabine first.
 
@@ -478,7 +478,7 @@ Waddington's epigenetic landscape offers one interpretation: high-NetITH tumours
 3. Supplementary Notes (SI-N1–SI-N29; SI-N0 is a navigation note)
 4. Supplementary Discussion (SI-D1–SI-D3)
 5. Supplementary Figures S1–S17 (embedded)
-6. Supplementary Tables S1–S31 (31 numbered tables; all 31 numbered tables are listed)
+6. Supplementary Tables S1–S32 (32 numbered tables; all 32 numbered tables are listed)
 7. Code Map
 
 
@@ -570,6 +570,13 @@ Per-dataset stage counts from raw profiling to reported analysis sets (GDSC, TCG
 
 **Supplementary Fig. 17: TCGA pan-cancer survival under the original 29-cancer per-unit specification (sensitivity analysis).** Per-cancer Cox hazard ratios and 95% CIs for continuous per-unit NetITH coding with the ≥10-event inclusion threshold (29 cancer types; 10,350 samples; 3,232 events; one point per cancer type). Bars: 95% CIs; dark points: p<0.05; grey points: p≥0.05 (two-sided Wald); diamond: DerSimonian–Laird random-effects estimate (RE HR=1.158 [0.917–1.462], p=0.217; I²=26.0%); fixed-effects HR=1.149 [0.950–1.391], p=0.152. This is the original specification, not the primary per-SD analysis; the primary 20-cancer per-SD forest is Fig. 2A (RE HR=1.029 [0.987–1.072], p=0.171). Source: `code/R/figures/figS17_tcga_original_forest.R`; `results/tcga/tcga_survival_results_fixed.csv`; `results/tcga/multicancer_meta_analysis_fixed.csv`.
 
+![Supplementary Figure 18](figures/FigS18_ner_hypothesis_generation.png)
+**Supplementary Fig. 18: NER as hypothesis generation.**
+(A) NER five-module workflow schematic (no data plotted): NER-1 (drug landscape) → NER-2 (TF search, 6,175 combinations) → NER-3 (IC50–NetITH slope ranking; predicted sensitization) → NER-4 (pathway Entropy Reduction Index) → NER-5 (DrugComb corroboration, 11 matched pairs). All outputs are hypotheses requiring experimental validation.
+(B) NER-2: predicted change in NetITH (ΔNetITH) distribution across 6,175 combinations of 20 preselected TFs (all 2- to 4-TF subsets of the 20 TFs with the most negative LASSO coefficients; all 6,175 predicted ΔNetITH values are negative; non-exhaustive). Each combination contributes one observation to the 50-bin histogram; LASSO coefficients are observational, not causal. The empty interval between −0.92 and −0.61 corresponds to JUN-containing (n=1,159) versus JUN-absent (n=5,016) combinations; it reflects the discrete 2–4 TF subsets of the 20 preselected TFs, not an axis break.
+(C) NER-3: IC50–NetITH slope ranking (top 20 of 286 drugs by slope; one bar per drug; x axis is the ln(IC50)–NetITH slope, positive = higher ln(IC50) at higher NetITH, predicting sensitization upon NetITH reduction). Top-20 drugs span n=191–909 cell lines per drug; 284/286 drugs had positive slopes.
+NER-5 was not plotted; DrugComb v1.4 concordance of the 11 matched predicted pairs (6/11 permissive, 1/11 strict; degree-matched permutation p=0.75; 93% of 154 predictions novel to DrugComb) is reported in Supplementary Table 6 and SI-N10.
+
 ## Supplementary Tables
 
 Large matrices (Supplementary Tables 1–2 and other multi-thousand-row tables) form the Supplementary Data package deposited with the final article (the Zenodo v5.9 record (DOI to be assigned on release, 2026-12-28), which includes Supplementary Fig. 16); each file's SHA-256 checksum is listed below and in `DATA_PACKAGE_MANIFEST.md` so that the SI-referenced file can be verified against the deposited copy. Small tables are rendered below where informative.
@@ -615,6 +622,7 @@ Large matrices (Supplementary Tables 1–2 and other multi-thousand-row tables) 
 - **Supplementary Table 29**: Readout/panel robustness of the drug association (GDSC, CTRPv2, PRISM; raw and lineage-adjusted): `tables/Supplementary_Table_29_readout_panels.csv`
 - **Supplementary Table 30**: TCGA per-SD survival meta-analysis per-cancer estimates (20 cancer types): `tables/Supplementary_Table_30_tcga_per_sd_meta.csv`
 - **Supplementary Table 31**: Consolidated TCGA survival meta-analysis specifications (k, n, events, coding, estimator, HR/CI/p, I², timing): `tables/Supplementary_Table_31_tcga_meta_archived.csv`
+- **Supplementary Table 32**: Merged provenance and construction-decision table (analysis provenance + construction decisions and their timing): `tables/Supplementary_Table_32_provenance_merged.csv`
 
 ## Code Map
 
