@@ -66,7 +66,7 @@ stopifnot(abs(jxue$cox_patient$hr - 1.083) < 0.01)
 CLASS_COL <- c(discovery = COL_NETITH, replication = COL_SIG,
                localisation = COL_NS, `OS-replication` = COL_TCGA)
 
-fmt_p <- function(p) ifelse(p < 0.001, "p<0.001", sprintf("p=%.3f", p))
+fmt_p <- function(p) ifelse(p < 0.001, "p < 0.001", sprintf("p = %.3f", p))
 d_cohorts$plab <- fmt_p(d_cohorts$p)
 hr_cohorts$plab <- fmt_p(hr_cohorts$p)
 d_cohorts$lab <- sprintf("d=%.2f [%.2f, %.2f], %s", d_cohorts$d, d_cohorts$lo, d_cohorts$hi, d_cohorts$plab)

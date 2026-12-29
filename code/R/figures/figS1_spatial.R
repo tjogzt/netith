@@ -21,8 +21,14 @@ suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(
 
 NAME <- "FigS1_spatial_transcriptomics"
 
-# ---- plain scientific notation (avoid unicode superscripts missing in Arial) --
-fmt_e <- function(p, digits = 1) formatC(p, format = "e", digits = digits)
+fmt_p_sci <- function(p, digits = 1) {
+  s <- formatC(p, format = "e", digits = digits)
+  parts <- strsplit(s, "e", fixed = TRUE)[[1]]
+  exp <- as.integer(parts[2])
+  sup <- c("-" = "⁻", "+" = "⁺", "0" = "⁰", "1" = "¹", "2" = "²", "3" = "³",
+           "4" = "⁴", "5" = "⁵", "6" = "⁶", "7" = "⁷", "8" = "⁸", "9" = "⁹")
+  paste0(parts[1], " × 10", paste(sup[strsplit(as.character(exp), "")[[1]]], collapse = ""))
+}
 
 # ---- data ------------------------------------------------------------------
 rad <- fread(file.path(RESULTS_DIR, "depmap", "spatial_visium_radial_profile.csv"))
@@ -38,7 +44,7 @@ pA <- ggplot(rad, aes(dist_mid, netith_mean)) +
   geom_point(colour = COL_NETITH, size = 1.4) +
   annotate("text", x = 0.5, y = 9.552, hjust = 0.5, vjust = 1, size = FONT_BASE/.pt,
            colour = COL_SIG,
-           label = sprintf("\u03c1=%+.3f\np=%s (nominal)", stA["rho"], fmt_e(stA["p"], 1))) +
+           label = sprintf("\u03c1=%+.3f\np = %s (nominal)", stA["rho"], fmt_p_sci(stA["p"], 1))) +
   labs(title = sprintf("A  BRCA Visium (1 section,\nn = %s spots)", n_spots),
        x = "distance from centroid (normalized)",
        y = "mean NetITH (spot-level)") +
@@ -67,7 +73,7 @@ pB <- ggplot(bar_df, aes(group, median, fill = group)) +
                               sprintf("other\n(n=%s)", format(length(nt), big.mark = ",")))) +
   coord_cartesian(ylim = c(ymin, ymax)) +
   annotate("text", x = 1.5, y = ymax - 0.004, size = FONT_BASE/.pt, colour = COL_SIG,
-           vjust = 1, label = sprintf("tumor > other cells\np=%s (Mann-Whitney)", fmt_e(mw_p, 1))) +
+           vjust = 1, label = sprintf("tumor > other cells\np = %s (Mann-Whitney)", fmt_p_sci(mw_p, 1))) +
   labs(title = "B  Xenium (1 IDC section;\n30,000-cell sample: 15k+15k)",
        x = NULL, y = "NetITH (per-cell)") +
   theme_pub()
@@ -78,7 +84,7 @@ pC <- ggplot(ov, aes(dist_norm, NetITH)) +
   geom_point(colour = COL_NETITH, alpha = 0.25, size = 0.5) +
   annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -0.35, size = FONT_BASE/.pt,
            colour = COL_REF,
-           label = sprintf("\u03c1=%.3f\np=%.2f (nominal; descriptive)", stC["rho"], stC["p"])) +
+           label = sprintf("\u03c1=%.3f\np = %.2f (nominal; descriptive)", stC["rho"], stC["p"])) +
   labs(title = "C  Ovarian Visium\n(1 section; exploratory)",
        x = "distance from centroid (normalized)",
        y = "NetITH (spot-level)") +

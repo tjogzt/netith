@@ -24,8 +24,8 @@ surv[, ci_lo := exp(log(cox_hr) - 1.96 * cox_se)]
 surv[, ci_hi := exp(log(cox_hr) + 1.96 * cox_se)]
 surv[, sig := cox_p < 0.05]
 surv[, cancer := factor(cancer_type, levels = rev(cancer_type))]
-surv[, sig_lab := factor(ifelse(sig, "p<0.05", "p\u22650.05"),
-                         levels = c("p<0.05", "p\u22650.05"))]
+surv[, sig_lab := factor(ifelse(sig, "p < 0.05", "p \u2265 0.05"),
+                         levels = c("p < 0.05", "p \u2265 0.05"))]
 meta <- fread(file.path(TCGA_D, "multicancer_meta_analysis_fixed.csv"))[1]
 
 p <- ggplot(surv, aes(cox_hr, cancer)) +
@@ -33,7 +33,7 @@ p <- ggplot(surv, aes(cox_hr, cancer)) +
   geom_errorbarh(aes(xmin = ci_lo, xmax = ci_hi, colour = sig_lab),
                  height = 0.25, linewidth = 0.45, show.legend = FALSE) +
   geom_point(aes(colour = sig_lab), size = 1.4) +
-  scale_colour_manual(values = setNames(c(COL_SIG, COL_NS), c("p<0.05", "p\u22650.05")),
+  scale_colour_manual(values = setNames(c(COL_SIG, COL_NS), c("p < 0.05", "p \u2265 0.05")),
                       name = NULL) +
   guides(colour = guide_legend(ncol = 1)) +
   annotate("point", x = meta$re_hr, y = 0.3, shape = 23, size = 2.5,
@@ -42,7 +42,7 @@ p <- ggplot(surv, aes(cox_hr, cancer)) +
            height = 0.18, colour = COL_NER, linewidth = 0.8) +
   annotate("text", x = 40, y = -1.2, hjust = 1, vjust = 0,
            size = FONT_BASE/.pt, fontface = "bold", colour = COL_NER,
-           label = sprintf("RE HR=%.3f [%.3f-%.3f], p=%.3f; FE HR=%.3f; I\u00b2=%.1f%%",
+           label = sprintf("RE HR=%.3f [%.3f-%.3f], p = %.3f; FE HR=%.3f; I\u00b2=%.1f%%",
                            meta$re_hr, meta$re_ci_lower, meta$re_ci_upper,
                            meta$re_p, meta$fe_hr, meta$I2)) +
   scale_x_log10(labels = scales::label_number(accuracy = 0.1)) +

@@ -33,15 +33,15 @@ pc[, ci_hi := exp(loghr_per_sd + 1.96 * se_per_sd)]
 pc <- pc[is.finite(hr) & is.finite(se_per_sd) & events >= 50]
 setorder(pc, hr)
 pc[, cancer := factor(cancer_type, levels = rev(cancer_type))]
-pc[, sig_lab := factor(ifelse(p_per_sd < 0.05, "p<0.05", "p\u22650.05"),
-                       levels = c("p<0.05", "p\u22650.05"))]
+pc[, sig_lab := factor(ifelse(p_per_sd < 0.05, "p < 0.05", "p \u2265 0.05"),
+                       levels = c("p < 0.05", "p \u2265 0.05"))]
 meta <- jsonlite::fromJSON(file.path(TCGA_D, "..", "meta_analysis", "continuous", "summary.json"))$primary_per_sd_REML_HK
 pA <- ggplot(pc, aes(hr, cancer)) +
   geom_vline(xintercept = 1, linetype = "dashed", colour = COL_NS, linewidth = 0.3) +
   geom_errorbarh(aes(xmin = ci_lo, xmax = ci_hi, colour = sig_lab),
                  height = 0.25, linewidth = 0.5, show.legend = FALSE) +
   geom_point(aes(colour = sig_lab), size = 1.5) +
-  scale_colour_manual(values = setNames(c(COL_SIG, COL_NS), c("p<0.05", "p\u22650.05")),
+  scale_colour_manual(values = setNames(c(COL_SIG, COL_NS), c("p < 0.05", "p \u2265 0.05")),
                       name = NULL) +
   guides(colour = guide_legend(ncol = 1)) +
   annotate("point", x = meta$hr, y = 0.35, shape = 23, size = 2.5,
@@ -50,7 +50,7 @@ pA <- ggplot(pc, aes(hr, cancer)) +
            height = 0.18, colour = COL_NER, linewidth = 0.8) +
   annotate("text", x = 1.45, y = -0.85, hjust = 1, vjust = 0,
            size = FONT_BASE/.pt, fontface = "bold", colour = COL_NER,
-           label = sprintf("RE HR=%.3f [%.3f-%.3f], p=%.3f; I\u00b2=%.1f%%",
+           label = sprintf("RE HR=%.3f [%.3f-%.3f], p = %.3f; I\u00b2=%.1f%%",
                            meta$hr, meta$ci[1], meta$ci[2], meta$p, meta$I2)) +
   scale_x_log10(labels = scales::label_number(accuracy = 0.1)) +
   coord_cartesian(xlim = c(0.70, 1.45), ylim = c(-1.15, nrow(pc) + 1.0)) +
@@ -129,7 +129,7 @@ pC <- ggplot(rate, aes(tert, rate, fill = tert)) +
   geom_text(aes(label = sprintf("%.1f%%\n(n=%d)", rate, n)), vjust = -0.4, size = FONT_BASE/.pt) +
   scale_fill_manual(values = c(Low = COL_TCGA, Mid = COL_NS, High = COL_GDSC), guide = "none") +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = COL_REF,
-           label = sprintf("OR=%.2f [%.2f-%.2f]\np=%.2f", nj$or_per_sd, nj$ci[1], nj$ci[2], nj$p)) +
+           label = sprintf("OR=%.2f [%.2f-%.2f]\np = %.2f", nj$or_per_sd, nj$ci[1], nj$ci[2], nj$p)) +
   coord_cartesian(ylim = c(0, max(rate$rate) * 1.60)) +
   labs(title = "C  GSE25066 neoadjuvant pCR",
        x = "NetITH tertile", y = "pCR rate (%)") +
@@ -152,7 +152,7 @@ pC_inset <- ggplot(fix, aes(resp, NetITH_239)) +
   geom_jitter(width = 0.06, size = 0.3, alpha = 0.35) +
   annotate("text", x = 1.5, y = max(fix$NetITH_239) - 0.02 * diff(range(fix$NetITH_239)),
            hjust = 0.5, size = FONT_BASE/.pt,
-           label = sprintf("MW %s (p=%.3f)", mw_lab, mw_fix$p.value)) +
+           label = sprintf("MW %s (p = %.3f)", mw_lab, mw_fix$p.value)) +
   labs(x = NULL, y = "NetITH (fixed network)") +
   theme_pub() +
   theme(axis.text.x = element_text(size = FONT_BASE),
@@ -179,7 +179,7 @@ pD <- ggplot(rate2, aes(tert, rate, fill = tert)) +
   geom_text(aes(label = sprintf("%.1f%%\n(n=%d)", rate, n)), vjust = -0.4, size = FONT_BASE/.pt) +
   scale_fill_manual(values = c(Low = COL_TCGA, Mid = COL_NS, High = COL_GDSC), guide = "none") +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = COL_REF,
-           label = sprintf("OR=%.2f per SD [%.2f-%.2f]\np=%.2f", or_d, or_d_lo, or_d_hi, p_d)) +
+           label = sprintf("OR=%.2f per SD [%.2f-%.2f]\np = %.2f", or_d, or_d_lo, or_d_hi, p_d)) +
   coord_cartesian(ylim = c(0, max(rate2$rate) * 1.60)) +
   labs(title = "D  IMvigor210 anti-PD-L1 response",
        x = "NetITH tertile", y = "Response rate (%)") +

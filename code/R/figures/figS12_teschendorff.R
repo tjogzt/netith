@@ -34,6 +34,15 @@ d <- d[is.finite(NetITH) & is.finite(signaling_entropy)]
 stopifnot(nrow(d) == bm$n_common[1])   # cached n_common = 507
 
 st <- spearman_test(d$NetITH, d$signaling_entropy)
+fmt_p_sci <- function(p, digits = 1) {
+  s <- formatC(p, format = "e", digits = digits)
+  parts <- strsplit(s, "e", fixed = TRUE)[[1]]
+  exp <- as.integer(parts[2])
+  sup <- c("-" = "⁻", "+" = "⁺", "0" = "⁰", "1" = "¹", "2" = "²", "3" = "³",
+           "4" = "⁴", "5" = "⁵", "6" = "⁶", "7" = "⁷", "8" = "⁸", "9" = "⁹")
+  paste0(parts[1], " × 10", paste(sup[strsplit(as.character(exp), "")[[1]]], collapse = ""))
+}
+
 rho <- unname(st["rho"]); pv <- unname(st["p"]); nn <- unname(st["n"])
 stopifnot(abs(rho - bm$sr_netith_rho[1]) < 1e-3)
 
@@ -42,7 +51,7 @@ pA <- ggplot(d, aes(NetITH, signaling_entropy)) +
   geom_point(colour = COL_SIG, alpha = 0.4, size = 1.2) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4,
            size = FONT_BASE/.pt, colour = COL_REF, label = sprintf("n=%d", nn)) +
-  labs(title = sprintf("A  SR vs NetITH\nρ=%.3f, p=%.1e", rho, pv),
+  labs(title = sprintf("A  SR vs NetITH\nρ=%.3f, p = %s", rho, fmt_p_sci(pv, 1)),
        x = "NetITH (CollecTRI)", y = "Signaling Entropy (correlation PPI)") +
   theme_pub() +
   theme(plot.title = element_text(lineheight = 1.3))

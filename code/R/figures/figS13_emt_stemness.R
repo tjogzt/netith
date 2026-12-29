@@ -103,14 +103,25 @@ cat(sprintf("  [A] EMT (GDSC): rho=%.4f, p=%.2e, n=%d (cached: %.4f, %.2e, %d)\n
             st_emt["rho"], st_emt["p"], st_emt["n"], res$emt_gdsc_rho, res$emt_gdsc_p, res$emt_gdsc_n))
 stopifnot(abs(st_emt["rho"] - res$emt_gdsc_rho) < 0.01, st_emt["n"] == res$emt_gdsc_n)
 
+fmt_p_sci <- function(p, digits = 1) {
+  s <- formatC(p, format = "e", digits = digits)
+  parts <- strsplit(s, "e", fixed = TRUE)[[1]]
+  exp <- as.integer(parts[2])
+  sup <- c("-" = "⁻", "+" = "⁺", "0" = "⁰", "1" = "¹", "2" = "²", "3" = "³",
+           "4" = "⁴", "5" = "⁵", "6" = "⁶", "7" = "⁷", "8" = "⁸", "9" = "⁹")
+  paste0(parts[1], " × 10", paste(sup[strsplit(as.character(exp), "")[[1]]], collapse = ""))
+}
+
+
+
 pA <- ggplot(emt_d, aes(emt, NetITH)) +
   geom_point(colour = COL_SIG, alpha = 0.4, size = 1.2) +
   geom_smooth(method = "lm", se = FALSE, colour = COL_GDSC, linewidth = 0.5) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4,
            size = FONT_BASE/.pt, colour = COL_REF,
            label = sprintf("n=%d", st_emt["n"])) +
-  labs(title = sprintf("A  GDSC: EMT vs NetITH\nρ=%.2f, p=%s", st_emt["rho"],
-          ifelse(st_emt["p"] < 0.001, sprintf("%.1e", st_emt["p"]), sprintf("%.2f", st_emt["p"]))),
+  labs(title = sprintf("A  GDSC: EMT vs NetITH\nρ=%.2f, p = %s", st_emt["rho"],
+          ifelse(st_emt["p"] < 0.001, fmt_p_sci(st_emt["p"], 1), sprintf("%.2f", st_emt["p"]))),
        x = "EMT Score (76-gene)", y = "NetITH") +
   theme_pub() + theme(plot.title = element_text(lineheight = 1.3))
 
@@ -157,8 +168,8 @@ pB <- ggplot(md, aes(RNAss, netith_bulk)) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4,
            size = FONT_BASE/.pt, colour = COL_REF,
            label = sprintf("n=%d", st_m["n"])) +
-  labs(title = sprintf("B  TCGA: Stemness vs NetITH\nρ=%.2f, p=%s", st_m["rho"],
-          ifelse(st_m["p"] < 0.001, sprintf("%.1e", st_m["p"]), sprintf("%.2f", st_m["p"]))),
+  labs(title = sprintf("B  TCGA: Stemness vs NetITH\nρ=%.2f, p = %s", st_m["rho"],
+          ifelse(st_m["p"] < 0.001, fmt_p_sci(st_m["p"], 1), sprintf("%.2f", st_m["p"]))),
        x = "mRNAsi (Malta 2018)", y = "NetITH (bulk)") +
   theme_pub() + theme(plot.title = element_text(lineheight = 1.3))
 
@@ -227,7 +238,7 @@ pC <- ggplot(vol, aes(rho, neglogp, colour = grp)) +
                                           c("All genes",
                                             sprintf("DTP-up (n=%d)", length(dtp_expr)),
                                             sprintf("DTP-down (n=%d)", length(dtp_down_expr))))) +
-  labs(title = sprintf("C  DTP-marker overlap\nFisher p=%.3f, OR=%.2f",
+  labs(title = sprintf("C  DTP-marker overlap\nFisher p = %.3f, OR=%.2f",
                        res$dtp_fisher_p, res$dtp_odds_ratio),
        x = "Spearman \u03c1 (gene vs NetITH)", y = "-log10(p)") +
   theme_pub() + theme_fig1_legend() +
@@ -255,7 +266,7 @@ pD <- ggplot(bar_d, aes(label, rho)) +
   geom_text(aes(y = rho + ifelse(rho >= 0, 0.012, -0.010),
                 label = sprintf("\u03c1=%.3f (%s)", rho, sig)),
             size = FONT_BASE/.pt, fontface = "bold") +
-  labs(title = "D  Anchoring summary\n(*** p<0.001; ** p<0.01; * p<0.05; ns p\u22650.05)", x = NULL, y = "Spearman \u03c1 with NetITH") +
+  labs(title = "D  Anchoring summary\n(*** p < 0.001; ** p < 0.01; * p < 0.05; ns p \u2265 0.05)", x = NULL, y = "Spearman \u03c1 with NetITH") +
   theme_pub() + theme_fig1_legend() +
   theme(legend.direction = "horizontal", legend.box = "horizontal",
         legend.spacing.x = unit(0.16, "cm"), legend.spacing.y = unit(0, "pt"),

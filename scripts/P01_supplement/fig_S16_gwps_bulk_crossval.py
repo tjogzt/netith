@@ -235,8 +235,8 @@ r_kd, p_kd = spearmanr(fe[m2], neth[m2])
 axC.set_ylim(3.20, 4.75)
 axC.tick_params(axis='both', labelsize=8.5)
 axC.text(0.025, 0.035,
-         f'all: r={r_all:.3f}, p={p_all:.2f}, n={int(gm.sum()):,}\n'
-         f'fold<0.5: r={r_kd:.3f}, p={p_kd:.2f}, n={int(m2.sum()):,}',
+         f'all: r={r_all:.3f}, p = {p_all:.2f}, n={int(gm.sum()):,}\n'
+         f'fold<0.5: r={r_kd:.3f}, p = {p_kd:.2f}, n={int(m2.sum()):,}',
          transform=axC.transAxes, fontsize=8.5, va='bottom', ha='left',
          linespacing=1.35,
          bbox=dict(boxstyle='round,pad=0.25', fc='white', ec=C_CTRL, lw=0.4, alpha=0.95))

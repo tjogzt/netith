@@ -106,6 +106,15 @@ pB <- ggplot() +
         legend.key.spacing.y = unit(0.08, "cm"),
         legend.margin = margin(0, 0, 0, 0), legend.spacing.y = unit(0, "cm"))
 
+fmt_p_sci <- function(p, digits = 1) {
+  s <- formatC(p, format = "e", digits = digits)
+  parts <- strsplit(s, "e", fixed = TRUE)[[1]]
+  exp <- as.integer(parts[2])
+  sup <- c("-" = "⁻", "+" = "⁺", "0" = "⁰", "1" = "¹", "2" = "²", "3" = "³",
+           "4" = "⁴", "5" = "⁵", "6" = "⁶", "7" = "⁷", "8" = "⁸", "9" = "⁹")
+  paste0(parts[1], " × 10", paste(sup[strsplit(as.character(exp), "")[[1]]], collapse = ""))
+}
+
 # ---- Panel C: TCGA tumour vs normal -------------------------------------------
 tcga_c <- unique(tcga, by = "sample")
 samp <- as.character(tcga_c$sample)
@@ -129,7 +138,7 @@ pC <- ggplot() +
     name = NULL) +
   annotate("text", x = -Inf, y = Inf, hjust = -0.08, vjust = 1.2, size = FONT_BASE/.pt,
            colour = COL_REF,
-           label = if (mw_p < 0.001) sprintf("Mann-Whitney p=%.1e", mw_p) else sprintf("Mann-Whitney p=%.2f", mw_p)) +
+           label = if (mw_p < 0.001) sprintf("Mann-Whitney p = %s", fmt_p_sci(mw_p)) else sprintf("Mann-Whitney p = %.2f", mw_p)) +
   labs(title = "C  TCGA primary tumour vs. normal",
        x = "NetITH", y = "Density") +
   theme_pub() +

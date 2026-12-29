@@ -124,7 +124,7 @@ pD <- ggplot(db, aes(status, n, fill = status)) +
                            label = sprintf("%d\n(%.1f%%)", n, 100 * n / n_comb)),
             vjust = -0.25, size = FONT_BASE/.pt, fontface = "bold",
             colour = COL_REF) +
-  labs(title = "D  TF interaction screen (nominal p<0.05)",
+  labs(title = "D  TF interaction screen (nominal p < 0.05)",
        x = NULL, y = "TF pairs") +
   theme_pub() +
   scale_y_continuous(expand = expansion(mult = c(0, 0.18)))
