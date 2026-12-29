@@ -438,14 +438,14 @@ and evaluating it on the held-out half. The candidates were signed
 expression-weighted Laplacians with z-clip ±2, ±3 or ±4, the unclipped
 signed Laplacian, the unsigned \textbar w\textbar{} construction at ±3,
 and the symmetric normalized Laplacian. Across 200 random 50/50 splits,
-the selected construction retained a held-out median drug ρ=0.258 (95\%
-range of split values 0.219--0.305; on average 99.2\% of the 286 drugs
-positive) with negligible selection optimism (mean −0.004); the primary
-construction's own held-out median was 0.231. The normalized
+the selected construction retained a held-out median drug ρ = 0.258
+(95\% range of split values 0.219--0.305; on average 99.2\% of the 286
+drugs positive) with negligible selection optimism (mean −0.004); the
+primary construction's own held-out median was 0.231. The normalized
 construction was never discovery-best (its discovery-half median
 association averaged −0.121, range −0.177 to −0.058) because its
-full-data association is null (median ρ=−0.124; 4/286 positive; SI-N18).
-A label-permutation null passed through the identical selection
+full-data association is null (median ρ = −0.124; 4/286 positive;
+SI-N18). A label-permutation null passed through the identical selection
 procedure gave a held-out median ρ of −0.003 (95\% range −0.066 to
 0.059; p = 0.002; SI-N28). The selected construction is positive out of
 sample, but the primary ±3 construction was selected in 0/200 splits
@@ -463,32 +463,21 @@ meta-analysis (TCGA).} With the fixed 239-gene signed construction and
 NetITH scaled per SD within cancer type, unpenalised Cox models and REML
 random-effects pooling with the Hartung--Knapp adjustment (20 cancer
 types with ≥50 events; one tumour sample per patient; 7,822 patients,
-2,742 events\textsuperscript{26}), the pooled estimate was HR=1.029
-{[}0.987--1.072{]} (p = 0.171; I²=0.0\%\textsuperscript{27}; prediction
-interval 0.99--1.07; Fig. 2a); 7/20 cancer types were directionally
-protective and the proportional-hazards test failed in one (GBM)
-(SI-N27; Supplementary Table 30). Top-versus-bottom tertile coding of
-the same data gave HR=1.055 {[}0.960--1.159{]} (p = 0.250; I²=0.0\%).
-Under the fixed per-unit original specification (continuous per-unit
-NetITH coding with a ≥10-event inclusion threshold), a random-effects
-meta-analysis (DerSimonian--Laird\textsuperscript{28}; Supplementary
-Fig. 17) across 29 TCGA cancer types (10,350 samples, 3,232 events)
-estimated the hazard ratio at RE HR=1.158 {[}0.917--1.462{]} (p = 0.217;
-I²=26.0\%) and FE HR=1.149 {[}0.950--1.391{]} (p = 0.152); direction was
-protective in 12/29 cancers (significant in LAML and UCS) and the
-estimate was stable under Hartung--Knapp correction (95\% CI
-0.895--1.499) and leave-one-cancer-out analysis (HR 1.12--1.21).
-Between-cancer heterogeneity was not significant in the primary per-SD
-analysis (subgroup moderator test, k=20: F(4,15)=1.68, p = 0.207;
-adenocarcinoma HR=1.03 {[}0.95--1.13{]}, squamous/head-and-neck 1.03
-{[}0.99--1.07{]}, brain 1.01 {[}0.22--4.56{]}, other 1.06
-{[}0.97--1.17{]}, hematologic 0.81 {[}0.66--0.99{]}; SI-N22;
-\texttt{results/meta\_analysis/continuous/subgroup\_per\_sd.json}). A
-previous decomposition using tertile log-HRs from the archived 20-cancer
-dataset showed stronger lineage heterogeneity (Q=15.4, df=4, p = 0.004;
-adenocarcinoma HR=1.27 {[}0.87--1.84{]}; brain and other 0.61 and 0.57),
-but that is a different estimand and is retained only as a sensitivity
-analysis.
+2,742 events\textsuperscript{26}), the pooled estimate was HR = 1.029
+{[}0.987--1.072{]} (p = 0.171; I² = 0.0\%\textsuperscript{27};
+prediction interval 0.99--1.07; Fig. 2a); 7/20 cancer types were
+directionally protective and the proportional-hazards test failed in one
+(GBM) (SI-N27; Supplementary Table 30). Under the fixed per-unit
+original specification (continuous per-unit NetITH coding with a
+≥10-event inclusion threshold), a random-effects meta-analysis
+(DerSimonian--Laird\textsuperscript{28}; Supplementary Fig. 17) across
+29 TCGA cancer types (10,350 samples, 3,232 events) estimated RE HR =
+1.158 {[}0.917--1.462{]} (p = 0.217; I² = 26.0\%) and FE HR = 1.149
+{[}0.950--1.391{]} (p = 0.152). Direction was protective in 12/29
+cancers, and the estimate was stable under Hartung--Knapp correction and
+leave-one-cancer-out analysis. Tertile coding and lineage-subgroup
+analyses were consistent with the null primary estimate (Supplementary
+Table 30; SI-N22).
 
 
 
@@ -500,124 +489,124 @@ analysis.
 \end{figure}
 
 \textbf{NetITH vs.~TMB.} TMB (MC3 non-silent, 9,104 samples) and NetITH
-are orthogonal in tumours (ρ=0.026 in TCGA and ρ=−0.017 in GDSC, both
-trivial in magnitude (\textbar ρ\textbar≤0.03)). In a sensitivity
-penalised continuous Cox model, the NetITH meta-analysis showed RE
-HR=0.964 {[}0.923--1.008{]} (p = 0.109) with zero heterogeneity in both
-the penalised fits and the unpenalised per-SD analysis above (I²=0.0\%),
-whereas TMB gave RE HR=1.059 {[}0.958--1.171{]} (p = 0.263) with high
-heterogeneity (I²=70.2\%) and extreme per-cancer swings (KIRC HR=2.38;
-ACC HR=2.08; BLCA HR=0.71). The contrast separates a null pooled
-estimate for NetITH (RE HR=0.964 {[}0.923--1.008{]}, p = 0.109) from a
-null pooled estimate with strong tissue-dependent heterogeneity for TMB.
-The penalised I²=0 for NetITH should not be read alone as evidence of
-homogeneity; the unpenalised per-SD analysis also gives I²=0.0\% (p =
-0.171), so the penalised estimate is reported as a sensitivity model,
-not as evidence of a consistent association. Neither metric was
-independently prognostic after adjustment for age, stage and sex in most
-cancer types (TMB retained independent prognostic value only in BLCA,
-SKCM and KIRC). These continuous models carry a ridge penalty
-(penalizer=0.1).
+are orthogonal in tumours (ρ = 0.026 in TCGA and ρ = −0.017 in GDSC,
+both trivial in magnitude (\textbar ρ\textbar≤0.03)). In a sensitivity
+penalised continuous Cox model, the NetITH meta-analysis showed RE HR =
+0.964 {[}0.923--1.008{]} (p = 0.109) with zero heterogeneity in both the
+penalised fits and the unpenalised per-SD analysis above (I² = 0.0\%),
+whereas TMB gave RE HR = 1.059 {[}0.958--1.171{]} (p = 0.263) with high
+heterogeneity (I² = 70.2\%). The penalised model is therefore reported
+as a sensitivity analysis; the unpenalised per-SD model also gave I² =
+0.0\% (p = 0.171). Neither metric was independently prognostic after
+adjustment for age, stage and sex in most cancer types (TMB retained
+independent prognostic value only in BLCA, SKCM and KIRC). Model
+settings for these continuous models are reported in SI.
 
 \textbf{Drug sensitivity (GDSC).} Higher NetITH was associated with
 higher ln(IC50) across all 286 compounds in the primary pipeline (median
-ρ=0.232, 95\% CI 0.185--0.270; 276 FDR\textless0.05; Fig. 2b), the
+ρ = 0.232, 95\% CI 0.185--0.270; 276 FDR \textless{} 0.05; Fig. 2b), the
 largest single-drug effect sizes being for DNA-replication
-(temozolomide, d=0.85 under the NER-1 effect-size definition, defined in
-the hypothesis-generation section below; SI-N10), mitotic and
-chromatin-modifying agents. Direction was lineage-dependent (median ρ
-positive in 13 of the 25 lineages with ≥15 lines; range −0.26 to +0.26).
-After within-lineage rank-residualization (cancer type; 286/286 raw,
-267/286 adjusted positive), the association weakened substantially:
-median partial ρ=0.052 (IQR 0.030--0.080; 95\% CI 0.013--0.094), with
-only 5/286 drugs retaining FDR\textless0.05 (raw: 276/286), so lineage
-identity accounts for much of the association and residual
-within-lineage confounding cannot be excluded\textsuperscript{29}
-(SI-N3). Drugs were highly inter-correlated (median
-\textbar ρ\textbar=0.43; ≈19 effective independent
+(temozolomide, d = 0.85; the effect-size definition is given in SI-N10),
+mitotic and chromatin-modifying agents. Direction was lineage-dependent
+(median ρ positive in 13 of the 25 lineages with ≥15 lines; range −0.26
+to +0.26). After within-lineage rank-residualization (cancer type;
+286/286 raw, 267/286 adjusted positive), the association weakened
+substantially: median partial ρ = 0.052 (IQR 0.030--0.080; 95\% CI
+0.013--0.094), with only 5/286 drugs retaining FDR \textless{} 0.05
+(raw: 276/286), so lineage identity accounts for much of the association
+and residual within-lineage confounding cannot be
+excluded\textsuperscript{29} (SI-N3). Drugs were highly inter-correlated
+(median \textbar ρ\textbar{} = 0.43; ≈19 effective independent
 tests\textsuperscript{30,31}), so the FDR calls reflect drug classes
 (SI-N3); the 100\% directional consistency does not by itself imply
-clinical usefulness (mean ΔR²=0.0019; discrimination and decision-curve
-metrics are cancer-type dependent; Supplementary Fig. 15). The raw
-association is not uniform across readouts and panels. We carried the
-same GDSC-derived NetITH values to other response data by cell-line
-identity; readout-robustness checks, not tests of the network in an
-independent system (SI-N25; Supplementary Table 29). Within GDSC the AUC
-readout gives median ρ=0.022 (160/286 positive), with significant drugs
-in both directions; on the harmonised 918-line set of Supplementary
-Table 29 the corresponding values are 285/286 positive and median
-ρ=0.231 for ln(IC50), and median ρ=0.019 for AUC. In the PRISM
-Repurposing 19Q4 secondary screen (1,448 compounds), an independent
-re-estimation that recomputes NetITH from CCLE expression under the
-frozen construction gives median ρ=0.007 (784/1,448 compounds positive;
-2/1,448 at FDR\textless0.05), and the carried-over GDSC scores on the
-same response matrix give median ρ=−0.017 (0/1,448 at FDR\textless0.05);
-the earlier PRISM log2AUC analysis gave median ρ=0.002 with 0/1,482
-compounds at FDR\textless0.05. The GDSC association therefore does not
-generalize to PRISM under either expression source. In an independent
-CCLE NP24 panel (24 compounds; CCLE RNA-seq expression and NP24 response
-data, both independent of GDSC), the frozen construction showed a weak
-resistance-consistent association (median ρ=0.065 for log10(IC50), 17/24
-compounds positive; median ρ=−0.061 for ActArea, where lower values
-denote greater resistance; 8/24 compounds at FDR\textless0.05 in each
-readout; SI-N25). This panel is small and old, so it is a
-direction-consistency check rather than independent confirmation. In
-CTRPv2\textsuperscript{32}, however, the association recurs for both
-readouts on 573 matched lines: recomputed ln(IC50) median ρ=0.194
-(474/497 positive; 357 FDR\textless0.05; the IC50 grid is 35\%
-right-censored, and the published EC50 gives median ρ=0.063; SI-N25) and
-the area-based AAC median ρ=0.133 in the resistance direction (322/544
-FDR\textless0.05). CTRPv2 also admits a growth-rate-corrected readout:
-converting its raw dose--response curves to GR values with measured
-doubling times and the 72-hour assay window gives a GR\_AOC association
-of median ρ=+0.063 in the resistance direction on the 360 lines with
-measured doubling times (102/537 drugs FDR\textless0.05; SI-N25);
-attenuated relative to both summary readouts but in the same direction.
-The same lineage adjustment reduces every readout to median partial ρ
-between −0.015 and 0.061 with at most 4 drugs at FDR\textless0.05 (GDSC
-ln(IC50) 0.051 on the harmonised 918-line set; GDSC AUC −0.015; CTRPv2
-ln(IC50) 0.061; CTRPv2 AAC 0.043; CTRPv2 GR\_AOC 0.026), so the feature
-shared by every panel is lineage dependence. Proliferation rate does not
-account for the association: measured doubling time (399 lines) is
-uncorrelated with NetITH (ρ=0.045, p = 0.37), and partialling it out
-leaves the ln(IC50) association unchanged (median ρ 0.185→0.181). Why
-GDSC AUC and CTRPv2 AAC disagree is unresolved; cross-screen
-inconsistency of this kind is documented for large pharmacogenomic
-studies\textsuperscript{33}. On the 97 compounds shared between GDSC and
-PRISM, the paired median ρ is 0.236 (GDSC ln(IC50)), 0.058 (GDSC AUC)
-and 0.031 (PRISM) (SI-N19).
+clinical usefulness (mean ΔR² = 0.0019; discrimination and
+decision-curve metrics are cancer-type dependent; Supplementary Fig.
+15).
 
-\textbf{Within-system chemotherapy validation (GSE25066).} In the
-neoadjuvant cohort\textsuperscript{34} (508 profiled; 306 with pCR
-annotation; Fig. 2c), an initial reduced construction (top-300 variable
-genes; 62 edges) suggested higher NetITH with higher pCR (OR=1.27 per SD
+\textbf{Readout and panel dependence.} The raw association is not
+uniform across readouts and panels. We carried the same GDSC-derived
+NetITH values to other response data by cell-line identity. These are
+readout-robustness checks, not tests of the network in an independent
+system (SI-N25; Supplementary Table 29). Within GDSC the AUC readout
+gives median ρ = 0.022 (160/286 positive), with significant drugs in
+both directions; on the harmonised 918-line set of Supplementary Table
+29 the corresponding values were 285/286 positive for ln(IC50) (median ρ
+= 0.231) and median ρ = 0.019 for AUC. In the PRISM Repurposing 19Q4
+secondary screen (1,448 compounds), an independent re-estimation that
+recomputes NetITH from CCLE expression under the frozen construction
+gave median ρ = 0.007 (784/1,448 compounds positive; 2/1,448 at FDR
+\textless{} 0.05). The carried-over GDSC scores on the same response
+matrix gave median ρ = −0.017 (0/1,448 at FDR \textless{} 0.05); the
+earlier PRISM log2AUC analysis gave median ρ = 0.002 with 0/1,482
+compounds at FDR \textless{} 0.05. The GDSC association therefore does
+not generalize to PRISM under either expression source. In an
+independent CCLE NP24 panel (24 compounds; CCLE RNA-seq expression and
+NP24 response data, both independent of GDSC), the frozen construction
+showed a weak resistance-consistent association (median ρ = 0.065 for
+log10(IC50), 17/24 compounds positive; median ρ = −0.061 for ActArea,
+where lower values denote greater resistance; 8/24 compounds at FDR
+\textless{} 0.05 in each readout; SI-N25). This panel is small and
+historical, so it is a direction-consistency check rather than
+independent confirmation.
+
+\textbf{CTRPv2 and growth-rate correction.} In
+CTRPv2\textsuperscript{32}, however, the association recurred for both
+readouts on 573 matched lines. For recomputed ln(IC50), median ρ = 0.194
+(474/497 positive; 357 FDR \textless{} 0.05; the IC50 grid was 35\%
+right-censored, and the published EC50 gave median ρ = 0.063; SI-N25);
+for area-based AAC, median ρ = 0.133 in the resistance direction
+(322/544 FDR \textless{} 0.05). CTRPv2 also provided a
+growth-rate-corrected readout. Converting its raw dose--response curves
+to GR values with measured doubling times and the 72-hour assay window
+gave a GR\_AOC association of median ρ = +0.063 in the resistance
+direction on the 360 lines with measured doubling times (102/537 drugs
+FDR \textless{} 0.05; SI-N25); this was attenuated relative to both
+summary readouts but in the same direction. The same lineage adjustment
+reduced every readout to median partial ρ between −0.015 and 0.061 with
+at most 4 drugs at FDR \textless{} 0.05 (GDSC ln(IC50) 0.051 on the
+harmonised 918-line set; GDSC AUC −0.015; CTRPv2 ln(IC50) 0.061; CTRPv2
+AAC 0.043; CTRPv2 GR\_AOC 0.026), so lineage dependence was the common
+feature across panels. Proliferation rate did not account for the
+association: measured doubling time (399 lines) was uncorrelated with
+NetITH (ρ = 0.045, p = 0.37), and partialling it out left the ln(IC50)
+association unchanged (median ρ 0.185→0.181). Why GDSC AUC and CTRPv2
+AAC disagree remains unresolved; cross-screen inconsistency of this kind
+is documented for large pharmacogenomic studies\textsuperscript{33}. On
+the 97 compounds shared between GDSC and PRISM, the paired median ρ is
+0.236 (GDSC ln(IC50)), 0.058 (GDSC AUC) and 0.031 (PRISM) (SI-N19).
+
+\textbf{Neoadjuvant chemotherapy (GSE25066).} In the neoadjuvant
+cohort\textsuperscript{34} (508 profiled; 306 with pCR annotation; Fig.
+2c), an initial reduced construction (top-300 variable genes; 62 edges)
+suggested higher NetITH with higher pCR (OR = 1.27 per SD
 {[}0.93--1.74{]}, p = 0.13; tertile pCR rates 14.7/17.6/23.5\%). On the
 fixed 239-gene construction (213/239 genes; 567 edges; identical
-formula) the direction reversed to OR=0.855 per SD {[}0.640--1.144{]} (p
-= 0.29; tertile rates 21.6/16.7/17.6\%). With n=306 and an 18.6\% pCR
-rate, the analysis has \textasciitilde80\% power to detect OR≥1.5, so
-the fixed-network null is informative for moderate associations but
-underpowered for subtle ones. The earlier trend therefore reflects the
-construction change (both estimates are null) and is not evidence of
-context-dependent reversal; DRFS trended toward worse outcome with
-higher NetITH (HR=1.17 per SD {[}0.91--1.51{]}, p = 0.23; Supplementary
-Table 26; Fig. 2c). Treatment-stratified TCGA analyses were inconclusive
-(treated HR=0.845, p = 0.081; untreated HR=1.002; interaction p = 0.54;
-Supplementary Fig. 14; SI-N6), and uniform-treatment cohorts are needed
-to resolve these heterogeneous cross-platform associations (SI-N2;
-Supplementary Fig. 7). An independent neoadjuvant cohort (GSE20194; 268
-patients with pCR annotation) likewise showed no fixed-network
-NetITH--pCR association (OR=1.07 {[}0.79--1.45{]}, p = 0.66; pooling the
-two cohorts gives OR=0.96 {[}0.77--1.18{]}, p = 0.67; SI-N22).
+formula) the direction reversed to OR = 0.855 per SD {[}0.640--1.144{]}
+(p = 0.29; tertile rates 21.6/16.7/17.6\%). With n = 306 and an 18.6\%
+pCR rate, the analysis had ≈80\% power to detect OR≥1.5, so the
+fixed-network null was informative for moderate associations but
+underpowered for subtle ones. The earlier positive trend was therefore
+attributable to the construction change rather than to context-dependent
+reversal; both estimates are null; DRFS trended toward worse outcome
+with higher NetITH (HR = 1.17 per SD {[}0.91--1.51{]}, p = 0.23;
+Supplementary Table 26; Fig. 2c). Treatment-stratified TCGA analyses
+were inconclusive (treated HR = 0.845, p = 0.081; untreated HR = 1.002;
+interaction p = 0.54; Supplementary Fig. 14; SI-N6), and
+uniform-treatment cohorts are needed to resolve these heterogeneous
+cross-platform associations (SI-N2; Supplementary Fig. 7). An
+independent neoadjuvant cohort (GSE20194; 268 patients with pCR
+annotation) likewise showed no fixed-network NetITH--pCR association (OR
+= 1.07 {[}0.79--1.45{]}, p = 0.66; pooling the two cohorts gives OR =
+0.96 {[}0.77--1.18{]}, p = 0.67; SI-N22).
 
 \textbf{Immunotherapy (IMvigor210).} Among 298 patients with response
 annotation (Fig. 2d), NetITH trended toward worse anti-PD-L1 response
-(univariable OR=0.87 per SD {[}0.66--1.16{]}, p = 0.36) and worse OS
-(univariable Cox HR=1.14 per SD {[}1.01--1.28{]}, nominal p = 0.036;
-n=348; exploratory and not multiplicity-controlled); NetITH was null for
-response in the multivariable logistic model (MV OR=0.91, p = 0.62)
-while TMB dominated; the OS hazard ratio is univariable (Supplementary
-Table 21).
+(univariable OR = 0.87 per SD {[}0.66--1.16{]}, p = 0.36) and worse OS
+(univariable Cox HR = 1.14 per SD {[}1.01--1.28{]}, nominal p = 0.036; n
+= 348; exploratory and not multiplicity-controlled); NetITH was null for
+response in the multivariable logistic model (MV OR = 0.91, p = 0.62),
+whereas TMB remained associated with response; the OS HR reported here
+is univariable and exploratory (Supplementary Table 21).
 
 \subsubsection{Limited Reconstructability and Inconsistent
 Transfer}\label{limited-reconstructability-and-inconsistent-transfer}

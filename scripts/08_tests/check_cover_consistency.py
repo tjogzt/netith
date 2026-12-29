@@ -36,8 +36,8 @@ if ms_title != cv_title:
 
 # HRs
 for label, pattern in [
-    ("primary HR 1.029", r"HR=1\.029\s*\[0\.987[-–]1\.072\]"),
-    ("original HR 1.158", r"HR=1\.158\s*\[0\.917[-–]1\.462\]"),
+    ("primary HR 1.029", r"HR\s*=\s*1\.029\s*\[0\.987[-–]1\.072\]"),
+    ("original HR 1.158", r"HR\s*=\s*1\.158\s*\[0\.917[-–]1\.462\]"),
 ]:
     ok_ms = re.search(pattern, norm(MS)) is not None
     ok_cv = re.search(pattern, norm(CV)) is not None
