@@ -1,7 +1,7 @@
 {
   "atlas": "FigureReviewAtlas",
   "atlas_path": "results/figure_review/FigureReviewAtlas.pdf",
-  "atlas_sha256": "0d3b653ec6d89748a784a7c3a90fd5bb728f7578da1133e7a0f2b4e3a6738ac2",
+  "atlas_sha256": "9307aa6f3e09df5b842f8a93acd7f464b0acf1508973c654878f75d79a6e3203",
   "generated": "2026-12-29",
   "figure_count": 21,
   "palette_policy": "A: unified 青瓷-紫檀-藤黄-黛蓝 palette across all source figures and Atlas chrome",
@@ -18,7 +18,7 @@
       "source_height_cm": 13.194,
       "placed_width_cm": 17.392,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 630.0,
+      "atlas_page_height_pt": 670.0,
       "status": "included"
     },
     {
@@ -48,7 +48,7 @@
       "source_height_cm": 19.473,
       "placed_width_cm": 17.392,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 869.2,
+      "atlas_page_height_pt": 892.8,
       "status": "included"
     },
     {
@@ -63,7 +63,7 @@
       "source_height_cm": 6.138,
       "placed_width_cm": 17.392,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 416.9,
+      "atlas_page_height_pt": 429.2,
       "status": "included"
     },
     {
@@ -78,7 +78,7 @@
       "source_height_cm": 9.49,
       "placed_width_cm": 17.392,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 493.4,
+      "atlas_page_height_pt": 505.2,
       "status": "included"
     },
     {
@@ -93,7 +93,7 @@
       "source_height_cm": 7.197,
       "placed_width_cm": 17.392,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 437.7,
+      "atlas_page_height_pt": 449.7,
       "status": "included"
     },
     {
@@ -108,7 +108,7 @@
       "source_height_cm": 16.969,
       "placed_width_cm": 17.392,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 723.9,
+      "atlas_page_height_pt": 745.7,
       "status": "included"
     },
     {
@@ -123,7 +123,7 @@
       "source_height_cm": 9.984,
       "placed_width_cm": 15.981,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 488.8,
+      "atlas_page_height_pt": 490.6,
       "status": "included"
     },
     {
@@ -138,7 +138,7 @@
       "source_height_cm": 12.383,
       "placed_width_cm": 17.392,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 566.1,
+      "atlas_page_height_pt": 577.7,
       "status": "included"
     },
     {
@@ -153,7 +153,7 @@
       "source_height_cm": 13.97,
       "placed_width_cm": 17.392,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 657.5,
+      "atlas_page_height_pt": 670.2,
       "status": "included"
     },
     {
@@ -168,7 +168,7 @@
       "source_height_cm": 8.996,
       "placed_width_cm": 8.467,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 460.8,
+      "atlas_page_height_pt": 472.1,
       "status": "included"
     },
     {
@@ -183,7 +183,7 @@
       "source_height_cm": 18.979,
       "placed_width_cm": 17.392,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 734.5,
+      "atlas_page_height_pt": 745.6,
       "status": "included"
     },
     {
@@ -198,7 +198,7 @@
       "source_height_cm": 16.969,
       "placed_width_cm": 17.392,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 733.2,
+      "atlas_page_height_pt": 755.2,
       "status": "included"
     },
     {
@@ -213,7 +213,7 @@
       "source_height_cm": 9.984,
       "placed_width_cm": 17.392,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 488.8,
+      "atlas_page_height_pt": 500.1,
       "status": "included"
     },
     {
@@ -228,7 +228,7 @@
       "source_height_cm": 6.385,
       "placed_width_cm": 17.392,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 368.3,
+      "atlas_page_height_pt": 379.1,
       "status": "included"
     },
     {
@@ -243,7 +243,7 @@
       "source_height_cm": 13.476,
       "placed_width_cm": 17.392,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 597.1,
+      "atlas_page_height_pt": 618.2,
       "status": "included"
     },
     {
@@ -258,7 +258,7 @@
       "source_height_cm": 15.981,
       "placed_width_cm": 17.392,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 640.3,
+      "atlas_page_height_pt": 651.1,
       "status": "included"
     },
     {
@@ -273,7 +273,7 @@
       "source_height_cm": 6.985,
       "placed_width_cm": 17.392,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 385.3,
+      "atlas_page_height_pt": 386.6,
       "status": "included"
     },
     {
@@ -288,7 +288,7 @@
       "source_height_cm": 13.208,
       "placed_width_cm": 17.399,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 663.7,
+      "atlas_page_height_pt": 686.7,
       "status": "included"
     },
     {
@@ -303,7 +303,7 @@
       "source_height_cm": 16.475,
       "placed_width_cm": 17.392,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 663.5,
+      "atlas_page_height_pt": 674.6,
       "status": "included"
     },
     {
@@ -318,7 +318,7 @@
       "source_height_cm": 13.194,
       "placed_width_cm": 17.392,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 616.9,
+      "atlas_page_height_pt": 638.7,
       "status": "included"
     }
   ]

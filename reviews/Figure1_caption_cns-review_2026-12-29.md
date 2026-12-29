@@ -32,3 +32,9 @@ Reviewed: Figure 1 caption in `results/MANUSCRIPT_DRAFT.md:210–214` and the Fi
 ## Not a blocker
 
 - The `7/20`-level description and the 712/737 same-patient sensitivity sentence are informative; if space is needed, keep them and trim only the schematic sentence as above.
+
+## Resolution applied (2026-12-29)
+- Caption trimmed to 278 words (cns `check_legend_completeness`: no warnings).
+- `[1e-12,1]` → `[10⁻¹², 1]`; `z=3.35` → `z = 3.35`; backticks around `.1` removed.
+- Atlas Figure 1 legend now mirrors the current manuscript caption; Unicode superscripts are preserved (Atlas body font switched to DejaVu Sans to avoid missing glyphs).
+- Main manuscript and Atlas rebuilt; 32/32 consistency checks pass; manifest 21 figures with no hash mismatch.
