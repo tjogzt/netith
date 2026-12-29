@@ -1,0 +1,5 @@
+specification,timing,k,n_patients,n_events,coding,estimator,HR,CI_lower,CI_upper,p,I2_pct,notes
+Primary per-SD (unpenalised Cox),Primary manuscript analysis,20,7822,2742,NetITH per SD within cancer type,REML + Hartung-Knapp,1.029,0.987,1.072,0.171,0.0,I2=0.014%; prediction interval 0.987-1.072; PH fail GBM
+Sensitivity per-SD (DL),Sensitivity,20,7822,2742,NetITH per SD within cancer type,DerSimonian-Laird,1.029,0.989,1.070,0.154,6.3,same per-cancer estimates as primary
+Sensitivity tertile (REML+HK),Sensitivity,20,7822,2742,Top vs bottom tertile,REML + Hartung-Knapp,1.055,0.960,1.159,0.250,0.0,different estimand; not primary
+Original per-unit 29-cancer (DL),Sensitivity; original specification,29,10350,3232,continuous per-unit NetITH; >=10 events,DerSimonian-Laird,1.158,0.917,1.462,0.217,26.0,"FE HR 1.149 [0.950-1.391], p=0.152; Egger p=0.734"

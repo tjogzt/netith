@@ -44,7 +44,7 @@
 - Display items: 4 main figures and 4 main tables (Patterns sets no strict limit).
 - References: 57/57 cited (40 literature references + 17 dataset entries, numbered by first citation, superscript in text;
   41 supplemental references numbered [S1]–[S41] in the SI).
-- SI items: 29 notes (SI-N0 is a navigation note), 30 numbered tables (S1–S30), 17 supplementary figures.
+- SI items: 29 notes (SI-N0 is a navigation note), 31 numbered tables (S1–S31), 17 supplementary figures.
 - Author metadata: 7 authors, 7 ORCIDs, funding grants 82403759/82403616/82403469 and both
   affiliations consistent across manuscript, SI, cover letter and biosketches.
 - Machine checks: `verify_consistency.py` **32/32**; `verify_r_figures.py` **19/19 composite
