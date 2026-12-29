@@ -1,7 +1,7 @@
 {
   "atlas": "FigureReviewAtlas",
   "atlas_path": "results/figure_review/FigureReviewAtlas.pdf",
-  "atlas_sha256": "b6349bf0868540c1f4f0f0991a5f063c0481678b329687fa0270d325a6a4481d",
+  "atlas_sha256": "d298728f43fe0fee74ff4b3e6497369d0b1c233b1ad2b25d09222171f6029700",
   "generated": "2026-12-29",
   "figure_count": 21,
   "palette_policy": "A: unified 青瓷-紫檀-藤黄-黛蓝 palette across all source figures and Atlas chrome",
@@ -93,7 +93,7 @@
       "source_height_cm": 7.197,
       "placed_width_cm": 17.392,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 449.7,
+      "atlas_page_height_pt": 430.7,
       "status": "included"
     },
     {
@@ -303,7 +303,7 @@
       "source_height_cm": 16.475,
       "placed_width_cm": 17.392,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 674.6,
+      "atlas_page_height_pt": 665.1,
       "status": "included"
     },
     {
