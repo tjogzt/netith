@@ -155,7 +155,7 @@ pF <- ggplot(abl10, aes(tf, pct_change)) +
   labs(title = "F  GRN ablation",
        x = NULL, y = "\u0394NetITH (%)") +
   theme_pub() +
-  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
+  theme(axis.text.x = element_text(angle = 45, hjust = 0.9, vjust = 1))
 
 # ---- Panel G: Benchmark vs. 5 ITH metrics (286 drugs) ---------------------
 bm <- fread(file.path(DEP_D, "benchmark", "gdsc_ith_benchmark_summary.csv"))

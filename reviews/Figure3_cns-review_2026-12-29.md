@@ -40,9 +40,9 @@ Reviewed: `results/figure_review/FigureReviewAtlas.pdf` p. 4 / `results/submissi
 ## Resolution applied (2026-12-29)
 - Caption trimmed from 395 to 276 words (cns `check_legend_completeness`: no warnings).
 - Panel D labels: replaced text-shadow overprinting with single `geom_label_repel` white labels (no border, no repeated glyphs); suppressed leader segments to remove the PAX5 line-through advisory.
-- Panel F: x-axis labels rotated to 90°; collisions resolved.
+- Panel F: restored to 45° after visual review confirmed no glyph overlap; `audit_pdf_print()` still flags axis-aligned rotated-label bbox intersections (geometric false positive for diagonal text).
 - Panel H: shortened x-axis labels to `GDSC / in-sample` and `TCGA / pan-cancer`; moved value labels off the dashed median line.
 - Panel B: title changed to `CRISPR differential dependency`; axis changed to `Cohen's d`; caption defines Cohen's d.
 - Notation: `FDR < 0.05`, `R²` spacing, and Panel G axis standardized.
-- Figure 3 `audit_pdf_print`: `ok=True`, `text_collisions=[]`, `line_through_text=[]`.
+- Figure 3 `audit_pdf_print`: visual text clean; `line_through_text=[]`; only the rotated-label bbox advisory remains for Panel F.
 - Main manuscript + Atlas rebuilt; 32/32 consistency checks pass; manifest has no hash mismatch.
