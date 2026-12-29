@@ -1,7 +1,7 @@
 {
   "atlas": "FigureReviewAtlas",
   "atlas_path": "results/figure_review/FigureReviewAtlas.pdf",
-  "atlas_sha256": "5af37502a1e5ed7ba643bd6f95ccef17593204151d930f2e44723dbfe434e692",
+  "atlas_sha256": "b6349bf0868540c1f4f0f0991a5f063c0481678b329687fa0270d325a6a4481d",
   "generated": "2026-12-29",
   "figure_count": 21,
   "palette_policy": "A: unified 青瓷-紫檀-藤黄-黛蓝 palette across all source figures and Atlas chrome",
@@ -279,7 +279,7 @@
     {
       "id": "FigS16",
       "label": "Figure S16",
-      "title": "Guide­pseudobulk cross­validation of direct AP­1 CRISPRi (official Replogle K562 bulk file)",
+      "title": "Guide­pseudobulk cross­validation of direct AP­1 CRISPRi (Replogle K562 bulk pseudobulk)",
       "class": "DATA",
       "page_no": 20,
       "source_path": "results/submission/figures/FigS16_gwps_bulk_crossval.pdf",
@@ -288,7 +288,7 @@
       "source_height_cm": 13.208,
       "placed_width_cm": 17.399,
       "atlas_page_width_pt": 595.0,
-      "atlas_page_height_pt": 677.2,
+      "atlas_page_height_pt": 629.6,
       "status": "included"
     },
     {

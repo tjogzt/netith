@@ -3373,37 +3373,29 @@ NetITH not independently prognostic after clinical adjustment (all MV p
 \end{figure}
 
 \textbf{Supplementary Figure 16: Guide-pseudobulk cross-validation of
-direct AP-1 CRISPRi (official Replogle K562 bulk file).} (A) NetITH
-effect of AP-1-family guides versus the 585 non-targeting controls in
-the official figshare pseudobulk
-(\texttt{K562\_gwps\_normalized\_bulk\_01.h5ad}, figshare 20029387):
-control-centered ΔNetITH in bits. Per-target error bars reflect control
-sampling only (1--2 guides per target; guide-level uncertainty omitted;
-read single-guide rows against the shaded band, ±1 SD of the 10,663
+direct AP-1 CRISPRi (Replogle K562 bulk pseudobulk).} (A) NetITH effect
+of AP-1-family guides versus 585 non-targeting controls in the official
+Replogle K562 bulk pseudobulk (figshare 20029387): control-centered
+ΔNetITH in bits. Per-target error bars reflect control sampling only
+(1--2 guides per target; guide-level uncertainty omitted; read
+single-guide rows against the shaded band, ±1 SD of the 10,663
 other-gene guides). Extreme guides point in opposite directions
 (\emph{JUN} −0.23, \emph{FOSL1} +0.23, \emph{ATF3} +0.27 bits), and the
 pooled 10-guide AP-1 effect is +0.021 bits (bootstrap 95\% CI −0.070 to
 +0.112; Mann--Whitney p = 0.81); null, consistent with the single-cell
 analysis (d = +0.01, p = 0.55). (B) Knockdown efficiency per guide from
-\texttt{fold\_expr} (100\% × (1 − fold)): \emph{FOS\_P1} 100\%,
-\emph{ATF3\_P1P2} 94\%, \emph{JUNB\_P1P2} 89\%, \emph{JUN\_P1P2} 77\%,
-\emph{FOSL1\_P1P2} 73\%; \emph{FOS\_P2} (−42\%) and \emph{FOSB\_P2}
-(−38\%) show expression above control, confirming an active library. (C)
-Genome-wide calibration: bulk-level NetITH (54/239 focused genes, 104
-CollecTRI edges) versus knockdown efficiency across all 10,435 gene
-guides (hexbin; x axis log₁₀(fold\_expr + 10⁻⁴)); 1,385 guides with
-fold\_expr = 0 are omitted from the plot but retained in correlations.
-Spearman r = −0.003 (p = 0.80); within the effective-knockdown subset
-(fold \textless{} 0.5, n = 8,783), r = 0.001 (p = 0.89). Within this
-54-gene subnet, NetITH shows no relation to knockdown efficiency. Open
-ochre circles mark the 10 AP-1-family guides (labelled near each gene's
-mean guide position). Source:
-\texttt{scripts/P01\_supplement/fig\_S16\_gwps\_bulk\_crossval.py};
-\texttt{results/P01\_supplement/k562\_gwps\_bulk\_netith\_rawbits.csv};
-\texttt{results/P01\_supplement/k562\_gwps\_bulk\_kd\_calibration.json}.
-The \texttt{d} column in
-\texttt{k562\_gwps\_bulk\_netith\_crossval.csv}/\texttt{k562\_gwps\_bulk\_netith\_crossval\_summary.json}
-is Cohen's d (undefined for n = 1), not the plotted Δbits.
+fold\_expr (100\% × (1 − fold)): \emph{FOS\_P1} 100\%, \emph{ATF3\_P1P2}
+94\%, \emph{JUNB\_P1P2} 89\%, \emph{JUN\_P1P2} 77\%, \emph{FOSL1\_P1P2}
+73\%; \emph{FOS\_P2} (−42\%) and \emph{FOSB\_P2} (−38\%) show expression
+above control, confirming an active library. (C) Genome-wide
+calibration: bulk-level NetITH (54/239 focused genes, 104 CollecTRI
+edges) versus knockdown efficiency across all 10,435 gene guides
+(hexbin; x axis log₁₀(fold\_expr + 10⁻⁴)); 1,385 guides with fold\_expr
+= 0 are omitted from the plot but retained in correlations. Spearman r =
+−0.003 (p = 0.80); within the effective-knockdown subset (fold
+\textless{} 0.5, n = 8,783), r = 0.001 (p = 0.89). Open ochre circles
+mark the 10 AP-1-family guides (labelled near each gene's mean guide
+position).
 
 \clearpage
 
