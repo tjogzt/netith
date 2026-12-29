@@ -48,14 +48,15 @@ pA <- ggplot(pc, aes(hr, cancer)) +
            fill = COL_NER, colour = COL_NER) +
   annotate("errorbarh", xmin = meta$ci[1], xmax = meta$ci[2], y = 0.35,
            height = 0.18, colour = COL_NER, linewidth = 0.8) +
-  annotate("text", x = 1.45, y = -0.85, hjust = 1, vjust = 0,
-           size = FONT_BASE/.pt, fontface = "bold", colour = COL_NER,
-           label = sprintf("RE HR=%.3f [%.3f-%.3f], p = %.3f; I\u00b2=%.1f%%",
+  annotate("label", x = 1.45, y = -1.65, hjust = 1, vjust = 0,
+           size = FONT_BASE/.pt, fontface = "bold", colour = COL_NER, fill = "white", label.size = 0,
+           label.padding = unit(0.12, "lines"),
+           label = sprintf("RE HR = %.3f [%.3f-%.3f], p = %.3f; I\u00b2 = %.1f%%",
                            meta$hr, meta$ci[1], meta$ci[2], meta$p, meta$I2)) +
   scale_x_log10(labels = scales::label_number(accuracy = 0.1)) +
-  coord_cartesian(xlim = c(0.70, 1.45), ylim = c(-1.15, nrow(pc) + 1.0)) +
+  coord_cartesian(xlim = c(0.70, 1.45), ylim = c(-2.10, nrow(pc) + 1.0)) +
   labs(title = "A  TCGA pan-cancer survival (primary per-SD)",
-       subtitle = sprintf("20 cancers; 7,822 patients; 2,742 events\nunpenalised Cox; one tumour per patient; 7/20 protective"),
+       subtitle = sprintf("20 cancers; 7,822 patients; 2,742 events\nunpenalised Cox; one tumour per patient; 7/20 HR < 1"),
        x = "Hazard ratio per SD of NetITH", y = NULL) +
   theme_pub() +
   theme(plot.subtitle = element_text(size = FONT_BASE, colour = COL_REF,
@@ -93,8 +94,8 @@ pB <- ggplot(dc, aes(rho, display)) +
   scale_colour_manual(
     values = setNames(c(COL_GDSC, COL_TCGA), c("TRUE", "FALSE")),
     breaks = c(TRUE, FALSE),
-    labels = c(`TRUE` = sprintf("FDR<0.05 (n=%d)", sum(dc$fdr < 0.05)),
-               `FALSE` = sprintf("FDR\u22650.05 (n=%d)", sum(dc$fdr >= 0.05))),
+    labels = c(`TRUE` = sprintf("FDR < 0.05 (n=%d)", sum(dc$fdr < 0.05)),
+               `FALSE` = sprintf("FDR \u2265 0.05 (n=%d)", sum(dc$fdr >= 0.05))),
     name = NULL) +
   guides(fill = guide_legend(order = 1, override.aes = list(alpha = 0.55)),
          colour = guide_legend(order = 2, key_glyph = draw_key_point,
@@ -129,8 +130,8 @@ pC <- ggplot(rate, aes(tert, rate, fill = tert)) +
   geom_text(aes(label = sprintf("%.1f%%\n(n=%d)", rate, n)), vjust = -0.4, size = FONT_BASE/.pt) +
   scale_fill_manual(values = c(Low = COL_TCGA, Mid = COL_NS, High = COL_GDSC), guide = "none") +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = COL_REF,
-           label = sprintf("OR=%.2f [%.2f-%.2f]\np = %.2f", nj$or_per_sd, nj$ci[1], nj$ci[2], nj$p)) +
-  coord_cartesian(ylim = c(0, max(rate$rate) * 1.60)) +
+           label = sprintf("OR = %.2f [%.2f-%.2f]\np = %.2f", nj$or_per_sd, nj$ci[1], nj$ci[2], nj$p)) +
+  coord_cartesian(ylim = c(0, 42)) +
   labs(title = "C  GSE25066 neoadjuvant pCR",
        x = "NetITH tertile", y = "pCR rate (%)") +
   theme_pub()
@@ -179,8 +180,8 @@ pD <- ggplot(rate2, aes(tert, rate, fill = tert)) +
   geom_text(aes(label = sprintf("%.1f%%\n(n=%d)", rate, n)), vjust = -0.4, size = FONT_BASE/.pt) +
   scale_fill_manual(values = c(Low = COL_TCGA, Mid = COL_NS, High = COL_GDSC), guide = "none") +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt, colour = COL_REF,
-           label = sprintf("OR=%.2f per SD [%.2f-%.2f]\np = %.2f", or_d, or_d_lo, or_d_hi, p_d)) +
-  coord_cartesian(ylim = c(0, max(rate2$rate) * 1.60)) +
+           label = sprintf("OR = %.2f per SD [%.2f-%.2f]\np = %.2f", or_d, or_d_lo, or_d_hi, p_d)) +
+  coord_cartesian(ylim = c(0, 42)) +
   labs(title = "D  IMvigor210 anti-PD-L1 response",
        x = "NetITH tertile", y = "Response rate (%)") +
   theme_pub()

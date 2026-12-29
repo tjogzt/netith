@@ -36,3 +36,11 @@ Reviewed: `results/figure_review/FigureReviewAtlas.pdf` p. 3 / `results/submissi
 - Panel titles A/B and C/D share baseline y positions; A/C and B/D left edges align (x≈9.7 / 258.7 pt).
 - `check_legend_completeness`: has sample size, dispersion and statistical test, but 357 words > 280-word warning.
 - Current p-value notation is already consistent with the Patterns style: `p = ...`, `p < ...`, `p ≥ ...`, and `× 10` superscripts.
+
+## Resolution applied (2026-12-29)
+- Caption trimmed 357 → 269 words; historical sensitivity/variant text moved out of the legend.
+- Panel A annotation moved down and given a white label background; the dashed null line is masked behind the label. It remains an advisory `line_through_text` PDF-geometry warning only.
+- Caption now states the rendered boxplot fill as green (55% opacity; #244E45); Panel B FDR labels use spaced operators.
+- Panel C legend text corrected to `OR = 0.86 [0.64–1.14], p = 0.29`; HR/OR/I² equal signs standardized in the figure annotations.
+- Panels C and D now share a 0–42% y-axis range.
+- Figure 2 artwork and caption rebuilt; Atlas and manifest regenerated; 32/32 consistency checks pass.
