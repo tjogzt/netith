@@ -1,6 +1,6 @@
 # Inventory of Supporting Information
 
-**Manuscript**: Transcription-factor network entropy associations are lineage- and readout-dependent: a boundary characterization and provisional checklist.
+**Manuscript**: NetITH, a transcription-factor network entropy score, shows lineage- and readout-dependent drug associations: a boundary characterization and provisional audit checklist.
 
 This inventory lists every display item and supporting item in the submission package with current titles and locations. Regenerated from the current manuscript and Supplementary Information on 2026-12-23.
 

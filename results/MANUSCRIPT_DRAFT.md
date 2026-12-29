@@ -1,20 +1,19 @@
-# Transcription-factor network entropy associations are lineage- and readout-dependent: a boundary characterization and provisional checklist
+# NetITH, a transcription-factor network entropy score, shows lineage- and readout-dependent drug associations: a boundary characterization and provisional audit checklist
 
 
 
-**Authors**: Qingqing Mo¹,², Pingbo Chen¹,², Cheng Xu¹,², Ya Wang¹,², Ting Hu¹,², Qian Sun¹,², Tao Zhu¹,²,*,†
+**Authors**: Qingqing Mo¹,², Pingbo Chen¹,², Cheng Xu¹,², Ya Wang¹,², Ting Hu¹,², Qian Sun¹,², Tao Zhu¹,²,*
 
 **Correspondence**: Tao Zhu, zhutao@tjh.tjmu.edu.cn
 
 **Affiliations**:
-1. Department of Obstetrics and Gynecology, National Clinical Research Center for Obstetrics and Gynecology, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China
-2. Key Laboratory of Cancer Invasion and Metastasis (Ministry of Education), Hubei Key Laboratory of Tumor Invasion and Metastasis, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China
 
-**ORCIDs**: Qingqing Mo 0009-0000-2946-2362; Pingbo Chen 0009-0009-2520-1697; Cheng Xu 0009-0009-8304-5290; Ya Wang 0000-0002-8295-0784; Ting Hu 0000-0002-9693-4697; Qian Sun 0000-0002-9313-8986; Tao Zhu 0009-0001-0779-2245
+1. Department of Obstetrics and Gynecology, National Clinical Research Center for Obstetrics and Gynecology, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China;
+2. Key Laboratory of Cancer Invasion and Metastasis (Ministry of Education), Hubei Key Laboratory of Tumor Invasion and Metastasis, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China.
 
-*Corresponding author.
+**ORCIDs**: Qingqing Mo 0009‑0000‑2946‑2362; Pingbo Chen 0009‑0009‑2520‑1697; Cheng Xu 0009‑0009‑8304‑5290; Ya Wang 0000‑0002‑8295‑0784; Ting Hu 0000‑0002‑9693‑4697; Qian Sun 0000‑0002‑9313‑8986; Tao Zhu 0009‑0001‑0779‑2245
 
-†Lead contact (zhutao@tjh.tjmu.edu.cn).
+*Corresponding author and lead contact (zhutao@tjh.tjmu.edu.cn).
 
 
 
@@ -22,22 +21,22 @@
 
 Computational biology increasingly relies on summary scores intended to capture the state of a cell's regulatory network, but these scores are often proposed as biomarkers before their properties have been established. A score can appear predictive for reasons unrelated to the biology of interest: it may mainly track tissue of origin, depend on how a response is measured, or simply reflect overall expression dispersion. Separating a biological signal from these alternatives is essential if network-state scores are to support clinical or translational decisions.
 
-This study examines a representative score based on the entropy of a transcription-factor network across drug-response screens, tumour cohorts, single-cell data and spatial transcriptomics. Its main contribution is methodological: a proposed four-item audit checklist that asks whether a score exceeds a topology-and-sign null, adds value over a scalar baseline, survives confounding control (including lineage), and transfers to an external system; it is a characterization aid, not a validated instrument. The broader message is that clearly documented limits and negative results are useful scientific outputs, because they define where a class of scores can be trusted and where new measurements or models are needed.
+This study examines NetITH, a transcription-factor network entropy score, across drug-response screens, tumour cohorts, single-cell data and spatial transcriptomics. Our main contribution is a four-item audit checklist that asks whether a score exceeds a topology-and-sign null, adds value over a scalar baseline, survives confounding control (including lineage), and transfers to an external system; it is a characterization tool, not a validated instrument. The broader message is that clearly documented limits and negative results are useful scientific outputs, because they define where a class of scores can be trusted and where new measurements or models are needed.
 
 ## Highlights
 
-- Network entropy associations are largely between tissue lineages
-- Drug associations are readout- and panel-dependent
-- No gain over expression dispersion; attenuated by growth-rate correction
-- A proposed four-item audit checklist is offered for network-state scores
+- NetITH drug associations largely reflect tissue lineage.
+- Drug associations vary by readout and panel.
+- NetITH does not exceed expression dispersion; growth-rate correction attenuates it.
+- A four-item audit checklist is proposed for network-state scores.
 
 ## Summary
 
-Network-state scores summarize how transcription factors are wired to targets, but most are proposed as biomarkers before characterization. NetITH is a spectral entropy of a curated transcription-factor network computed per sample with cohort-referenced z-scores. Its drug-response association (median Spearman rho=0.23 for ln(IC50) in GDSC; 0.19 in CTRPv2, scored with the same GDSC-derived values) lies largely between lineages, is near-null for GDSC AUC and PRISM, does not exceed same-gene expression dispersion, and is attenuated by growth-rate correction. It is conditional on the non-normalized construction: the normalized Laplacian is null (rho=-0.124; 4/286 positive), and the primary ±3 construction was never selected in 200 split samples. Its clinical associations are weak and specification-dependent. We propose a four-item audit checklist (topology+sign null, scalar baseline, confounding including lineage, external-system transfer) as a provisional characterization tool, not a validated instrument.
+Transcription-factor network entropy scores are often proposed as biomarkers before characterization. NetITH is a spectral entropy of a curated transcription-factor network, computed with cohort-referenced z-scores. Across 286 GDSC drugs, its association with ln(IC50) is modest (median per-drug Spearman ρ = 0.23) and largely reflects tissue lineage; median 0.19 in CTRPv2 using GDSC-derived NetITH values. The association is near-null for GDSC AUC and PRISM, does not exceed a same-gene expression-dispersion baseline, and is attenuated by growth-rate correction. It is construction-dependent: a normalized-Laplacian variant shows no association (median ρ = −0.124; 4/286 drugs positive), and the primary z-clip ±3 construction was selected in 0/200 50/50 splits; however, the discovery-selected construction retained a positive held-out median ρ = 0.258. Clinical-outcome associations were weak and varied across cohorts and specifications. We propose a four-item audit checklist (topology-and-sign null, scalar baseline, confounding including lineage, external-system transfer) as a provisional characterization tool, not a validated instrument.
 
 ## Data science maturity
 
-DSML 2 (Proof-of-concept): the descriptor has been formulated, implemented and tested across multiple datasets (pharmacogenomic panels, pan-cancer survival, neoadjuvant and immunotherapy cohorts, single-cell and spatial data), with open code and archived inputs; the proposed four-item audit checklist is illustrated on this score in one pharmacogenomic arena and has not been validated across domains.
+DSML 2 (Proof-of-concept). The descriptor has been formulated, implemented and tested across multiple datasets (pharmacogenomic panels, pan-cancer survival, neoadjuvant and immunotherapy cohorts, single-cell and spatial data), with open code and archived inputs. The proposed four-item audit checklist is illustrated on this score in one pharmacogenomic setting and has not been validated across domains.
 
 ## Introduction
 

@@ -1,6 +1,6 @@
 # Author information and biosketches
 
-Manuscript: **Transcription-factor network entropy associations are lineage- and readout-dependent: a boundary characterization and provisional checklist**
+Manuscript: **NetITH, a transcription-factor network entropy score, shows lineage- and readout-dependent drug associations: a boundary characterization and provisional audit checklist**
 
 Target journal: *Patterns* (Cell Press), research article.
 
