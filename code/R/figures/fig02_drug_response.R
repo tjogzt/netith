@@ -44,17 +44,17 @@ pA <- ggplot(pc, aes(hr, cancer)) +
   scale_colour_manual(values = setNames(c(COL_SIG, COL_NS), c("p < 0.05", "p \u2265 0.05")),
                       name = NULL) +
   guides(colour = guide_legend(ncol = 1)) +
-  annotate("point", x = meta$hr, y = 0.35, shape = 23, size = 2.5,
+  annotate("point", x = meta$hr, y = 0.75, shape = 23, size = 2.5,
            fill = COL_NER, colour = COL_NER) +
-  annotate("errorbarh", xmin = meta$ci[1], xmax = meta$ci[2], y = 0.35,
+  annotate("errorbarh", xmin = meta$ci[1], xmax = meta$ci[2], y = 0.75,
            height = 0.18, colour = COL_NER, linewidth = 0.8) +
-  annotate("label", x = 1.45, y = -1.65, hjust = 1, vjust = 0,
+  annotate("label", x = 1.45, y = -2.40, hjust = 1, vjust = 0,
            size = FONT_BASE/.pt, fontface = "bold", colour = COL_NER, fill = "white", label.size = 0,
-           label.padding = unit(0.12, "lines"),
-           label = sprintf("RE HR = %.3f [%.3f-%.3f], p = %.3f; I\u00b2 = %.1f%%",
+           label.padding = unit(0.05, "lines"), lineheight = 0.85,
+           label = sprintf("RE HR = %.3f [%.3f-%.3f]\np = %.3f; I\u00b2 = %.1f%%",
                            meta$hr, meta$ci[1], meta$ci[2], meta$p, meta$I2)) +
   scale_x_log10(labels = scales::label_number(accuracy = 0.1)) +
-  coord_cartesian(xlim = c(0.70, 1.45), ylim = c(-2.10, nrow(pc) + 1.0)) +
+  coord_cartesian(xlim = c(0.70, 1.45), ylim = c(-2.50, nrow(pc) + 1.0)) +
   labs(title = "A  TCGA pan-cancer survival (primary per-SD)",
        subtitle = sprintf("20 cancers; 7,822 patients; 2,742 events\nunpenalised Cox; one tumour per patient; 7/20 HR < 1"),
        x = "Hazard ratio per SD of NetITH", y = NULL) +
