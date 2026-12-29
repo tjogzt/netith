@@ -59,11 +59,12 @@ if (!file.exists(layout_csv)) data.table::fwrite(nd[, c("name", "x", "y", "degre
 # ggrepel start position sat on top of incoming arrows / the node edge. Nudging
 # their start positions moves them into clear white space; the remaining labels
 # keep the default seed-49 placement.
-nd$nudge_x <- ifelse(nd$name == "JUN", 0.35,
-                     ifelse(nd$name == "Proliferation", -0.55,
-                            ifelse(nd$name == "DrugSensitivity", 0.62, 0)))
-nd$nudge_y <- ifelse(nd$name == "JUN", 0.30,
-                     ifelse(nd$name == "Proliferation", 0.25, 0))
+nd$nudge_x <- ifelse(nd$name == "JUN", 0.31,
+                     ifelse(nd$name == "Proliferation", -0.45,
+                     ifelse(nd$name == "DrugSensitivity", 0.38, 0)))
+nd$nudge_y <- ifelse(nd$name == "JUN", 0.25,
+                     ifelse(nd$name == "Proliferation", 0.18, 0))
+
 edf <- igraph::as_data_frame(g, what = "edges")
 edf <- data.table::as.data.table(edf)
 edf$x <- nd$x[match(edf$from, nd$name)]
@@ -95,9 +96,9 @@ pA <- ggplot() +
              colour = COL_NETITH, alpha = 0.85) +
   scale_size_continuous(range = c(4, 10), breaks = c(2, 4, 6), name = "Node degree") +
   geom_text_repel(data = nd, aes(x, y, label = name), size = FONT_BASE/.pt,
-                  fontface = "bold", seed = SEED, box.padding = 0.55,
-                  point.padding = 0.55, point.size = 7.0,
-                  force = 8, force_pull = 0,
+                  fontface = "bold", seed = SEED, box.padding = 0.30,
+                  point.padding = 0.30, point.size = 7.0,
+                  force = 4, force_pull = 0.5,
                   nudge_x = nd$nudge_x, nudge_y = nd$nudge_y,
                   min.segment.length = Inf,
                   segment.colour = COL_NS, segment.size = 0.3,

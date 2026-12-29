@@ -1,7 +1,7 @@
 {
   "atlas": "FigureReviewAtlas",
   "atlas_path": "results/figure_review/FigureReviewAtlas.pdf",
-  "atlas_sha256": "c4a3e0099fdd20823191e18a6dbff446c03f03cad7b06a69568a882707fa0168",
+  "atlas_sha256": "8f48fc17d47c7f512f8a282025a0e307329fb2c2b8a8aa997cd020968150dd5c",
   "generated": "2026-12-29",
   "figure_count": 21,
   "palette_policy": "A: unified 青瓷-紫檀-藤黄-黛蓝 palette across all source figures and Atlas chrome",
@@ -148,7 +148,7 @@
       "class": "DATA",
       "page_no": 11,
       "source_path": "results/submission/figures/FigS7_causal_graph.pdf",
-      "source_sha256": "99a163ea4118b1ab77bfa1a0097e53ef2d9c388bc6b18178b5bb4675175c62bb",
+      "source_sha256": "8ee66eb6927ee9fc0700063102ca58ed3e6ece44ad226706ad4e38214f87dd66",
       "source_width_cm": 17.392,
       "source_height_cm": 13.97,
       "placed_width_cm": 17.392,
