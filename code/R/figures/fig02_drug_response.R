@@ -44,11 +44,11 @@ pA <- ggplot(pc, aes(hr, cancer)) +
   scale_colour_manual(values = setNames(c(COL_SIG, COL_NS), c("p < 0.05", "p \u2265 0.05")),
                       name = NULL) +
   guides(colour = guide_legend(ncol = 1)) +
-  annotate("point", x = meta$hr, y = 0.75, shape = 23, size = 2.5,
+  annotate("point", x = meta$hr, y = 0.25, shape = 23, size = 2.5,
            fill = COL_NER, colour = COL_NER) +
-  annotate("errorbarh", xmin = meta$ci[1], xmax = meta$ci[2], y = 0.75,
+  annotate("errorbarh", xmin = meta$ci[1], xmax = meta$ci[2], y = 0.25,
            height = 0.18, colour = COL_NER, linewidth = 0.8) +
-  annotate("label", x = 1.45, y = -2.40, hjust = 1, vjust = 0,
+  annotate("label", x = 0.71, y = -2.44, hjust = 0, vjust = 0,
            size = FONT_BASE/.pt, fontface = "bold", colour = COL_NER, fill = "white", label.size = 0,
            label.padding = unit(0.05, "lines"), lineheight = 0.85,
            label = sprintf("RE HR = %.3f [%.3f-%.3f]\np = %.3f; I\u00b2 = %.1f%%",

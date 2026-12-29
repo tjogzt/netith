@@ -1,7 +1,7 @@
 {
   "atlas": "FigureReviewAtlas",
   "atlas_path": "results/figure_review/FigureReviewAtlas.pdf",
-  "atlas_sha256": "8313f69ff548e8df5bdc907ac52a1928b6b3ef2b185e818092e8d7790e51a3e7",
+  "atlas_sha256": "b5d7267560c706c7a2f73d1967036d20bb71683761c8b02470114534161e7811",
   "generated": "2026-12-29",
   "figure_count": 21,
   "palette_policy": "A: unified 青瓷-紫檀-藤黄-黛蓝 palette across all source figures and Atlas chrome",
@@ -28,7 +28,7 @@
       "class": "DATA",
       "page_no": 3,
       "source_path": "results/submission/figures/Fig2_drug_response_clinical.pdf",
-      "source_sha256": "ee3d94d7dca7586c598cab75a5d840d21e98663bf7790b3769419f07dc65d36a",
+      "source_sha256": "ebac1d112e933ddbce297b5851b0d8390e11bb559b958d07f2c4c42dc56bb52a",
       "source_width_cm": 17.392,
       "source_height_cm": 18.979,
       "placed_width_cm": 17.392,
