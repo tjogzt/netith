@@ -79,3 +79,11 @@ Data science maturity changed to **DSML 2 (Proof-of-concept)** in the main text 
 ## Net result
 
 The revision removes the strongest claim–evidence mismatch identified by the panel: the checklist is no longer presented as a validated four-test instrument; Test 3 no longer omits lineage; the selection and normalization claims now match SI-N28; the stale survival statements are corrected; the prior literature and reporting frameworks are engaged; and DSML is corrected to 2. The empirical analyses themselves were not re-run, and the paper still makes a broad characterization claim from one descriptor in one pharmacogenomic arena, now explicitly labelled as such.
+
+## Addendum (2026-12-29): BioHex-prioritized residual items
+
+- **Q2 lineage-adjusted DepMap.** Added `scripts/04_validation/run_depmap_lineage_adjusted.py` and `results/control/depmap_lineage_adjusted*.csv`. With 27 OncotreeLineage fixed effects, 0/18,435 genes retained FDR<0.05 (minimum FDR 0.125; top GREB1L); excluding 72 Lymphoid/Myeloid lines also gave 0/18,435. The unadjusted 109-gene CRISPR signal is now explicitly labelled lineage-confounded; the "irreducibility" wording was removed from the main text and SI.
+- **Q4 cell-line joint bootstrap.** Added `scripts/04_validation/run_cellline_bootstrap_ci.py`; B=2,000 shared resamples of the 1,013 cell lines. 95% CI: median raw ρ 0.185–0.270; median partial ρ 0.013–0.094 (bootstrap point 0.230/0.051). Main text and SI-N3 now report these CIs; mean ΔR² remains descriptive without a cell-line CI.
+- **Q7 TCGA meta-analysis archive.** Added `Supplementary_Table_31_tcga_meta_archived.csv` and SI table entry; main text already points to the primary per-SD analysis and the original per-unit sensitivity.
+- **Still open after this addendum:** Q5 NER-to-SI / checklist display, Q6 Tables 3–4 merge to SI, Q1 optional retrospective illustrative example, Q3 optional LOCO, and Q8 v5.10 tag/Zenodo version DOI.
+

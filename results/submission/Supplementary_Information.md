@@ -478,7 +478,7 @@ Waddington's epigenetic landscape offers one interpretation: high-NetITH tumours
 3. Supplementary Notes (SI-N1–SI-N29; SI-N0 is a navigation note)
 4. Supplementary Discussion (SI-D1–SI-D3)
 5. Supplementary Figures S1–S17 (embedded)
-6. Supplementary Tables S1–S30 (30 numbered tables; all 30 numbered tables are listed)
+6. Supplementary Tables S1–S31 (31 numbered tables; all 31 numbered tables are listed)
 7. Code Map
 
 

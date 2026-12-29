@@ -5,12 +5,12 @@
 ## Counts
 
 - **Main manuscript:** 4 tables (Tables 1–4).
-- **Supplementary Information:** 30 numbered tables (S1–S30), all present in the SI list and numbered continuously.
+- **Supplementary Information:** 31 numbered tables (S1–S31), all present in the SI list and numbered continuously.
   - S1–S2: large NetITH value matrices deposited as Supplementary Data.
   - S3–S26: data tables referenced by filename.
   - S27: NetITH construction variants, rendered inline in the SI.
-  - S28–S30: construct baselines, readout/panel robustness, TCGA per-SD meta-analysis.
-- Supplementary tables occupy 47 files under `results/submission/tables/` because several tables have companion summary JSON/CSV files.
+  - S28–S30: construct baselines, readout/panel robustness, TCGA per-SD meta-analysis; S31: consolidated TCGA survival meta-analysis specifications.
+- Supplementary tables occupy 48 files under `results/submission/tables/` because several tables have companion summary JSON/CSV files.
 
 ## Main-text assessment
 
