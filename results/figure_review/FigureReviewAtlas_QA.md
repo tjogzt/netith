@@ -16,14 +16,14 @@
 
 Independent PyMuPDF span check (`page.get_text("dict")`) of the actual rendered Atlas:
 
-- minimum span: 8.0 pt (footer)
-- 5th percentile: 8.2 pt
+- minimum span: 6.4 pt (only mathematical superscripts/subscripts in Figure 1A)
+- body/footer text: 8.0–8.5 pt
 - figure legend body: 8.2 pt; legend title: 9.2 pt
 - figure text: mostly 8.5 pt (source Fig1 min 8.5 pt)
 - cover title: 20 pt
 - no question-mark replacement glyphs in rendered text (`?` count = 0)
 
-Record this as an audit-instrument false positive; no visual change needed. If a production gate uses this script, use a matrix-aware text-size checker or audit the source figure PDFs instead.
+Record this as an audit-instrument false positive; no visual change needed. If a production gate uses this script, use a matrix-aware text-size checker or audit the source figure PDFs instead. After the 2026-12-29 Figure 1A restyle, the only spans below 8 pt are deliberate 6.4 pt math superscripts/subscripts; body labels remain 8.0–8.5 pt.
 
 ## Verification
 
@@ -34,6 +34,7 @@ Record this as an audit-instrument false positive; no visual change needed. If a
 - All Atlas chrome text uses Arial regular/bold; source artwork fonts are embedded inside source PDFs and are also Arial across all 21 figures.
 - `FIGURE_MANIFEST.json` reconciled: 21/21 entries, page numbers 2–22, placed widths 17.392–17.399 cm, all status `included`.
 - Figure S16 map uses `effective-KD r=0.001, p=0.89`, matching SI and `k562_gwps_bulk_kd_calibration.json`.
+- 2026-12-29 Figure 1A restyle: true italic/sub/superscript math (ggtext), lighter 0.65 pt boxes/fill, rounded/darkened connectors, gold reserved for final NetITH box; source/repository and Atlas regenerated.
 - 2026-12-29 refresh: old main Fig. 4 (NER) removed from main-figure order; added as Supplementary Fig. 18; main set now 3 figures; SI set S1–S18; cover/contents/manifest updated to 21 figures (3 main + 18 SI).
 - Figure 3 legend updated for the lineage-adjusted DepMap null (0/18,435 FDR<0.05 after cancer-type fixed effects; unadjusted 109/18,435 retained with wording).
 - Atlas page layout: formal journal-style figure-above, legend-below; 17.4 cm submission width; page height auto-fits the legend block; 22 pages total (cover + 21 figure pages).

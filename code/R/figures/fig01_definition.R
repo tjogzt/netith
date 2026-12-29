@@ -15,7 +15,7 @@ while (!file.exists(file.path(.d, "data", "collectri_network.csv")) && nchar(.d)
 PROJECT_ROOT <- .d
 CODE_DIR <- file.path(PROJECT_ROOT, "code", "R")
 source(file.path(CODE_DIR, "00_global_config.R"))
-suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork) })
+suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork); library(ggtext) })
 
 NAME <- "Fig1_netith_definition_distribution"
 
@@ -23,47 +23,58 @@ gdsc <- fread(file.path(RESULTS_DIR, "gdsc", "gdsc_netith_cell_lines.csv"))
 tcga <- fread(file.path(RESULTS_DIR, "tcga", "tcga_netith_fixed_network.csv"))
 null <- jsonlite::fromJSON(file.path(RESULTS_DIR, "control", "random_graph_null_summary.json"))
 
-# ---- Panel A: schematic (pure ggplot annotation) ----------------------------
+# ---- Panel A: schematic (pure ggplot annotation; CNS-style restyle) ----
 # 2 columns x 3 rows: 1.45-unit boxes with 0.65-unit gaps leave room for visible wrap arrows.
+# Math is typeset with italic variables and true super/subscripts (ggtext/HTML);
+# green = graph construction/entropy steps; ochre = final scalar output.
+box_labels <- c(
+  "<span style='font-weight:700;font-size:8.5pt'>TF→Target</span><br><span style='font-weight:400;font-size:8.0pt'>(CollecTRI)</span>",
+  "<span style='font-weight:700;font-size:8.5pt'>Weighted graph</span><br><span style='font-weight:400;font-size:8.0pt'><i>A</i> = <i>w</i>·|<i>z</i>|·|<i>z</i>′|<br><i>A</i> ← <i>A</i> + <i>A</i><sup>T</sup></span>",
+  "<span style='font-weight:700;font-size:8.5pt'>Laplacian</span><br><span style='font-weight:400;font-size:8.0pt'><i>L</i> = <i>D</i> − <i>A</i></span>",
+  "<span style='font-weight:700;font-size:8.5pt'>Eigendecomposition</span><br><span style='font-weight:400;font-size:8.0pt'><i>λ</i><sub>1</sub> … <i>λ</i><sub><i>n</i></sub></span>",
+  "<span style='font-weight:700;font-size:8.5pt'>von Neumann entropy</span><br><span style='font-weight:400;font-size:8.0pt'><i>ρ</i><sub><i>i</i></sub> = <i>λ</i><sub><i>i</i></sub> / Tr(<i>L</i>)<br><i>H</i> = −Σ <i>ρ</i><sub><i>i</i></sub>·log<sub>2</sub> <i>ρ</i><sub><i>i</i></sub></span>",
+  "<span style='font-weight:700;font-size:8.5pt'>NetITH</span><br><span style='font-weight:400;font-size:8.0pt'>scalar output</span>"
+)
+box_x <- c(1.85, 5.85, 1.85, 5.85, 1.85, 5.85)
+box_y <- c(5.10, 5.10, 3.00, 3.00, 0.90, 0.90)
+box_fill <- c(rep(COL_NETITH, 5), COL_NER)
+box_text <- c(rep(COL_NETITH, 5), COL_NER)
+arrow_col <- "#5F6F66"
+
 pA <- ggplot() +
   scale_x_continuous(limits = c(0, 7.6), breaks = NULL, expand = c(0, 0)) +
   scale_y_continuous(limits = c(0, 6), breaks = NULL, expand = c(0, 0)) +
   annotate("rect", xmin = c(0.15, 0.15), xmax = c(3.55, 3.55),
            ymin = c(4.375, 2.275), ymax = c(5.825, 3.725),
-           fill = COL_NETITH, alpha = 0.12, colour = COL_NETITH, linewidth = 1.0) +
+           fill = COL_NETITH, alpha = 0.07, colour = COL_NETITH, linewidth = 0.65) +
   annotate("rect", xmin = c(4.15, 4.15), xmax = c(7.55, 7.55),
            ymin = c(4.375, 2.275), ymax = c(5.825, 3.725),
-           fill = COL_NETITH, alpha = 0.12, colour = COL_NETITH, linewidth = 1.0) +
-  annotate("rect", xmin = c(0.15, 4.15), xmax = c(3.55, 7.55),
-           ymin = c(0.175, 0.175), ymax = c(1.625, 1.625),
-           fill = COL_NER, alpha = 0.12, colour = COL_NER, linewidth = 1.0) +
-  annotate("text", x = c(1.85, 5.85, 1.85, 5.85, 1.85, 5.85),
-           y = c(5.10, 5.10, 3.00, 3.00, 0.90, 0.90),
-           label = c("TF\u2192Target\n(CollecTRI)", "Weighted graph\nA = w\u00b7|z|\u00b7|z\u2032|\nA \u2190 A + A^T",
-                     "Laplacian\nL = D \u2212 A", "Eigendecomp.\n\u03bb1 \u2026 \u03bbn",
-                     "vN entropy\n\u03c1i = \u03bbi / Tr(L)\nH = \u2212\u03a3 \u03c1i\u00b7log2 \u03c1i", "NetITH"),
-           size = FONT_BASE/.pt, fontface = "bold", colour = c(COL_NETITH, COL_NETITH,
-                                                         COL_NETITH, COL_NETITH,
-                                                         COL_NER, COL_NER)) +
+           fill = COL_NETITH, alpha = 0.07, colour = COL_NETITH, linewidth = 0.65) +
+  annotate("rect", xmin = 0.15, xmax = 3.55, ymin = 0.10, ymax = 1.67,
+           fill = COL_NETITH, alpha = 0.07, colour = COL_NETITH, linewidth = 0.65) +
+  annotate("rect", xmin = 4.15, xmax = 7.55, ymin = 0.10, ymax = 1.67,
+           fill = COL_NER, alpha = 0.08, colour = COL_NER, linewidth = 0.7) +
+  geom_richtext(data = data.frame(x = box_x, y = box_y, label = box_labels, colour = box_text),
+                aes(x, y, label = label, colour = colour), fill = NA, label.color = NA,
+                family = "Arial", size = FONT_BASE / .pt, lineheight = 1.02,
+                label.padding = unit(0, "pt"), label.margin = unit(0, "pt"),
+                hjust = 0.5, vjust = 0.5) +
+  scale_colour_identity() +
   # row 1 left -> right
   annotate("segment", x = 3.55, xend = 4.15, y = 5.10, yend = 5.10,
-           arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = COL_NS, linewidth = 0.5) +
-  # wrap: row 1 right -> row 2 left
-  annotate("segment", x = 5.85, xend = 5.85, y = 4.375, yend = 4.05, colour = COL_NS, linewidth = 0.5) +
-  annotate("segment", x = 5.85, xend = 1.85, y = 4.05, yend = 4.05, colour = COL_NS, linewidth = 0.5) +
-  annotate("segment", x = 1.85, xend = 1.85, y = 4.05, yend = 3.725,
-           arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = COL_NS, linewidth = 0.5) +
+           arrow = arrow(length = unit(1.0, "mm"), type = "closed"), colour = arrow_col, linewidth = 0.65, lineend = "round") +
+  # wrap: row 1 right -> row 2 left (single rounded path)
+  annotate("path", x = c(5.85, 5.85, 1.85, 1.85), y = c(4.375, 4.02, 4.02, 3.725),
+           arrow = arrow(length = unit(1.0, "mm"), type = "closed"), colour = arrow_col, linewidth = 0.65, lineend = "round", linejoin = "round") +
   # row 2 left -> right
   annotate("segment", x = 3.55, xend = 4.15, y = 3.00, yend = 3.00,
-           arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = COL_NS, linewidth = 0.5) +
+           arrow = arrow(length = unit(1.0, "mm"), type = "closed"), colour = arrow_col, linewidth = 0.65, lineend = "round") +
   # wrap: row 2 right -> row 3 left
-  annotate("segment", x = 5.85, xend = 5.85, y = 2.275, yend = 1.95, colour = COL_NS, linewidth = 0.5) +
-  annotate("segment", x = 5.85, xend = 1.85, y = 1.95, yend = 1.95, colour = COL_NS, linewidth = 0.5) +
-  annotate("segment", x = 1.85, xend = 1.85, y = 1.95, yend = 1.625,
-           arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = COL_NS, linewidth = 0.5) +
+  annotate("path", x = c(5.85, 5.85, 1.85, 1.85), y = c(2.275, 1.92, 1.92, 1.67),
+           arrow = arrow(length = unit(1.0, "mm"), type = "closed"), colour = arrow_col, linewidth = 0.65, lineend = "round", linejoin = "round") +
   # row 3 left -> right
-  annotate("segment", x = 3.55, xend = 4.15, y = 0.90, yend = 0.90,
-           arrow = arrow(length = unit(1.3, "mm"), type = "closed"), colour = COL_NS, linewidth = 0.5) +
+  annotate("segment", x = 3.55, xend = 4.15, y = 0.89, yend = 0.89,
+           arrow = arrow(length = unit(1.0, "mm"), type = "closed"), colour = arrow_col, linewidth = 0.65, lineend = "round") +
   labs(title = "A  NetITH computation") +
   theme_void(base_size = FONT_BASE) +
   theme(plot.title = element_text(size = FONT_TITLE, face = "bold", hjust = 0,
