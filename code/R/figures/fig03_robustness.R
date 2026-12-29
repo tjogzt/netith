@@ -65,8 +65,8 @@ n_fdr_b    <- dep[, sum(fdr < 0.05)]
 pB <- ggplot(dep, aes(cohens_d)) +
   geom_histogram(bins = 60, fill = COL_GDSC, alpha = .hist_alpha, colour = NA) +
   geom_vline(xintercept = 0, colour = COL_NS, linewidth = 0.3) +
-  labs(title = "B  CRISPR essentiality\n(DepMap 26Q1)",
-       x = "differential dependency (cohens_d)", y = "genes") +
+  labs(title = "B  CRISPR differential dependency\n(DepMap 26Q1)",
+       x = "differential dependency (Cohen's d)", y = "genes") +
   theme_pub()
 
 # ---- Panel C: Virtual perturbation landscape ------------------------------
@@ -76,7 +76,7 @@ pC <- ggplot(vp, aes(delta_netith)) +
   geom_histogram(bins = 80, fill = COL_NETITH, alpha = .hist_alpha, colour = NA) +
   geom_vline(xintercept = 0, colour = COL_NS, linewidth = 0.3) +
   geom_vline(xintercept = c(-0.5, 0.5), colour = COL_REF, linetype = "dashed", linewidth = 0.4) +
-  labs(title = "C  Expression-tertile stratification\n(17,201 genes; none |\u0394|>0.5)",
+  labs(title = "C  Expression-tertile stratification\n(17,201 genes; none |\u0394| > 0.5)",
        x = "\u0394NetITH (expression-tertile stratification)", y = "genes") +
   theme_pub()
 
@@ -101,12 +101,13 @@ pD <- ggplot(cv, aes(d_expr, d_ceres, colour = grp)) +
   geom_hline(yintercept = 0, colour = COL_NS, linetype = "dashed", linewidth = 0.3) +
   geom_vline(xintercept = 0, colour = COL_NS, linetype = "dashed", linewidth = 0.3) +
   geom_point(size = cv$pt_size, alpha = cv$pt_alpha, shape = 16) +
-  geom_text_repel(data = sel_tf, aes(label = gene), size = FONT_BASE/.pt,
+  geom_label_repel(data = sel_tf, aes(label = gene), size = FONT_BASE/.pt,
                   fontface = "italic", colour = COL_NER,
-                  bg.colour = "white", bg.r = 0.18,
-                  nudge_x = c(-0.15, -0.15, 0.0), nudge_y = c(0, 0, -0.10),
+                  fill = "white", label.size = 0, linewidth = 0,
+                  label.padding = unit(0.08, "lines"),
+                  nudge_x = c(-0.15, -0.15, 0.0), nudge_y = c(0.18, 0.18, -0.10),
                   box.padding = 0.35, point.padding = 0.25,
-                  min.segment.length = 0, segment.size = 0.2,
+                  min.segment.length = Inf, segment.size = 0.2,
                   segment.colour = COL_REF, max.overlaps = Inf, seed = 49) +
   scale_colour_manual(values = setNames(c(COL_NER, COL_REF), levels(cv$grp)),
                       breaks = levels(cv$grp), name = NULL) +
@@ -154,7 +155,7 @@ pF <- ggplot(abl10, aes(tf, pct_change)) +
   labs(title = "F  GRN ablation",
        x = NULL, y = "\u0394NetITH (%)") +
   theme_pub() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 0.9, vjust = 1))
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
 
 # ---- Panel G: Benchmark vs. 5 ITH metrics (286 drugs) ---------------------
 bm <- fread(file.path(DEP_D, "benchmark", "gdsc_ith_benchmark_summary.csv"))
@@ -166,7 +167,7 @@ pG <- ggplot(bm, aes(n_fdr05, label)) +
   geom_text(aes(label = n_fdr05), hjust = -0.3, size = .base_fs / .pt) +
   coord_cartesian(xlim = c(0, max(bm$n_fdr05) * 1.15)) +
   labs(title = "G  Benchmark vs. 5 ITH metrics\n(286 drugs)",
-       x = "# drugs FDR<0.05 (of 286)", y = NULL) +
+       x = "# drugs FDR < 0.05 (of 286)", y = NULL) +
   theme_pub()
 
 # ---- Panel H: JUN edge-contribution R2, matched definition -------------------
@@ -181,8 +182,7 @@ stopifnot(nrow(per) == jfix$n_cancers_activity, nrow(per) == 33L)
 hd <- data.table(grp = factor(c("GDSC", "TCGA"), levels = c("GDSC", "TCGA")),
                  x   = c(1, 2),
                  r2  = c(jun_gdsc, jfix$r2_jun_activity_pancancer))
-hd[, lab := c(sprintf("GDSC\n(in-sample)", jun_gdsc),
-              sprintf("TCGA\n(pan-cancer)", jfix$r2_jun_activity_pancancer))]
+hd[, lab := c("GDSC\nin-sample", "TCGA\npan-cancer")]
 hd[, rlab := c(sprintf("%.2f", r2[1]), sprintf("%.3f", r2[2]))]
 per[, x := 3.12]
 med_r2 <- jfix$median_per_cancer_r2_activity
@@ -193,7 +193,7 @@ pH <- ggplot() +
               alpha = 0.5, colour = COL_TCGA) +
   geom_hline(yintercept = med_r2, linetype = "dashed", colour = COL_REF, linewidth = 0.4) +
   geom_text(data = hd, aes(x, r2, label = rlab),
-            vjust = -0.5, size = .base_fs / .pt) +
+            vjust = -0.5, nudge_y = -0.035, size = .base_fs / .pt) +
   scale_fill_manual(values = c(GDSC = COL_GDSC, TCGA = COL_TCGA), guide = "none") +
   scale_x_continuous(breaks = c(1, 2, 3.12),
                      labels = c(hd$lab[1], hd$lab[2], "TCGA\nper cancer\n(n=33)")) +
@@ -227,7 +227,7 @@ composite <- cowplot::ggdraw(composite) +
                       fontfamily = "Arial", colour = "black") +
   cowplot::draw_label("R\u00b2 (predicting NetITH)", x = 0.443, y = 0.3475,
                       size = FONT_BASE, fontfamily = "Arial", colour = "black") +
-  cowplot::draw_label("# drugs FDR<0.05 (of 286)", x = 0.443, y = 0.0524,
+  cowplot::draw_label("# drugs FDR < 0.05 (of 286)", x = 0.443, y = 0.0524,
                       size = FONT_BASE, fontfamily = "Arial", colour = "black")
 save_fig(composite, NAME, height_mm = 195.0)
 save_panels(panels, NAME)
