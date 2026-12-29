@@ -50,7 +50,7 @@ pA <- ggplot(pc, aes(hr, cancer)) +
            height = 0.18, colour = COL_NER, linewidth = 0.8) +
   annotate("label", x = 0.71, y = -2.44, hjust = 0, vjust = 0,
            size = FONT_BASE/.pt, fontface = "bold", colour = COL_NER, fill = "white", label.size = 0,
-           label.padding = unit(0.05, "lines"), lineheight = 0.85,
+           label.padding = unit(0.05, "lines"), lineheight = 0.85, linewidth = 0,
            label = sprintf("RE HR = %.3f [%.3f-%.3f]\np = %.3f; I\u00b2 = %.1f%%",
                            meta$hr, meta$ci[1], meta$ci[2], meta$p, meta$I2)) +
   scale_x_log10(labels = scales::label_number(accuracy = 0.1)) +
