@@ -138,7 +138,7 @@ pC <- ggplot() +
     name = NULL) +
   annotate("text", x = -Inf, y = Inf, hjust = -0.08, vjust = 1.2, size = FONT_BASE/.pt,
            colour = COL_REF,
-           label = if (mw_p < 0.001) sprintf("Mann-Whitney p = %s", fmt_p_sci(mw_p)) else sprintf("Mann-Whitney p = %.2f", mw_p)) +
+           label = if (mw_p < 0.001) sprintf("Mann-Whitney\np = %s", fmt_p_sci(mw_p)) else sprintf("Mann-Whitney\np = %.2f", mw_p)) +
   labs(title = "C  TCGA primary tumour vs. normal",
        x = "NetITH", y = "Density") +
   theme_pub() +
