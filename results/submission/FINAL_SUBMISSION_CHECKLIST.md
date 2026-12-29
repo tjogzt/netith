@@ -1,7 +1,7 @@
 # Final submission checklist (Patterns, Cell Press)
 
 **Prepared**: 2026-12-29
-**Manuscript**: NetITH, a transcription-factor network entropy score, shows lineage- and readout-dependent drug associations: a boundary characterization and provisional audit checklist
+**Manuscript**: NetITH, a transcription-factor network entropy score: lineage- and readout-dependent drug associations and a provisional audit checklist
 **Target**: *Patterns* (Cell Press), research article, format-free initial submission
 **Corresponding author**: Tao Zhu (zhutao@tjh.tjmu.edu.cn; ORCID 0009-0001-0779-2245)
 **First author**: Qingqing Mo (ORCID 0009-0000-2946-2362)
@@ -33,7 +33,7 @@
 
 ## Compliance and verification
 
-- Title: **169 characters including spaces** (above the 145-character limit previously recorded; verify the current *Patterns* title limit before submission).
+- Title: **136 characters including spaces** (within the 145-character limit).
 - Summary: **150 words** (limit 150).
 - Highlights: 4 bullets of 56 / 44 / 83 / 65 characters (limit 85 each).
 - Bigger picture: 179 words (limit 300).
@@ -65,7 +65,7 @@
 
 ## Pre-submission actions still owned by the authors
 
-1. Zenodo v5.9 **published** (DOI 10.5281/zenodo.25721367); GitHub tag **v5.9** pushed at `8ada938`. Current text revision is committed but **not tagged**; decide whether to fold into v5.9 (would require moving a published tag) or issue a new v5.9.1 release.
+1. Zenodo v5.9 **published** (DOI 10.5281/zenodo.25721367); GitHub tag **v5.9** pushed at `8ada938`. Current text revision is committed but **not tagged**; a new v5.9.1 release is recommended because the v5.9 tag and Zenodo record are already published.
 2. Optional: check journal reference style at revision (initial submission is format-free).
 3. Confirm author order, corresponding author and funding text one last time in the submission
    system.

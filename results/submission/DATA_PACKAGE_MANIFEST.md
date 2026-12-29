@@ -1,6 +1,6 @@
 # NetITH Submission Data Package Manifest
 
-**Manuscript**: NetITH, a transcription-factor network entropy score, shows lineage- and readout-dependent drug associations: a boundary characterization and provisional audit checklist
+**Manuscript**: NetITH, a transcription-factor network entropy score: lineage- and readout-dependent drug associations and a provisional audit checklist
 **Target journal**: *Patterns* (Cell Press)
 **Status**: Deposition-ready mapping. All files listed below exist under `results/` in this project repository. Paths updated 2026-11-28 to the archived submission artifacts (`results/submission/source_data/`, `results/submission/tables/`) so the automated consistency check runs from a clean checkout.
 

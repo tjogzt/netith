@@ -1,6 +1,6 @@
 # Author information and biosketches
 
-Manuscript: **NetITH, a transcription-factor network entropy score, shows lineage- and readout-dependent drug associations: a boundary characterization and provisional audit checklist**
+Manuscript: **NetITH, a transcription-factor network entropy score: lineage- and readout-dependent drug associations and a provisional audit checklist**
 
 Target journal: *Patterns* (Cell Press), research article.
 
