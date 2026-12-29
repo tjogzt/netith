@@ -444,10 +444,10 @@ The proposed checklist is not proposed as a replacement for established reportin
 
 | Framework (focus) | What it already covers | Relation to the proposed checklist |
 |---|---|---|
-| TRIPOD (reporting of prediction-model studies) | Pre-specification, participants, predictors, outcome, sample size, missing data, model development, performance, calibration, validation, limitations | Overlaps Tests 2–4 (baseline, confounding, external validation); does not require a topology+sign null or a degree-preserving rewired-network null |
+| TRIPOD (reporting of prediction-model studies) | Pre-specification, participants, predictors, outcome, sample size, missing data, model development, performance, calibration, validation, limitations | Overlaps Tests 2–4 (baseline, confounding, external validation); does not require a topology-and-sign null or a degree-preserving rewired-network null |
 | REMARK (reporting of tumour-marker prognostic studies) | Hypothesis, specimen/assay details, cut-points, confounding, effect estimates, validation, limitations | Overlaps Test 3 and clinical transfer language; does not address a network-state descriptor or its graph null |
 | PROBAST (risk of bias/applicability of prediction-model studies) | Participants, predictors, outcome, analysis; bias/applicability signalling | Overlaps confounding and analysis-bias screening; does not specify a computational null for curated network topology/sign |
-| Four-test audit list (this work) | Reporting precondition; Test 1 topology+sign null; Test 2 scalar dispersion baseline; Test 3 purity/depth confounding; Test 4 external-system transfer | Network-specific addition is Test 1 (degree-preserving rewired null with shuffled signed weights) plus an explicit same-gene scalar negative control; Tests 2–4 are adapted from existing prediction-model/validation practice |
+| Four-test audit list (this work) | Reporting precondition; Test 1 topology-and-sign null; Test 2 scalar dispersion baseline; Test 3 purity/depth confounding; Test 4 external-system transfer | Network-specific addition is Test 1 (degree-preserving rewired null with shuffled signed weights) plus an explicit same-gene scalar negative control; Tests 2–4 are adapted from existing prediction-model/validation practice |
 
 This comparison is a positioning aid, not a validated mapping; the audit list was illustrated on NetITH and one pharmacogenomic arena and requires external calibration (SI-N21).
 
