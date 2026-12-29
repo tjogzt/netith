@@ -1,7 +1,7 @@
 {
   "atlas": "FigureReviewAtlas",
   "atlas_path": "results/figure_review/FigureReviewAtlas.pdf",
-  "atlas_sha256": "2d1427a5f68ee5619367b71ff97421a2ad06eb0b52c6cdd2a8353eda9b7f1eda",
+  "atlas_sha256": "e773aecdae5cda2cf6385342b4f8e0807c8cd5bb60f1475d7d57fccc0988c0bc",
   "generated": "2026-12-29",
   "figure_count": 21,
   "palette_policy": "A: unified 青瓷-紫檀-藤黄-黛蓝 palette across all source figures and Atlas chrome",
@@ -58,7 +58,7 @@
       "class": "DATA",
       "page_no": 5,
       "source_path": "results/submission/figures/FigS1_spatial_transcriptomics.pdf",
-      "source_sha256": "415977cb53cb0e6d2b62b54dfe0a9a59a6cb4e31e28b78fed823e36a7056970f",
+      "source_sha256": "7e7a09a33561b9d1099677adce5b575ca1845e82516351cbe74d7468e3c4f593",
       "source_width_cm": 17.392,
       "source_height_cm": 6.138,
       "placed_width_cm": 17.392,

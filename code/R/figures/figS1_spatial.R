@@ -30,6 +30,13 @@ fmt_p_sci <- function(p, digits = 1) {
   paste0(parts[1], " × 10", paste(sup[strsplit(as.character(exp), "")[[1]]], collapse = ""))
 }
 
+fmt_p_html <- function(p, digits = 1) {
+  s <- formatC(p, format = "e", digits = digits)
+  parts <- strsplit(s, "e", fixed = TRUE)[[1]]
+  exp <- as.integer(parts[2])
+  paste0(parts[1], " \u00d7 10<sup>", sub("^-", "\u2212", as.character(exp)), "</sup>")
+}
+
 # ---- data ------------------------------------------------------------------
 rad <- fread(file.path(RESULTS_DIR, "depmap", "spatial_visium_radial_profile.csv"))
 vis <- fread(file.path(RESULTS_DIR, "depmap", "spatial_visium_netith.csv"))
@@ -44,9 +51,13 @@ fmt_rho <- function(r) sub("^-", "\u2212", sprintf("%+.3f", r))
 pA <- ggplot(rad, aes(dist_mid, netith_mean)) +
   geom_line(colour = COL_NETITH, linewidth = 0.6) +
   geom_point(colour = COL_NETITH, size = 1.4) +
-  annotate("text", x = 0.5, y = 9.552, hjust = 0.5, vjust = 1, size = FONT_BASE/.pt,
-           colour = COL_SIG,
-           label = sprintf("\u03c1 = %s\np = %s (nominal)", fmt_rho(stA["rho"]), fmt_p_sci(stA["p"], 1))) +
+  ggtext::geom_richtext(
+    data = data.frame(x = 0.5, y = 9.552,
+                      lab = sprintf("\u03c1 = %s<br>p = %s (nominal)", fmt_rho(stA["rho"]), fmt_p_html(stA["p"], 1))),
+    aes(x = x, y = y, label = lab), inherit.aes = FALSE,
+    hjust = 0.5, vjust = 1, size = FONT_BASE/.pt, colour = COL_SIG,
+    family = "Arial", fill = NA, label.color = NA,
+    label.padding = unit(0.03, "lines")) +
   labs(title = sprintf("A  BRCA Visium (1 section,\nn = %s spots)", n_spots),
        x = "distance from centroid (normalized)",
        y = "mean NetITH (spot-level)") +
@@ -75,8 +86,13 @@ pB <- ggplot(grp_df, aes(group, median)) +
   scale_x_discrete(labels = c(sprintf("tumour\n(n=%s)", format(length(tu), big.mark = ",")),
                               sprintf("other\n(n=%s)", format(length(nt), big.mark = ",")))) +
   coord_cartesian(ylim = c(ymin, ymax)) +
-  annotate("text", x = 1.5, y = ymax - 0.004, size = FONT_BASE/.pt, colour = COL_SIG,
-           vjust = 1, label = sprintf("tumour > other cells\np = %s (Mann-Whitney)", fmt_p_sci(mw_p, 1))) +
+  ggtext::geom_richtext(
+    data = data.frame(x = 1.5, y = ymax - 0.004,
+                      lab = sprintf("tumour > other cells<br>p = %s (Mann-Whitney)", fmt_p_html(mw_p, 1))),
+    aes(x = x, y = y, label = lab), inherit.aes = FALSE,
+    hjust = 0.5, vjust = 1, size = FONT_BASE/.pt, colour = COL_SIG,
+    family = "Arial", fill = NA, label.color = NA,
+    label.padding = unit(0.03, "lines")) +
   labs(title = "B  Xenium (1 IDC section;\n30,000-cell random sample)",
        x = NULL, y = "NetITH (per-cell)") +
   theme_pub()
