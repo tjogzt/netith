@@ -300,8 +300,9 @@ and descriptive single-cell and spatial analyses follow. NetITH is a
 reproducible construction, but its associations depend on lineage,
 readout, panel and construction. Its regulatory determinants and
 clinical associations do not transfer across systems, no single gene or
-small expression panel reconstructs it, and it adds only modest signal
-over simple dispersion baselines.
+small expression panel reconstructs it, and it does not exceed same-gene
+expression dispersion in raw association strength, adding only modest
+incremental predictive signal beyond lineage and dispersion.
 
 \subsubsection{A Regulatory-Network Entropy
 Score}\label{a-regulatory-network-entropy-score}
@@ -315,45 +316,40 @@ for a measured quantity; its ITH component recalls the project's origin
 in intratumoural heterogeneity (ITH), which NetITH does not measure
 directly. Each curated TF→target interaction contributes the edge weight
 w·\textbar z(TF)\textbar·\textbar z(target)\textbar, where w ∈ \{−1,+1\}
-is the signed CollecTRI interaction and z is the standardized expression
-(z-scored within the reference cohort, GDSC or TCGA, and clipped to
-{[}−3, 3{]}; NetITH is therefore reference-cohort-normalized, not an
-absolute biological quantity). With \textbf{L} = \textbf{D} −
+is the signed CollecTRI interaction and z is the standardized
+expression, z-scored within the reference cohort (GDSC or TCGA) and
+clipped to {[}−3, 3{]}. NetITH is therefore reference-cohort-normalized,
+not an absolute biological quantity. With \textbf{L} = \textbf{D} −
 \textbf{A}, negative eigenvalues arising from the signed weights are
 clipped to zero, the clipped spectrum is normalized by the unclipped
-trace (so it sums to 1+ε; ε=0 in 80.3\% of GDSC samples, median 1.97\%
-and maximum 18.26\% among affected samples), and H = −Σ λ̃ᵢ log₂ λ̃ᵢ
-(SI-M4); H is therefore a clipped spectral entropy on a near-normalized
-spectrum, not a strict von Neumann entropy. Both Laplacian
-normalizations are reported: the non-normalized form has a higher
-cross-sample coefficient of variation (0.039 vs 0.0014) even though its
-absolute range is lower (5.05--6.73 vs 7.68--7.75 bits), and it is the
-form that carries a drug association (median ρ=+0.232 in the primary
-pipeline; 286/286 positive), whereas the normalized form gives ρ=−0.124
-with 4/286 positive (SI-N18). We adopted the non-normalized form as the
-primary construction after observing this contrast, a post hoc choice
-that we disclose; the normalized form is reported as a co-primary
-sensitivity construction. Primary analyses use a focused set of 239
-CollecTRI genes (64 TF-role and 175 target-role; node and edge counts
-for each dataset and construction are tabulated in SI-M4); the full
-800-TF set correlates weakly with it (ρ=0.205), and association strength
-scales with TF-set size (Supplementary Fig. 3; SI-M1). Variants and
-nomenclature are defined in SI-M4, SI-N18 and Supplementary Table 27;
-values are not comparable across variants. As a descriptive heuristic, a
-high NetITH indicates that the expression-weighted TF--target graph has
-a spread-out spectrum whereas a low value indicates concentration in a
-few dominant modes; the maximum attainable value for a 239-node network
-is log₂239≈7.9 bits. The GDSC (5.05--6.73 bits; median 5.70) and TCGA
-(4.70--6.53 bits; median 5.64) ranges largely overlap; because
-expression z-scores are cohort-specific, absolute values remain
-reference-cohort-normalized rather than absolute biological quantities.
-We label the variants NetITH\_bulk (this construction), NetITH\_coexpr
-(co-expression Laplacian for spatial data), NetITH\_cell (per-cell) and
-NetITH\_E (patient-level Shannon entropy of per-cell values);
-definitions are in SI-M4 and Supplementary Table 27. Fig. 1 summarizes
-the construction, cohort distributions, a tumour-versus-normal
-sample-type sensitivity check (median difference 0.045 bits; p = 1.5 ×
-10⁻¹³; Fig. 1c) and the null-model contrast.
+trace (so it sums to 1+ε, where ε is the residual trace after clipping;
+details in SI-M4), and H = −Σ λ̃ᵢ log₂ λ̃ᵢ (SI-M4); H is therefore a
+clipped spectral entropy on a near-normalized spectrum, not a strict von
+Neumann entropy. Both Laplacian normalizations are reported: the
+non-normalized form has a higher cross-sample coefficient of variation
+(0.039 vs 0.0014) even though its absolute range is lower (5.05--6.73 vs
+7.68--7.75 bits), and it is the form that carries a drug association
+(median ρ=+0.232 in the primary pipeline; 286/286 positive), whereas the
+normalized form gives ρ=−0.124 with 4/286 positive (SI-N18). We adopted
+the non-normalized form as the primary construction after observing this
+contrast, a post hoc choice that we disclose; the normalized form is
+reported as a sensitivity construction. Primary analyses use a focused
+set of 239 CollecTRI genes (64 TF-role and 175 target-role; node and
+edge counts for each dataset and construction are tabulated in SI-M4);
+the full 800-TF set correlates weakly with it (ρ=0.205), and association
+strength scales with TF-set size (Supplementary Fig. 3; SI-M1). Variants
+and nomenclature are defined in SI-M4, SI-N18 and Supplementary Table
+27; values are not comparable across variants. As a descriptive
+heuristic, a high NetITH indicates that the expression-weighted
+TF--target graph has a spread-out spectrum whereas a low value indicates
+concentration in a few dominant modes. We label the variants
+NetITH\_bulk (this construction), NetITH\_coexpr (co-expression
+Laplacian for spatial data), NetITH\_cell (per-cell) and NetITH\_E
+(patient-level Shannon entropy of per-cell values); definitions are in
+SI-M4 and Supplementary Table 27. Fig. 1 summarizes the construction,
+cohort distributions, a tumour-versus-normal sample-type sensitivity
+check (median difference 0.045 bits; p = 1.5 × 10⁻¹³; Fig. 1c) and the
+null-model contrast.
 
 
 
@@ -369,9 +365,9 @@ sample-type sensitivity check (median difference 0.045 bits; p = 1.5 ×
 reference-cohort-normalized and are not absolute biological quantities.
 It is nearly independent of genomic features (\textbar ρ\textbar≤0.11
 for mutation burden, CNV entropy and methylation entropy; 0/170 COSMIC
-Cancer Gene Census genes at FDR\textless0.05) and is not a proxy for
-genomic instability; proliferation metagenes attenuate but do not
-abolish the drug association (SI-N3).
+Cancer Gene Census genes reached FDR \textless{} 0.05) and is not a
+proxy for genomic instability; proliferation metagenes attenuate but do
+not abolish the drug association (SI-N3).
 
 \subsubsection{Construct Controls}\label{construct-controls}
 
@@ -380,8 +376,8 @@ audit Tests 1--3; the fourth is an additional orthogonality check, since
 external-system transfer (Test 4) is examined in the transfer section. A
 directed configuration-model null (1,000 rewired networks with identical
 in/out-degree sequences and signed weights permuted onto the rewired
-topology; a joint topology-and-sign null) gives a null median ρ
-distribution of mean 0.127 versus 0.232 for the curated topology
+topology; a joint topology-and-sign null) gave a null distribution of
+median ρ with mean 0.127, versus 0.232 for the curated topology
 (empirical p = 0.001; Fig. 1d); a signed-permutation null (1,000 draws)
 reduces the median to 0.006 (empirical p = 0.001), showing that curated
 signs, not topology and weight magnitudes alone, are required (SI-N14).
@@ -394,47 +390,45 @@ median ρ of 0.006 (random signs), 0.174 (all-positive
 \textbar w\textbar) and 0.232 (curated signed weights; Supplementary
 Fig. 4): the curated sign pattern adds 0.058 (25\%) over the
 all-positive construction, whereas coherent signing accounts for 0.168
-(72\%); these are descriptive nested contrasts, not additive channels
-(SI-N14e). Second, a same-gene dispersion baseline is comparable in raw
-strength (median ρ=0.274 for focused-gene MAD versus 0.232; 264 versus
-276 FDR\textless0.05) with lower directional consistency (270/286 versus
-286/286), and a rank-equalized construction (scale-free; preserves
-cross-node rank order rather than amplitude) retains 0.158 (285/286
-positive), exceeding a degree-preserving rewired null on the same
-construction (0.102; empirical p = 0.02; SI-N14). Third, NetITH is
-orthogonal to five purity estimates\textsuperscript{25}
-(\textbar ρ\textbar≤0.093) and nearly orthogonal to a depth proxy
-(ρ=−0.114; one cancer type, EL, reaches ρ=−0.422 at the per-cancer
-level; SI-N14). Fourth, it is only weakly correlated with signaling
-entropy\textsuperscript{6} (ρ=0.193, n=507 GDSC lines) and with the
-800-TF formulation (ρ=0.205). Against a correlation-scaffold
-implementation of Teschendorff signaling entropy, NetITH shows the
-higher median drug association on 507 shared cell lines (0.217 versus
-0.158; permutation p = 0.001 (the interpretable test given ≈19 effective
-drug tests; paired Wilcoxon p = 1.3 × 10⁻³¹ reported descriptively);
-SI-M3/SI-N16). A signaling-entropy-style random-walk functional computed
-on the same absolute-weight graph gives median ρ=−0.092 (11/286
+of the curated association (72\%); these are descriptive nested
+contrasts, not additive channels (SI-N14e). Second, a same-gene
+dispersion baseline was comparable in raw strength (median ρ=0.274 for
+focused-gene MAD versus 0.232; 264 versus 276 FDR\textless0.05) but had
+lower directional consistency (270/286 versus 286/286). A rank-equalized
+construction (scale-free; preserves cross-node rank order rather than
+amplitude) retained 0.158 (285/286 positive), exceeding a
+degree-preserving rewired null on the same construction (0.102;
+empirical p = 0.02; SI-N14). Third, NetITH is orthogonal to five purity
+estimates\textsuperscript{25} (\textbar ρ\textbar≤0.093) and nearly
+orthogonal to a depth proxy (ρ=−0.114; one cancer type, EL, reaches
+ρ=−0.422 at the per-cancer level; SI-N14). Fourth, it is only weakly
+correlated with signalling entropy\textsuperscript{6} (ρ=0.193, n=507
+GDSC lines) and with the 800-TF formulation (ρ=0.205). Against a
+correlation-scaffold implementation of Teschendorff signalling entropy,
+NetITH showed a higher median drug association on 507 shared cell lines
+(0.217 versus 0.158; permutation p = 0.001; SI-M3/SI-N16). Because there
+are ≈19 effective drug tests, the permutation test is the interpretable
+comparison; the paired Wilcoxon p = 1.3 × 10⁻³¹ is reported
+descriptively. A signalling-entropy-style random-walk functional
+computed on the same absolute-weight graph gives median ρ=−0.092 (11/286
 positive; 180/286 FDR\textless0.05 in the negative direction), opposite
 in sign to NetITH's +0.232, so the positive association is specific to
 the spectral functional and sign handling rather than generic graph
 entropy on this scaffold (SI-N20). A full reimplementation of the
-Teschendorff signaling-entropy rate on the same 224-gene, 613-edge
-CollecTRI set (with its own expression weighting) gives median ρ=0.222
-with 286/286 positive (construct Spearman 0.24), so the drug association
-is shared with a signaling-entropy functional on the same scaffold and
-is not unique to the spectral-entropy construction; the distinctive
-contribution of this study is the boundary characterization and the
-proposed checklist, not the positive association itself (SI-N20).
-Running the published SCENT pipeline itself (SCENT v1.2, DoIntegPPI plus
-CompSRana, HPRD PPI net13Jun12) on the same GDSC expression matrix gives
-a narrow-range signaling entropy (0.903--0.917; CV 0.0022) and median
-drug ρ=−0.263 (13/286 positive; 268 FDR\textless0.05), with
-SCENT--NetITH Spearman −0.19: the published external pipeline detects a
-strong association of opposite sign on its own PPI scaffold, whereas the
-signaling-entropy rate on the CollecTRI scaffold reproduces the positive
-association. The sign and strength therefore depend on the network
-scaffold, and the positive association is scaffold-dependent rather than
-unique to the spectral-entropy construction (SI-N20H).
+Teschendorff signalling-entropy rate on the same 224-gene, 613-edge
+CollecTRI set (with its own expression weighting) gave a similar median
+association (ρ = 0.222; 286/286 positive; Spearman correlation 0.24
+between scores), so the drug association is shared with a
+signalling-entropy functional on the same scaffold and is not unique to
+the spectral-entropy construction; the distinctive contribution of this
+study is the boundary characterization and the proposed checklist, not
+the positive association itself (SI-N20). The published SCENT pipeline,
+run on its own PPI scaffold, gave a narrow-range signalling entropy
+(0.903--0.917; CV 0.0022) and median drug ρ = −0.263 (13/286 positive;
+268 FDR \textless{} 0.05); its correlation with NetITH was −0.19. Thus,
+the sign and strength depend on the network scaffold, and the positive
+association is scaffold-dependent rather than unique to the
+spectral-entropy construction (SI-N20H).
 
 \textbf{Construction-selection sensitivity.} Because the non-normalized
 form and the z-clip threshold were adopted after inspecting the drug
@@ -453,12 +447,11 @@ association averaged −0.121, range −0.177 to −0.058) because its
 full-data association is null (median ρ=−0.124; 4/286 positive; SI-N18).
 A label-permutation null passed through the identical selection
 procedure gave a held-out median ρ of −0.003 (95\% range −0.066 to
-0.059), giving a label-permutation p = 0.002 through the selection
-procedure (SI-N28). The selected construction is positive out of sample,
-but the primary ±3 construction was selected in 0/200 splits (99\%
-unclipped; 1\% ±4), and the normalized construction is null (ρ=−0.124;
-4/286 positive); the positive association remains conditional on the
-construction family and is largely lineage-driven.
+0.059; p = 0.002; SI-N28). The selected construction is positive out of
+sample, but the primary ±3 construction was selected in 0/200 splits
+(99\% unclipped; 1\% ±4), and the normalized construction remained null;
+the positive association remains conditional on the construction family
+and is largely lineage-driven.
 
 \subsubsection{Associations with Survival and Treatment
 Response}\label{associations-with-survival-and-treatment-response}
@@ -802,7 +795,7 @@ pathway (SI-D1; Supplementary Table 15).
 
 Relative to existing heterogeneity metrics, NetITH occupies a distinct
 axis, orthogonal to genomic ITH and weakly correlated with Teschendorff
-signaling entropy (Construct Controls), and its pooled survival
+signalling entropy (Construct Controls), and its pooled survival
 association is null (per-SD HR=1.029, p = 0.171; I²=0.0\%). The curated
 topology adds a statistical increment over degree-preserving rewiring
 (0.232 versus a null mean of 0.140), but the score does not exceed
@@ -1050,7 +1043,7 @@ definition) are sensitivity analyses, not Test 4 results (Fig. 3h;
 SI-D2). The multiplicity unit is the drug panel (≈19 effective tests;
 SI-N3). Application to existing descriptors: TF-activity aggregates fail
 Test 2 (median ρ=−0.098 for the primary weighted-mean aggregate, 7/286
-positive; SI-N16/SI-N20), and signaling entropy is construct-orthogonal
+positive; SI-N16/SI-N20), and signalling entropy is construct-orthogonal
 (ρ=0.193; Supplementary Fig. 12); full census outcomes are in SI-N20,
 and an alternative STRING-scaffold recomputation in SI-N23. NetITH
 passes Test 1, fails the lineage component of Test 3, does not beat the
@@ -1125,7 +1118,7 @@ consolidated in Supplementary Table 32 (SI-N0; SI-N28). Only the
 sensitivity menu was fixed before the drug association was inspected.
 
 \textbf{Illustration and calibration of the proposed checklist.} On a
-six-descriptor census (signaling entropy, differential network entropy,
+six-descriptor census (signalling entropy, differential network entropy,
 TF-activity variance, expression Shannon entropy, MAD, CytoTRACE
 proxy\textsuperscript{39}; Supplementary Fig. 6; SI-N20), association
 strength alone does not separate descriptors (scalar baselines median
