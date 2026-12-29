@@ -1,8 +1,7 @@
 # Final submission checklist (Patterns, Cell Press)
 
 **Prepared**: 2026-12-06
-**Manuscript**: NetITH: transcription-factor network entropy with lineage-, readout- and
-panel-dependent drug associations and a provisional four-test audit list
+**Manuscript**: Transcription-factor network entropy associations are lineage- and readout-dependent: a boundary characterization and provisional checklist
 **Target**: *Patterns* (Cell Press), research article, format-free initial submission
 **Corresponding author**: Tao Zhu (zhutao@tjh.tjmu.edu.cn; ORCID 0009-0001-0779-2245)
 **First author**: Qingqing Mo (ORCID 0009-0000-2946-2362)
@@ -13,7 +12,7 @@ panel-dependent drug associations and a provisional four-test audit list
 
 | File | Format | Pages / size | Notes |
 |---|---|---|---|
-| `MANUSCRIPT_DRAFT.pdf` | PDF | 26 pages | Canonical built PDF, justified, 0 missing glyphs |
+| `MANUSCRIPT_DRAFT.pdf` | PDF | 28 pages | Canonical built PDF, justified, 0 missing glyphs |
 | `MANUSCRIPT_DRAFT.tex` | LaTeX source | — | Pandoc + xelatex pipeline |
 | `MANUSCRIPT_DRAFT.docx` | Word | 44 KB | Regenerated 2026-12-23 from the current markdown |
 | `Supplementary_Information.pdf` | PDF | 61 pages | 0 missing glyphs |
@@ -43,7 +42,7 @@ panel-dependent drug associations and a provisional four-test audit list
   (6,934 including tables); Patterns describes research articles as typically ~5,000–7,000 words
   with no strict limit. With Experimental procedures: 7,787 words (8,308 including tables).
 - Display items: 4 main figures and 4 main tables (Patterns sets no strict limit).
-- References: 47/47 cited (30 literature references + 17 dataset entries, numbered by first citation, superscript in text;
+- References: 57/57 cited (40 literature references + 17 dataset entries, numbered by first citation, superscript in text;
   41 supplemental references numbered [S1]–[S41] in the SI).
 - SI items: 29 notes (SI-N0 is a navigation note), 30 numbered tables (S1–S30), 17 supplementary figures.
 - Author metadata: 7 authors, 7 ORCIDs, funding grants 82403759/82403616/82403469 and both

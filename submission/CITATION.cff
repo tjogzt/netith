@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite this paper and its Zenodo archive."
-title: "NetITH: transcription-factor network entropy with lineage-, readout- and panel-dependent drug associations and a provisional four-test audit list"
+title: "Transcription-factor network entropy associations are lineage- and readout-dependent: a boundary characterization and provisional checklist"
 authors:
   - family-names: Mo
     given-names: Qingqing

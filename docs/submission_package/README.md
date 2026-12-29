@@ -2,7 +2,7 @@
 
 NetITH is a clipped spectral-entropy descriptor of transcription-factor (TF) regulatory networks. This package contains the curated, GitHub-ready code, documentation, small data inputs, formal figures and manuscript deliverables for the paper:
 
-> **NetITH: transcription-factor network entropy with lineage-, readout- and panel-dependent drug associations and a provisional four-test audit list**
+> **Transcription-factor network entropy associations are lineage- and readout-dependent: a boundary characterization and provisional checklist**
 
 Authors: Qingqing Mo, Pingbo Chen, Cheng Xu, Ya Wang, Ting Hu, Qian Sun, Tao Zhu (corresponding: zhutao@tjh.tjmu.edu.cn, Tongji Hospital, Tongji Medical College, HUST).
 

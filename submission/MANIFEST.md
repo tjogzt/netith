@@ -4,9 +4,9 @@ Files: 245 (excluding this manifest). SHA-256 of each file at package build time
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
-| `CITATION.cff` | 726 | `6073fd576be4d06ebba420bf9c7dfd52ab86bbe897a16ee9a733e8569e8203b2` |
+| `CITATION.cff` | 720 | `43dab86ddf8bfae5e476de80925453c7d52dc30982823720d9bff2ddf7e06672` |
 | `LICENSE` | 1064 | `06f4da70afdebe7e658ab3951b0733a12fc1636e74aabb0899f5f2072070b333` |
-| `README.md` | 8163 | `306ce9cfc8c6a91020d31f08edb35704e7300ded0add37204c9ca0b3e33f8134` |
+| `README.md` | 8157 | `52e39a21c337faee7b0b167612833c38c09c433071a60ad1d87542c471c796c6` |
 | `code/R/00_global_config.R` | 8796 | `fb5dd40466b7c2c5abf92141c7d44d0a346cf149f2f0045c569df3176801930c` |
 | `code/R/01_data_import.R` | 4444 | `6b3f9b6d0bc396e778284957bc2c737ecff6bd45a340d886d1f06621413b90b0` |
 | `code/R/02_netith_core.R` | 5291 | `ddaca0b306e3603f371fe44881b36718d6d7de2b2356e80a6a8e163109dd7573` |
@@ -109,12 +109,12 @@ Files: 245 (excluding this manifest). SHA-256 of each file at package build time
 | `figures/FigS8_crispr_volcano.png` | 89342 | `e8b907dd7079502954255be18d19a1fb1e0b46c66b89668d6bc8f55da412c3ee` |
 | `figures/FigS9_proliferation_mediation.pdf` | 52793 | `8de31b44dc173371c961ea8bd24c79901a8828b859389acdcfbcf4e1e6e959de` |
 | `figures/FigS9_proliferation_mediation.png` | 227090 | `c8c142cbe5ccf6b916df2ca2b5f1c3de57af3088e41cd6b6a9fa862e8b5501a8` |
-| `manuscript/Author_Biosketches.md` | 9206 | `f565358db73386237ee9ad977a963a2cf9b156369fea4e42e4388a7e16a3e48b` |
-| `manuscript/Cover_Letter.pdf` | 32510 | `40875af4d9f259b3d6a1ac1ec73f7b2443764f87752aefb2d233045544af6eeb` |
-| `manuscript/MANUSCRIPT_DRAFT.pdf` | 477496 | `255cf5ea434ab9c4249c06d8a2afeb54ae56b7324f363a0e614053841e79e49f` |
-| `manuscript/REPORTING_SUMMARY.md` | 8532 | `e62bc9efcd328b706c9be929f833e70b5679045e373a82f89dc31e2639b375da` |
-| `manuscript/Supplementary_Information.pdf` | 4059114 | `ad320d7c76d7f7cc7f817d91e8d56de6f5e5c5a6cdab62c85dbcbc97a0b0dd0a` |
-| `manuscript/eTOC_blurb.md` | 724 | `56fb14da52703bfbf485c29613f6c4fcdfd4aaa5e86a04bcffa0f3c6dd9a79ee` |
+| `manuscript/Author_Biosketches.md` | 9200 | `2af584306549feb7be5fab1bd7d92b76b7982f5738c6d6ff211b4bd10f74e7fb` |
+| `manuscript/Cover_Letter.pdf` | 32347 | `920f899220c723b6b46121d40447da86d3f46e0c394f6e0d3e0fd0837b23df17` |
+| `manuscript/MANUSCRIPT_DRAFT.pdf` | 485542 | `d3ac7b20a63173bad46570f30b41fa539ee9b84854c7c31c6c094a2075481ed0` |
+| `manuscript/REPORTING_SUMMARY.md` | 8526 | `b587e5be59b2b6d273fb29a815a2c14acafd1f377c4fc43f022afd6343795873` |
+| `manuscript/Supplementary_Information.pdf` | 4059382 | `6d7e16d514c44455d7aa0bc47bbda857632fb3320df1cb0cc2b040ce3d43182f` |
+| `manuscript/eTOC_blurb.md` | 687 | `4e9d57f7ceed3791c7166f912bfe65f4c6abaf5dbe82f7ba5ee5f16471bbba03` |
 | `manuscript/graphical_abstract.pdf` | 49274 | `c8a0cd2a6b9c451d9080bfbc7d383b047dbac1cce9b375cdb3f59f9f0080060c` |
 | `manuscript/graphical_abstract.png` | 768351 | `a98ff9a9bf535db7b1b60c364002f66fdbcb0f2296d2a0ea3064c4e787d5632a` |
 | `results/focused_genes_collectri.txt` | 1353 | `fed5640e66ffc59547c0a17181721602d508e7e745915106e6abf074f0f1f122` |

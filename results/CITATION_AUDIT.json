@@ -2,17 +2,17 @@
   "audit_skill": "citation-audit",
   "verdict": "WARN",
   "reason_code": "dataset_url_access_warnings",
-  "summary": "47/47 entries exist and are cited; 30/30 literature DOIs match Crossref; 2 dataset landing URLs returned HTTP 410/503; no wrong-context citations.",
+  "summary": "57/57 entries exist and are cited; 40/40 literature DOIs match Crossref; 2 dataset landing URLs returned HTTP 410/503; no wrong-context citations.",
   "audited_input_hashes": {
-    "results/MANUSCRIPT_DRAFT.md": "sha256:208bcc2eb3c82d9ebcb0ac9df52ab903cd7aafbe4c408c3e20079295f5a12ccc"
+    "results/MANUSCRIPT_DRAFT.md": "sha256:a771eb9d7d3c507e39e19536ab99a903deece86049edb247f2adb9a1c194e7e0"
   },
   "generated_at": "2026-12-29T00:00:00Z",
   "reviewer_model": "Crossref/NCBI/Zenodo automated checks (no external LLM reviewer)",
   "reviewer_reasoning": "n/a",
   "details": {
-    "total_entries": 47,
+    "total_entries": 57,
     "counts": {
-      "KEEP": 45,
+      "KEEP": 55,
       "FIX": 2,
       "REPLACE": 0,
       "REMOVE": 0
@@ -581,6 +581,126 @@
         "verdict": "KEEP",
         "axis_failures": [],
         "note": "Landing page only; specific 10x dataset identifiers are not itemized.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref48",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; metadata match canonical record; added during revision to position prior network-entropy/TF-activity and reporting-framework literature.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref49",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; metadata match canonical record; added during revision to position prior network-entropy/TF-activity and reporting-framework literature.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref50",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; metadata match canonical record; added during revision to position prior network-entropy/TF-activity and reporting-framework literature.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref51",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; metadata match canonical record; added during revision to position prior network-entropy/TF-activity and reporting-framework literature.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref52",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; metadata match canonical record; added during revision to position prior network-entropy/TF-activity and reporting-framework literature.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref53",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; metadata match canonical record; added during revision to position prior network-entropy/TF-activity and reporting-framework literature.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref54",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; metadata match canonical record; added during revision to position prior network-entropy/TF-activity and reporting-framework literature.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref55",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; metadata match canonical record; added during revision to position prior network-entropy/TF-activity and reporting-framework literature.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref56",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; metadata match canonical record; added during revision to position prior network-entropy/TF-activity and reporting-framework literature.",
+        "uses": [
+          {
+            "file": "results/MANUSCRIPT_DRAFT.md",
+            "verdict": "SUPPORTS"
+          }
+        ]
+      },
+      {
+        "key": "ref57",
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "DOI resolves via Crossref; metadata match canonical record; added during revision to position prior network-entropy/TF-activity and reporting-framework literature.",
         "uses": [
           {
             "file": "results/MANUSCRIPT_DRAFT.md",

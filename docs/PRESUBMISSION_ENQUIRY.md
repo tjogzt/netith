@@ -5,7 +5,7 @@
 **To**: Editor, Patterns (Cell Press)
 **From**: Tao Zhu (zhutao@tjh.tjmu.edu.cn), Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology
 **Date**: 2026-09-08
-**Manuscript title**: *NetITH: transcription-factor network entropy with lineage-, readout- and panel-dependent drug associations and a provisional four-test audit list*
+**Manuscript title**: *Transcription-factor network entropy associations are lineage- and readout-dependent: a boundary characterization and provisional checklist*
 
 ---
 

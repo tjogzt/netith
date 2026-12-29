@@ -6,7 +6,7 @@
 
 **Standardized GitHub release tree**: `submission/` (2026-12-23; numbered scripts, headers completed, package manifest; see `submission/README.md`). The working tree below is retained for provenance; `.checkpoint/` holds the pre-reorganization commit bundle and backup archive.
 
-**Manuscript**: *NetITH: transcription-factor network entropy with lineage-, readout- and panel-dependent drug associations and a provisional four-test audit list* (Mo Q, Chen P, Xu C, Wang Y, Hu T, Sun Q, Zhu T; target: *Patterns* (Cell Press); submission in preparation).
+**Manuscript**: *Transcription-factor network entropy associations are lineage- and readout-dependent: a boundary characterization and provisional checklist* (Mo Q, Chen P, Xu C, Wang Y, Hu T, Sun Q, Zhu T; target: *Patterns* (Cell Press); submission in preparation).
 
 NetITH is the von Neumann entropy of a sample-specific Laplacian built on a curated, signed CollecTRI TF→target graph with cohort-level expression weights. This repository contains the complete analysis pipeline: from public transcriptomic data to the manuscript's figures, tables, and every reported statistic.
 
@@ -119,4 +119,4 @@ MIT — see [LICENSE](LICENSE).
 
 ## Citation
 
-Mo Q, Chen P, Xu C, Wang Y, Hu T, Sun Q, Zhu T. NetITH: transcription-factor network entropy with lineage-, readout- and panel-dependent drug associations and a provisional four-test audit list. *Patterns* (Cell Press; submission in preparation). DOI to be added upon acceptance.
+Mo Q, Chen P, Xu C, Wang Y, Hu T, Sun Q, Zhu T. Transcription-factor network entropy associations are lineage- and readout-dependent: a boundary characterization and provisional checklist. *Patterns* (Cell Press; submission in preparation). DOI to be added upon acceptance.

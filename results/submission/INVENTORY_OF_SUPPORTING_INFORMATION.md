@@ -1,6 +1,6 @@
 # Inventory of Supporting Information
 
-**Manuscript**: NetITH: transcription-factor network entropy with lineage-, readout- and panel-dependent drug associations and a provisional four-test audit list.
+**Manuscript**: Transcription-factor network entropy associations are lineage- and readout-dependent: a boundary characterization and provisional checklist.
 
 This inventory lists every display item and supporting item in the submission package with current titles and locations. Regenerated from the current manuscript and Supplementary Information on 2026-12-23.
 
@@ -109,7 +109,7 @@ This inventory lists every display item and supporting item in the submission pa
 - **SI-N18** · Laplacian normalization comparison
 - **SI-N19** · PRISM Repurposing secondary validation and root-cause attribution
 - **SI-N20** · Four-test descriptor census (checklist calibration panel)
-- **SI-N21** · Acceptance-direction illustration of the four-test audit list (control panel)
+- **SI-N21** · Acceptance-direction illustration of the proposed four-item audit checklist (control panel)
 - **SI-N22** · Post-review supplement analyses (pre-specified protocol, 2026-11-28)
 - **SI-N23** · Four-test application to Teschendorff signaling entropy (completed demonstration)
 - **SI-N24** · Public Perturb-seq screen (Replogle K562 essential)
@@ -117,7 +117,7 @@ This inventory lists every display item and supporting item in the submission pa
 - **SI-N26** · Random size-matched sub-network control
 - **SI-N27** · TCGA survival meta-analysis with per-SD coding and unpenalised models
 - **SI-N28** · Construction-selection split-sample analysis
-- **SI-N29** · Reporting-guideline comparison: TRIPOD, REMARK, PROBAST and the four-test audit list
+- **SI-N29** · Reporting-guideline comparison: TRIPOD, REMARK, PROBAST and the proposed four-item audit checklist
 
 ## Supplementary discussion
 
