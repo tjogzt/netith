@@ -116,7 +116,7 @@ fmt_p_sci <- function(p, digits = 1) {
 
 pA <- ggplot(emt_d, aes(emt, NetITH)) +
   geom_point(colour = COL_SIG, alpha = 0.4, size = 1.2) +
-  geom_smooth(method = "lm", se = FALSE, colour = COL_GDSC, linewidth = 0.5) +
+  geom_smooth(method = "lm", se = FALSE, colour = COL_GDSC, linewidth = 0.9) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4,
            size = FONT_BASE/.pt, colour = COL_REF,
            label = sprintf("n=%s", format(st_emt["n"], big.mark = ",", trim = TRUE))) +
@@ -164,7 +164,7 @@ stopifnot(abs(st_m["rho"] - res$mrnasi_rho) < 0.01, st_m["n"] == res$mrnasi_n)
 
 pB <- ggplot(md, aes(RNAss, netith_bulk)) +
   geom_point(colour = COL_SIG, alpha = 0.3, size = 0.8) +
-  geom_smooth(method = "lm", se = FALSE, colour = COL_GDSC, linewidth = 0.5) +
+  geom_smooth(method = "lm", se = FALSE, colour = COL_GDSC, linewidth = 0.9) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4,
            size = FONT_BASE/.pt, colour = COL_REF,
            label = sprintf("n=%s", format(st_m["n"], big.mark = ",", trim = TRUE))) +
