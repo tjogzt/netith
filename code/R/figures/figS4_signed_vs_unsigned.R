@@ -66,7 +66,7 @@ pA <- ggplot(spec_df, aes(idx, lambda, colour = construction, linetype = constru
   scale_colour_manual(values = c("signed" = COL_NETITH, "unsigned (|w|)" = COL_GDSC)) +
   scale_linetype_manual(values = c("signed" = "solid", "unsigned (|w|)" = "dashed")) +
   labs(title = "A  Normalised Laplacian eigenvalue spectra\n(representative GDSC cell lines)",
-       x = "eigenvalue rank", y = "normalised eigenvalue (lambda/tr(L))") +
+       x = "eigenvalue rank", y = "normalised eigenvalue (\u03bb/tr(L))") +
   theme_pub() + theme_fig1_legend() +
   theme(legend.direction = "horizontal", legend.box = "horizontal")
 
@@ -90,7 +90,7 @@ pB <- ggplot(gain, aes(construction, median_rho, fill = construction)) +
   coord_cartesian(ylim = c(0, 0.345)) +
   annotate("text", x = 0.55, y = 0.335, hjust = 0, vjust = 1, size = FONT_BASE/.pt,
            colour = COL_SIG,
-           label = "signed - unsigned = 0.058\n(~25% of 0.232; nested contrast)") +
+           label = "signed \u2212 unsigned = 0.058\n(\u224825% of 0.232; nested contrast)") +
   labs(title = "B  Information-gain decomposition\n(286 GDSC drugs)",
        x = NULL, y = "median Spearman \u03c1 (NetITH vs ln(IC50))") +
   theme_pub()
@@ -124,7 +124,10 @@ pD <- ggplot(chan, aes(channel, median_rho, fill = channel)) +
   geom_col(width = 0.62, alpha = 0.85) +
   geom_errorbar(aes(ymin = median_rho - ifelse(is.na(sd), 0, sd),
                     ymax = median_rho + ifelse(is.na(sd), 0, sd)), width = 0.15) +
-  geom_text(aes(label = sprintf("%.3f", median_rho)), vjust = -0.6, size = FONT_BASE/.pt) +
+  # value labels sit above the error-bar cap (the rewired-null bar carries a
+  # +SD whisker, so anchoring the label at the bar top would cross the cap)
+  geom_text(aes(y = median_rho + ifelse(is.na(sd), 0, sd), label = sprintf("%.3f", median_rho)),
+            vjust = -0.6, size = FONT_BASE/.pt) +
   scale_fill_manual(values = c("MAD\n(amplitude-only)" = COL_NS, "NetITH\n(full)" = COL_NETITH,
                                "amplitude-\nequalized\n(wiring+sign)" = COL_NER, "rewired\nequalized\nnull" = COL_REF),
                     guide = "none") +

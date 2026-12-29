@@ -40,7 +40,7 @@ pA <- ggplot(ph, aes(original_netith, phospho_netith)) +
   geom_point(colour = COL_NETITH, size = 0.5, alpha = 0.3, shape = 16) +
   annotate("text", x = Inf, y = -Inf, hjust = 1.1, vjust = -0.8, size = FONT_BASE/.pt,
            fontface = "bold",
-           label = sprintf("\u03c1=%.2f\nn=%d\nOLS: y=%.2fx + %.2f\nR\u00b2=%.2f",
+           label = sprintf("\u03c1 = %.2f\nn=%d\nOLS: y = %.2fx + %.2f\nR\u00b2 = %.2f",
                            rho5, n_ph, unname(bA[2]), unname(bA[1]), r2A)) +
   labs(title = "A  Phospho-NetITH vs. expression NetITH",
        x = "Expression NetITH", y = "Phospho-NetITH") +
@@ -59,9 +59,9 @@ top6[, ymax := pmax(abs(rho_phospho), abs(rho_original))]
 
 pB <- ggplot(top6) +
   geom_col(aes(abs(rho_original), drug, fill = "Expression |\u03c1|"),
-           alpha = 0.4, width = 0.5) +
+           alpha = 0.75, width = 0.5) +
   geom_col(aes(abs(rho_phospho), drug, fill = "Phospho |\u03c1|"),
-           alpha = 0.6, width = 0.5) +
+           alpha = 0.85, width = 0.26) +
   geom_text(aes(ymax + 0.005, drug, label = sprintf("%+.0f%%", improvement)),
             size = FONT_BASE/.pt, fontface = "bold", colour = COL_NER, hjust = 0) +
   scale_fill_manual(values = c("Phospho |\u03c1|" = COL_PHOSPHO,
@@ -88,7 +88,7 @@ pC <- ggplot(kp, aes(n_kinases, pathway)) +
   geom_text(aes(label = n_kinases), hjust = -0.20, size = FONT_BASE/.pt,
             colour = COL_REF) +
   scale_x_continuous(expand = expansion(mult = c(0, 0.18))) +
-  labs(title = "C  Pathway kinase coverage",
+  labs(title = "C  Pathway kinase counts",
        x = "Kinases per pathway (n)", y = NULL) +
   theme_pub()
 

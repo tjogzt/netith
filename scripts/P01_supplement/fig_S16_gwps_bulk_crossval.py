@@ -27,7 +27,6 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from pathlib import Path
 from scipy.stats import mannwhitneyu, spearmanr
-from adjustText import adjust_text
 
 ROOT = Path(str(REPO_ROOT))
 RES = ROOT / 'results' / 'P01_supplement'
@@ -142,8 +141,16 @@ forest.to_csv(RES / 'k562_gwps_bulk_netith_rawbits.csv', index=False)
 # ---------- figure ----------
 plt.rcParams.update({'pdf.fonttype': 42, 'ps.fonttype': 42,
                      'font.family': 'Arial', 'font.size': 8.5, 'axes.linewidth': 0.5,
+                     'mathtext.fontset': 'custom', 'mathtext.default': 'regular',
+                     'mathtext.rm': 'Arial', 'mathtext.it': 'Arial:italic',
+                     'mathtext.bf': 'Arial:bold',
                      'xtick.direction': 'out', 'ytick.direction': 'out',
                      'axes.spines.top': False, 'axes.spines.right': False})
+
+
+def fmt_num(v, d):
+    """Fixed-decimal string with a Unicode minus sign."""
+    return f'{v:.{d}f}'.replace('-', '\u2212')
 # Palette constants mirroring code/R/00_global_config.R COL_* where available
 C_AP1 = '#A9832F'      # COL_NER
 C_CTRL = '#89918A'     # COL_NS
@@ -177,7 +184,7 @@ axA.set_yticks(y)
 axA.set_yticklabels([f'{r.target}  (n={r.n})' for _, r in f.iterrows()], fontsize=8.5)
 axA.tick_params(axis='x', labelsize=8.5)
 axA.set_xlabel("ΔNetITH vs non-targeting controls (bits)\n"
-               f"grey band: ±1 SD of other-gene guides ({rest_sd:.3f})",
+               f"shaded band: ±1 SD of other-gene guides ({rest_sd:.3f})",
                fontsize=8.5, labelpad=2, linespacing=1.35)
 axA.text(0.02, 1.04, 'A', transform=axA.transAxes, fontsize=10, fontweight='bold', va='bottom')
 axA.set_xlim(-0.45, 0.45)
@@ -194,11 +201,12 @@ axB.set_yticks(np.arange(len(kd)))
 axB.set_yticklabels([guide_lab[i] for i in order], fontsize=8.5)
 axB.tick_params(axis='x', labelsize=8.5)
 axB.set_xlabel('Knockdown efficiency (%)', fontsize=8.5)
-axB.set_xlim(-80, 120)
+axB.set_xlim(-80, 140)
 for j, i in enumerate(order):
     ha = 'left' if kd[i] >= 0 else 'right'
     dx = 3 if kd[i] >= 0 else -3
-    axB.text(kd[i] + dx, j, f'{kd[i]:.0f}%', va='center', ha=ha, fontsize=8.5)
+    axB.text(kd[i] + dx, j, f'{kd[i]:.0f}%'.replace('-', '\u2212'),
+             va='center', ha=ha, fontsize=8.5)
 axB.text(0.02, 1.04, 'B', transform=axB.transAxes, fontsize=10, fontweight='bold', va='bottom')
 
 # (C) genome-wide calibration
@@ -211,36 +219,43 @@ from matplotlib.colors import LinearSegmentedColormap
 CMAP_MOLV = LinearSegmentedColormap.from_list(
     'molv_jin', [C_PAPER, C_GREY, C_BAND, C_TCGA, C_NETITH])
 
-hb = axC.hexbin(xc, yc, gridsize=42, bins='log', cmap=CMAP_MOLV, mincnt=1)
+hb = axC.hexbin(xc, yc, gridsize=42, bins='log', cmap=CMAP_MOLV, mincnt=1,
+                linewidths=0)
 axC.grid(False)
 axB.grid(False)
 axC.scatter(np.log10(fe[ap1_rows] + 1e-4), neth[ap1_rows],
             s=26, facecolors='none', edgecolors=C_AP1, linewidths=1.1, zorder=5)
-# label each AP-1 gene once at the mean guide position, using adjustText to avoid collisions
-label_texts = []
+# label each AP-1 gene once at the mean guide position (fixed offsets avoid point overlap)
+label_offsets = {
+    'JUN': (0, -6, 'center', 'top'),
+    'FOS': (-6, 0, 'right', 'center'),
+    'FOSL1': (0, 5, 'center', 'bottom'),
+    'ATF3': (-6, 0, 'right', 'center'),
+    'STAT3': (9, 6, 'center', 'bottom'),
+    'JUNB': (-5, 0, 'right', 'center'),
+    'JUND': (-2, -6, 'right', 'top'),
+    'FOSB': (13, 0, 'left', 'center'),
+}
 for gene in AP1:
     m = ap1_rows & (gene_of == gene)
     if m.any():
         gx = float(np.mean(np.log10(fe[m] + 1e-4)))
         gy = float(np.mean(neth[m]))
-        label_texts.append(axC.text(gx, gy, gene, fontsize=8.5, color=C_AP1, zorder=8))
-adjust_text(label_texts, ax=axC,
-            only_move={'text': 'y', 'points': 'y'},
-            arrowprops=dict(arrowstyle='-', color=C_AP1, lw=0.4),
-            expand=(1.25, 1.35), force_text=(0.35, 0.55), force_points=(0.05, 0.25),
-            lim=200)
+        dx, dy, ha, va = label_offsets[gene]
+        axC.annotate(gene, xy=(gx, gy), xytext=(dx, dy), textcoords='offset points',
+                     ha=ha, va=va, fontsize=8.5, color=C_AP1, zorder=8)
 r_all, p_all = spearmanr(fe[gm], neth[gm])
 m2 = gm & (fe < 0.5)
 r_kd, p_kd = spearmanr(fe[m2], neth[m2])
 axC.set_ylim(3.20, 4.75)
 axC.tick_params(axis='both', labelsize=8.5)
 axC.text(0.025, 0.035,
-         f'all: r={r_all:.3f}, p = {p_all:.2f}, n={int(gm.sum()):,}\n'
-         f'fold<0.5: r={r_kd:.3f}, p = {p_kd:.2f}, n={int(m2.sum()):,}',
+         f'all: r = {fmt_num(r_all, 3)}, p = {p_all:.2f}, n = {int(gm.sum()):,}\n'
+         f'fold < 0.5: r = {fmt_num(r_kd, 3)}, p = {p_kd:.2f}, n = {int(m2.sum()):,}',
          transform=axC.transAxes, fontsize=8.5, va='bottom', ha='left',
          linespacing=1.35,
          bbox=dict(boxstyle='round,pad=0.25', fc='white', ec=C_CTRL, lw=0.4, alpha=0.95))
-axC.set_xlabel('log10(fold_expr + 1e-4)', fontsize=8.5)
+axC.set_xlabel(r'$\log_{10}$(fold_expr + $10^{-4}$)', fontsize=8.5)
 axC.set_ylabel('Bulk-level NetITH (bits)', fontsize=8.5)
 axC.text(0.02, 1.04, 'C', transform=axC.transAxes, fontsize=10, fontweight='bold', va='bottom')
 

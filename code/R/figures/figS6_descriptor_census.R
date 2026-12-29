@@ -142,7 +142,7 @@ pD <- ggplot(tr_df[!is.na(or)]) +
   geom_point(aes(or, descriptor, colour = descriptor), size = 2.6) +
   scale_colour_manual(values = COLS_DESC, guide = "none") +
   scale_y_discrete(labels = DESC[levels(tr_df$descriptor)]) +
-  scale_x_log10(limits = c(0.5, 2.6), breaks = c(0.5, 0.75, 1, 1.5, 2, 2.5)) +
+  scale_x_log10(limits = c(0.5, 2.6), breaks = c(0.5, 0.75, 1, 1.5, 2)) +
   labs(title = "D  Test 4: GSE25066 neoadjuvant pCR",
        x = "odds ratio (95% CI, log scale)", y = NULL) +
   theme_pub() + title_left

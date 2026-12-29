@@ -51,24 +51,24 @@ pA <- ggplot(d, aes(NetITH, signaling_entropy)) +
   geom_point(colour = COL_SIG, alpha = 0.4, size = 1.2) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4,
            size = FONT_BASE/.pt, colour = COL_REF, label = sprintf("n=%d", nn)) +
-  labs(title = sprintf("A  SR vs NetITH\nρ=%.3f, p = %s", rho, fmt_p_sci(pv, 1)),
-       x = "NetITH (CollecTRI)", y = "Signaling Entropy (correlation PPI)") +
+  labs(title = sprintf("A  Signaling entropy vs NetITH\n\u03c1 = %.3f, p = %s", rho, fmt_p_sci(pv, 1)),
+       x = "NetITH (CollecTRI)", y = "Signaling entropy (correlation PPI)") +
   theme_pub() +
   theme(plot.title = element_text(lineheight = 1.3))
 
 # ---- Panel B: distribution comparison (density histograms) --------------------
 db <- rbind(
   data.table(value = d$NetITH, metric = "NetITH"),
-  data.table(value = d$signaling_entropy, metric = "SR (correlation)"))
+  data.table(value = d$signaling_entropy, metric = "Signaling entropy (correlation)"))
 db <- db[is.finite(value)]
 pB <- ggplot(db, aes(value, fill = metric, colour = metric)) +
   geom_histogram(aes(y = after_stat(density)), bins = 50, alpha = 0.5,
                  position = "identity", linewidth = 0.2) +
-  scale_fill_manual(values = c("NetITH" = COL_NETITH, "SR (correlation)" = COL_GDSC)) +
-  scale_colour_manual(values = c("NetITH" = COL_NETITH, "SR (correlation)" = COL_GDSC)) +
+  scale_fill_manual(values = c("NetITH" = COL_NETITH, "Signaling entropy (correlation)" = COL_GDSC)) +
+  scale_colour_manual(values = c("NetITH" = COL_NETITH, "Signaling entropy (correlation)" = COL_GDSC)) +
   guides(fill = guide_legend(override.aes = list(colour = NA, linewidth = 0.2)),
          colour = "none") +
-  labs(title = "B  Distribution Comparison", x = "Entropy Value", y = "Density") +
+  labs(title = "B  Distribution comparison", x = "Entropy value", y = "Density") +
   theme_pub() + theme_fig1_legend() +
   theme(legend.direction = "horizontal", legend.box = "horizontal",
         legend.spacing.x = unit(0.25, "cm"), legend.spacing.y = unit(0, "pt"),

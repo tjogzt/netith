@@ -69,8 +69,8 @@ CLASS_COL <- c(discovery = COL_NETITH, replication = COL_SIG,
 fmt_p <- function(p) ifelse(p < 0.001, "p < 0.001", sprintf("p = %.3f", p))
 d_cohorts$plab <- fmt_p(d_cohorts$p)
 hr_cohorts$plab <- fmt_p(hr_cohorts$p)
-d_cohorts$lab <- sprintf("d=%.2f [%.2f, %.2f], %s", d_cohorts$d, d_cohorts$lo, d_cohorts$hi, d_cohorts$plab)
-hr_cohorts$lab <- sprintf("HR=%.2f [%.2f, %.2f], %s", hr_cohorts$hr, hr_cohorts$lo, hr_cohorts$hi, hr_cohorts$plab)
+d_cohorts$lab <- sprintf("d = %.2f [%.2f, %.2f], %s", d_cohorts$d, d_cohorts$lo, d_cohorts$hi, d_cohorts$plab)
+hr_cohorts$lab <- sprintf("HR = %.2f [%.2f, %.2f], %s", hr_cohorts$hr, hr_cohorts$lo, hr_cohorts$hi, hr_cohorts$plab)
 
 # ---- Panel A: Cohen's d ------------------------------------------------------
 # forest plot and annotation column are separate patchwork panels: no text in

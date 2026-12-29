@@ -39,42 +39,45 @@ ov  <- fread(file.path(RESULTS_DIR, "depmap", "spatial_visium_OV_netith.csv"))
 # ---- Panel A: BRCA Visium radial gradient -----------------------------------
 stA <- spearman_test(vis$dist_norm, vis$NetITH)          # rho=+0.152, p=8.6e-19
 n_spots <- format(sum(rad$n_spots), big.mark = ",")
+# signed rho with a true Unicode minus (U+2212) for negative values
+fmt_rho <- function(r) sub("^-", "\u2212", sprintf("%+.3f", r))
 pA <- ggplot(rad, aes(dist_mid, netith_mean)) +
   geom_line(colour = COL_NETITH, linewidth = 0.6) +
   geom_point(colour = COL_NETITH, size = 1.4) +
   annotate("text", x = 0.5, y = 9.552, hjust = 0.5, vjust = 1, size = FONT_BASE/.pt,
            colour = COL_SIG,
-           label = sprintf("\u03c1=%+.3f\np = %s (nominal)", stA["rho"], fmt_p_sci(stA["p"], 1))) +
+           label = sprintf("\u03c1 = %s\np = %s (nominal)", fmt_rho(stA["rho"]), fmt_p_sci(stA["p"], 1))) +
   labs(title = sprintf("A  BRCA Visium (1 section,\nn = %s spots)", n_spots),
        x = "distance from centroid (normalized)",
        y = "mean NetITH (spot-level)") +
   coord_cartesian(ylim = c(9.435, 9.560)) +
   theme_pub()
 
-# ---- Panel B: Xenium tumor vs non-tumor -------------------------------------
+# ---- Panel B: Xenium tumour vs non-tumour -----------------------------------
 xn <- xn[!is.na(cell_type) & !is.na(NetITH)]
-tumor_mask <- grepl("tumor|epithelial|malignant", xn$cell_type, ignore.case = TRUE)
-tu <- xn$NetITH[tumor_mask]
-nt <- xn$NetITH[!tumor_mask]
+tumour_mask <- grepl("tumor|epithelial|malignant", xn$cell_type, ignore.case = TRUE)
+tu <- xn$NetITH[tumour_mask]
+nt <- xn$NetITH[!tumour_mask]
 stopifnot(length(tu) == 15000L, length(nt) == 15000L)
 mw_p <- suppressWarnings(wilcox.test(tu, nt)$p.value)     # p=2.07e-95
-bar_df <- data.frame(
-  group  = factor(c("tumor", "non-tumor"), levels = c("tumor", "non-tumor")),
+grp_df <- data.frame(
+  group  = factor(c("tumour", "other"), levels = c("tumour", "other")),
   median = c(median(tu), median(nt)),
   sdev   = c(sd(tu), sd(nt)))
-ymin <- min(bar_df$median - bar_df$sdev) - 0.01
-ymax <- max(bar_df$median + bar_df$sdev) + 0.22
-pB <- ggplot(bar_df, aes(group, median, fill = group)) +
-  geom_col(width = 0.5, alpha = 0.75) +
+# Point-and-whisker display (median +/- SD); bar baselines are not truncated.
+ymin <- min(grp_df$median - grp_df$sdev) - 0.03
+ymax <- max(grp_df$median + grp_df$sdev) + 0.22
+pB <- ggplot(grp_df, aes(group, median)) +
   geom_errorbar(aes(ymin = median - sdev, ymax = median + sdev),
-                width = 0.12, linewidth = 0.4) +
-  scale_fill_manual(values = c(COL_GDSC, COL_NS), guide = "none") +
-  scale_x_discrete(labels = c(sprintf("tumor\n(n=%s)", format(length(tu), big.mark = ",")),
+                width = 0.16, linewidth = 0.4, colour = COL_DARK) +
+  geom_point(aes(colour = group), size = 2.4) +
+  scale_colour_manual(values = c(COL_GDSC, COL_NS), guide = "none") +
+  scale_x_discrete(labels = c(sprintf("tumour\n(n=%s)", format(length(tu), big.mark = ",")),
                               sprintf("other\n(n=%s)", format(length(nt), big.mark = ",")))) +
   coord_cartesian(ylim = c(ymin, ymax)) +
   annotate("text", x = 1.5, y = ymax - 0.004, size = FONT_BASE/.pt, colour = COL_SIG,
-           vjust = 1, label = sprintf("tumor > other cells\np = %s (Mann-Whitney)", fmt_p_sci(mw_p, 1))) +
-  labs(title = "B  Xenium (1 IDC section;\n30,000-cell sample: 15k+15k)",
+           vjust = 1, label = sprintf("tumour > other cells\np = %s (Mann-Whitney)", fmt_p_sci(mw_p, 1))) +
+  labs(title = "B  Xenium (1 IDC section;\n30,000-cell random sample)",
        x = NULL, y = "NetITH (per-cell)") +
   theme_pub()
 
@@ -84,7 +87,7 @@ pC <- ggplot(ov, aes(dist_norm, NetITH)) +
   geom_point(colour = COL_NETITH, alpha = 0.25, size = 0.5) +
   annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -0.35, size = FONT_BASE/.pt,
            colour = COL_REF,
-           label = sprintf("\u03c1=%.3f\np = %.2f (nominal; descriptive)", stC["rho"], stC["p"])) +
+           label = sprintf("\u03c1 = %s\np = %.2f (nominal)", fmt_rho(stC["rho"]), stC["p"])) +
   labs(title = "C  Ovarian Visium\n(1 section; exploratory)",
        x = "distance from centroid (normalized)",
        y = "NetITH (spot-level)") +
@@ -101,7 +104,7 @@ save_panels(panels, NAME)
 cat("=== FigS1 key numbers ===\n")
 cat(sprintf("A BRCA Visium: %s spots; per-spot Spearman rho=%.3f, p=%.1e\n",
             n_spots, stA["rho"], stA["p"]))
-cat(sprintf("B Xenium: tumor n=%d median=%.4f | non-tumor n=%d median=%.4f | Mann-Whitney p=%.2e\n",
+cat(sprintf("B Xenium: tumour n=%d median=%.4f | other n=%d median=%.4f | Mann-Whitney p=%.2e\n",
             length(tu), median(tu), length(nt), median(nt), mw_p))
 cat(sprintf("C OV Visium: n=%d spots; Spearman rho=%.3f, p=%.3f (nominal; second-cancer exploratory)\n",
             nrow(ov), stC["rho"], stC["p"]))

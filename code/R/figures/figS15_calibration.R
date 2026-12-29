@@ -1,5 +1,5 @@
 # ============================================================================
-# figS16_calibration.R — Supplementary Figure 16
+# figS15_calibration.R — Supplementary Figure 15
 # Project : NetITH — spectral-entropy descriptor of transcription-factor networks
 # Author  : NetITH Project Team
 # Created : 2026-09-07
@@ -8,7 +8,7 @@
 #           results/tcga/nomogram_cox_results.csv
 # Outputs : results/figures/r/FigS15_calibration_dca_nomogram.{pdf,png}
 #           + per-panel exports in results/figures/r/panels/
-# Usage   : Rscript code/R/figures/figS16_calibration.R
+# Usage   : Rscript code/R/figures/figS15_calibration.R
 # ============================================================================
 
 .d <- getwd()
@@ -65,8 +65,8 @@ pB <- ggplot(dca, aes(delta_vs_treatall_tau20, y)) +
   scale_x_continuous(expand = expansion(mult = c(0.55, 0.55))) +
   scale_y_continuous(breaks = dca$y, labels = sprintf("%s (%d)", dca$cancer, dca$n),
                      expand = expansion(add = c(1.0, 0.5))) +
-  labs(title = "B  DCA: delta net benefit\nvs treat-all (tau=0.20)",
-       x = "Delta net benefit (NetITH model vs. treat-all)", y = NULL) +
+  labs(title = "B  DCA: \u0394 net benefit\nvs treat-all (\u03c4 = 0.20)",
+       x = "\u0394 net benefit (NetITH model vs. treat-all)", y = NULL) +
   theme_pub() + theme(plot.title = element_text(lineheight = 1.3))
 
 # ---- Panel C: nomogram discrimination (C-index) --------------------------------------

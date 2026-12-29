@@ -86,11 +86,11 @@ pC <- ggplot(rho_long, aes(rho, fill = construction)) +
   geom_histogram(position = "identity", bins = 40, alpha = 0.45,
                  colour = "white", linewidth = 0.2) +
   scale_fill_manual(values = c(raw = COL_NETITH, `proliferation-adjusted` = COL_NER),
-                    name = NULL) +
+                    breaks = c("raw", "proliferation-adjusted"), name = NULL) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt,
            colour = "black", family = "Arial",
-           label = sprintf("mean \u03c1: raw %.3f, adjusted %.3f\n%s: %d/286 vs %d/286",
-                           mean_raw, mean_adj, "positive", n_pos_raw, n_pos_adj)) +
+           label = sprintf("mean \u03c1: raw %.3f, adjusted %.3f\npositive: raw %d/286, adjusted %d/286",
+                           mean_raw, mean_adj, n_pos_raw, n_pos_adj)) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.30))) +
   labs(title = "C  NetITH\u2013IC50 correlation",
        x = "Spearman \u03c1 (NetITH vs. ln IC50)", y = "Drug count") +

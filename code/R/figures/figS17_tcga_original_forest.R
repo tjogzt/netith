@@ -29,7 +29,9 @@ surv[, sig_lab := factor(ifelse(sig, "p < 0.05", "p \u2265 0.05"),
 meta <- fread(file.path(TCGA_D, "multicancer_meta_analysis_fixed.csv"))[1]
 
 p <- ggplot(surv, aes(cox_hr, cancer)) +
-  geom_vline(xintercept = 1, linetype = "dashed", colour = COL_NS, linewidth = 0.3) +
+  geom_blank() +
+  annotate("segment", x = 1, xend = 1, y = 0.5, yend = nrow(surv) + 0.5,
+           linetype = "dashed", colour = COL_NS, linewidth = 0.3) +
   geom_errorbarh(aes(xmin = ci_lo, xmax = ci_hi, colour = sig_lab),
                  height = 0.25, linewidth = 0.45, show.legend = FALSE) +
   geom_point(aes(colour = sig_lab), size = 1.4) +
@@ -40,13 +42,16 @@ p <- ggplot(surv, aes(cox_hr, cancer)) +
            fill = COL_NER, colour = COL_NER) +
   annotate("errorbarh", xmin = meta$re_ci_lower, xmax = meta$re_ci_upper, y = 0.3,
            height = 0.18, colour = COL_NER, linewidth = 0.8) +
-  annotate("text", x = 40, y = -1.2, hjust = 1, vjust = 0,
+  annotate("label", x = 400, y = -1.2, hjust = 1, vjust = 0,
            size = FONT_BASE/.pt, fontface = "bold", colour = COL_NER,
-           label = sprintf("RE HR=%.3f [%.3f-%.3f], p = %.3f; FE HR=%.3f; I\u00b2=%.1f%%",
+           fill = "white", linewidth = 0,
+           label.padding = unit(0.05, "lines"), lineheight = 0.9,
+           label = sprintf("RE HR = %.3f [%.3f\u2013%.3f], p = %.3f; FE HR = %.3f; I\u00b2 = %.1f%%",
                            meta$re_hr, meta$re_ci_lower, meta$re_ci_upper,
                            meta$re_p, meta$fe_hr, meta$I2)) +
-  scale_x_log10(labels = scales::label_number(accuracy = 0.1)) +
-  coord_cartesian(xlim = c(0.05, 50), ylim = c(-1.5, nrow(surv) + 1.0)) +
+  scale_x_log10(breaks = c(0.01, 0.1, 1, 10, 100),
+                labels = c("0.01", "0.1", "1", "10", "100")) +
+  coord_cartesian(xlim = c(0.004, 600), ylim = c(-1.5, nrow(surv) + 1.0)) +
   labs(title = "A  TCGA pan-cancer survival: original 29-cancer per-unit specification",
        subtitle = "Sensitivity specification, not primary; 10,350 samples, 3,232 events; continuous per-unit Cox",
        x = "Hazard ratio per unit NetITH (original specification)", y = NULL) +

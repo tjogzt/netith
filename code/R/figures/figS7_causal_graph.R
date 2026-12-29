@@ -55,6 +55,15 @@ if (file.exists(layout_csv)) {
 }
 nd$degree <- as.integer(igraph::degree(g)[nd$name])
 if (!file.exists(layout_csv)) data.table::fwrite(nd[, c("name", "x", "y", "degree")], layout_csv)
+# Label nudges: JUN, Proliferation and DrugSensitivity are the three labels whose
+# ggrepel start position sat on top of incoming arrows / the node edge. Nudging
+# their start positions moves them into clear white space; the remaining labels
+# keep the default seed-49 placement.
+nd$nudge_x <- ifelse(nd$name == "JUN", 0.35,
+                     ifelse(nd$name == "Proliferation", -0.70,
+                            ifelse(nd$name == "DrugSensitivity", 0.62, 0)))
+nd$nudge_y <- ifelse(nd$name == "JUN", 0.30,
+                     ifelse(nd$name == "Proliferation", 0.35, 0))
 edf <- igraph::as_data_frame(g, what = "edges")
 edf <- data.table::as.data.table(edf)
 edf$x <- nd$x[match(edf$from, nd$name)]
@@ -89,6 +98,7 @@ pA <- ggplot() +
                   fontface = "bold", seed = SEED, box.padding = 0.55,
                   point.padding = 0.55, point.size = 7.0,
                   force = 8, force_pull = 0,
+                  nudge_x = nd$nudge_x, nudge_y = nd$nudge_y,
                   min.segment.length = 0,
                   segment.colour = COL_NS, segment.size = 0.3,
                   max.overlaps = Inf) +

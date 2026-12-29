@@ -51,7 +51,7 @@ pA <- ggplot(fa, aes(hr, label)) +
   geom_point(aes(colour = label), size = 2.2) +
   scale_colour_manual(values = setNames(fa$col, fa$label), guide = "none") +
   annotate("text", x = fa$hi + 0.02, y = fa$label,
-           label = sprintf("HR=%.3f %s", fa$hr, fa$star), size = FONT_BASE/.pt, hjust = 0) +
+           label = sprintf("HR = %.3f %s", fa$hr, fa$star), size = FONT_BASE/.pt, hjust = 0) +
   coord_cartesian(xlim = c(0.55, 2.20)) +
   labs(title = "A  NetITH HR by\nTreatment Status", x = "Hazard Ratio (95% CI)", y = NULL) +
   theme_pub() + theme(plot.title = element_text(lineheight = 1.3), aspect.ratio = 1)
@@ -79,33 +79,40 @@ pB <- ggplot(g, aes(lbl, surv3)) +
   geom_col(aes(fill = lbl), width = 0.6) +
   geom_errorbar(aes(ymin = lo, ymax = hi), width = 0.22, linewidth = 0.35, colour = "black") +
   scale_fill_manual(values = setNames(g$col, g$lbl), guide = "none") +
-  geom_text(aes(y = hi + 0.035, label = sprintf("%.0f%%", 100 * surv3)), size = FONT_BASE/.pt) +
+  geom_text(aes(y = hi + 0.035, label = sprintf("%.0f%%", 100 * surv3)), size = FONT_BASE/.pt,
+            vjust = 0) +
   scale_x_discrete(labels = c("Trt-Low" = "Trt\nLow", "Trt-High" = "Trt\nHigh",
                               "Unt-Low" = "Unt\nLow", "Unt-High" = "Unt\nHigh")) +
   scale_y_continuous(limits = c(0, 1), labels = scales::percent_format(accuracy = 1)) +
-  labs(title = "B  KM 3-Year Survival by\nNetITH x Treatment",
+  labs(title = "B  KM 3-Year Survival by\nNetITH \u00d7 Treatment",
        x = NULL, y = "3-Year Survival Probability") +
   theme_pub() + theme(plot.title = element_text(lineheight = 1.3),
                       axis.text.x = element_text(lineheight = 1.25), aspect.ratio = 1)
 
-# ---- Panel C: per-cancer treated vs untreated HR --------------------------------
+# ---- Panel C: per-cancer treated vs untreated HR (paired, log scale) -------------
 pv <- dcast(pc, cancer ~ group, value.var = "HR")
 pv <- pv[!is.na(Treated) & !is.na(Untreated)]
-pv[, col := ifelse(Treated < Untreated, COL_GDSC, COL_NETITH)]
+pv[, ratio := Treated / Untreated]
+pv[, cancer := factor(cancer, levels = rev(cancer[order(ratio)]))]
 cat(sprintf("  [C] per-cancer pairs analysed: %d\n", nrow(pv)))
 
-pC <- ggplot(pv, aes(Treated, Untreated)) +
-  geom_abline(slope = 1, intercept = 0, linetype = "dashed", colour = COL_NS, linewidth = 0.3) +
-  geom_hline(yintercept = 1, linetype = "dotted", colour = COL_NS, linewidth = 0.3) +
-  geom_vline(xintercept = 1, linetype = "dotted", colour = COL_NS, linewidth = 0.3) +
-  geom_point(colour = COL_NETITH, size = 1.8, alpha = 0.7) +
-  geom_text_repel(aes(label = cancer), size = FONT_BASE/.pt, alpha = 0.85,
-                  max.overlaps = Inf, min.segment.length = 0, segment.size = 0.2,
-                  box.padding = 0.25, seed = 49) +
-  coord_cartesian(xlim = c(0.2, 2.0), ylim = c(0.2, 2.0)) +
-  labs(title = "C  Per-Cancer: Treated vs\nUntreated HR",
-       x = "HR Treated", y = "HR Untreated") +
-  theme_pub() + theme(plot.title = element_text(lineheight = 1.3), aspect.ratio = 1)
+pcl <- melt(pv[, .(cancer, Treated, Untreated)], id.vars = "cancer",
+            variable.name = "stratum", value.name = "HR")
+pcl[, stratum := factor(stratum, levels = c("Untreated", "Treated"))]
+
+pC <- ggplot(pcl, aes(HR, cancer)) +
+  geom_vline(xintercept = 1, linetype = "dashed", colour = COL_NS, linewidth = 0.3) +
+  geom_line(aes(group = cancer), colour = COL_NS, linewidth = 0.4) +
+  geom_point(aes(colour = stratum, shape = stratum), size = 1.7) +
+  scale_x_log10(breaks = c(0.25, 0.5, 1, 2, 4, 8), limits = c(0.2, 8),
+                labels = c("0.25", "0.5", "1", "2", "4", "8")) +
+  scale_colour_manual(values = c(Treated = COL_GDSC, Untreated = COL_NETITH)) +
+  scale_shape_manual(values = c(Treated = 16, Untreated = 1)) +
+  labs(title = "C  Per-cancer HR:\nTreated vs Untreated",
+       x = "Hazard ratio (log scale)", y = NULL) +
+  theme_pub() + theme_fig1_legend() +
+  theme(plot.title = element_text(lineheight = 1.3),
+        legend.direction = "horizontal", legend.box = "horizontal")
 
 # ---- Panel D: NetITH distribution by treatment ----------------------------------
 pD <- ggplot(tc2, aes(netith_bulk, fill = treated_label)) +

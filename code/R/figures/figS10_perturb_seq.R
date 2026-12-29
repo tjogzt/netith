@@ -43,18 +43,20 @@ vp <- vp[order(sig)]
 labA <- head(vp[order(fdr)], 6)
 pA <- ggplot(vp, aes(cohens_d, neg_log_p, colour = sig_class)) +
   geom_point(aes(size = sig, alpha = sig), shape = 16) +
-  geom_text_repel(data = labA, aes(x = cohens_d, y = neg_log_p, label = gene),
-                  inherit.aes = FALSE, size = FONT_BASE / .pt, fontface = "italic",
-                  family = "Arial", colour = COL_NETITH,
-                  box.padding = 0.30, point.padding = 0.25, min.segment.length = 0,
-                  segment.colour = COL_REF, segment.size = 0.25,
-                  bg.colour = "white", bg.r = 0.10, max.overlaps = Inf, seed = SEED) +
+  geom_vline(xintercept = c(-0.5, 0.5), linetype = "dashed", colour = COL_NER, linewidth = 0.4) +
+  geom_hline(yintercept = -log10(bonf_vp), linetype = "dashed", colour = COL_NS, linewidth = 0.3) +
+  geom_label_repel(data = labA, aes(x = cohens_d, y = neg_log_p, label = gene),
+                   inherit.aes = FALSE, size = FONT_BASE / .pt, fontface = "italic",
+                   family = "Arial", colour = COL_NETITH,
+                   fill = "white", label.size = 0, linewidth = 0,
+                   label.padding = unit(0.10, "lines"),
+                   box.padding = 0.40, point.padding = 0.30, min.segment.length = 0,
+                   segment.colour = COL_REF, segment.size = 0.25,
+                   max.overlaps = Inf, seed = SEED) +
   scale_size_manual(values = c(`FALSE` = 0.3, `TRUE` = 1.2), guide = "none") +
   scale_alpha_manual(values = c(`FALSE` = 0.15, `TRUE` = 0.6), guide = "none") +
   scale_colour_manual(values = c("Sig. d > 0" = COL_NER, "Sig. d < 0" = COL_SIG,
                                  "n.s." = COL_NS), name = NULL) +
-  geom_vline(xintercept = c(-0.5, 0.5), linetype = "dashed", colour = COL_NER, linewidth = 0.4) +
-  geom_hline(yintercept = -log10(bonf_vp), linetype = "dashed", colour = COL_NS, linewidth = 0.3) +
   labs(title = "A  Virtual perturbation effect sizes",
        x = "Cohen's d", y = "-log10(FDR)") +
   theme_pub() +
@@ -76,7 +78,7 @@ pB <- ggplot(tb, aes(indirect_ab, tf, colour = direction)) +
   geom_vline(xintercept = 0, linewidth = 0.3, colour = COL_DARK) +
   geom_linerange(aes(xmin = ci95_low, xmax = ci95_high), linewidth = 0.35) +
   geom_point(size = 1.7, shape = 16) +
-  geom_text(aes(x = ci95_high, label = sprintf("%.0f%%", 100 * prop_mediated)),
+  geom_text(aes(x = pmax(ci95_high, 0), label = sprintf("%.0f%%", 100 * prop_mediated)),
             hjust = -0.18, size = FONT_BASE / .pt, colour = COL_DARK,
             show.legend = FALSE) +
   scale_colour_manual(values = c("CI > 0" = COL_NER, "CI < 0" = COL_SIG,
@@ -97,13 +99,15 @@ stopifnot(all(c("drug", "rho_perturb_ic50") %in% names(pds)))
 rp <- pds$rho_perturb_ic50[is.finite(pds$rho_perturb_ic50)]
 n_neg <- sum(rp < 0)
 mean_rp <- mean(rp)
+lblC <- sub("=-", "=\u2212", sprintf("%d/%d negative\nmean \u03c1=%.3f",
+                                     n_neg, length(rp), mean_rp))
 
 pC <- ggplot(data.frame(rho = rp), aes(rho)) +
   geom_histogram(bins = 40, fill = COL_NETITH, alpha = 0.55, colour = "white", linewidth = 0.2) +
   geom_vline(xintercept = mean_rp, linetype = "dashed", colour = COL_NER, linewidth = 0.5) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt,
            fontface = "bold", colour = COL_NER,
-           label = sprintf("%d/%d negative\nmean \u03c1=%.3f", n_neg, length(rp), mean_rp)) +
+           label = lblC) +
   labs(title = "C  Perturbation-drug signature coherence",
        x = "\u03c1 (perturbation effect vs. drug sensitivity)", y = "Drug count") +
   theme_pub()

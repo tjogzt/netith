@@ -35,6 +35,20 @@ cr[, dir := factor(ifelse(!sig, "n.s.",
                           ifelse(rho_crispr_netith > 0, "\u03c1 > 0", "\u03c1 < 0")),
                    levels = c("\u03c1 > 0", "\u03c1 < 0", "n.s."))]
 lab <- cr[sig == TRUE][order(p_crispr_netith)][1:8]
+# HEMK2 and DLG5 sat directly on the dashed Bonferroni threshold line; nudge
+# them upward so the labels clear the line while staying just above their points.
+lab$nudge_y <- ifelse(lab$gene %in% c("HEMK2", "DLG5"), 0.4, 0)
+lab$nudge_x <- 0
+
+# Scientific-notation formatter using Unicode superscripts (project p-value style)
+fmt_p_sci <- function(p, digits = 1) {
+  s <- formatC(p, format = "e", digits = digits)
+  parts <- strsplit(s, "e", fixed = TRUE)[[1]]
+  exp <- as.integer(parts[2])
+  sup <- c("-" = "⁻", "+" = "⁺", "0" = "⁰", "1" = "¹", "2" = "²", "3" = "³",
+           "4" = "⁴", "5" = "⁵", "6" = "⁶", "7" = "⁷", "8" = "⁸", "9" = "⁹")
+  paste0(parts[1], " × 10", paste(sup[strsplit(as.character(exp), "")[[1]]], collapse = ""))
+}
 
 pA <- ggplot(cr, aes(rho_crispr_netith, neg_log_p, colour = dir)) +
   geom_point(data = cr[sig == FALSE], size = 0.3, alpha = 0.15, shape = 16) +
@@ -43,6 +57,7 @@ pA <- ggplot(cr, aes(rho_crispr_netith, neg_log_p, colour = dir)) +
                   inherit.aes = FALSE, size = FONT_BASE/.pt, fontface = "italic",
                   colour = "black", seed = SEED, box.padding = 0.35,
                   point.padding = 0.20, min.segment.length = 0,
+                  nudge_x = lab$nudge_x, nudge_y = lab$nudge_y,
                   segment.colour = COL_NS, segment.size = 0.25,
                   max.overlaps = Inf) +
   geom_hline(yintercept = -log10(bonf), linetype = "dashed", colour = COL_NS, linewidth = 0.3) +
@@ -55,7 +70,7 @@ pA <- ggplot(cr, aes(rho_crispr_netith, neg_log_p, colour = dir)) +
   scale_y_continuous(limits = c(0, 19.2), breaks = c(0, 5, 10, 15)) +
   annotate("text", x = Inf, y = Inf, hjust = 1.05, vjust = 1.4, size = FONT_BASE/.pt,
            fontface = "plain", colour = COL_NETITH, lineheight = 0.95,
-           label = sprintf("%d genes\nBonferroni %.1e", n_sig, bonf)) +
+           label = sprintf("%d genes\nBonferroni p < %s", n_sig, fmt_p_sci(bonf, 1))) +
   labs(title = "CRISPR\u2013NetITH genome-wide (DepMap)",
        x = "\u03c1 (CRISPR Chronos vs. NetITH)",
        y = "-log10(p)") +
