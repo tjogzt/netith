@@ -1,0 +1,10 @@
+# Argument chain supplied to the panel
+
+1. A network-state summary score (NetITH) is defined as clipped spectral entropy of a sample-specific Laplacian on a curated TF-target graph; it is positioned as a representative score to be characterized, not as an endorsed biomarker.
+2. In GDSC (n=1,013 cell lines), NetITH is positively associated with drug resistance across all 286 drugs and significant for 276 at FDR<0.05; this association is largely between tissue lineages, attenuated after lineage adjustment, near-null for some readouts and panels, and no stronger than same-gene expression dispersion.
+3. Construct controls test topology/sign nulls, scalar baselines, confounding, and construction variants; the adopted construction passes some tests, but the normalized construction gives a null association and the headline analysis is conditional on an outcome-chosen construction.
+4. Clinical associations in TCGA, a neoadjuvant cohort and single-cell data are weak, readout-dependent and/or construction-dependent; they are presented as boundary evidence rather than validated biomarker results.
+5. Reconstructability and transfer analyses argue that no single gene or small expression panel reproduces NetITH, that single-cell/CAR-like expression models do not transfer faithfully, and that cell-line TF determinants attenuate in tumours.
+6. Benchmark comparisons show that NetITH has more FDR-significant drug associations than several ITH metrics, but scalar baselines match or exceed this raw count; the claimed differentiator is directional uniformity and construct-level tests, not raw association strength.
+7. The paper distills a provisional four-test audit list: topology-and-sign null, scalar baseline, confounding control, and external-system transfer. It is illustrated on one pharmacogenomic arena and has not been validated across domains.
+8. The paper concludes that a transparently bounded negative result and audit list are a useful methodological contribution for data-intensive biology.

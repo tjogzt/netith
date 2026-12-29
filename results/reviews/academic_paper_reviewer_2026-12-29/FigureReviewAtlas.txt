@@ -1,0 +1,1907 @@
+
+
+===== PAGE 1 =====
+FIGURE REVIEW ATLAS
+NetITH ­ spectral­entropy descriptor of transcription­factor networks
+Patterns (Cell Press) · submission figure set
+21 figures · 4 main + 17 supplementary
+28 December 2026 · internal author review copy
+What this atlas is for
+This atlas gathers the formal main and supplementary figure artwork at reading size for visual review before
+submission. It is a review aid, not a journal upload file, and it does not replace the full figure legends or the
+source data. Every figure page reproduces the artwork at the top with its full journal­style legend set as a
+paragraph below. Figures are reproduced at their 17.4 cm submission width.
+Contents
+Figure 1­4 (main) and Figure S1­S17 (supplementary)
+Figure 1  NetITH definition and distribution
+2
+Figure 2  Drug response and clinical validation
+3
+Figure 3  Robustness and construct validity
+4
+Figure 4  NER hypothesis generation
+5
+Figure S1  Spatial transcriptomics
+6
+Figure S2  Sample flow and inclusion
+7
+Figure S3  TF­subset robustness
+8
+Figure S4  Signed versus unsigned descriptor
+9
+Figure S5  Single­cell cohort forest
+10
+Figure S6  Descriptor census
+11
+Figure S7  Causal graph
+12
+Figure S8  CRISPR volcano
+13
+Figure S9  Proliferation mediation
+14
+Figure S10  Perturb­seq
+15
+Figure S11  Phospho­NetITH
+16
+Figure S12  Teschendorff benchmark
+17
+Figure S13  EMT, stemness and DTP anchoring
+18
+Figure S14  Treatment­stratified survival
+19
+Figure S15  Calibration, DCA and nomogram
+20
+Figure S16  GWPS bulk cross­validation
+21
+Figure S17  TCGA original­specification forest
+22
+Figure set: submission/figures · base commit HEAD · local working tree
+Internal review copy · not for journal submission · source: submission/figures
+generated 2026­12­28
+
+
+===== PAGE 2 =====
+FigureReviewAtlas
+NetITH
+TF→Target
+(CollecTRI)
+Weighted graph
+A = w·|z|·|z′|
+A ← A + A^T
+Laplacian
+L = D − A
+Eigendecomp.
+λ1 … λn
+vN entropy
+ρi = λi / Tr(L)
+H = −Σ ρi·log2 ρi
+NetITH
+A  NetITH computation
+0.0
+0.5
+1.0
+1.5
+2.0
+5.0
+5.5
+6.0
+6.5
+NetITH
+Density
+GDSC (n=1,013 cell lines), median 5.70
+TCGA (n=11,069 samples; all types), median 5.64
+B  NetITH distribution
+Mann-Whitney p=1.5e-13
+0
+1
+2
+5.0
+5.5
+6.0
+6.5
+NetITH
+Density
+normal (n=737), median 5.60
+tumour (n=9,702), median 5.64
+C  TCGA primary tumour vs. normal
+0.232
+0.127 ± 0.031 (SD)
+0.00
+0.05
+0.10
+0.15
+0.20
+0.25
+CollecTRI
+network
+1,000 rewired
+networks
+median Spearman ρ (286 drugs)
+D  Drug-association strength vs.
+degree-preserving null
+Figure 1. NetITH: definition, distributions, and construct controls.
+(A) Schematic of von Neumann entropy (clipped spectral entropy) computation from the CollecTRI (curated signed TF–target) weighted graph
+(bulk: edge weights w·|z|·|z′| with w = ±1; spatial: |ρ| co­expression). The adjacency is symmetrized (A + A transpose); Laplacian eigenvalues
+are clipped at zero, trace­normalized to ρi = λi/Tr(L), and clipped to [1e­12,1] before H = −Σ ρi·log2 ρi. Boxes and arrows illustrate the pipeline;
+no data plotted. (B) NetITH distributions: GDSC (n=1,013 cell lines) vs. TCGA (n=11,069 samples: 9,702 primary tumours [code 01], 737
+solid­tissue normals [code 11], 630 other sample types, including 9 duplicate .1 rows). Sixty­bin density histograms with medians labelled
+(GDSC 5.70; TCGA 5.64) and vertical dashed lines marking the two medians; NetITH is computed from expression z­scores standardized
+within each reference cohort (clipped to [−3,3]); plotted values are on the bit scale and are not calibrated absolute quantities across cohorts; n
+as indicated. (C) TCGA primary tumour (n=9,702; code 01) vs. TCGA solid­tissue normal (code 11; n=737) NetITH distributions (two­sided
+unpaired Mann–Whitney). Primary tumours and normals show overlapping distributions (median 5.64 vs 5.60; p=1.5e­13); 712 of the 737
+normals have a same­patient tumour in this table and 25 do not; this contrast tests sensitivity to sample type, not tumour­vs­normal biology;
+the 0.045­bit median difference is small despite the large­n p­value. (D) Drug­association strength of the curated network vs. 1,000
+degree­preserving rewired networks (median Spearman ρ across 286 GDSC drugs; real bar: single curated network; null bar: mean; error bar:
+SD across 1,000 rewires; one­sided empirical p=0.001; z=3.35).
+Source artwork: submission/figures/Fig1_netith_definition_distribution.pdf · 17.4 × 13.2 cm
+p. 2 / 21
+
+
+===== PAGE 3 =====
+FigureReviewAtlas
+NetITH
+HR=1.029 [0.987-1.072], p=0.171; I²=0.0%
+MESO
+UCEC
+PAAD
+LGG
+BRCA
+LIHC
+LUSC
+LUAD
+SKCM
+SARC
+BLCA
+CESC
+HNSC
+KIRC
+OV
+ESCA
+STAD
+GBM
+COAD
+LAML
+0.7
+0.8
+1.0
+Hazard ratio per SD of NetITH
+p<0.05
+p≥0.05
+20 cancers; 7,822 patients; 2,742 events
+unpenalised Cox; one tumour per patient; 7/20 protective
+A  TCGA pan-cancer survival (primary per-SD)
+ERK/MAPK
+PI3K/MTOR
+Apoptosis regulation
+Chromatin acetylation
+Other/rare (n=60)
+Unclassified
+RTK signaling
+Other kinases
+Other
+Chromatin other
+Chromatin methylation
+Cell cycle
+Genome integrity
+DNA replication
+0.0
+0.1
+0.2
+0.3
+0.4
+Spearman ρ (NetITH vs. ln(IC50))
+Pathway (median, IQR)
+FDR<0.05 (n=276)
+FDR≥0.05 (n=10)
+B  GDSC pan-drug resistance
+16.7%
+(n=102)
+21.6%
+(n=102)
+17.6%
+(n=102)
+OR=0.86 [0.64-1.14]
+p=0.29
+0
+10
+20
+30
+Low
+Mid
+High
+NetITH tertile
+pCR rate (%)
+C  GSE25066 neoadjuvant pCR
+25.3%
+(n=99)
+16.2%
+(n=99)
+27.0%
+(n=100)
+OR=0.87 per SD [0.66-1.16]
+p=0.36
+0
+10
+20
+30
+40
+Low
+Mid
+High
+NetITH tertile
+Response rate (%)
+D  IMvigor210 anti-PD-L1 response
+Figure 2. Drug response and clinical associations.
+(A) TCGA pan­cancer survival meta­analysis, primary per­SD specification: per­cancer unpenalised Cox hazard ratios (HRs; continuous
+NetITH scaled per SD within cancer type; 20 cancer types with ≥50 events; 7,822 patients, 2,742 events; one tumour per patient). Bars: 95%
+confidence intervals (CIs); dark points: p<0.05; grey points: p≥0.05 (two­sided Wald); diamond: pooled random­effects (RE) estimate
+(HR=1.029 [0.987–1.072], p=0.171; I²=0.0%). The earlier 29­cancer per­unit specification is a sensitivity analysis shown in Supplementary
+Fig. 17 (RE HR=1.158 [0.917–1.462], p=0.217; FE HR=1.149 [0.950–1.391], p=0.152). (B) GDSC pan­drug resistance: drug­level Spearman
+ρ between NetITH and ln(IC50) for 286 drugs (one point per drug; per­drug correlations use all available matched cell lines, totalling 1,013
+lines across the panel). Pathway­level boxplots (dark green, #244E45; median and interquartile range) show the 13 pathways with ≥10 drugs
+(including Unclassified, n=34, and Other, n=28); the remaining 11 minor pathways are pooled (Other/rare, n=60). Points are gold for
+FDR<0.05 and sage green for FDR≥0.05. 276/286 drugs FDR<0.05 (Benjamini–Hochberg; ≈19 effective independent tests, drug­class level;
+SI­N3). All drug­level correlations are positive (100% directional consistency). (C) GSE25066 neoadjuvant chemotherapy (n=306 patients with
+pathological complete response (pCR) annotation from 508 profiled): pCR rate by NetITH tertile (Low/Mid/High; one bar per tertile, n per bar
+labelled; tertile bars are descriptive proportions; the OR is from the continuous per­SD model). Text annotation: fixed­network
+logistic­regression odds ratio (OR; per SD) =0.86 [0.64–1.14], p=0.29 (two­sided Wald); an earlier top­300­gene/62­edge variant gave
+OR=1.27 (p=0.13), a construction change (see Results). Error bars not shown (tertile rates are proportions with labeled n). (D) IMvigor210
+anti­PD­L1 (298 of 348 had response annotation): response rate (complete or partial response (CR/PR)) by NetITH tertile; annotation:
+univariable OR=0.87 per SD [0.66–1.16], p=0.36 (two­sided Wald). Bars show proportions with labelled n.
+Source artwork: submission/figures/Fig2_drug_response_clinical.pdf · 17.4 × 19.0 cm
+p. 3 / 21
+
+
+===== PAGE 4 =====
+FigureReviewAtlas
+NetITH
+-0.002
+0.010
+-0.02
+-0.01
+0.00
+0.01
+0.02
+0.03
+TMB
+Mutation
+Shannon
+ 
+A  Genomic ITH vs. NetITH (orthogonal)
+0
+1000
+2000
+3000
+-1.5
+-1.0
+-0.5
+0.0
+0.5
+1.0
+differential dependency (cohens_d)
+genes
+B  CRISPR essentiality
+(DepMap 26Q1)
+0
+500
+1000
+-0.50
+-0.25
+0.00
+0.25
+0.50
+ΔNetITH (expression-tertile stratification)
+ 
+C  Expression-tertile stratification
+(17,201 genes; none |Δ|>0.5)
+PAX5
+PAX5
+PAX5
+PAX5
+PAX5
+PAX5
+PAX5
+PAX5
+PAX5
+PAX5
+PAX5
+PAX5
+PAX5
+PAX5
+PAX5
+PAX5
+PAX5
+SPI1
+SPI1
+SPI1
+SPI1
+SPI1
+SPI1
+SPI1
+SPI1
+SPI1
+SPI1
+SPI1
+SPI1
+SPI1
+SPI1
+SPI1
+SPI1
+SPI1
+IRF2
+IRF2
+IRF2
+IRF2
+IRF2
+IRF2
+IRF2
+IRF2
+IRF2
+IRF2
+IRF2
+IRF2
+IRF2
+IRF2
+IRF2
+IRF2
+IRF2
+-1
+0
+1
+-1.0
+-0.5
+0.0
+0.5
+1.0
+d (expression stratification)
+d (CRISPR essentiality)
+Concordant significant (n=62)
+Other tested (n=3,044)
+D  CRISPR–expression convergence
+0.05
+0.041
+0.34
+0.21
+top-1k Lasso, 3-fold CV
+top-1k Lasso, in-sample
+4-TF Lasso, nested-CV OOF
+4-TF Lasso, in-sample
+0.0
+0.1
+0.2
+0.3
+0.4
+ 
+E  Predictive insufficiency (LASSO)
+-0.5
+0.0
+0.5
+FOS
+STAT1
+SPI1
+JUN
+CEBPD
+REL
+CREB5
+HES1
+ATRX
+SRF
+ΔNetITH (%)
+F  GRN ablation
+263
+3
+272
+1
+1
+276
+Expression CV
+Expression Prob Entropy
+Expression Variance
+Expression Shannon Entropy
+Expression MAD
+NetITH (GRN von Neumann)
+0
+100
+200
+300
+ 
+G  Benchmark vs. 5 ITH metrics
+(286 drugs)
+0.28
+0.126
+0.0
+0.2
+0.4
+0.6
+GDSC
+(in-sample)
+TCGA
+(pan-cancer)
+TCGA
+per cancer
+(n=33)
+JUN-only R² (NetITH)
+H  JUN edge-contribution R²
+(fixed network; n=33 per cancer)
+dashed: median 0.173
+Spearman ρ (n=681)
+genes
+R² (predicting NetITH)
+# drugs FDR<0.05 (of 286)
+Figure 3. Robustness, construct validity, and cross­platform drivers.
+(A) Genomic intratumoural heterogeneity (ITH) vs. NetITH in GDSC: Spearman correlations (n=681 GDSC cell lines with matched tumour
+mutation burden (TMB) and mutation­Shannon metrics); one bar per metric. (B) Differential dependency (DepMap 26Q1; 18,435 genes with
+sufficient Chronos variation; 605 matched cell lines): distribution of differential dependency; 109/18,435 FDR<0.05 (Mann­Whitney U, BH). (C)
+Expression stratification: ΔNetITH from tertile stratification of 17,201 genes (histogram); dashed lines are reference bounds at |Δ|=0.5; max
+|Δ|=0.23. (D) CRISPR–expression convergence: scatter of expression­stratification effect (x) versus CRISPR essentiality effect (y) for 3,106
+genes; highlighted points mark the 62 genes significant in both modalities with concordant direction; three (IRF2, PAX5, SPI1) are CollecTRI
+TFs. (E) Predictive insufficiency (LASSO): R² of paired in­sample and cross­validated models in GDSC (n=1,013); 4­TF LASSO 0.05
+in­sample and 0.041 nested­CV out­of­fold; top­1,000­gene LASSO 0.34 in­sample and 0.21 three­fold CV (bars shown in paired order; x axis
+0–0.40). The 4­TF random­forest in­sample fit (0.71) is a separate estimator recorded in SI­N7. (F) Gene regulatory network (GRN) ablation:
+in silico TF removal; top 10 TFs by absolute change in NetITH (ΔNetITH, %), JUN highlighted (+0.74%, p=5.9e­4, Wilcoxon);
+FOS/STAT1/SPI1 show −0.9% (all p<1e­23); all effects <1%. (G) Benchmark vs. 5 expression­level ITH metrics (286 drugs; Shannon entropy,
+MAD, variance, CV, probability entropy): drugs with FDR<0.05; NetITH=276/286, expression MAD (benchmark definition)=272/286; both
+100% directional. (H) JUN edge­contribution R² under the fixed 239­gene network (matched definition). GDSC in­sample R²=0.28 (n=1,013
+cell lines; full­data linear fit); TCGA pan­cancer R²=0.126 (n=11,069 tumours; 235/239 focused genes expressed; 641 CollecTRI edges), with
+one point per cancer type across the 33 evaluable cancer types (dashed line: median 0.173). Both quantities are within­cohort refits under the
+same definition, not a cross­cohort transfer R² (per­cancer points are unweighted within­cancer linear refits; 0.126 is pooled pan­cancer and
+0.173 is the median across 33 cancers); the earlier expression­level comparison (median 0.007 across 32 cancer types; ~40­fold) is
+definition­mismatched and is no longer shown (Results; SI­N15).
+Source artwork: submission/figures/Fig3_robustness_construct_validity.pdf · 17.4 × 19.5 cm
+p. 4 / 21
+
+
+===== PAGE 5 =====
+FigureReviewAtlas
+NetITH
+NER-1
+NER-2
+NER-3
+NER-4
+NER-5
+drug landscape
+TF search
+sensitization
+pathway ERI
+DrugComb
+All outputs are hypotheses for prospective experimental testing
+A  NER five-module workflow (hypothesis-generating)
+0
+200
+400
+600
+-1.5
+-1.0
+-0.5
+0.0
+predicted ΔNetITH
+combinations
+B  NER-2: TF combination search
+(6,175 combinations)
+JQ1
+Talazoparib
+ABT737
+Irinotecan
+Daporinad
+Vinorelbine
+Schweinfurthin A
+Oxaliplatin
+BEN
+CHIR-99021
+Alisertib
+Venetoclax
+Cytarabine
+Mitoxantrone
+LMP744
+AZD5991
+Elesclomol
+BI-2536
+Gemcitabine
+Tozasertib
+0
+1
+2
+3
+IC50-NetITH slope
+(positive = higher IC50 at higher NetITH;
+predicted sensitization upon NetITH reduction)
+C  NER-3: drug sensitization
+(top 20 of 286 drugs)
+Figure 4. NER as hypothesis generation.
+(A) NER five­module workflow schematic (no data plotted): NER­1 (drug landscape) → NER­2 (TF search, 6,175 combinations) → NER­3
+(IC50–NetITH slope ranking; predicted sensitization) → NER­4 (pathway Entropy Reduction Index) → NER­5 (DrugComb corroboration, 11
+matched pairs). All outputs are hypotheses requiring experimental validation. (B) NER­2: predicted change in NetITH (ΔNetITH) distribution
+across 6,175 combinations of 20 preselected TFs (all 2­ to 4­TF subsets of the 20 TFs with the most negative LASSO coefficients; all 6,175
+predicted ΔNetITH values are negative; non­exhaustive). Each combination contributes one observation to the 50­bin histogram; LASSO
+coefficients are observational, not causal. The empty interval between −0.92 and −0.61 corresponds to JUN­containing (n=1,159) versus
+JUN­absent (n=5,016) combinations; it reflects the discrete 2–4 TF subsets of the 20 preselected TFs, not an axis break. (C) NER­3:
+IC50–NetITH slope ranking (top 20 of 286 drugs by slope; one bar per drug; x axis is the ln(IC50)–NetITH slope, positive = higher ln(IC50) at
+higher NetITH, predicting sensitization upon NetITH reduction). Top­20 drugs span n=191–909 cell lines per drug; 284/286 drugs had positive
+slopes. NER­5 was not plotted; DrugComb v1.4 concordance of the 11 matched predicted pairs (6/11 permissive, 1/11 strict; degree­matched
+permutation p=0.75; 93% of 154 predictions novel to DrugComb) is reported in Supplementary Table 6 and SI­N10.
+Source artwork: submission/figures/Fig4_ner_hypothesis_generation.pdf · 17.4 × 13.2 cm
+p. 5 / 21
+
+
+===== PAGE 6 =====
+FigureReviewAtlas
+NetITH
+ρ=+0.152
+p=8.6e-19 (nominal)
+9.44
+9.48
+9.52
+9.56
+0.00
+0.25
+0.50
+0.75
+1.00
+distance from centroid (normalized)
+mean NetITH (spot-level)
+A  BRCA Visium (1 section,
+n = 3,377 spots)
+tumor > other cells
+p=2.1e-95 (Mann-Whitney)
+2.3
+2.5
+2.7
+2.9
+tumor
+(n=15,000)
+other
+(n=15,000)
+NetITH (per-cell)
+B  Xenium (1 IDC section;
+30,000-cell sample: 15k+15k)
+ρ=-0.017
+p=0.28 (nominal; descriptive)
+4
+5
+6
+7
+0.00
+0.25
+0.50
+0.75
+1.00
+distance from centroid (normalized)
+NetITH (spot-level)
+C  Ovarian Visium
+(1 section; exploratory)
+Figure S1. Spatial transcriptomics (single sections; hypothesis­generating).
+(A) BRCA Visium (one section, n=3,377 spots): mean spot­level NetITH by distance from centroid across 15 equal­width radial bins (per­bin n
+in SI­N12); the profile is non­monotonic, with the outermost bins resting on small numbers of spots (n=52, 19, 6), and the y axis is truncated at
+9.435–9.560. Spearman ρ=+0.152 (nominal two­sided p=8.6e­19; not a spatially adjusted test); Moran's I=0.975; spots are spatial units within
+one section, not independent biological replicates; descriptive and hypothesis­generating. (B) Xenium single­cell (one IDC section; 30,000­cell
+random sample: 15,000 tumour vs. 15,000 other cells, where other = stromal 4,865 + immune 207 + unclassified 9,928): bar height = median
+per­cell NetITH; error bars = ± SD across cells; median difference 0.041 (tumour 2.452 vs. 2.411); Mann­Whitney p=2.1e­95; tumour vs
+stromal­only median difference 0.010 (p=3.7e­8), direction preserved but attenuated; one section and cells are not independent biological
+replicates; cells are not a cell­type­generalisation test. (C) Ovarian Visium (one section, n=4,205 spots): a second­cancer exploratory
+observation; Spearman ρ=−0.017 (nominal p=0.28; descriptive only, not a spatially adjusted test). Ovarian NetITH range 4.09–7.70 and 7,081
+CollecTRI edges differ from BRCA Visium (9.15–9.55; 8,942 edges), so absolute values and slopes are not directly comparable.
+Source artwork: submission/figures/FigS1_spatial_transcriptomics.pdf · 17.4 × 6.1 cm
+p. 6 / 21
+
+
+===== PAGE 7 =====
+FigureReviewAtlas
+NetITH
+RNA expression
+1,018 profiled
+Mapped cell lines
+1,013 with expression
++ NetITH
+Drug screening
+286 drugs; 969 lines
+with IC50; n=191–911
+(median 840)
+Analysis
+1,013 lines, 286 drugs
+(per-drug n reported)
+GDSC cell lines
+RNA expression
+10,535 tumour
+profiles (TOIL)
+NetITH computed
+11,069 samples:
+9,706 tumour
+737 normal; 626 other
+Survival annotation
+10,350 tumours
+with OS
+Meta-analysis
+29 cancer types;
+3,232 events
+(fixed network)
+TCGA tumours
+Profiled
+508 patients
+(Affymetrix
+HG-U133A)
+NetITH + pCR
+306 patients
+(202 without pCR
+annotation)
+pCR events
+57 pCR (18.6%)
+GSE25066
+RNA-seq
+348 patients
+Response
+298 (68 CR/PR)
+Multivariable
+205 complete
+cases
+IMvigor210
+Raw
+355,941 cells
+167 samples / 223 pts
+9 cancer types
+Post-QC
+24,943 cells
+113 patients (7 types)
+24,887 in patient table
++ GSE131907
+6,834 cells / 58 patients
+(lung)
+Total
+31,777 reported cells
+(24,943 + 6,834)
+Single-cell compendium
+Figure S2. Sample­flow diagrams.
+Per­dataset stage counts from raw profiling to reported analysis sets (GDSC, TCGA, GSE25066, IMvigor210, single­cell compendium); count
+labels give the number retained at each stage and do not replace the Methods definitions. TCGA: 10,535 TOIL tumour profiles; 11,069 NetITH
+samples = 9,706 primary tumours + 737 normal + 626 other (raw sample­type counts; includes 9 duplicate­aliquot records, with 9,702 primary
+tumours after duplicate collapse); survival analysis uses 10,350 tumour samples with OS; the fixed­network meta­analysis has 29 cancer
+types and 3,232 events (the primary per­SD 20­cancer sensitivity is in Table 1/SI­N27). GDSC: 1,013 lines with NetITH; 286 drugs; per­drug
+n=191–911 (median 840); 969 lines have any IC50. GSE25066: 306 of 508 profiled patients had pCR annotation. IMvigor210: 298 of 348 had
+response annotation; 205 complete cases enter the multivariable model (Table 21). Single­cell compendium: 113 patients, 24,943 post­QC
+cells (24,887 cells in the patient­level NetITH_E table); 31,777 reported cells including GSE131907 (6,834 cells, 58 patients), not a
+patient­level analysis denominator.
+Source artwork: submission/figures/FigS2_sample_flow.pdf · 17.4 × 9.5 cm
+p. 7 / 21
+
+
+===== PAGE 8 =====
+FigureReviewAtlas
+NetITH
+0.0
+0.1
+0.2
+0.3
+median Spearman ρ
+(286 drugs)
+A  Association strength
+175
+200
+225
+250
+275
+drugs with ρ>0 (of 286)
+B  Directionality
+0.4
+0.5
+0.6
+0.7
+0.8
+Spearman ρ
+(subset vs full-set NetITH)
+C  Construct consistency
+Retained edges
+200
+300
+400
+Figure S3. Random 50% TF­subset robustness (GDSC, n=50 subsets).
+(A) Per­subset median Spearman ρ between NetITH and ln(IC50) across 286 GDSC drugs (box = median and IQR; whiskers = 1.5×IQR;
+outliers are not separately drawn because all 50 subsets are shown as jittered points; dashed line: full­set median ρ=0.235 in the
+subset­recomputation pipeline (primary analysis 0.232)). Subset median ρ: 0.168 (IQR 0.114–0.199). (B) Per­subset count of drugs with ρ>0
+(each point one subset; median 283/286, range 162–286; the range includes the least favourable subset with 162/286 positive; dashed line at
+286). (C) Spearman correlation of subset NetITH with full­set NetITH per subset (each point one subset; median ρ=0.69, range 0.37–0.83;
+dotted line: median). In (B) and (C), point size indicates the number of CollecTRI edges retained in that subset (range 171–469). Subset
+construction: 32 of 64 focused TFs drawn at random per subset (SEED=42, B=50); only edges from selected TFs retained; per­cell­line
+NetITH recomputed with the identical pipeline (symmetrized Laplacian, eigvalsh). Network input: data/collectri_network.csv (SHA­256
+f4706bde7185746f9263ff83ca2cc3a31078d2bb7580305cf53182fe08757f79; versioned in the repository). Source:
+results/control/tf_subset_50pct_per_subset.csv.  ­­­
+Source artwork: submission/figures/FigS3_tf_subset_50pct.pdf · 17.4 × 7.2 cm
+p. 8 / 21
+
+
+===== PAGE 9 =====
+FigureReviewAtlas
+NetITH
+NetITH p10
+NetITH p50
+NetITH p90
+0
+100
+200 0
+100
+200 0
+100
+200
+0.00
+0.05
+0.10
+0.15
+eigenvalue rank
+normalised eigenvalue (lambda/tr(L))
+signed
+unsigned (|w|)
+A  Normalised Laplacian eigenvalue spectra
+(representative GDSC cell lines)
+0.006
+0.174
+0.232
+signed - unsigned = 0.058
+(~25% of 0.232; nested contrast)
+0.0
+0.1
+0.2
+0.3
+sign-null
+(signs randomised)
+unsigned (|w|)
+signed
+median Spearman ρ (NetITH vs ln(IC50))
+B  Information-gain decomposition
+(286 GDSC drugs)
+0
+1
+2
+3
+4
+5.0
+5.5
+6.0
+6.5
+NetITH
+Density
+signed
+unsigned (|w|)
+C  NetITH distributions
+(n=1,013 GDSC cell lines)
+0.274
+0.232
+0.158
+0.102
+0.0
+0.1
+0.2
+0.3
+MAD
+(amplitude-only)
+NetITH
+(full)
+amplitude-
+equalized
+(wiring+sign)
+rewired
+equalized
+null
+median Spearman ρ (vs ln(IC50))
+D  Channel decomposition
+(286 GDSC drugs)
+Figure S4. Spectral comparison of the signed vs. unsigned constructions.
+(A) Normalised Laplacian eigenvalue spectra (λᵢ/tr(L)) for three representative GDSC cell lines at the 10th/50th/90th NetITH percentiles; the
+signed construction (solid) and the unsigned |w| construction (dashed) share the same topology and weight magnitudes, differing only in edge
+signs. (B) Information­gain decomposition of the 286­drug median Spearman ρ (NetITH vs. ln(IC50)): sign­null (signs randomised, 1,000
+draws, 999 valid; mean of null medians) 0.006 → unsigned 0.174 → signed 0.232; the curated sign pattern contributes ≈25% (signed −
+unsigned = 0.058 of 0.232), coherent signing (all­positive versus random signs) accounts for ≈72% (0.168 of 0.232), and random signs retain
+≈3%; the increments describe nested constructions and are not additive channels, because the entropy is nonlinear in the weights (SI­N14e).
+(C) NetITH distributions across 1,013 GDSC cell lines for both constructions (medians 5.699 vs. 5.692; Spearman ρ=0.813 between
+constructions). (D) Channel decomposition of the 286­drug median ρ: amplitude­only (focused­gene MAD) 0.274; full NetITH 0.232;
+wiring+sign­only (amplitude­equalized construction, per­sample rank­equalized node magnitudes) 0.158; degree­preserving rewired null on
+the equalized construction 0.102 ± 0.029 (100 draws; empirical p=0.02; error bar only on the rewired­null bar, SD across 100 rewires). The
+equalized construction is near­orthogonal to the amplitude channel (Spearman ρ=−0.098 vs per­sample MAD).
+Source artwork: submission/figures/FigS4_signed_vs_unsigned.pdf · 17.4 × 17.0 cm
+p. 9 / 21
+
+
+===== PAGE 10 =====
+FigureReviewAtlas
+NetITH
+GSE72056
+(tumour vs immune cells)
+GSE123139
+(IT vs N, 19 patients)
+GSE120575
+(immune, 48 points)
+GSE115978
+(31 patients)
+Compendium
+(7 cancers, 113 patients)
+-1.5
+-1.0
+-0.5
+0.0
+0.5
+1.0
+Cohen's d (95% CI)
+A  Outcome contrast
+d=0.62 [0.37, 0.86], p=0.017
+d=-0.50 [-1.37, 0.19], p=0.198
+d=0.09 [-0.45, 0.68], p=0.714
+d=-0.20 [-1.22, 0.90], p=0.778
+d=0.57 [0.51, 0.64], p<0.001
+Xue2022 HCC OS
+(26 patients, 22 events)
+GSE120575 OS
+(32 patients, 9 events)
+0.5
+1.0
+2.0
+4.0
+HR per SD (95% CI, log scale)
+B  Overall survival
+HR=1.39 [0.64, 3.06], p=0.408
+HR=1.08 [0.68, 1.72], p=0.737
+Figure S5. Cross­cohort forest plot of the single­cell outcome signal.
+(A) Cohen's d (95% CI) for the discovery compendium (favourable vs. unfavourable outcome, 113 patients; pooled­SD definition) and the
+replication/localisation cohorts GSE115978 (post­ICI­resistant vs. untreated), GSE120575 (immune cells, responders vs. non­responders),
+GSE123139 (immunotherapy­treated vs. naive) and GSE72056 (tumour vs. immune cells; analytic 95% CI, in­script computation). (B)
+Overall­survival hazard ratios (95% CI) for GSE120575 (32 patients, 9 events) and the Xue 2022[S37] hepatocellular­carcinoma cohort (26
+patients, 22 events). No cohort reproduced the compendium association at nominal significance; the discovery estimate is not
+multiplicity­controlled (conservative Bonferroni over the five related constructions: p=0.086). Source: results/scrnaseq_validation/*.json;
+code/R/figures/figS5_sc_cohort_forest.R.
+Source artwork: submission/figures/FigS5_sc_cohort_forest.pdf · 16.0 × 10.0 cm
+p. 10 / 21
+
+
+===== PAGE 11 =====
+FigureReviewAtlas
+NetITH
+CytoTRACE proxy
+Expression MAD
+Expression Shannon
+TF-activity aggregate
+Differential network entropy
+Signaling entropy
+NetITH
+-0.30
+-0.10
+0.10
+0.30
+median Spearman ρ
+AUC
+ln(IC50)
+A  Drug association (286 compounds)
+CytoTRACE proxy
+Expression MAD
+Expression Shannon
+TF-activity aggregate
+Differential network entropy
+Signaling entropy
+NetITH
+-0.2
+0.0
+0.2
+0.4
+median Spearman ρ (ln(IC50))
+low
+mid
+high
+B  Dynamic-range strata (IC50 IQR tertiles)
+n=50
+n=50
+n=500
+TF-activity aggregate
+Differential network entropy
+Signaling entropy
+-0.4
+-0.2
+0.0
+0.2
+0.4
+median Spearman ρ (ln(IC50))
+C  Test 1: topology vs null
+CytoTRACE proxy
+Expression MAD
+Expression Shannon
+Differential network entropy
+Signaling entropy
+NetITH
+0.50
+0.75 1.00
+1.50 2.002.50
+odds ratio (95% CI, log scale)
+D  Test 4: GSE25066 neoadjuvant pCR
+Figure S6. Four­test descriptor census (checklist calibration).
+(A) Median Spearman ρ of each descriptor with GDSC ln(IC50) (filled) and AUC (open) across 286 compounds (NetITH included as
+reference). (B) Median ρ by per­drug ln(IC50) dynamic­range tertile (per­drug IQR of LN_IC50, rank­based equal thirds). (C) Test 1: real
+versus rewired/shuffled nulls; SR and DNE use 50 draws, TF­activity uses the stabilized 500­draw null (50­draw streams gave empirical
+p=0.333 and 0.020; 500­draw empirical p=0.114); error bars are min–max of draws. Panel C shows SR, DNE and TF­activity only; NetITH's
+amplitude­matched null is shown separately in Fig. S4D. (D) Test 4: GSE25066 neoadjuvant pCR odds ratios per SD (log scale) for the six
+descriptors with available estimates; the TF­activity aggregate was not computed for GSE25066 and is not shown (NetITH OR is from the
+manuscript cached fixed 239­gene network). All displayed descriptor values were computed on the shared 800­gene correlation scaffold
+(SI­M3); NetITH uses the fixed 239­gene CollecTRI construction throughout. See SI­N20 and results/control/census/.
+Source artwork: submission/figures/FigS6_descriptor_census.pdf · 17.4 × 12.4 cm
+p. 11 / 21
+
+
+===== PAGE 12 =====
+FigureReviewAtlas
+NetITH
+JUN
+STAT3
+Proliferation
+JUNB
+FOSL1
+ATF3
+NetITH
+FOS
+DrugSensitivity
+other edge
+AP-1 family edge
+|r| = 0.20
+|r| = 0.30
+|r| = 0.40
+|r| = 0.50
+|r| = 0.60
+Node degree
+2
+4
+6
+PC skeleton + LiNGAM-style ordering: 15 edges
+(10/15 with AP-1-family source)
+Figure S7. Exploratory directionality analysis (PC skeleton with a LiNGAM­style ordering rule).
+Directed graph among nine variables in the 572 GDSC cell lines with complete data: six pre­specified AP­1/STAT­family TFs (JUN, FOS,
+JUNB, FOSL1, ATF3, STAT3), NetITH, a 14­gene proliferation metagene, and drug sensitivity (median ln(IC50) across the 50 most covered
+GDSC compounds). The skeleton was learned with a PC­style procedure (Fisher­z partial­correlation tests, α=0.01, conditioning sets of up to
+three variables) and edge orientations were assigned by a simplified LiNGAM­style residual­independence rule; an approximation, not the full
+DirectLiNGAM algorithm. Fifteen directed edges were retained: seven TF–TF, seven TF–score and one score–score; 10/15 have an
+AP­1­family source (including JUN→FOS, JUN→FOSL1, JUN→ATF3; one reverse orientation STAT3→JUN). Edge colour distinguishes
+AP­1­family­source edges (ochre) from other edges (deep green), arrowheads show the inferred direction, and edge width is |r|; node size is
+node degree (number of incident retained edges, range 2–6). The three edges incident to NetITH (ATF3→NetITH, STAT3→NetITH,
+NetITH→DrugSensitivity) are construction­dependent because NetITH is a deterministic function of the same expression matrix, and the
+proliferation and drug­sensitivity nodes are derived summaries rather than exogenous measurements. The graph is therefore exploratory
+directional evidence within a pre­specified variable set, not causal validation (SI­N2). A full DirectLiNGAM sensitivity run on the same
+variables retained 23 directed edges (8 additional), recovered all 15 skeleton pairs but reversed 9/15 orientations, with 10/23
+AP­1­family­source edges (SI­N2).
+Source artwork: submission/figures/FigS7_causal_graph.pdf · 17.4 × 14.0 cm
+p. 12 / 21
+
+
+===== PAGE 13 =====
+FigureReviewAtlas
+NetITH
+FERMT2
+ITGAV
+CFL1
+PTK2
+ITGB5
+TLN1
+HEMK2
+DLG5
+21 genes
+Bonferroni 2.8e-06
+0
+5
+10
+15
+-0.30
+-0.15
+0.00
+0.15
+0.30
+ρ (CRISPR Chronos vs. NetITH)
+-log10(p)
+n.s.
+ρ > 0
+ρ < 0
+CRISPR–NetITH genome-wide (DepMap)
+Figure S8. CRISPR–NetITH correlation landscape (DepMap 26Q1 Chronos).
+Volcano of per­gene Spearman correlations between NetITH and CRISPR gene effect (Chronos) in the GDSC–DepMap matched cohort (605
+matched lines overall); per­gene correlations used n=300–572 lines (median n=572; 17,094/17,931 genes had n=572). The plot shows 17,931
+genes with per­gene Spearman estimates (18,435 genes tested in the differential­dependency analysis of Fig. 3b; SI­N17); 21 genes exceed
+the Bonferroni threshold (p<2.8e­6 = 0.05/17,931; dashed line); ρ ranged from −0.351 to +0.281 (maximum |ρ|=0.351). Points below the
+Bonferroni line are grey (not significant); points above it are coloured by the sign of ρ (ochre, ρ>0; deep green, ρ<0), and the eight genes with
+the smallest P values are labelled (Bonferroni­significant points are shown larger). Even the strongest single­gene dependencies leave
+NetITH largely unexplained (|ρ|≤0.351), consistent with the network­level nature of the score (Fig. 3b).
+Source artwork: submission/figures/FigS8_crispr_volcano.pdf · 8.5 × 9.0 cm
+p. 13 / 21
+
+
+===== PAGE 14 =====
+FigureReviewAtlas
+NetITH
+ERK MAPK signaling
+Apoptosis regulation
+Cytoskeleton
+Chromatin histone acetylation
+Unclassified
+JNK and p38 signaling
+Metabolism
+Hormone-related
+Protein stability and degradation
+ABL signaling
+Genome integrity
+Chromatin histone methylation
+IGF1R signaling
+PI3K/MTOR signaling
+Other, kinases
+Other
+DNA replication
+WNT signaling
+p53 pathway
+Cell cycle
+RTK signaling
+Chromatin other
+EGFR signaling
+Mitosis
+-10
+0
+10
+20
+Median mediated proportion (%)
+A  Bootstrap median mediated proportion by drug class
+274/286 CI excludes zero
+-25
+0
+25
+50
+0
+100
+200
+300
+Drug rank
+Bootstrap median mediated proportion (%)
+B  Per-drug mediated proportion
+mean ρ: raw 0.219, adjusted 0.197
+positive: 286/286 vs 285/286
+0
+10
+20
+30
+0.0
+0.1
+0.2
+0.3
+0.4
+Spearman ρ (NetITH vs. ln IC50)
+Drug count
+proliferation-adjusted
+raw
+C  NetITH–IC50 correlation
+Figure S9. Proliferation mediation (bootstrap).
+(A) Mediated proportion by drug class (GDSC pathway annotation, including Other/Unclassified): bootstrap median 14.8% (IQR 11.9–18.9%)
+across 286 GDSC drugs (dashed line = overall bootstrap median); a single­mediator, cross­sectional, observational estimate; indirect­effect
+percentile CI excludes zero for 274/286 drugs. (B) Per­drug bootstrap median mediated proportion (%); green bars indicate indirect­effect
+percentile CI excludes zero (274/286) and grey bars indicate it includes zero (12/286). (C) NetITH–IC50 Spearman ρ before (raw) and after
+proliferation adjustment (partial correlation; 286 drugs): mean ρ 0.219 vs. 0.197; positive 286/286 vs. 285/286. Proliferation partially
+attenuates but does not explain the drug association.
+Source artwork: submission/figures/FigS9_proliferation_mediation.pdf · 17.4 × 19.0 cm
+p. 14 / 21
+
+
+===== PAGE 15 =====
+FigureReviewAtlas
+NetITH
+PTK2B
+PTK2B
+PTK2B
+PTK2B
+PTK2B
+PTK2B
+PTK2B
+PTK2B
+PTK2B
+PTK2B
+PTK2B
+PTK2B
+PTK2B
+PTK2B
+PTK2B
+PTK2B
+PTK2B
+IKZF1
+IKZF1
+IKZF1
+IKZF1
+IKZF1
+IKZF1
+IKZF1
+IKZF1
+IKZF1
+IKZF1
+IKZF1
+IKZF1
+IKZF1
+IKZF1
+IKZF1
+IKZF1
+IKZF1
+TAGAP
+TAGAP
+TAGAP
+TAGAP
+TAGAP
+TAGAP
+TAGAP
+TAGAP
+TAGAP
+TAGAP
+TAGAP
+TAGAP
+TAGAP
+TAGAP
+TAGAP
+TAGAP
+TAGAP
+DSTN
+DSTN
+DSTN
+DSTN
+DSTN
+DSTN
+DSTN
+DSTN
+DSTN
+DSTN
+DSTN
+DSTN
+DSTN
+DSTN
+DSTN
+DSTN
+DSTN
+SLAMF1
+SLAMF1
+SLAMF1
+SLAMF1
+SLAMF1
+SLAMF1
+SLAMF1
+SLAMF1
+SLAMF1
+SLAMF1
+SLAMF1
+SLAMF1
+SLAMF1
+SLAMF1
+SLAMF1
+SLAMF1
+SLAMF1
+CD84
+CD84
+CD84
+CD84
+CD84
+CD84
+CD84
+CD84
+CD84
+CD84
+CD84
+CD84
+CD84
+CD84
+CD84
+CD84
+CD84
+0
+10
+20
+-1.0
+-0.5
+0.0
+0.5
+1.0
+Cohen's d
+-log10(FDR)
+Sig. d > 0
+Sig. d < 0
+n.s.
+A  Virtual perturbation effect sizes
+38%
+19%
+19%
+18%
+19%
+14%
+16%
+46%
+18%
+64%
+69%
+82%
+COL6A3
+LGALS3BP
+GZMB
+SPP1
+ZBTB16
+MCL1
+BLNK
+SMAD7
+HMGB1
+TNFAIP3
+COL1A1
+PAX5
+0.0
+0.1
+0.2
+0.3
+Indirect effect (a × b), bootstrap 95% CI
+CI > 0
+CI < 0
+CI crosses 0
+right labels: proportion mediated (%)
+B  TF perturbation mediation
+283/286 negative
+mean ρ=-0.311
+0
+10
+20
+-0.4
+-0.2
+0.0
+ρ (perturbation effect vs. drug sensitivity)
+Drug count
+C  Perturbation-drug signature coherence
+11
+(5.8%)
+179
+(94.2%)
+0
+50
+100
+150
+200
+Significant
+Not significant
+TF pairs
+D  TF interaction screen (nominal p<0.05)
+Figure S10. Perturbation landscape and TF mediation.
+(A) Virtual perturbation: ΔNetITH from expression­tertile stratification of 17,201 genes, plotted against Cohen's d (x­axis; 2,621 genes have
+|d|>0.5; dashed lines mark |d|=0.5 and the FDR threshold 0.05/17,201). Genes with FDR below that threshold are coloured by the sign of
+Cohen's d (ochre for d>0, deep green for d<0; grey otherwise), and the six genes with the smallest FDR are labelled. ΔNetITH ranges from
+−0.233 to +0.227 (maximum |Δ|=0.233; no gene has |Δ|>0.5). (B) TF perturbation mediation forest for the top 12 of 45 TFs with estimable
+CRISPR→expression→NetITH mediation chains (selected by proportion mediated), ordered by the indirect effect (lowest at bottom;
+right­hand labels, % of the total effect mediated); points and error bars show the indirect effect (a × b) and its percentile­bootstrap 95% CI
+(ochre, CI>0; deep green, CI<0; grey, CI crosses 0); PAX5 is the strongest single­TF mediator (82.2% of the total effect mediated; indirect
+0.158 / total 0.192), with the 95% CI referring to the indirect effect (not the proportion); selection­unadjusted point estimate. This single­TF
+chain is distinct from the drug­level mediation screen (57 TFs × 50 drugs; median per­TF mediated proportion 0.18; no TF >58%). (C)
+Perturbation–drug signature coherence across 286 drugs (histogram of ρ, perturbation effect vs. drug sensitivity): mean ρ=−0.311 (dashed
+line); 283/286 drugs negative. (D) Combinatorial TF interaction screen (190 TF pairs; 11 with nominal p<0.05, 5.8%; 9.5 expected under the
+global null; unadjusted; both bars are labelled). All panels: one point/bar per gene/drug/pair.
+Source artwork: submission/figures/FigS10_perturb_seq.pdf · 17.4 × 17.0 cm
+p. 15 / 21
+
+
+===== PAGE 16 =====
+FigureReviewAtlas
+NetITH
+ρ=0.52
+n=911
+OLS: y=0.47x + 2.01
+R²=0.23
+3.5
+4.0
+4.5
+5.0
+Phospho-NetITH
+5.0
+5.5
+6.0
+6.5
+Expression NetITH
+A  Phospho-NetITH vs. expression NetITH
++14%
++153%
++110%
++18%
++5%
++1474%
+Sepantronium bromide
+Tanespimycin
+MG-132
+Trametinib
+Refametinib
+Bortezomib
+0.00
+0.05
+0.10
+0.15
+0.20
+|Spearman ρ| with IC50
+Phospho |ρ|
+Expression |ρ|
+B  Top drugs: |ρ| change
+2
+5
+4
+3
+8
+2
+2
+4
+9
+2
+AMPK
+Mitotic
+NFkB
+TGFb
+JAKSTAT
+DDR
+PI3K
+CellCycle
+MAPK
+RTK
+0.0
+2.5
+5.0
+7.5
+10.0
+Kinases per pathway (n)
+C  Pathway kinase coverage
+Figure S11. Phospho­NetITH (signaling­layer extension).
+(A) Phospho­NetITH vs. expression NetITH (n=911 cell lines; Spearman ρ=0.52); points are cell lines and the ochre line is the ordinary
+least­squares fit with 95% confidence band (fit equation y=0.47x+2.01, linear R²=0.23). (B) Top 6 drugs with positive relative improvement in
+|ρ| between the phospho­ and expression­layer correlations (6/286 drugs; improvement relative to max(|ρ_expression|, 0.001)), displayed in
+descending order of phospho­layer |ρ| (best improvement: Sepantronium bromide, |ρ| 0.0009→0.0156, +1,474% relative, Δ|ρ|=+0.0147); grey
+bars show expression­layer |ρ| and ochre bars phospho­layer |ρ|. (C) Pathway­level phosphosite coverage (kinases per pathway), sorted by
+kinase count with the count shown at each bar end. Phospho­NetITH adds no pharmacologically actionable signal beyond the transcriptomic
+layer (6/286 drugs improved).
+Source artwork: submission/figures/FigS11_phospho_netith.pdf · 17.4 × 10.0 cm
+p. 16 / 21
+
+
+===== PAGE 17 =====
+FigureReviewAtlas
+NetITH
+n=507
+0
+1
+2
+3
+5.5
+6.0
+6.5
+NetITH (CollecTRI)
+Signaling Entropy (correlation PPI)
+A  SR vs NetITH
+ρ=0.193, p=1.2e-05
+0.0
+0.5
+1.0
+1.5
+2.0
+0
+2
+4
+6
+Entropy Value
+Density
+NetITH
+SR (correlation)
+B  Distribution Comparison
+Figure S12. Teschendorff signaling entropy benchmark.
+(A) Signaling entropy vs. NetITH (n=507 GDSC cell lines; Spearman ρ=0.193, p=1.2e­05); weakly correlated, distinct construct. (B)
+Distribution comparison of NetITH vs. signaling entropy on the same matched 507 cell lines; each curve is normalized to its own density, so
+the two distributions are not on a common frequency scale. (Directional consistency, 286/286 drugs ρ≥0, is reported in the text and shown in
+main Fig. 2B.) Signaling entropy computed on the 800 most variable GDSC genes with a correlation­derived adjacency matrix (|Pearson r|
+thresholded at the 97th percentile of |r|, the top 3%; correlation­weighted; SI­M3).
+Source artwork: submission/figures/FigS12_teschendorff_benchmark.pdf · 17.4 × 6.4 cm
+p. 17 / 21
+
+
+===== PAGE 18 =====
+FigureReviewAtlas
+NetITH
+n=1013
+5.0
+5.5
+6.0
+6.5
+-2.5
+0.0
+2.5
+EMT Score (76-gene)
+NetITH
+A  GDSC: EMT vs NetITH
+ρ=0.03, p=0.37
+n=9547
+2.0
+2.5
+3.0
+3.5
+0.00
+0.25
+0.50
+0.75
+1.00
+mRNAsi (Malta 2018)
+NetITH (bulk)
+B  TCGA: Stemness vs NetITH
+ρ=-0.14, p=2.0e-43
+KDM5A
+KDM5A
+KDM5A
+KDM5A
+KDM5A
+KDM5A
+KDM5A
+KDM5A
+KDM5A
+KDM5A
+KDM5A
+KDM5A
+KDM5A
+KDM5A
+KDM5A
+KDM5A
+KDM5A
+MET
+MET
+MET
+MET
+MET
+MET
+MET
+MET
+MET
+MET
+MET
+MET
+MET
+MET
+MET
+MET
+MET
+GDF15
+GDF15
+GDF15
+GDF15
+GDF15
+GDF15
+GDF15
+GDF15
+GDF15
+GDF15
+GDF15
+GDF15
+GDF15
+GDF15
+GDF15
+GDF15
+GDF15
+SUZ12
+SUZ12
+SUZ12
+SUZ12
+SUZ12
+SUZ12
+SUZ12
+SUZ12
+SUZ12
+SUZ12
+SUZ12
+SUZ12
+SUZ12
+SUZ12
+SUZ12
+SUZ12
+SUZ12
+IGFBP3
+IGFBP3
+IGFBP3
+IGFBP3
+IGFBP3
+IGFBP3
+IGFBP3
+IGFBP3
+IGFBP3
+IGFBP3
+IGFBP3
+IGFBP3
+IGFBP3
+IGFBP3
+IGFBP3
+IGFBP3
+IGFBP3
+MYC
+MYC
+MYC
+MYC
+MYC
+MYC
+MYC
+MYC
+MYC
+MYC
+MYC
+MYC
+MYC
+MYC
+MYC
+MYC
+MYC
+E2F2
+E2F2
+E2F2
+E2F2
+E2F2
+E2F2
+E2F2
+E2F2
+E2F2
+E2F2
+E2F2
+E2F2
+E2F2
+E2F2
+E2F2
+E2F2
+E2F2
+RAD51
+RAD51
+RAD51
+RAD51
+RAD51
+RAD51
+RAD51
+RAD51
+RAD51
+RAD51
+RAD51
+RAD51
+RAD51
+RAD51
+RAD51
+RAD51
+RAD51
+0
+10
+20
+30
+-0.4
+-0.2
+0.0
+0.2
+0.4
+Spearman ρ (gene vs NetITH)
+-log10(p)
+a
+a
+All genes
+DTP-down (n=19)
+DTP-up (n=49)
+C  DTP-marker overlap
+Fisher p=0.963, OR=0.38
+ρ=0.028 (ns)
+ρ=-0.141 (***)
+ρ=-0.164 (***)
+-0.15
+-0.10
+-0.05
+0.00
+0.05
+EMT
+(GDSC)
+EREG
+(TCGA)
+mRNAsi
+(TCGA)
+Spearman ρ with NetITH
+EMT (GDSC)
+mRNAsi (TCGA)
+EREG (TCGA)
+D  Anchoring summary
+(*** p<0.001; ** p<0.01; * p<0.05; ns p≥0.05)
+Figure S13. Biological anchoring: EMT, stemness, and drug­tolerant persisters.
+(A) EMT score vs. NetITH (GDSC; n=1,013; ρ=0.03, p=0.37). (B) mRNAsi stemness vs. NetITH (TCGA; n=9,547; ρ=−0.14, p=2e­43). (C)
+DTP­marker overlap with NetITH­correlated targets (volcano): in the DTP­up set (n=49), 2/49 overlap the top­decile |ρ| set (one­sided Fisher
+p=0.96, OR=0.38; no enrichment); all genes in grey, DTP­up genes in green, and DTP­down markers (n=19; 2/19 overlap the top­decile |ρ|
+set; Fisher p=0.58, OR=1.06) in ochre for comparison. The five most significant DTP­up genes (KDM5A, MET, GDF15, SUZ12, IGFBP3) and
+three most significant DTP­down genes (MYC, E2F2, RAD51) are labelled and coloured by category; DTP­up/down marker sets follow
+Sharma et al.[S40] and Ramirez et al.[S41]; two prespecified markers (SOX2 and DHFR) were absent from the mapped GDSC expression
+matrix, leaving n=49 DTP­up and n=19 DTP­down. (D) Summary of anchoring correlations (EMT GDSC, mRNAsi, EREG/EXPSS ρ=−0.16);
+stars: p<0.001, p<0.01, p<0.05, ns p≥0.05. NetITH captures regulatory­graph spectral dispersion rather than a plasticity pathway.
+Source artwork: submission/figures/FigS13_emt_stemness_dtp.pdf · 17.4 × 13.5 cm
+p. 18 / 21
+
+
+===== PAGE 19 =====
+FigureReviewAtlas
+NetITH
+HR=0.914 ns
+HR=0.845 ns
+HR=1.002 ns
+Untreated
+Treated
+All
+0.5
+1.0
+1.5
+2.0
+Hazard Ratio (95% CI)
+A  NetITH HR by
+Treatment Status
+70%
+78%
+68%
+72%
+0%
+25%
+50%
+75%
+100%
+3-Year Survival Probability
+Trt
+Low
+Trt
+High
+Unt
+Low
+Unt
+High
+B  KM 3-Year Survival by
+NetITH x Treatment
+BLCA
+COAD
+ESCA
+HNSC
+KICH
+KIRC
+KIRP
+LUAD
+LUSC
+PAAD
+READ
+STAD
+0.5
+1.0
+1.5
+2.0
+HR Untreated
+0.5
+1.0
+1.5
+2.0
+HR Treated
+C  Per-Cancer: Treated vs
+Untreated HR
+0.0
+0.5
+1.0
+1.5
+Density
+2.0
+2.5
+3.0
+3.5
+NetITH
+Treated
+Untreated/Unknown
+D  NetITH Distribution
+by Treatment
+LUAD (n=400)
+HNSC (n=354)
+BLCA (n=347)
+LUSC (n=333)
+STAD (n=329)
+KIRP (n=168)
+COAD (n=130)
+PAAD (n=130)
+KIRC (n=113)
+ESCA (n=102)
+KICH (n=34)
+READ (n=31)
+-1
+0
+1
+2
+3
+log2(HR)
+E  NetITH HR in
+Treated Patients
+Figure S14. TCGA treatment­stratified survival.
+(A) Adjusted NetITH HR by treatment stratum (All/Treated/Untreated; bars: 95% CIs; n=5,836 with complete age/sex/stage adjustment). (B)
+Kaplan–Meier 3­year survival by NetITH median × treatment stratum (Trt­Low 69.8%, Trt­High 77.9%, Unt­Low 67.8%, Unt­High 72.2%; 95%
+CIs shown; all 8,655 patients with OS data). (C) Per­cancer treated vs. untreated HR (12 cancers with both strata). (D) NetITH distribution by
+treatment group (Treated vs Untreated/Unknown). (E) Treated­patient NetITH HR by cancer (12 cancers; log2 scale; HR clipped to [0.125, 8];
+ochre bars p<0.05, grey bars p≥0.05). Treated HR=0.845 (p=0.081), untreated HR=1.002, interaction p=0.54; inconclusive.
+Source artwork: submission/figures/FigS14_treatment_stratified.pdf · 17.4 × 16.0 cm
+p. 19 / 21
+
+
+===== PAGE 20 =====
+FigureReviewAtlas
+NetITH
+2.79
+0.002
+0
+1
+2
+3
+raw
+quantile
+normalized
+Wasserstein distance
+A  Cross-platform calibration
+(GDSC to TCGA)
+-0.106
+-0.058
+-0.045
+0.000
++0.063
++0.102
++0.153
+BLCA (225)
+HNSC (315)
+LUAD (312)
+LIHC (169)
+KIRC (111)
+CRC (296)
+BRCA (664)
+-0.2 -0.1 0.0
+0.1
+0.2
+0.3
+Delta net benefit (NetITH model vs. treat-all)
+B  DCA: delta net benefit
+vs treat-all (tau=0.20)
+LUAD
+LIHC
+KIRC
+HNSC
+CRC
+BRCA
+BLCA
+0.5
+0.6
+0.7
+0.8
+C-index
+univariate
+multivariable
+C  Nomogram C-index
+Figure S15. Cross­platform calibration and clinical­decision analyses.
+(A) Wasserstein distance before (2.79) vs. after quantile normalization (0.002; KS p=1.0 after normalization); n=1,013 GDSC + 11,069 TCGA
+samples. (B) Decision curve analysis: Δ net benefit vs. treat­all at τ=0.20 by cancer type (n per cancer labeled); positive in BRCA/CRC/KIRC
+(ochre), negative in BLCA/HNSC/LUAD (grey), and LIHC ≈0.000 (grey; near­zero by the sign rule). (C) Nomogram discrimination: univariate
+(n=3,175) vs. multivariable complete­case (n=2,092) C­index across 7 cancer types; NetITH not independently prognostic after clinical
+adjustment (all MV p=0.192–0.874).
+Source artwork: submission/figures/FigS15_calibration_dca_nomogram.pdf · 17.4 × 7.0 cm
+p. 20 / 21
+
+
+===== PAGE 21 =====
+FigureReviewAtlas
+NetITH
+−0.4
+−0.2
+0.0
+0.2
+0.4
+ΔNetITH vs non-targeting controls (bits)
+grey band: ±1 SD of other-gene guides (0.162)
+AP-1 pooled  (n=10)
+FOSB  (n=2)
+JUND  (n=1)
+JUNB  (n=1)
+STAT3  (n=1)
+ATF3  (n=1)
+FOSL1  (n=1)
+FOS  (n=2)
+JUN  (n=1)
+A
+−50
+0
+50
+100
+Knockdown efficiency (%)
+FOS_P2
+FOSB_P2
+FOSB_P1
+STAT3_P1P2
+JUND_P1P2
+FOSL1_P1P2
+JUN_P1P2
+JUNB_P1P2
+ATF3_P1P2
+FOS_P1
+-42%
+-38%
+22%
+37%
+47%
+73%
+77%
+89%
+94%
+100%
+B
+−4
+−3
+−2
+−1
+0
+1
+log10(fold_expr + 1e-4)
+3.5
+4.0
+4.5
+Bulk-level NetITH (bits)
+all: r=-0.003, p=0.80, n=10,435
+fold<0.5: r=0.001, p=0.89, n=8,783
+C
+JUN
+FOS
+FOSL1
+ATF3
+STAT3
+JUNB
+JUND
+FOSB
+Figure S16. Guide­pseudobulk cross­validation of direct AP­1 CRISPRi (official Replogle K562 bulk file).
+(A) NetITH effect of AP­1­family guides versus the 585 non­targeting controls present in the official figshare bulk pseudobulk
+(K562_gwps_normalized_bulk_01.h5ad, figshare 20029387 file 35773217, retrieved via Zenodo mirror record 14237197 (source_data.zip)):
+control­centered ΔNetITH in bits; per­target error bars reflect control sampling only (1–2 guides per target, so guide­level sampling uncertainty
+is not included and single­guide rows must be read against the shaded band, which spans ±1 SD of the 10,663 other­gene guides). The three
+most extreme single guides point in opposite directions (JUN −0.23, FOSL1 +0.23, ATF3 +0.27 bits), and the pooled 10­guide AP­1 effect is
++0.021 bits (bootstrap 95% CI −0.070 to +0.112; Mann–Whitney p=0.81); null, consistent with the single­cell analysis (d=+0.01, p=0.55). (B)
+On­target knockdown efficiency per guide from the official fold_expr column (100%×(1−fold)): JUN 77%, JUNB 89%, ATF3 94%, FOSL1 73%,
+FOS­P1 100%; FOS­P2 and FOSB­P2 show amplification (negative values), confirming the perturbation library is active and that the null in
+(A) is not a knockdown­failure artifact. (C) Genome­wide calibration: bulk­level NetITH (54/239 focused genes, 104 CollecTRI edges) versus
+knockdown efficiency across all 10,435 gene guides (hexbin; log10(fold_expr + 1e­4) x­axis); the 1,385 guides with fold_expr=0 (log­floor
+x=−4) are omitted from the plot; all correlations still use all 10,435 guides; Spearman r=−0.003 (p=0.80), and within the effective­knockdown
+subset (fold<0.5, n=8,783) r=0.001 (p=0.89); within this 54­gene subnet and metric, NetITH shows no detectable relation to knockdown
+efficiency, mirroring the essential­library screen. Source: scripts/P01_supplement/fig_S16_gwps_bulk_crossval.py;
+results/P01_supplement/k562_gwps_bulk_netith_rawbits.csv (raw Δbits, including the pooled row) and k562_gwps_bulk_kd_calibration.json.
+The d column in k562_gwps_bulk_netith_crossval.csv and k562_gwps_bulk_netith_crossval_summary.json is Cohen's d (undefined for n=1),
+not the plotted Δbits.
+Source artwork: submission/figures/FigS16_gwps_bulk_crossval.pdf · 17.4 × 13.2 cm
+p. 21 / 21
+
+
+===== PAGE 22 =====
+FigureReviewAtlas
+NetITH
+RE HR=1.158 [0.917-1.462], p=0.217; FE HR=1.149; I²=26.0%
+UCS
+PRAD
+ACC
+CHOL
+MESO
+UCEC
+PAAD
+LGG
+LIHC
+READ
+LUAD
+LUSC
+SARC
+SKCM
+BLCA
+CESC
+KICH
+BRCA
+KIRC
+THCA
+HNSC
+OV
+STAD
+ESCA
+GBM
+COAD
+KIRP
+LAML
+UVM
+0.1
+1.0
+10.0
+Hazard ratio per unit NetITH (original specification)
+p<0.05
+p≥0.05
+Sensitivity specification, not primary; 10,350 samples, 3,232 events; continuous per-unit Cox
+A  TCGA pan-cancer survival: original 29-cancer per-unit specification
+Figure S17. TCGA pan­cancer survival under the original 29­cancer per­unit specification (sensitivity analysis).
+Per­cancer Cox hazard ratios and 95% CIs for continuous per­unit NetITH coding with the ≥10­event inclusion threshold (29 cancer types;
+10,350 samples; 3,232 events; one point per cancer type). Bars: 95% CIs; dark points: p<0.05; grey points: p≥0.05 (two­sided Wald);
+diamond: DerSimonian–Laird random­effects estimate (RE HR=1.158 [0.917–1.462], p=0.217; I²=26.0%); fixed­effects HR=1.149
+[0.950–1.391], p=0.152. This is the original specification, not the primary per­SD analysis; the primary 20­cancer per­SD forest is Fig. 2A (RE
+HR=1.029 [0.987–1.072], p=0.171). Source: code/R/figures/figS17_tcga_original_forest.R; results/tcga/tcga_survival_results_fixed.csv;
+results/tcga/multicancer_meta_analysis_fixed.csv.
+Source artwork: submission/figures/FigS17_tcga_original_spec_forest.pdf · 17.4 × 16.5 cm
+p. 22 / 21
